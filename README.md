@@ -2,6 +2,8 @@
 
 We built `neuro-ethic-decode` on Meta’s NeuroAI repository. This public release keeps its four package directories (`neuralfetch-repo/`, `neuralset-repo/`, `neuraltrain-repo/` and `neuralbench-repo/`). Our experiments on 11 EEG, MEG, fMRI and intracranial recording datasets live in `neuralbench-repo/neuralbench/experiments/`. [NeuroAI revision we started from](https://github.com/facebookresearch/neuroai/tree/cde475910dc3b55e0e89286d71c9e1f56bbd3285) · [Manuscript experiment code](neuralbench-repo/neuralbench/experiments/)
 
+[Browse the manuscript figures and the commands to reproduce them](results/README.md#manuscript-figures)
+
 <a id="paper-experiments"></a>
 
 ## Run the manuscript experiments
@@ -62,6 +64,10 @@ mlflow ui --backend-store-uri sqlite:///runs/mlflow/tracking.db --host 127.0.0.1
 ```
 
 ## Plot all 27 manuscript figures
+
+Figure 2 shows how the EEG decoder’s word predictions change when it receives the true preceding words or its own earlier predictions. To reproduce this figure after installing the plotting dependencies below, run `python paper/plot_figures.py --figure 2`. [See all figures and their commands](results/README.md#manuscript-figures)
+
+[![Figure 2. EEG word accuracy under different word histories and intracortical decoding across instructions.](results/figures/figure_2.png)](results/README.md#figure-2-word-history-and-instruction)
 
 The participant scores, predictions, trial counts and selected reconstructions used in the figures are bundled under `results/figure_data/`. From the repository root, run these commands to draw Figures 1–3 and S1–S24 on CPU. [Results by figure](results/figure_data/README.md)
 

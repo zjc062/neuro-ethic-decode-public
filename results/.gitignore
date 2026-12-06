@@ -12,3 +12,5 @@
 !mlflow/figure_runs.tsv
 !/figure_data/
 !/figure_data/**
+!/figures/
+!/figures/*.png
