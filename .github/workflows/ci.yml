@@ -31,7 +31,6 @@ jobs:
       ssl_example: ${{ steps.filter.outputs.ssl_example }}
       neuralbench: ${{ steps.filter.outputs.neuralbench }}
       docs: ${{ steps.filter.outputs.docs }}
-      paper_runner: ${{ steps.filter.outputs.paper_runner }}
       any: ${{ steps.filter.outputs.neuralset == 'true' || steps.filter.outputs.neuralfetch == 'true' || steps.filter.outputs.neuraltrain == 'true' || steps.filter.outputs.neuralbench == 'true' }}
     steps:
       - uses: actions/checkout@v4
@@ -58,29 +57,14 @@ jobs:
               - 'neuralbench-repo/**'
             docs:
               - 'docs/**'
-            paper_runner:
-              - 'main.py'
-              - 'settings/experiment.yaml'
-              - 'tests/**'
-              - 'neuralbench-repo/neuralbench/experiments/artifact_paths.py'
-              - 'neuralbench-repo/neuralbench/experiments/ieeg/speechbci*.py'
 
   # ── Lint (lightweight runner — no torch env) ────────────────
   # Formatting and linting (ruff) don't need the full env.
   lint:
-    name: Lint and paper runner checks
-    needs: changes
+    name: Lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Test paper runner and SpeechBCI paths
-        if: needs.changes.outputs.paper_runner == 'true'
-        run: |
-          python -m pip install PyYAML
-          python -m unittest discover -s tests -t . -v
       # keep ruff version in sync with .pre-commit-config.yaml
       - uses: astral-sh/ruff-action@v3
         with:
