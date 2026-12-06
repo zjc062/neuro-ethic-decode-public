@@ -1,0 +1,7 @@
+measure,condition,mean
+meg_character_error_rate,prior_on,0.8127959991192888
+meg_character_error_rate,permuted_on,0.7447664802766257
+meg_character_error_rate,aligned_on,0.2887045214981536
+fmri_bertscore_recall,prior_train_timing,0.779444802364984
+fmri_bertscore_recall,shifted_train_timing,0.7912712287380542
+fmri_bertscore_recall,aligned_train_timing,0.8076263305137256

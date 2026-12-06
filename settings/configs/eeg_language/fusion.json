@@ -1,0 +1,36 @@
+{
+  "results": "results/context_and_neural_fusion",
+  "lm_snapshot": "checkpoints/gpt2",
+  "tasks": {
+    "word_family": {
+      "window_tables_dir": "results/eeg/word/family",
+      "val_windows": "val_windows.csv",
+      "test_windows": "test_windows.csv",
+      "val_predictions": "results/eeg/word/family/val_predictions.npz",
+      "test_predictions": "results/eeg/word/family/test_predictions.npz"
+    },
+    "speech": {
+      "window_tables_dir": "results/eeg/speech/nemar31",
+      "val_windows": "val_windows.csv",
+      "test_windows": "test_windows.csv",
+      "val_predictions": "results/eeg/speech/nemar31/val_predictions.npz",
+      "test_predictions": "results/eeg/speech/nemar31/test_predictions.npz"
+    },
+    "sentence": {
+      "window_tables_dir": "results/sentence_reference",
+      "val_windows": "val_windows.csv",
+      "test_windows": "test_windows.csv",
+      "val_predictions": "results/sentence_reference/val_predictions.npz",
+      "test_predictions": "results/sentence_reference/test_predictions.npz"
+    }
+  },
+  "limitations": [
+    "Oracle past transcript is annotation-derived and not guaranteed available in deployment.",
+    "Existing EEG models retain native offline windows, split support overlap and pre-processing assumptions.",
+    "Candidate menus and Speech acoustic prototypes are evaluation-provided support, not unrestricted generation.",
+    "GPT-2 may know public stimulus text; no novel-story transfer claim.",
+    "CN-C measures this fixed decoder and validation-fitted fusion, not all conditional neural information.",
+    "Sentence history is latest available completed same-split sentence, not necessarily the immediately previous sentence; semantic continuity not assumed.",
+    "Descriptive paired effects only; no new seeds, participant CIs or significance tests."
+  ]
+}

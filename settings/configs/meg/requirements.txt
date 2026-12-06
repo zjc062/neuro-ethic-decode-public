@@ -1,0 +1,26 @@
+# Python 3.12 scientific dependencies for the SpanishBCBL MEG experiments.
+dtw-python==1.7.4
+edit-distance==1.0.7
+einops==0.8.1
+einx==0.3.0
+exca==0.5.22
+huggingface-hub==0.33.0
+kenlm==0.2.0
+Levenshtein==0.27.1
+lightning==2.5.2
+lightning-utilities==0.14.3
+mne==1.11.0
+neuralfetch==0.2.2
+neuralset==0.2.2
+neuraltrain==0.2.2
+numpy==2.2.6
+pandas==2.2.3
+pyarrow==20.0.0
+pydantic==2.12.5
+scikit-learn==1.8.0
+scipy==1.14.1
+torch==2.6.0
+torchaudio==2.6.0
+torchmetrics==1.7.3
+torchvision==0.21.0
+x-transformers==2.4.9

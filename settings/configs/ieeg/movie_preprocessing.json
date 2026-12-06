@@ -1,0 +1,111 @@
+{
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    10
+  ],
+  "tasks": [
+    "word_part_speech",
+    "speech"
+  ],
+  "fold_trials": {
+    "1": [
+      2,
+      1
+    ],
+    "2": [
+      0,
+      4
+    ],
+    "3": [
+      0,
+      1
+    ],
+    "4": [
+      0,
+      1
+    ],
+    "7": [
+      0,
+      1
+    ],
+    "10": [
+      0,
+      1
+    ]
+  },
+  "model": {
+    "random_state": 33,
+    "max_iter": 10000,
+    "tol": 0.001,
+    "C": 1.0,
+    "solver": "lbfgs"
+  },
+  "normalization_arms": {
+    "norm_w0_s0": {
+      "feature": "kept",
+      "window_norm": false,
+      "train_scale": false
+    },
+    "norm_w0_s1": {
+      "feature": "kept",
+      "window_norm": false,
+      "train_scale": true
+    },
+    "norm_w1_s0": {
+      "feature": "kept",
+      "window_norm": true,
+      "train_scale": false
+    },
+    "norm_w1_s1": {
+      "feature": "kept",
+      "window_norm": true,
+      "train_scale": true
+    },
+    "norm_stats_only": {
+      "feature": "stats",
+      "window_norm": false,
+      "train_scale": true
+    },
+    "norm_retained_plus_stats": {
+      "feature": "kept_and_stats",
+      "window_norm": true,
+      "train_scale": true
+    },
+    "ref_released": {
+      "feature": "released",
+      "window_norm": false,
+      "train_scale": true
+    },
+    "ref_removed": {
+      "feature": "removed",
+      "window_norm": false,
+      "train_scale": true
+    },
+    "ref_kept_plus_removed": {
+      "feature": "kept_and_removed",
+      "window_norm": false,
+      "train_scale": true
+    }
+  },
+  "temporal_arms": [
+    "full",
+    "temporal_mean",
+    "temporal_residual",
+    "joint_sum"
+  ],
+  "frequency_arms": [
+    "full",
+    "lower_half",
+    "upper_half",
+    "joint_sum"
+  ],
+  "phase_arms": [
+    "magnitude",
+    "complex",
+    "joint"
+  ]
+}

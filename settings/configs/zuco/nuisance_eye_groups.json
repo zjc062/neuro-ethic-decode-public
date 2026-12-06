@@ -1,0 +1,11 @@
+{
+  "features": "work/zuco/fixed_window/features",
+  "sentence_split": "results/zuco/eye_retrieval/with_duration/sentence_split.json",
+  "targets": "work/zuco/eye_retrieval/with_duration/gpt2_targets.npz",
+  "fixed_window_results": "results/zuco/fixed_window",
+  "results": "results/zuco/nuisance_controls",
+  "seed": 733,
+  "alphas": [1.0, 10.0, 100.0, 1000.0],
+  "pca_components": 64,
+  "parity_tolerance": 1e-7
+}

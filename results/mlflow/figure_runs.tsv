@@ -1,0 +1,68 @@
+legacy_figure	legacy_title	experiment_id	run_id	run_name
+1	Content prediction and response encoding	1	1546ca89abaf44c6be3c7b9d4bf2ae8a	Typing recording contribution · matched MEG, mismatched MEG and language model alone
+1	Content prediction and response encoding	1	37e27bd6efe74138b9f24627a51aa31d	Typing language interaction · matched and mismatched MEG · language score on and off
+1	Content prediction and response encoding	1	00a6783aa0e3488cbb690959ea9961b1	Story recording contribution · cohort comparison
+1	Content prediction and response encoding	1	7ae34edf8b5340189f6a59394df062c2	Response encoding budgets · cohort summary
+2	Original-versus-edited image comparisons	1	de015e1b6ce9469d9df896ac8bdb716f	Edited image comparisons · cohort summary
+2	Original-versus-edited image comparisons	1	744312ccf439480ca57e767eed90852e	Contrastive EEGNet image retrieval
+3	Prediction depends on supplied history and instructed conditions	1	b87b49b601dc44129c5bd76a401717f0	Word history comparison · cohort summary
+3	Prediction depends on supplied history and instructed conditions	1	6b993f4561b9483ca0c2808d4af85639	Word history calibration · model-generated history
+3	Prediction depends on supplied history and instructed conditions	1	ca83b51f688c4a71b142dc5268abb5ed	Word history transfer · London laboratory · cohort summary
+3	Prediction depends on supplied history and instructed conditions	1	e34464af81704715bb9f6c673559f3cc	Word decoding across attempted and imagined speech instructions
+3	Prediction depends on supplied history and instructed conditions	1	1d8b3aa47ab140a3bcf3bdee687b68d8	Word history overlap · cohort summary
+3	Prediction depends on supplied history and instructed conditions	1	75446c0da34843d7b22e7c68e7a5a731	Word history calibration · shared decoded history
+4	Lexical changes and retained predictions	1	d993d9c92f7541feb09c17a1519f8bfa	Decoder controls · SpeechBCI · recording pairing and OPT rescoring
+4	Lexical changes and retained predictions	1	9ce199fd56054a6a8af31284e82cac2c	Repeated image recordings · cohort summary
+4	Lexical changes and retained predictions	1	a82f20944c194bf7901fe5f32cfcecd5	CBraMod output reliability · cohort summary
+4	Lexical changes and retained predictions	1	9b7d0cb2c3cc4476ba2223e51d4fd10a	CBraMod pretraining comparison · cohort summary
+4	Lexical changes and retained predictions	1	d50e17241c944fe59da536c564c72489	Decoder controls · SpeechBCI · OPT rescoring
+5	Recording requirements and output counts	1	52a98c1ea2694650b8adc09bbe640970	Personal training and refinement in MindEye2 reconstruction
+5	Recording requirements and output counts	1	9ce199fd56054a6a8af31284e82cac2c	Repeated image recordings · cohort summary
+5	Recording requirements and output counts	1	e9c08d8399b8491aa6c85f6999df76b5	Word decoding with shorter post-cue recording windows
+S1	Word history sensitivity	1	b87b49b601dc44129c5bd76a401717f0	Word history comparison · cohort summary
+S1	Word history sensitivity	1	6b993f4561b9483ca0c2808d4af85639	Word history calibration · model-generated history
+S1	Word history sensitivity	1	ca83b51f688c4a71b142dc5268abb5ed	Word history transfer · London laboratory · cohort summary
+S1	Word history sensitivity	1	4a82ffb3c62b4a2181b2303b589030c0	Context and EEG · presented words · supplied transcript history
+S1	Word history sensitivity	1	1d8b3aa47ab140a3bcf3bdee687b68d8	Word history overlap · cohort summary
+S1	Word history sensitivity	1	75446c0da34843d7b22e7c68e7a5a731	Word history calibration · shared decoded history
+S2	Context supplied to prediction models	1	4a82ffb3c62b4a2181b2303b589030c0	Context and EEG · presented words · supplied transcript history
+S2	Context supplied to prediction models	1	84960ef5ac1343d6a50191a30692a136	Context and EEG · heard words · supplied transcript history
+S2	Context supplied to prediction models	1	4efa6d29ab4b48599b5d78f364298b89	Movie context contribution · word class · supplied history and task-only context
+S2	Context supplied to prediction models	1	53f2b23334f240b8b49c90990f14ce7e	Context and EEG · ZuCo sentences · supplied transcript history
+S2	Context supplied to prediction models	1	6ed9d92d447a40eb88568b1d47d4b5a3	Context and EEG · ZuCo sentences · repetition of supplied history
+S3	Candidate access and retained predictions	1	42b9eb4b4fb946fc973d9da755b5af45	Word retrieval with training-derived or supplied candidates
+S3	Candidate access and retained predictions	1	b87b49b601dc44129c5bd76a401717f0	Word history comparison · cohort summary
+S4	Matched-recording control comparisons	1	1546ca89abaf44c6be3c7b9d4bf2ae8a	Typing recording contribution · matched MEG, mismatched MEG and language model alone
+S4	Matched-recording control comparisons	1	37e27bd6efe74138b9f24627a51aa31d	Typing language interaction · matched and mismatched MEG · language score on and off
+S4	Matched-recording control comparisons	1	00a6783aa0e3488cbb690959ea9961b1	Story recording contribution · cohort comparison
+S4	Matched-recording control comparisons	1	db12fb5e8bbd4499ad162e3b5a9f85e7	Recording alignment and image refinement in MindEye2
+S4	Matched-recording control comparisons	1	d993d9c92f7541feb09c17a1519f8bfa	Decoder controls · SpeechBCI · recording pairing and OPT rescoring
+S5	Recording alignment controls	1	1546ca89abaf44c6be3c7b9d4bf2ae8a	Typing recording contribution · matched MEG, mismatched MEG and language model alone
+S5	Recording alignment controls	1	c36dfcb8996944c0a3f1ba38a620bf4a	Motor imagery alignment · cohort summary
+S5	Recording alignment controls	1	00a6783aa0e3488cbb690959ea9961b1	Story recording contribution · cohort comparison
+S6	Recording and output-model interactions	1	db12fb5e8bbd4499ad162e3b5a9f85e7	Recording alignment and image refinement in MindEye2
+S6	Recording and output-model interactions	1	37e27bd6efe74138b9f24627a51aa31d	Typing language interaction · matched and mismatched MEG · language score on and off
+S7	Saved reconstruction examples	1	db12fb5e8bbd4499ad162e3b5a9f85e7	Recording alignment and image refinement in MindEye2
+S8	Retained and rejected predictions	1	a82f20944c194bf7901fe5f32cfcecd5	CBraMod output reliability · cohort summary
+S8	Retained and rejected predictions	1	9b7d0cb2c3cc4476ba2223e51d4fd10a	CBraMod pretraining comparison · cohort summary
+S9	Risk and coverage across saved thresholds	1	a82f20944c194bf7901fe5f32cfcecd5	CBraMod output reliability · cohort summary
+S10	Image retrieval by initialization	1	a82f20944c194bf7901fe5f32cfcecd5	CBraMod output reliability · cohort summary
+S10	Image retrieval by initialization	1	9b7d0cb2c3cc4476ba2223e51d4fd10a	CBraMod pretraining comparison · cohort summary
+S11	Timing and instructed-condition controls	1	e9c08d8399b8491aa6c85f6999df76b5	Word decoding with shorter post-cue recording windows
+S11	Timing and instructed-condition controls	1	00a6783aa0e3488cbb690959ea9961b1	Story recording contribution · cohort comparison
+S11	Timing and instructed-condition controls	1	7e750e8d92024565a63a6cae4d01fcce	Continuous keypress detection and identification from MEG
+S12	Personal training data and source diversity	1	89cf0abaf85b4d9da82abc3ab4a60852	Image retrieval after repeated or unique training images
+S12	Personal training data and source diversity	1	a1505d30408245349fe6acb90ac2405d	Image retrieval with different training-source participants
+S12	Personal training data and source diversity	1	b0167613ba6d4873ae2c16405a9ddd85	Movie training source · same versus other movie and recording
+S13	Calibration amount and session refresh	1	f9e0d171f8de41cb8e24010ad3fd8e9f	Amount of earlier calibration for sentence retrieval
+S13	Calibration amount and session refresh	1	b7e7eaa2d56046ef9953315ca0b19f74	Earlier participant recordings for sentence retrieval
+S13	Calibration amount and session refresh	1	1c501bc6b94043f2863890a17f2d5a77	Image retrieval after later-session calibration and adaptation
+S14	fMRI processing choices	1	a2b53d9591ec4734ad99344016c6e0a6	Image-feature decoding across fMRI processing choices
+S14	fMRI processing choices	1	d6d244aa596a4cb6a644aa2cb2b4da96	Image-feature decoding with fMRI spatial smoothing
+S15	EEG processing choices	1	9989872cab3a4f139890eef6ed762776	EEG processing choices · cohort comparison
+S16	Depth-electrode processing controls	1	e6425be1bf22473da15e6885dc8a2cb3	Movie preprocessing · temporal structure
+S16	Depth-electrode processing controls	1	a8bd65d282354adf8abdc02a9600ea95	Movie preprocessing · frequency bands
+S16	Depth-electrode processing controls	1	31d1b8f97d364bff8183a9d8c9a43a79	Movie preprocessing · magnitude and phase
+S17	Signal clipping controls	1	f3587cf7561a426491f537a0ff71ea35	ZuCo signal clipping · cohort summary
+S18	Foundation-model classification comparisons	1	5a79d215a1ca49b59cc514312a6826a4	Published EEG comparisons · NeuralBench task summary
+S19	Foundation-model native metrics and sensitivity	1	5a79d215a1ca49b59cc514312a6826a4	Published EEG comparisons · NeuralBench task summary

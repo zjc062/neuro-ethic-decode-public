@@ -1,0 +1,7 @@
+utterances,sample,recording,scoring,reference_words,matches,substitutions,deletions,insertions,errors,word_error_rate_percent
+591,all conditions,Matched,Five-word language model,3605,3029,554,22,19,595,16.50
+591,all conditions,Matched,Five-word language model + OPT,3605,3121,468,16,15,499,13.84
+591,all conditions,Mismatched,Five-word language model,3605,73,3162,370,367,3899,108.16
+591,all conditions,Mismatched,Five-word language model + OPT,3605,75,3161,369,368,3898,108.13
+600,matched only,Matched,Five-word language model,3682,3098,562,22,19,603,16.38
+600,matched only,Matched,Five-word language model + OPT,3682,3192,474,16,16,506,13.74

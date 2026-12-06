@@ -1,0 +1,18 @@
+{
+  "seed": 33,
+  "prefix_record_fraction": 0.25,
+  "minimum_prefix_text_groups": 8,
+  "minimum_later_test_windows": 5,
+  "arms": [
+    "no_extra_target",
+    "earlier_unlabeled_prefix",
+    "same_prefix_labeled",
+    "whole_record_offline_reference"
+  ],
+  "native_root": "results/sentence_reference",
+  "legacy_prepared": "storage/runs/zuco/sentence_calibration/prepared",
+  "scratch": "storage/runs/zuco/target_access",
+  "results": "results/zuco/target_access",
+  "threads": 4,
+  "dataset_dir": "data/Hollenstein2018Zuco"
+}

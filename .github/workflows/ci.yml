@@ -1,0 +1,261 @@
+name: CI
+
+permissions:
+  contents: read
+
+env:
+  IN_GITHUB_ACTION: 1
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+
+  # ── Detect changed paths ────────────────────────────────────
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      neuralset: ${{ steps.filter.outputs.neuralset }}
+      neuralfetch: ${{ steps.filter.outputs.neuralfetch }}
+      neuraltrain: ${{ steps.filter.outputs.neuraltrain }}
+      ssl_example: ${{ steps.filter.outputs.ssl_example }}
+      neuralbench: ${{ steps.filter.outputs.neuralbench }}
+      docs: ${{ steps.filter.outputs.docs }}
+      paper_runner: ${{ steps.filter.outputs.paper_runner }}
+      any: ${{ steps.filter.outputs.neuralset == 'true' || steps.filter.outputs.neuralfetch == 'true' || steps.filter.outputs.neuraltrain == 'true' || steps.filter.outputs.neuralbench == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          base: main
+          filters: |
+            neuralset:
+              - 'neuralset-repo/**'
+            neuralfetch:
+              - 'neuralset-repo/**'
+              - 'neuralfetch-repo/**'
+            neuraltrain:
+              - 'neuraltrain-repo/**'
+            # the end-to-end run below segments a real recording, so it is worth
+            # its minute only when the example or the model it trains changes
+            ssl_example:
+              - 'neuraltrain-repo/ssl_example/**'
+              - 'neuraltrain-repo/neuraltrain/models/mae.py'
+            neuralbench:
+              - 'neuralset-repo/**'
+              - 'neuraltrain-repo/**'
+              - 'neuralbench-repo/**'
+            docs:
+              - 'docs/**'
+            paper_runner:
+              - 'main.py'
+              - 'settings/experiment.yaml'
+              - 'tests/**'
+              - 'neuralbench-repo/neuralbench/experiments/artifact_paths.py'
+              - 'neuralbench-repo/neuralbench/experiments/ieeg/speechbci*.py'
+
+  # ── Lint (lightweight runner — no torch env) ────────────────
+  # Formatting and linting (ruff) don't need the full env.
+  lint:
+    name: Lint and paper runner checks
+    needs: changes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test paper runner and SpeechBCI paths
+        if: needs.changes.outputs.paper_runner == 'true'
+        run: |
+          python -m pip install PyYAML
+          python -m unittest discover -s tests -t . -v
+      # keep ruff version in sync with .pre-commit-config.yaml
+      - uses: astral-sh/ruff-action@v3
+        with:
+          version: "0.15.8"
+          args: "check"
+      - uses: astral-sh/ruff-action@v3
+        with:
+          version: "0.15.8"
+          args: "format --check"
+
+  # ── Job 1: pytest neuralset (the bottleneck) ────────────────
+  test-neuralset:
+    name: pytest neuralset
+    needs: changes
+    if: needs.changes.outputs.neuralset == 'true'
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/setup-python-env
+      - name: pytest neuralset
+        run: |
+          source .venv/bin/activate
+          cd neuralset-repo
+          pytest neuralset --durations=10
+      - name: Wheel smoke test
+        run: |
+          source .venv/bin/activate
+          pip install build
+          for repo in neuralset-repo neuraltrain-repo neuralfetch-repo neuralbench-repo; do
+            python -m build --wheel "$repo" --outdir dist/
+          done
+          pip install --force-reinstall --no-deps \
+            dist/neuralset-*.whl dist/neuraltrain-*.whl \
+            dist/neuralfetch-*.whl dist/neuralbench-*.whl
+          python -c "from neuralset import events, segments, extractors; print('neuralset OK')"
+          python -c "from neuraltrain import models, metrics; print('neuraltrain OK')"
+          python -c "import neuralbench; print('neuralbench OK')"
+          # Verify the neuralfetch console script is installed and wired up
+          neuralfetch --help > /dev/null && echo 'neuralfetch CLI OK'
+          # Verify neuralfetch exposes the full Study catalog
+          python -c "
+          from neuralset.events.study import Study
+          n = len(Study.catalog())
+          print(f'Study catalog OK ({n} studies)')
+          assert n >= 60, f'expected >= 60 registered studies, got {n}'
+          "
+
+      # Saving scoped to neuralset which makes most of the downloads (avoid empty cache from other jobs)
+      - name: Save data cache
+        if: steps.setup.outputs.data-cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.DATA_CACHE_PATH }}
+          key: ${{ env.DATA_CACHE_KEY }}
+
+  # ── Job 2: pytest downstream (neuraltrain first, then smaller) ─
+  test-downstream:
+    name: pytest downstream
+    needs: changes
+    if: needs.changes.outputs.any == 'true'
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: setup
+        uses: ./.github/actions/setup-python-env
+
+      # neuraltrain first (2nd biggest test suite: ~1m18s + 9s)
+      - name: pytest neuraltrain
+        if: needs.changes.outputs.neuraltrain == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuraltrain-repo
+          pytest neuraltrain --durations=10
+      - name: neuraltrain project example
+        if: needs.changes.outputs.neuraltrain == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuraltrain-repo
+          mkdir -p project_example/cache
+          python -m project_example.grids.test_run
+
+      # the examples live outside the package, so `pytest neuraltrain` misses them
+      - name: neuraltrain ssl example tests
+        if: needs.changes.outputs.neuraltrain == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuraltrain-repo
+          pytest ssl_example/test_mae_module.py --durations=10
+
+      - name: neuraltrain ssl example end-to-end
+        if: needs.changes.outputs.ssl_example == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuraltrain-repo
+          python -m ssl_example.grids.test_run
+
+      - name: pytest neuralfetch
+        if: needs.changes.outputs.neuralfetch == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuralfetch-repo
+          pytest neuralfetch --durations=10
+
+      - name: pytest neuralbench
+        if: needs.changes.outputs.neuralbench == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuralbench-repo
+          pytest neuralbench --durations=10
+
+      # Saving scoped to downstream which runs for any package change (only after tests pass)
+      - name: Save .venv cache (main only)
+        if: steps.setup.outputs.venv-cache-hit != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: ./.venv
+          key: ${{ env.VENV_CACHE_KEY }}
+
+  # ── Job 3: type checks (no data caches needed) ─────────────
+  # mypy doesn't need HuggingFace/MNE data caches, only the venv.
+  # restore-data-caches: 'false' saves disk and restore time.
+  typecheck:
+    name: mypy
+    needs: changes
+    if: needs.changes.outputs.any == 'true'
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-python-env
+        with:
+          restore-data-caches: 'false'
+
+      - name: mypy neuralset
+        if: needs.changes.outputs.neuralset == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuralset-repo
+          mypy neuralset
+      - name: mypy neuraltrain
+        if: needs.changes.outputs.neuraltrain == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuraltrain-repo
+          mypy neuraltrain
+      - name: mypy neuralfetch
+        if: needs.changes.outputs.neuralfetch == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuralfetch-repo
+          mypy neuralfetch
+      - name: mypy neuralbench
+        if: needs.changes.outputs.neuralbench == 'true'
+        run: |
+          source .venv/bin/activate
+          cd neuralbench-repo
+          mypy neuralbench
+
+  # ── Job 4: build documentation ──────────────────────────────
+  build-docs:
+    name: Build documentation
+    needs: changes
+    # Always run on main; on other branches only if docs/ changed
+    if: github.ref == 'refs/heads/main' || needs.changes.outputs.docs == 'true'
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-python-env
+
+      - name: Install Sphinx extras
+        run: |
+          source .venv/bin/activate
+          pip install sphinx furo myst_parser sphinx_rtd_theme sphinx-copybutton sphinx-design sphinx-gallery
+
+      - name: Sphinx build
+        run: |
+          source .venv/bin/activate
+          make -C docs html

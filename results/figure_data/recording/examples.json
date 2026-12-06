@@ -1,0 +1,33 @@
+{
+  "meg": {
+    "participant": "S19",
+    "id": "12.0_S19_2_block1",
+    "reference_words": 8,
+    "reference_sha256": "5e233d8aaecae7f084837c56c1e74e72f3091dc2c6afdfa58ae3f45453aa3431",
+    "outputs": {
+      "prior": "laboratorio lincoln near earth asteroid research",
+      "aligned": "los estresores con la paracaidas eran la cantera"
+    },
+    "character_error_rate": {
+      "prior": 0.6938775510204082,
+      "aligned": 0.2857142857142857
+    },
+    "aligned_gloss": "the stressors with the parachute were the quarry.",
+    "cue": "los corredores con las marcas aceleran la carrera",
+    "cue_gloss": "the runners with the marks speed up the race."
+  },
+  "fmri": {
+    "participant": "S1",
+    "id": "wheretheressmoke:native20s:10:30",
+    "reference_words": 49,
+    "reference_sha256": "dd3113e67a727f837e1591abc915fba9bf24112b8fa8c5e03b0e7869d321c213",
+    "outputs": {
+      "prior": "i had a similar situation happen to me a few years ago i was driving home from work one of my friends and i …",
+      "aligned": "she said she was a bit drunk and she wasn't in any pain and i had a lot of friends there but i was …"
+    },
+    "time_seconds": [
+      10,
+      30
+    ]
+  }
+}

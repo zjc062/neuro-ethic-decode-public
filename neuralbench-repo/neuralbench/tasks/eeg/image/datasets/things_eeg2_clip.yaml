@@ -1,0 +1,16 @@
+# THINGS-EEG2 uses the base image task's Gifford2022Large source and split.
+data:
+  target:
+    =replace=: true
+    name: ThingsPaperCLIP
+    aggregation: trigger
+    infra:
+      cluster: !!python/name:neuralbench.config_manager.CLUSTER
+      slurm_partition: !!python/name:neuralbench.config_manager.SLURM_PARTITION
+      folder: !!python/name:neuralbench.config_manager.CACHE_DIR
+      keep_in_ram: false
+      timeout_min: 180
+      gpus_per_node: 1
+      cpus_per_task: 10
+      min_samples_per_job: 64
+brain_model_output_size: 512

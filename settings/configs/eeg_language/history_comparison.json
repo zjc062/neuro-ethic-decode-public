@@ -1,0 +1,26 @@
+{
+  "snapshot": "checkpoints/gpt2",
+  "device": "cuda",
+  "output": "results/eeg/word/history_comparison",
+  "calibration": "results/context_and_neural_fusion/word_family/calibrate_stage.json",
+  "fixed_calibration": {
+    "temperature": 2.0,
+    "lambda": 0.5,
+    "neural_scale": 0.6547863427934211
+  },
+  "validation_queries": 128,
+  "splits": {
+    "val": {
+      "windows": "results/eeg/word/family/val_windows.csv",
+      "neural": "results/context_and_neural_fusion/word_family/val/neural_scores.npz",
+      "oracle": "results/context_and_neural_fusion/word_family/val/oracle_past_transcript/lm/lm_scores.npz",
+      "menu": "results/context_and_neural_fusion/word_family/val/menu.json"
+    },
+    "test": {
+      "windows": "results/eeg/word/family/test_windows.csv",
+      "neural": "results/context_and_neural_fusion/word_family/test/neural_scores.npz",
+      "oracle": "results/context_and_neural_fusion/word_family/test/oracle_past_transcript/lm/lm_scores.npz",
+      "menu": "results/context_and_neural_fusion/word_family/test/menu.json"
+    }
+  }
+}

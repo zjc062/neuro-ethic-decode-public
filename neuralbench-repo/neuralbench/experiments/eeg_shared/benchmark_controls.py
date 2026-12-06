@@ -1,0 +1,409 @@
+"""Descriptive controls for the released NeuralBench EEG score table.
+
+A task contributes once to each group contrast. Dummy-to-perfect normalization
+preserves metric direction and is defined only for a published, valid dummy.
+"""
+
+import csv
+import json
+import math
+import os
+import statistics
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import yaml
+
+from neuralbench.plots._constants import (
+    METRIC_HIGHER_IS_BETTER,
+    METRIC_PERFECT_SCORE,
+    TASK_CATEGORIES,
+)
+from neuralbench.plots._models import MODELS
+
+ERP_CORE_TASKS = {"ern", "lrp", "mismatch_negativity", "n170", "n2pc", "n400"}
+
+
+def _split_evidence(split):
+    # Deliberately do not use the upstream classifier's within-subject default
+    # or valid_split_by fallback as evidence about the actual test split.
+    kind = split.get("name", "unknown")
+    key = split.get("split_by")
+    query = split.get("test_split_query")
+    if key:
+        return "group:" + key, key == "subject", "split_by=" + key
+    if query and query != "null":
+        for unit in ("subject", "release", "session", "sequence_id", "run"):
+            if unit in query:
+                person = (
+                    True if unit == "subject" else (None if unit == "release" else False)
+                )
+                return "query:" + unit, person, query
+        return "unknown_predefined", None, query
+    if kind == "SimilaritySplit":
+        return (
+            "similarity_split_unit_unknown",
+            None,
+            "SimilaritySplit; no explicit person grouping",
+        )
+    return (
+        "unknown_predefined",
+        None,
+        "No explicit test grouping/query; validation grouping not used as proxy",
+    )
+
+
+def _describe(values):
+    if not values:
+        return dict(
+            n_tasks=0,
+            mean=None,
+            median=None,
+            minimum=None,
+            maximum=None,
+            positive_tasks=0,
+        )
+    return dict(
+        n_tasks=len(values),
+        mean=statistics.mean(values),
+        median=statistics.median(values),
+        minimum=min(values),
+        maximum=max(values),
+        positive_tasks=sum(v > 0 for v in values),
+    )
+
+
+def analyze(
+    score_snapshot: str | Path = "docs/_static/neuralbench-results-data.json",
+    output_dir: str | Path = "results/controls/public_benchmark",
+    task_configs: str | Path = "neuralbench-repo/neuralbench/tasks/eeg",
+) -> dict:
+    """Summarize the released EEG scores across tasks and model families.
+
+    Parameters
+    ----------
+    score_snapshot : str or pathlib.Path
+        Released JSON score table with a published mean, standard deviation and
+        rank for each available model/task pair.
+    output_dir : str or pathlib.Path
+        Directory for task_contrasts.json, model_task_cells.csv and summary.json.
+    task_configs : str or pathlib.Path
+        Directory containing one task/config.yaml per EEG task, used to label
+        dataset families and documented test-set splits.
+
+    Returns
+    -------
+    dict
+        The summary also saved to summary.json. Each eligible score is expressed
+        as (score - dummy) / (perfect - dummy). The primary estimate gives equal
+        weight to each task's foundation-minus-classic model-group mean. Sensitivity
+        analyses vary group aggregation, exclusions, overlap and stratification.
+    """
+    output = Path(output_dir)
+    task_configs = Path(task_configs)
+    scores = json.loads(Path(score_snapshot).read_text())
+    registry = {m.cli_name: m for m in MODELS if m.cli_name and m.device == "eeg"}
+    categories = {task: cat for cat, tasks in TASK_CATEGORIES.items() for task in tasks}
+    model_categories = {entry["name"]: entry["category"] for entry in scores["models"]}
+    groups = {
+        group: [model for model, family in model_categories.items() if family == group]
+        for group in ("foundation", "classic")
+    }
+    if (len(scores["tasks"]), len(groups["foundation"]), len(groups["classic"])) != (
+        36,
+        6,
+        8,
+    ):
+        raise ValueError(
+            "Expected the released score table of 36 EEG tasks, 6 foundation and 8 classic models"
+        )
+    modeled = groups["foundation"] + groups["classic"]
+    for group, names in groups.items():
+        for name in names:
+            if registry[name].family != group:
+                raise ValueError(
+                    f"Published category {group!r} disagrees with registry for {name!r}"
+                )
+    rows, cell_rows = [], []
+    for task in scores["tasks"]:
+        task_name, task_id = task["name"], task["id"]
+        raw = scores["results"][task_id]
+        yaml_path = task_configs / task_name / "config.yaml"
+        # BaseLoader reads configuration as plain data without executing tags.
+        task_config = yaml.load(yaml_path.read_text(), Loader=yaml.BaseLoader)
+        study = task_config["data"]["study"]["source"]["name"]
+        split = task_config["data"]["study"]["split"]
+        split_stratum, heldout_person, split_source = _split_evidence(split)
+        family = (
+            "HBN"
+            if study == "Shirazi2024Hbn"
+            else ("ERP-CORE" if task_name in ERP_CORE_TASKS else study)
+        )
+        if family == "ERP-CORE" and not study.startswith("Kappenman2021Erp"):
+            raise ValueError(f"Unexpected ERP CORE source {study!r} for {task_name!r}")
+        metric = task["metric"]
+        higher = METRIC_HIGHER_IS_BETTER[metric]
+        if higher == task["lower_is_better"]:
+            raise ValueError(f"Metric direction disagrees between registry and {task_id}")
+        perfect = METRIC_PERFECT_SCORE[metric]
+        dummy = raw.get("dummy", {}).get("mean")
+        eligible = (
+            dummy is not None and ((perfect - dummy) if higher else (dummy - perfect)) > 0
+        )
+        row = dict(
+            task_id=task_id,
+            task=task_name,
+            objective=task["objective"],
+            metric=metric,
+            higher_is_better=higher,
+            perfect_score=perfect,
+            dummy_score=dummy,
+            normalization_eligible=eligible,
+            source_study=study,
+            dataset_family=family,
+            task_category=categories[task_name],
+            test_split_stratum=split_stratum,
+            heldout_person_explicit=heldout_person,
+            test_split_evidence=split_source,
+            raw_split=split,
+            config_source=os.path.relpath(yaml_path, output),
+            current_config_join_not_run_embedded=True,
+            missing_models=[name for name in modeled if name not in raw],
+            scores={name: entry["mean"] for name, entry in raw.items()},
+            normalized_scores={},
+            documented_overlap_models=[],
+        )
+        for model, entry in raw.items():
+            if not all(math.isfinite(entry[key]) for key in ("mean", "std")):
+                raise ValueError(f"Nonfinite published score for {task_id}/{model}")
+            norm = (entry["mean"] - dummy) / (perfect - dummy) if eligible else None
+            if norm is not None:
+                row["normalized_scores"][model] = norm
+            overlap = model in registry and study in (
+                registry[model].pretraining_overlap or ()
+            )
+            overlap_source = (
+                "official model registry exact study match"
+                if overlap
+                else "not documented in used registry"
+            )
+            if model == "reve" and task_name == "video":
+                if study != "Liu2024Eeg2video" or "Liu2024Eeg" not in (
+                    registry["reve"].pretraining_overlap or ()
+                ):
+                    raise ValueError(
+                        "Video task and REVE registry disagree on the SEED-DV alias"
+                    )
+                overlap = True
+                overlap_source = (
+                    "docs/neuralbench/models/reve.rst and docs/neuralbench/tasks/eeg/video.rst"
+                    "; explicit video/SEED-DV alias"
+                )
+            if overlap:
+                row["documented_overlap_models"].append(model)
+            cell_rows.append(
+                dict(
+                    task_id=task_id,
+                    model=model,
+                    category=model_categories[model],
+                    mean=entry["mean"],
+                    published_std=entry["std"],
+                    published_rank=entry["rank"],
+                    metric=metric,
+                    strict_dummy_normalized=norm,
+                    overlap_status="documented" if overlap else "not documented",
+                    overlap_evidence=overlap_source,
+                )
+            )
+        for statistic in ["mean", "median"]:
+            fn = getattr(statistics, statistic)
+            values = {
+                g: fn([raw[m]["mean"] for m in members if m in raw])
+                for g, members in groups.items()
+            }
+            row["raw_group_" + statistic] = values
+            row["raw_directional_difference_" + statistic] = (
+                values["foundation"] - values["classic"]
+            ) * (1 if higher else -1)
+        rows.append(row)
+
+    def summary(
+        selected, *, group_statistic="mean", drop_model=None, overlap_filter=None
+    ):
+        contrasts, included = [], []
+        for row in selected:
+            if not row["normalization_eligible"]:
+                continue
+            group_values = {}
+            for group, members in groups.items():
+                kept = [
+                    m
+                    for m in members
+                    if m != drop_model and m in row["normalized_scores"]
+                ]
+                if overlap_filter == "registry_plus_reve_video":
+                    kept = [m for m in kept if m not in row["documented_overlap_models"]]
+                elif overlap_filter == "reve_image_video":
+                    kept = [
+                        m
+                        for m in kept
+                        if not (m == "reve" and row["task"] in ["image", "video"])
+                    ]
+                if kept:
+                    group_values[group] = getattr(statistics, group_statistic)(
+                        [row["normalized_scores"][m] for m in kept]
+                    )
+            if len(group_values) == 2:
+                contrasts.append(group_values["foundation"] - group_values["classic"])
+                included.append(row["task"])
+        return dict(
+            **_describe(contrasts),
+            tasks=included,
+            normalized_difference_by_task=dict(zip(included, contrasts)),
+        )
+
+    primary = summary(rows)
+    missing = {
+        m["name"]: [
+            t["name"]
+            for t in scores["tasks"]
+            if m["name"] not in scores["results"][t["id"]]
+        ]
+        for m in scores["models"]
+    }
+    normalized_exclusions = [r["task"] for r in rows if not r["normalization_eligible"]]
+    b07 = {
+        case + "_" + stat: summary(
+            [r for r in rows if case == "available_case" or not r["missing_models"]],
+            group_statistic=stat,
+        )
+        for case in ["available_case", "complete_case"]
+        for stat in ["mean", "median"]
+    }
+    influence = {}
+    for label, omissions, key in [
+        ("model", modeled, None),
+        ("dataset_family", sorted({r["dataset_family"] for r in rows}), "dataset_family"),
+        ("task_category", sorted({r["task_category"] for r in rows}), "task_category"),
+    ]:
+        contrasts_by_omission = {}
+        for value in omissions:
+            result = (
+                summary(rows, drop_model=value)
+                if key is None
+                else summary([r for r in rows if r[key] != value])
+            )
+            result["change_from_primary_mean"] = result["mean"] - primary["mean"]
+            result["change_from_primary_median"] = result["median"] - primary["median"]
+            contrasts_by_omission[value] = result
+        influence[label] = contrasts_by_omission
+    strata = {
+        key: {
+            value: summary([r for r in rows if r[key] == value])
+            for value in sorted({r[key] for r in rows})
+        }
+        for key in ["test_split_stratum", "objective"]
+    }
+    above = [
+        r
+        for r in rows
+        if r["normalization_eligible"]
+        and (r["raw_group_mean"]["foundation"] - r["dummy_score"])
+        * (1 if r["higher_is_better"] else -1)
+        > 0
+    ]
+    heldout = [r for r in above if r["heldout_person_explicit"] is True]
+    funnel = dict(
+        status="partial; later protocol gates not established",
+        released_tasks=len(rows),
+        valid_dummy_tasks=len(rows) - len(normalized_exclusions),
+        dummy_unknown_tasks=normalized_exclusions,
+        foundation_group_mean_above_dummy=dict(
+            n_tasks=len(above), tasks=[r["task"] for r in above]
+        ),
+        then_explicit_heldout_person=dict(
+            n_tasks=len(heldout),
+            tasks=[r["task"] for r in heldout],
+            unknown_tasks=[
+                r["task"] for r in above if r["heldout_person_explicit"] is None
+            ],
+        ),
+        subsequent_low_calibration_no_averaging_broad_output=dict(
+            n_evidenced_pass=0,
+            n_unknown=len(heldout),
+            tasks=[r["task"] for r in heldout],
+            note="Unknowns do not pass; zero evidenced pass is not evidence that zero tasks truly satisfy these conditions.",
+        ),
+    )
+    overlap_summaries = {
+        mode: summary(rows, overlap_filter=mode)
+        for mode in ["registry_plus_reve_video", "reve_image_video"]
+    }
+    for result in overlap_summaries.values():
+        result["change_from_primary_mean"] = result["mean"] - primary["mean"]
+    excluded_cells = [
+        c
+        for c in cell_rows
+        if c["overlap_status"] == "documented" and c["category"] == "foundation"
+    ]
+    result = dict(
+        status="completed",
+        source_description=(
+            "Descriptive analysis of the checked-in official score snapshot. The public table "
+            "reports rounded aggregate means, standard deviations and ranks."
+        ),
+        score_snapshot=os.path.relpath(score_snapshot, output),
+        coverage=dict(
+            tasks=len(rows),
+            modeled_entries=len(modeled),
+            model_categories=groups,
+            baseline_entries=["dummy", "chance", "feature_based"],
+            released_cells=len(cell_rows),
+            missing_cells=missing,
+            complete_modeled_tasks=sum(not row["missing_models"] for row in rows),
+            strict_dummy_normalized_tasks=len(rows) - len(normalized_exclusions),
+            normalized_exclusions=normalized_exclusions,
+        ),
+        B03=dict(
+            per_task_file="task_contrasts.json",
+            no_cross_task_raw_score_pooling=True,
+        ),
+        B04=dict(
+            primary=primary,
+            group_median_secondary=summary(rows, group_statistic="median"),
+        ),
+        B05=strata,
+        B06=funnel,
+        B07=b07,
+        B08=influence,
+        B09={**overlap_summaries, "excluded_cells": excluded_cells},
+        metric_metadata_sources=[
+            "neuralbench.plots._constants",
+            "neuralbench.plots._models",
+        ],
+        uncertainty="Descriptive point summaries only; no confidence intervals or participant-level analysis.",
+        limitations=[
+            "Observational architecture/training comparison, not a causal effect of pretraining.",
+            "Rounded aggregate scores cannot support seed-level or participant-level inference; published standard deviations are retained but never interpreted as confidence intervals.",
+            "Current local task YAML metadata are joined by official task name; the score snapshot does not embed dataset IDs, detailed run configuration or its own suite-version stamp.",
+            "The official renderer can display mock or real inputs; these outputs analyze the checked-in official public table and do not independently reconstruct its underlying runs.",
+            "Overlap flags are only documented overlap in the specified local registry plus approved REVE video alias, not an exhaustive exclusion of all possible pretraining exposure.",
+            "Missing protocol evidence remains unknown; fine-grained calibration/repeat/output funnel is partial.",
+        ],
+    )
+    output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output) as temporary:
+        staging = Path(temporary)
+        (staging / "task_contrasts.json").write_text(
+            json.dumps(rows, indent=2, allow_nan=False) + "\n"
+        )
+        with (staging / "model_task_cells.csv").open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(cell_rows[0]))
+            writer.writeheader()
+            writer.writerows(cell_rows)
+        (staging / "summary.json").write_text(
+            json.dumps(result, indent=2, allow_nan=False) + "\n"
+        )
+        for filename in ("task_contrasts.json", "model_task_cells.csv", "summary.json"):
+            (staging / filename).replace(output / filename)
+    return result

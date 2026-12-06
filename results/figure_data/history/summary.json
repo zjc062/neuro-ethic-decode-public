@@ -1,0 +1,59 @@
+{
+  "chance_percent": 0.5076142131979695,
+  "mean_accuracy": {
+    "ground_truth_accuracy": 0.3101962300263085,
+    "model_generated_accuracy": 0.028044667224642345
+  },
+  "fixed_history": [
+    {
+      "cohort": "C02",
+      "history": "true",
+      "n": 222,
+      "mean_gain": 0.020505417213790064,
+      "without_eeg": 0.28969081281251835,
+      "with_eeg": 0.3101962300263085
+    },
+    {
+      "cohort": "C02",
+      "history": "shared",
+      "n": 222,
+      "mean_gain": 0.006769151289316344,
+      "without_eeg": 0.026336034277187715,
+      "with_eeg": 0.03310518556650407
+    },
+    {
+      "cohort": "C03",
+      "history": "shared",
+      "n": 38,
+      "mean_gain": 0.0010667038714675865,
+      "without_eeg": 0.022254438022148958,
+      "with_eeg": 0.023321141893616542
+    }
+  ],
+  "own_history": [
+    {
+      "cohort": "C02",
+      "n": 222,
+      "mean_gain": -0.0021576842456736923
+    },
+    {
+      "cohort": "C03",
+      "n": 38,
+      "mean_gain": -0.004856959704520673
+    }
+  ],
+  "loss": {
+    "count": 66060,
+    "participants": 222,
+    "axis_range_nats": [
+      0,
+      31.0
+    ],
+    "gridsize": 30,
+    "participant_means_nats": [
+      6.228943577229858,
+      5.823437842182694
+    ],
+    "uniform_reference_nats_display": 5.28
+  }
+}

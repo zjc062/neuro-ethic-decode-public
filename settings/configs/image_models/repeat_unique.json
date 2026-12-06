@@ -1,0 +1,11 @@
+{
+  "people": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "prepared": "artifacts/things_eeg2/retrieval",
+  "contrastive": "artifacts/things_eeg2/contrastive",
+  "features": "artifacts/things_eeg2/clip/features.npy",
+  "output": "results/things_eeg2/repeat_unique",
+  "seed": 33,
+  "batch_size": 256,
+  "updates": 8150,
+  "development_interval": 163
+}

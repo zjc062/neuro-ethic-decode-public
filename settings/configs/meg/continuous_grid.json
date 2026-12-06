@@ -1,0 +1,22 @@
+{
+  "dataset_root": "data/SpanishBCBL",
+  "cache_dir": "cache/meg/brain2qwerty",
+  "native_config": "runs/meg/brain2qwerty/frozen_config.json",
+  "keystroke_splits": "runs/meg/brain2qwerty/keystroke_splits.parquet",
+  "output": "results/meg/continuous_readout_grid",
+  "record": {
+    "subject": "S1",
+    "session": 1,
+    "task": "block1",
+    "timeline": "Pinet2024Meg:session=1,subject=S1,task=block1"
+  },
+  "native_counts": {
+    "train": 153797,
+    "val": 19299,
+    "test": 19964
+  },
+  "stride_seconds": 0.02,
+  "unknown_guard_seconds": 0.1,
+  "retained_keys_per_split": 4,
+  "grid_windows_per_split": 32
+}

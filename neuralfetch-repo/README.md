@@ -1,0 +1,43 @@
+# neuralfetch
+
+Download backends and data-fetching utilities for neuroimaging datasets.
+
+- **Download backends** for OpenNeuro, DANDI, S3, Physionet, OSF, Zenodo, Figshare, Hugging Face, Synapse, Dryad, and more
+- **Helper utilities** for study data management, BIDS export, and file scanning
+- Built on top of [neuralset](../neuralset-repo/README.md)
+
+## Install
+
+Install the four local packages from the repository root. [Environment setup](../settings/README.md#environment-setup)
+
+## Citation
+
+```bibtex
+@misc{king2026neuralset,
+  title  = {NeuralSet: A High-Performing Python Package for Neuro-AI},
+  author = {King, Jean-R{\'e}mi and Bel, Corentin and Evanson, Linnea
+            and Gadonneix, Julien and Houhamdi, Sophia and L{\'e}vy, Jarod
+            and Raugel, Josephine and Santos Revilla, Andrea
+            and Zhang, Mingfang and Bonnaire, Julie and Caucheteux, Charlotte
+            and D{\'e}fossez, Alexandre and Desbordes, Th{\'e}o
+            and Diego-Sim{\'o}n, Pablo and Khanna, Shubh and Millet, Juliette
+            and Orhan, Pierre and Panchavati, Saarang and Ratouchniak, Antoine
+            and Thual, Alexis and Brooks, Teon L. and Begany, Katelyn
+            and Benchetrit, Yohann and Careil, Marl{\`e}ne and Banville, Hubert
+            and d'Ascoli, St{\'e}phane and Dahan, Simon and Rapin, J{\'e}r{\'e}my},
+  year   = {2026},
+  url    = {https://arxiv.org/abs/2605.03169},
+  eprint = {2605.03169},
+  archivePrefix = {arXiv}
+}
+```
+
+## Third-Party Content
+
+References to third-party content from other locations are subject to
+their own licenses and you may have other legal obligations or
+restrictions that govern your use of that content.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.

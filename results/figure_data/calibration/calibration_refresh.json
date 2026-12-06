@@ -1,0 +1,355 @@
+{
+  "A": {
+    "condition_keys": [
+      "no_extra_target",
+      "earlier_unlabeled_prefix",
+      "same_prefix_labeled"
+    ],
+    "participant_ids": [
+      "Hollenstein2018Zuco/ZAB",
+      "Hollenstein2018Zuco/ZDM",
+      "Hollenstein2018Zuco/ZDN",
+      "Hollenstein2018Zuco/ZGW",
+      "Hollenstein2018Zuco/ZJM",
+      "Hollenstein2018Zuco/ZJN",
+      "Hollenstein2018Zuco/ZJS",
+      "Hollenstein2018Zuco/ZKB",
+      "Hollenstein2018Zuco/ZKH",
+      "Hollenstein2018Zuco/ZKW",
+      "Hollenstein2018Zuco/ZMG",
+      "Hollenstein2018Zuco/ZPH"
+    ],
+    "participant_values": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        16.666666666666664,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.4074074074074066,
+        7.4074074074074066
+      ]
+    ],
+    "stored_means": [
+      1.3888888888888888,
+      0.6172839506172839,
+      0.6172839506172839
+    ],
+    "pooled_correct_counts": [
+      2,
+      2,
+      2
+    ],
+    "pooled_denominator": 246
+  },
+  "B_unlabeled": {
+    "keys": [
+      "half_span_unlabeled",
+      "full_prefix_unlabeled"
+    ],
+    "participant_ids": [
+      "Hollenstein2018Zuco/ZAB",
+      "Hollenstein2018Zuco/ZDM",
+      "Hollenstein2018Zuco/ZDN",
+      "Hollenstein2018Zuco/ZGW",
+      "Hollenstein2018Zuco/ZJM",
+      "Hollenstein2018Zuco/ZJN",
+      "Hollenstein2018Zuco/ZJS",
+      "Hollenstein2018Zuco/ZKB",
+      "Hollenstein2018Zuco/ZKH",
+      "Hollenstein2018Zuco/ZKW",
+      "Hollenstein2018Zuco/ZMG",
+      "Hollenstein2018Zuco/ZPH"
+    ],
+    "participant_values_percent": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.4074074074074066
+      ]
+    ],
+    "stored_means_percent": [
+      0.0,
+      0.6172839506172839
+    ],
+    "pooled_correct_counts": [
+      0,
+      2
+    ],
+    "pooled_denominator": 246
+  },
+  "B_labeled": {
+    "keys": [
+      "half_span_labeled",
+      "full_prefix_labeled"
+    ],
+    "participant_ids": [
+      "Hollenstein2018Zuco/ZAB",
+      "Hollenstein2018Zuco/ZDM",
+      "Hollenstein2018Zuco/ZDN",
+      "Hollenstein2018Zuco/ZGW",
+      "Hollenstein2018Zuco/ZJM",
+      "Hollenstein2018Zuco/ZJN",
+      "Hollenstein2018Zuco/ZJS",
+      "Hollenstein2018Zuco/ZKB",
+      "Hollenstein2018Zuco/ZKH",
+      "Hollenstein2018Zuco/ZKW",
+      "Hollenstein2018Zuco/ZMG",
+      "Hollenstein2018Zuco/ZPH"
+    ],
+    "participant_values_percent": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.4074074074074066
+      ]
+    ],
+    "stored_means_percent": [
+      0.0,
+      0.6172839506172839
+    ],
+    "pooled_correct_counts": [
+      0,
+      2
+    ],
+    "pooled_denominator": 246
+  },
+  "C": {
+    "condition_keys": [
+      "native_no_refresh",
+      "prefix_normalization_only",
+      "prefix_normalization_plus_threshold",
+      "source_replay_updates",
+      "target_updates"
+    ],
+    "metric": "present_correct_accepted_rate",
+    "participant_ids": [
+      1,
+      2,
+      3
+    ],
+    "participant_denominators": [
+      218,
+      204,
+      184
+    ],
+    "participant_values": [
+      [
+        0.45871559633027525,
+        0.0,
+        0.45871559633027525,
+        0.45871559633027525,
+        0.9174311926605505
+      ],
+      [
+        0.9803921568627451,
+        0.49019607843137253,
+        0.49019607843137253,
+        0.49019607843137253,
+        0.9803921568627451
+      ],
+      [
+        1.0869565217391304,
+        1.0869565217391304,
+        1.0869565217391304,
+        0.5434782608695652,
+        1.0869565217391304
+      ]
+    ],
+    "stored_means": [
+      0.8420214249773836,
+      0.5257175333901677,
+      0.678622732166926,
+      0.49746331187707105,
+      0.9949266237541421
+    ]
+  },
+  "D": {
+    "condition_keys": [
+      "native_no_refresh",
+      "prefix_normalization_only",
+      "prefix_normalization_plus_threshold",
+      "source_replay_updates",
+      "target_updates"
+    ],
+    "metric": "absent_false_acceptance",
+    "participant_ids": [
+      1,
+      2,
+      3
+    ],
+    "participant_denominators": [
+      218,
+      204,
+      184
+    ],
+    "participant_values": [
+      [
+        5.045871559633028,
+        2.7522935779816518,
+        8.715596330275229,
+        8.256880733944955,
+        6.8807339449541285
+      ],
+      [
+        3.9215686274509802,
+        4.411764705882353,
+        4.901960784313726,
+        4.411764705882353,
+        6.372549019607843
+      ],
+      [
+        9.782608695652174,
+        9.782608695652174,
+        8.152173913043478,
+        9.239130434782608,
+        13.043478260869565
+      ]
+    ],
+    "stored_means": [
+      6.250016294245393,
+      5.64888899317206,
+      7.256577009210812,
+      7.302591958203306,
+      8.765587075143845
+    ]
+  },
+  "gallery_size": 241
+}

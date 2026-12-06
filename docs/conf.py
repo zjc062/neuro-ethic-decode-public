@@ -1,0 +1,383 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+# Configuration file for the Sphinx documentation builder.
+
+# docs/neuralset/, docs/neuralfetch/, ... are RST-only but Python treats them
+# as namespace packages and shadows the installed ones — front-load real repos.
+import builtins
+import importlib
+import importlib.metadata
+import importlib.util
+import os
+import sys
+import typing
+from typing import Dict  # noqa
+
+builtins.Any = typing.Any
+
+_docs_root = os.path.dirname(os.path.abspath(__file__))
+_repo_root = os.path.dirname(_docs_root)
+for _repo in [
+    "neuralset-repo",
+    "neuraltrain-repo",
+    "neuralfetch-repo",
+    "neuralbench-repo",
+]:
+    _p = os.path.join(_repo_root, _repo)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+
+# -- Project information -----------------------------------------------------
+project = "Brain decoding package reference"
+copyright = "Meta Platforms, Inc. and affiliates"
+release = importlib.metadata.version("neuralset")
+
+# -- General configuration ---------------------------------------------------
+
+extensions = [
+    "myst_parser",
+    "sphinx.ext.autodoc",
+    "sphinx.ext.autosummary",
+    "sphinx.ext.doctest",
+    "sphinx.ext.napoleon",
+    "sphinx.ext.intersphinx",
+    "sphinx.ext.viewcode",
+    "sphinx_copybutton",
+    "sphinx_design",
+    "sphinx_gallery.gen_gallery",
+    "sphinxcontrib.autodoc_pydantic",
+]
+
+# autodoc-pydantic: needed to document pydantic fields (``extra``, ``start``,
+# ...) which vanilla autodoc skips.
+autodoc_pydantic_model_show_json = False
+autodoc_pydantic_model_show_config_summary = False
+autodoc_pydantic_model_show_validator_summary = False
+autodoc_pydantic_model_show_validator_members = False
+autodoc_pydantic_model_member_order = "bysource"
+autodoc_pydantic_field_list_validators = False
+autodoc_pydantic_field_show_constraints = False
+
+# Hide pydantic plumbing — global because autodoc-pydantic's stubs ignore
+# the template's ``:exclude-members:``.
+autodoc_default_options = {
+    "exclude-members": "model_post_init,model_fields,model_computed_fields,model_config",
+}
+
+templates_path = ["_templates"]
+suppress_warnings = [
+    "image.not_readable",
+    "ref.footnote",
+]
+
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    ".pytest_cache",
+    "sg_execution_times.rst",
+    "**/GALLERY_HEADER.rst",
+    "neuralset/walkthrough/concepts_overview.rst",
+]
+
+# Prefix document path to section labels
+autosectionlabel_prefix_document = True
+autosummary_generate = True
+
+# Source file types
+source_suffix = {
+    ".rst": "restructuredtext",
+    ".md": "markdown",
+}
+
+# Syntax highlighting
+pygments_style = "sas"
+pygments_dark_style = "monokai"
+
+
+# -- Options for HTML output -------------------------------------------------
+
+html_theme = "furo"
+
+font_awesome = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/"
+html_css_files = [
+    "custom.css",
+    "conf.css",
+    "neuralbench-results-table.css",
+    f"{font_awesome}all.min.css",
+    f"{font_awesome}fontawesome.min.css",
+    f"{font_awesome}solid.min.css",
+    f"{font_awesome}brands.min.css",
+]
+
+html_js_files = [
+    "pipeline-accordion.js",
+    # Prism.js for client-side syntax highlighting in the Code Builder.
+    # Vendored under _static/vendor/prism/ (MIT, v1.29.0). Loaded before
+    # code-highlight.js so window.Prism is defined when the shim runs.
+    "vendor/prism/prism.min.js",
+    "vendor/prism/prism-python.min.js",
+    "vendor/prism/prism-bash.min.js",
+    "code-highlight.js",
+    "code-builder-data.js",  # auto-generated from _data/code-builder-data.yaml
+    "code-builder.js",
+    "quickstart-axes.js",
+    "sidebar-nav.js",
+    "neuralbench-results-table.js",
+]
+
+html_theme_options = {
+    "light_css_variables": {
+        "admonition-font-size": "100%",
+        "admonition-title-font-size": "100%",
+        "color-brand-primary": "#448aff",
+        "color-brand-content": "#448aff",
+        "color-admonition-title--note": "#448aff",
+        "color-admonition-title-background--note": "#448aff10",
+    },
+    "dark_css_variables": {
+        "color-brand-primary": "#448aff",
+        "color-brand-content": "#448aff",
+        "color-announcement-background": "#935610",
+        "color-announcement-text": "#FFFFFF",
+    },
+}
+
+html_static_path = ["_static"]
+html_title = project
+html_show_sourcelink = False
+html_favicon = "_static/favicon.ico"
+
+# Sphinx copybutton config
+copybutton_prompt_text = ">>> "
+
+# Intersphinx mapping
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/3", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "scipy": ("https://scipy.github.io/devdocs/", None),
+    "matplotlib": ("https://matplotlib.org/stable/", None),
+    "torch": ("https://pytorch.org/docs/stable/", None),
+    "pandas": ("https://pandas.pydata.org/docs/", None),
+    "pydantic": ("https://docs.pydantic.dev/latest/", None),
+    "exca": ("https://facebookresearch.github.io/exca/", None),
+}
+
+# -- Nitpicky mode: flag unresolved cross-references ------------------------
+# Ignore patterns below are structural false positives (signature literals,
+# short unqualified names, third-party libs without intersphinx)
+nitpicky = True
+nitpick_ignore_regex = [
+    # (a) literal values misinterpreted as class refs from signature parsing
+    (r"py:class", r"^\w+\s*=.*"),  # keyword=value fragments
+    (r"py:class", r"^optional( .*)?$"),
+    (r"py:class", r"^[\"'].*"),  # quoted literals
+    (r"py:class", r"^\{.*"),  # dict/set literals
+    (r"py:class", r"^-?\d[\d._e+-]*$"),  # numeric literals
+    (r"py:class", r"^\.\.$"),
+    (r"py:class", r"^tp\.Literal$"),
+    # (b) malformed type annotations in docstrings (real Python refs never
+    # contain whitespace)
+    (r"py:class", r".*\s.*"),
+    # (c) short names lacking module context
+    (r"py:class", r"^(Tensor|Module|Path|PathLike|PIL\.Image)$"),
+    # (d) third-party libraries with no intersphinx inventory
+    # exca's `steps` module not yet in its published inventory (WIP upstream).
+    (r"py:class", r"^exca\.(Step|Chain|steps\..*)$"),
+    (r"py:class", r"^annotated_types\..*"),
+    (r"py:(class|func)", r"^huggingface_hub\..*"),
+    (r"py:class", r"^_?PydanticUndefined$"),
+    (r"py:class", r"^_PydanticGeneralMetadata$"),
+    # neuralbench third-party deps without intersphinx inventories
+    (r"py:(class|func|meth)", r"^(lightning|pytorch_lightning)\..*"),
+    (r"py:(class|func|meth)", r"^wandb\..*"),
+    (r"py:(class|func|meth)", r"^pyriemann\..*"),
+    (r"py:(class|func|meth)", r"^umap\..*"),
+    (r"py:(class|func|meth)", r"^seaborn\..*"),
+    (r"py:(class|func|meth)", r"^torchinfo\..*"),
+    # (e) private helpers referenced in public docstrings
+    (r"py:class", r".*\._[A-Za-z]\w*$"),
+]
+
+
+autosummary_generate = True
+
+
+def _resolve_short_paths(app, env, node, contnode):
+    """Retry unresolved py-refs using the target's canonical ``__module__``.
+
+    Docstrings routinely use short public paths (e.g. ``neuralset.events.Event``)
+    but autodoc registers symbols at their source module
+    (``neuralset.events.etypes.Event``), so such refs fail. This handler
+    imports the short path, discovers the canonical location, and retries
+    once. Genuine typos still fail.
+    """
+    if node.get("refdomain") != "py":
+        return None
+    original = node.get("reftarget", "")
+    parts = original.split(".")
+    # Rewrite source-file aliases (``tp.ClassVar`` → ``typing.ClassVar``).
+    if parts and parts[0] == "tp":
+        parts[0] = "typing"
+    # Walk the longest importable prefix, then descend attributes.
+    # e.g. ``neuralset.events.Event.from_dict`` → import ``neuralset.events``,
+    # getattr ``Event`` → class, getattr ``from_dict`` → method.
+    for i in range(len(parts) - 1, 0, -1):
+        try:
+            obj = importlib.import_module(".".join(parts[:i]))
+        except Exception:
+            continue  # prefix not importable (missing, relative, malformed)
+        # Pydantic fields aren't reachable via getattr (they live in
+        # ``model_fields``), so on a class keep the remainder as a tail and
+        # let autodoc-pydantic's inventory entry resolve it.
+        tail: list[str] = []
+        for j, part in enumerate(parts[i:]):
+            nxt = getattr(obj, part, None)
+            if nxt is None:
+                if isinstance(obj, type):
+                    tail = list(parts[i + j :])
+                    break
+                obj = None
+                break
+            obj = nxt
+        if obj is None:
+            continue  # fall back to a shorter module prefix
+        mod = getattr(obj, "__module__", None)
+        original_prefix = original.rsplit(".", len(parts) - i)[0]
+        if not mod or (mod == original_prefix and not tail):
+            return None  # already canonical; nothing to retry
+        # __qualname__ carries the class scope (``BaseExtractor.prepare``)
+        # that __module__ alone lacks.
+        qualname = getattr(obj, "__qualname__", ".".join(parts[i:]))
+        canonical = ".".join([f"{mod}.{qualname}", *tail])
+        if canonical == original:
+            return None
+        return env.get_domain("py").resolve_xref(
+            env,
+            node["refdoc"],
+            app.builder,
+            node["reftype"],
+            canonical,
+            node,
+            contnode,
+        )
+    return None
+
+
+def _regen_code_builder_data(app):
+    """Regenerate _static/code-builder-data.js from _data/code-builder-data.yaml."""
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(app.srcdir) / "_data"))
+    try:
+        from build_data import build as _build  # type: ignore
+    finally:
+        sys.path.pop(0)
+    _build(
+        Path(app.srcdir) / "_data" / "code-builder-data.yaml",
+        Path(app.srcdir) / "_static" / "code-builder-data.js",
+    )
+
+
+def _regen_neuralfetch_explore_studies(app):
+    """Regenerate neuralfetch/_explore_studies.html from StudyInfo metadata."""
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(app.srcdir) / "scripts"))
+    try:
+        from build_study_explorer import build_docs_study_explorer  # type: ignore
+    finally:
+        sys.path.pop(0)
+    build_docs_study_explorer(Path(app.srcdir) / "neuralfetch" / "_explore_studies.html")
+
+
+def setup(app):
+    from sphinx.events import EventListener
+
+    app.connect("builder-inited", _regen_code_builder_data)
+    app.connect("builder-inited", _regen_neuralfetch_explore_studies)
+    app.connect("missing-reference", _resolve_short_paths)
+
+    listeners = app.events.listeners.get("autodoc-skip-member", [])
+    for i, ev in enumerate(listeners):
+        _orig = ev.handler
+
+        def _make_safe(fn):
+            def _safe(app_, what, name, obj, skip, options):
+                if name.startswith("__pydantic"):
+                    return True
+                try:
+                    return fn(app_, what, name, obj, skip, options)
+                except Exception:
+                    return None
+
+            return _safe
+
+        listeners[i] = EventListener(ev.id, _make_safe(_orig), ev.priority)
+
+
+# -- Sphinx-Gallery configuration --------------------------------------------
+sphinx_gallery_conf = {
+    "examples_dirs": [
+        # neuralset
+        "neuralset/walkthrough",
+        # neuraltrain
+        "neuraltrain/tutorials/01_data",
+        "neuraltrain/tutorials/02_models",
+        "neuraltrain/tutorials/03_objectives",
+        "neuraltrain/tutorials/04_trainer",
+        # neuralfetch
+        "neuralfetch/tutorials",
+        # neuralbench
+        "neuralbench/tutorials/01_quickstart",
+        "neuralbench/tutorials/02_results",
+        "neuralbench/tutorials/03_adding_task",
+        "neuralbench/tutorials/04_adding_model",
+        "neuralbench/tutorials/05_advanced",
+        "neuralbench/tutorials/06_eeg_challenge",
+    ],
+    "gallery_dirs": [
+        # neuralset
+        "neuralset/auto_examples/walkthrough",
+        # neuraltrain
+        "neuraltrain/auto_examples/data",
+        "neuraltrain/auto_examples/models",
+        "neuraltrain/auto_examples/objectives",
+        "neuraltrain/auto_examples/trainer",
+        # neuralfetch
+        "neuralfetch/auto_examples",
+        # neuralbench
+        "neuralbench/auto_examples/quickstart",
+        "neuralbench/auto_examples/results",
+        "neuralbench/auto_examples/adding_task",
+        "neuralbench/auto_examples/adding_model",
+        "neuralbench/auto_examples/advanced",
+        "neuralbench/auto_examples/eeg_challenge",
+    ],
+    "filename_pattern": r"/.+\.py$",
+    "backreferences_dir": "gen_modules/backreferences",
+    "doc_module": (
+        "neuralset",
+        "neuralfetch",
+        "neuraltrain",
+        "neuralbench",
+    ),
+    "inspect_global_variables": True,
+    "reference_url": {
+        "neuralset": None,
+        "neuralfetch": None,
+        "neuraltrain": None,
+        "neuralbench": None,
+    },
+    "image_scrapers": ("matplotlib",),
+    "matplotlib_animations": True,
+    "plot_gallery": True,
+    "download_all_examples": True,
+    "remove_config_comments": True,
+    "within_subsection_order": "FileNameSortKey",
+}

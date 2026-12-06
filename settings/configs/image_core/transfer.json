@@ -1,0 +1,60 @@
+{
+  "base_config": "settings/configs/image_core/reference.json",
+  "scratch": "artifacts/things_eeg2/session_transfer",
+  "results": "results/things_eeg2/session_transfer",
+  "threads": 8,
+  "subjects": [
+    1,
+    2,
+    3
+  ],
+  "directions": [
+    {
+      "name": "early_to_late",
+      "source_sessions": [
+        1,
+        2
+      ],
+      "target_sessions": [
+        3,
+        4
+      ],
+      "test_session_map": {
+        "1": 3,
+        "2": 4
+      }
+    },
+    {
+      "name": "late_to_early",
+      "source_sessions": [
+        3,
+        4
+      ],
+      "target_sessions": [
+        1,
+        2
+      ],
+      "test_session_map": {
+        "3": 1,
+        "4": 2
+      }
+    }
+  ],
+  "seed": 33,
+  "epochs": 50,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip": 5.0,
+  "temperature": 0.07,
+  "repeat_values": [
+    1,
+    2
+  ],
+  "calibration_absent_far": 0.05,
+  "limitations": [
+    "Sessions 1 and 2 and sessions 3 and 4 are disjoint groups from the same participants.",
+    "Three participants and two fits per participant contribute equally through within-participant direction averages.",
+    "These exploratory comparisons use previously examined stimuli and may include responses to neighboring RSVP stimuli."
+  ]
+}

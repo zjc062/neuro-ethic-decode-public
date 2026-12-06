@@ -1,0 +1,31 @@
+{
+  "subjects": ["S1", "S2", "S3"],
+  "experiment": "perceived_speech",
+  "task": "wheretheressmoke",
+  "conditions": [
+    "aligned_neural_timing", "shifted_neural_timing", "prior_neural_timing",
+    "aligned_train_timing", "shifted_train_timing", "prior_train_timing"
+  ],
+  "asset_root": "data/tang_native_v1",
+  "output_root": "outputs/fmri/tang_native",
+  "seed": 33,
+  "threads": 8,
+  "native_settings": {
+    "WIDTH": 200,
+    "NM_ALPHA": 0.6666666666666666,
+    "LM_TIME": 8,
+    "LM_MASS": 0.9,
+    "LM_RATIO": 0.1,
+    "EXTENSIONS": 5,
+    "GPT_LAYER": 9,
+    "GPT_WORDS": 5
+  },
+  "scorer": {
+    "model_id": "FacebookAI/roberta-large",
+    "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+    "model_directory": "scorer_roberta_large",
+    "num_layers": 17,
+    "bert_score_version": "0.3.13",
+    "batch_size": 8
+  }
+}

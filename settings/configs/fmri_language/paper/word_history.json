@@ -1,0 +1,18 @@
+{
+  "window_tables_dir": "results/eeg/word/family",
+  "family_metadata": "data/nieuwland2018/history/metadata_complete.json",
+  "neural": "results/context_and_neural_fusion/word_family/test/neural_scores.npz",
+  "oracle": "results/context_and_neural_fusion/word_family/test/oracle_past_transcript/lm/lm_scores.npz",
+  "calibration": "results/context_and_neural_fusion/word_family/calibrate_stage.json",
+  "original_summary": "data/nieuwland2018/history/summary.json",
+  "cpu_seal": "data/nieuwland2018/history/CPU_anchors.json",
+  "cpu_anchor_dir": "data/nieuwland2018/history",
+  "registry": "data/nieuwland2018/history/backend_registry.json",
+  "groups": {
+    "original_GPU": "data/nieuwland2018/history/groups",
+    "CPU_v2": "data/nieuwland2018/history/cpu_groups"
+  },
+  "output": "results/paper_evidence/word_history",
+  "profile": "data/nieuwland2018/history/profile.json",
+  "profile_groups": "data/nieuwland2018/history/validation_profile"
+}

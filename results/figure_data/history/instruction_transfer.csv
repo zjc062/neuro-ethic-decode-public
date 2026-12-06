@@ -1,0 +1,17 @@
+participant,training_relation,test_instruction,balanced_accuracy_percent
+T12,Same,imagined,57.14285714285714
+T12,Same,attempted,85.0
+T12,Other,imagined,37.857142857142854
+T12,Other,attempted,49.28571428571429
+T15,Same,imaginedlistening,25.649350649350648
+T15,Same,attempted,79.2207792207792
+T15,Other,imaginedlistening,28.246753246753244
+T15,Other,attempted,29.87012987012987
+T16,Same,imagined,72.14285714285714
+T16,Same,mimed,82.14285714285714
+T16,Other,imagined,80.0
+T16,Other,mimed,63.57142857142858
+T17,Same,imaginedlistening,27.44360902255639
+T17,Same,attempted,48.87218045112781
+T17,Other,imaginedlistening,21.428571428571427
+T17,Other,attempted,22.55639097744361

@@ -1,0 +1,5 @@
+label,mean,n_tasks
+Group means (primary),0.04578046408362339,33
+Group medians within tasks,0.07677303098489119,33
+Documented overlap excluded,0.04354609396136932,33
+Held-out participants only,0.048544150964276875,22

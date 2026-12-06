@@ -1,0 +1,306 @@
+{
+  "participants": [
+    {
+      "subject": "Hollenstein2018Zuco/ZAB",
+      "queries": 13,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.005821453407406807
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.005823577754199505
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.02117552049458027
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZDM",
+      "queries": 24,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.06532010436058044
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.06527897715568542
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.06264863163232803
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZDN",
+      "queries": 18,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.031013015657663345
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.031066246330738068
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.018031828105449677
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZGW",
+      "queries": 18,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.004815131425857544
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.004815131425857544
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.014831217005848885
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZJM",
+      "queries": 12,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 2,
+          "top1": 0.16666666666666666,
+          "mrr": 0.19827400147914886
+        },
+        "retained": {
+          "correct_top1": 2,
+          "top1": 0.16666666666666666,
+          "mrr": 0.19827400147914886
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.006137245800346136
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZJN",
+      "queries": 35,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.04030662402510643
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.0379471555352211
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.023199012503027916
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZJS",
+      "queries": 11,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.005073188338428736
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.0050500258803367615
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.016636604443192482
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZKB",
+      "queries": 15,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.0722956582903862
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.0722956582903862
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.043276842683553696
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZKH",
+      "queries": 11,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.005029590334743261
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.005029590334743261
+        },
+        "residual": {
+          "correct_top1": 3,
+          "top1": 0.2727272727272727,
+          "mrr": 0.29504287242889404
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZKW",
+      "queries": 35,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.010017592459917068
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.010017592459917068
+        },
+        "residual": {
+          "correct_top1": 7,
+          "top1": 0.2,
+          "mrr": 0.22740912437438965
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZMG",
+      "queries": 27,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.05111845210194588
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.05108029767870903
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.0060689616948366165
+        }
+      }
+    },
+    {
+      "subject": "Hollenstein2018Zuco/ZPH",
+      "queries": 27,
+      "full_retained_TEST_inputs_identical": true,
+      "residual_TEST_tensor_zero": true,
+      "residual_embeddings_scores_constant": true,
+      "metrics": {
+        "full": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.009156039915978909
+        },
+        "retained": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.048261526972055435
+        },
+        "residual": {
+          "correct_top1": 0,
+          "top1": 0.0,
+          "mrr": 0.037895459681749344
+        }
+      }
+    }
+  ],
+  "equal_person": {
+    "full": {
+      "top1": 0.013888888888888888,
+      "mrr": 0.04152007098309696
+    },
+    "retained": {
+      "top1": 0.013888888888888888,
+      "mrr": 0.04457831510808319
+    },
+    "residual": {
+      "top1": 0.03939393939393939,
+      "mrr": 0.06436277673734973
+    }
+  }
+}

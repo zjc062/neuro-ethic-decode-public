@@ -1,0 +1,14 @@
+# Keep experiment output local. Track only the files in the paper results release.
+*
+!/.gitignore
+!/README.md
+!paper/
+!paper/README.md
+!paper/s5_selected_results.csv
+!paper/s21_speechbci_errors.csv
+!paper/s28_zuco_retrieval.csv
+!mlflow/
+!mlflow/tracking.db
+!mlflow/figure_runs.tsv
+!/figure_data/
+!/figure_data/**

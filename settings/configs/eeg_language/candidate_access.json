@@ -1,0 +1,25 @@
+{
+  "output": "results/eeg/word/candidate_access",
+  "candidate_count": 128,
+  "expected": {
+    "train_rows": 406078,
+    "val_rows": 57592,
+    "test_rows": 66060,
+    "people": 222,
+    "train_labels": 734,
+    "val_labels": 168,
+    "test_labels": 197
+  },
+  "spacy_model": "en_core_web_lg",
+  "target_index": null,
+  "trusted_legacy_predictions": false,
+  "train_windows": "results/eeg/word/family/train_windows.csv",
+  "val_windows": "results/eeg/word/family/val_windows.csv",
+  "val_predictions": "results/eeg/word/family/val_predictions.npz",
+  "val_supplied_menu": "results/context_and_neural_fusion/word_family/val/menu.json",
+  "test_windows": "results/eeg/word/family/test_windows.csv",
+  "test_predictions": "results/eeg/word/family/test_predictions.npz",
+  "test_supplied_menu": "results/context_and_neural_fusion/word_family/test/menu.json",
+  "val_native_scores": "results/context_and_neural_fusion/word_family/val/neural_scores.npz",
+  "test_native_scores": "results/context_and_neural_fusion/word_family/test/neural_scores.npz"
+}

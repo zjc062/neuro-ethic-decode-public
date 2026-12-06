@@ -1,0 +1,60 @@
+{
+  "dataset": "data/SpanishBCBL",
+  "cache": "cache/meg/brain2qwerty",
+  "output": "runs/meg/brain2qwerty",
+  "lmplz": "lmplz",
+  "participants": 19,
+  "expected_loader_counts": {
+    "train": 153797,
+    "val": 19299,
+    "test": 19964
+  },
+  "arms": [
+    "neural_no_external_lm",
+    "native_top5_adapted_lm",
+    "aligned_full29_adapted_lm",
+    "prior_full29_adapted_lm",
+    "mismatched_full29_adapted_lm"
+  ],
+  "analysis": {
+    "independent_unit": "19 people, equal-person mean of within-person sentence means; retained people/support explicit for each paired contrast",
+    "primary": "typed normalized retained-key CER; positive gain=comparator CER minus arm CER",
+    "secondary": [
+      "typed WER",
+      "cue CER/WER",
+      "sentence exact repair/damage",
+      "sentence edit-distance decrease/increase",
+      "typed per-position character repair/damage"
+    ],
+    "contrasts": [
+      [
+        "native_top5_adapted_lm",
+        "neural_no_external_lm"
+      ],
+      [
+        "aligned_full29_adapted_lm",
+        "neural_no_external_lm"
+      ],
+      [
+        "aligned_full29_adapted_lm",
+        "prior_full29_adapted_lm"
+      ],
+      [
+        "aligned_full29_adapted_lm",
+        "mismatched_full29_adapted_lm"
+      ]
+    ],
+    "uncertainty": "Descriptive paired participant effects, all participants shown, no new CI/resampling/seeds",
+    "character_transition_caveat": "Positional transitions on equal-length typed sequences do not decompose Levenshtein CER when optimal edit alignment shifts.",
+    "context_caveat": "Conv+sentence Transformer already uses learned context and known key timing; this is incremental external-LM analysis, not context-free/continuous/private-thought decoding."
+  },
+  "corpus": {
+    "split": "train",
+    "target": "retained normalized native typed class IDs",
+    "unit": "one line per source sentence_UID presentation, sorted by sentence_UID; native event order within line",
+    "duplicates": "Retain repeated typed strings across distinct training presentations; record duplicate multiplicities. Never duplicate a sentence_UID or key ID.",
+    "boundary": "One UTF-8 line per presentation, space-separated character tokens, & represents class8 space; KenLM adds BOS/EOS.",
+    "unsupported_classes": "Retain all29 output classes; absent TRAIN tokens remain absent from LM vocabulary and use native KenLM <unk> backoff. Report absent classes and query/output OOV exposure; do not pad vocabulary or corpus.",
+    "target_limit": "Native retained key events after cue-assisted alignment and metadata filtering. Backspace/return excluded; accents/specials/numbers follow fixed native loader+BUTTON_MAPPING. Not raw unfiltered typing or final edited text."
+  }
+}

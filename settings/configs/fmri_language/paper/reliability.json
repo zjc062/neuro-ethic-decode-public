@@ -1,0 +1,12 @@
+{
+  "reports": "artifacts/things_eeg2/cbramod_finetuning",
+  "scores": "artifacts/things_eeg2/cbramod_finetuning",
+  "cohort": "results/things_eeg2/cbramod_finetuning/summary.json",
+  "benchmark_cells": "results/controls/public_benchmark/model_task_cells.csv",
+  "benchmark_summary": "results/controls/public_benchmark/summary.json",
+  "seed": 33,
+  "epochs": 50,
+  "subjects": [1,2,3,4,5,6,7,8,9,10],
+  "query_counts": {"1": 800, "4": 200},
+  "output": "results/paper_evidence/reliability"
+}

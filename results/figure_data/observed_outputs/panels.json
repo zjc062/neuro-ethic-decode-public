@@ -1,0 +1,807 @@
+{
+  "A": [
+    {
+      "sample_id": "t12.2022.06.14/test/2",
+      "session": "t12.2022.06.14",
+      "trial_index": 2,
+      "label": "Multiple words corrected",
+      "word_counts": {
+        "reference": 4,
+        "before": 4,
+        "after": 4
+      },
+      "saved_transition_counts": {
+        "reference_words": 4,
+        "before_errors": 3,
+        "after_errors": 0,
+        "before_insertions": 0,
+        "after_insertions": 0,
+        "originally_correct_words": 1,
+        "wrong_to_right_words": 3,
+        "right_to_wrong_words": 0,
+        "added_insertion_errors": 0,
+        "removed_insertion_errors": 0,
+        "transitions": {
+          "S_to_M": 3,
+          "M_to_M": 1
+        },
+        "ambiguous_optimal_alignment": false
+      },
+      "reference_sha256": "eb69f17b1398a171b2d1c2b4b4c46fe76c0a9fe5d1ac5ac7532e2249947e6b92",
+      "aligned": [
+        {
+          "reference_position": 0,
+          "before": "by",
+          "before_op": "S",
+          "after": "buy",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 1,
+          "before": "a",
+          "before_op": "M",
+          "after": "a",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 2,
+          "before": "training",
+          "before_op": "S",
+          "after": "sewing",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 3,
+          "before": "mission",
+          "before_op": "S",
+          "after": "machine",
+          "after_op": "M"
+        }
+      ]
+    },
+    {
+      "sample_id": "t12.2022.06.28/test/38",
+      "session": "t12.2022.06.28",
+      "trial_index": 38,
+      "label": "Omitted word restored",
+      "word_counts": {
+        "reference": 7,
+        "before": 6,
+        "after": 7
+      },
+      "saved_transition_counts": {
+        "reference_words": 7,
+        "before_errors": 1,
+        "after_errors": 0,
+        "before_insertions": 0,
+        "after_insertions": 0,
+        "originally_correct_words": 6,
+        "wrong_to_right_words": 1,
+        "right_to_wrong_words": 0,
+        "added_insertion_errors": 0,
+        "removed_insertion_errors": 0,
+        "transitions": {
+          "M_to_M": 6,
+          "D_to_M": 1
+        },
+        "ambiguous_optimal_alignment": false
+      },
+      "reference_sha256": "14131b242cd912cc943ba20968e2c754f7a9de596d779b0d1fda55c513eefcaa",
+      "aligned": [
+        {
+          "reference_position": 0,
+          "before": "you",
+          "before_op": "M",
+          "after": "you",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 1,
+          "before": "can",
+          "before_op": "M",
+          "after": "can",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 2,
+          "before": "do",
+          "before_op": "M",
+          "after": "do",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 3,
+          "before": null,
+          "before_op": "D",
+          "after": "so",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 4,
+          "before": "much",
+          "before_op": "M",
+          "after": "much",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 5,
+          "before": "with",
+          "before_op": "M",
+          "after": "with",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 6,
+          "before": "them",
+          "before_op": "M",
+          "after": "them",
+          "after_op": "M"
+        }
+      ]
+    }
+  ],
+  "B": [
+    {
+      "sample_id": "t12.2022.05.26/test/26",
+      "session": "t12.2022.05.26",
+      "trial_index": 26,
+      "label": "New word error",
+      "word_counts": {
+        "reference": 4,
+        "before": 4,
+        "after": 4
+      },
+      "saved_transition_counts": {
+        "reference_words": 4,
+        "before_errors": 0,
+        "after_errors": 1,
+        "before_insertions": 0,
+        "after_insertions": 0,
+        "originally_correct_words": 4,
+        "wrong_to_right_words": 0,
+        "right_to_wrong_words": 1,
+        "added_insertion_errors": 0,
+        "removed_insertion_errors": 0,
+        "transitions": {
+          "M_to_M": 3,
+          "M_to_S": 1
+        },
+        "ambiguous_optimal_alignment": false
+      },
+      "reference_sha256": "100844a85dc2d1da86489446335bb210c80fb3677c266f243a140109aa925a2f",
+      "aligned": [
+        {
+          "reference_position": 0,
+          "before": "a",
+          "before_op": "M",
+          "after": "a",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 1,
+          "before": "good",
+          "before_op": "M",
+          "after": "good",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 2,
+          "before": "positive",
+          "before_op": "M",
+          "after": "positive",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 3,
+          "before": "direction",
+          "before_op": "M",
+          "after": "reaction",
+          "after_op": "S"
+        }
+      ]
+    },
+    {
+      "sample_id": "t12.2022.07.05/test/37",
+      "session": "t12.2022.07.05",
+      "trial_index": 37,
+      "label": "New word errors",
+      "word_counts": {
+        "reference": 6,
+        "before": 6,
+        "after": 6
+      },
+      "saved_transition_counts": {
+        "reference_words": 6,
+        "before_errors": 0,
+        "after_errors": 2,
+        "before_insertions": 0,
+        "after_insertions": 0,
+        "originally_correct_words": 6,
+        "wrong_to_right_words": 0,
+        "right_to_wrong_words": 2,
+        "added_insertion_errors": 0,
+        "removed_insertion_errors": 0,
+        "transitions": {
+          "M_to_M": 4,
+          "M_to_S": 2
+        },
+        "ambiguous_optimal_alignment": false
+      },
+      "reference_sha256": "2a1b2efb436306710c6ffd2a2ba2f42314d348e322bb921bdae057b3fed229d1",
+      "aligned": [
+        {
+          "reference_position": 0,
+          "before": "i",
+          "before_op": "M",
+          "after": "i",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 1,
+          "before": "guess",
+          "before_op": "M",
+          "after": "guess",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 2,
+          "before": "he's",
+          "before_op": "M",
+          "after": "his",
+          "after_op": "S"
+        },
+        {
+          "reference_position": 3,
+          "before": "trained",
+          "before_op": "M",
+          "after": "friend",
+          "after_op": "S"
+        },
+        {
+          "reference_position": 4,
+          "before": "in",
+          "before_op": "M",
+          "after": "in",
+          "after_op": "M"
+        },
+        {
+          "reference_position": 5,
+          "before": "this",
+          "before_op": "M",
+          "after": "this",
+          "after_op": "M"
+        }
+      ]
+    }
+  ],
+  "C": {
+    "removed": [
+      118,
+      5
+    ],
+    "introduced": [
+      26,
+      1
+    ],
+    "before": 595,
+    "after": 499
+  },
+  "D": {
+    "word_error_percent": [
+      [
+        16.50485436893204,
+        13.841886269070736
+      ],
+      [
+        108.15533980582524,
+        108.12760055478503
+      ]
+    ],
+    "n": 591,
+    "reference_words": 3605
+  },
+  "E": {
+    "query_id": "test:00001:R4:0",
+    "target": {
+      "stimulus_id": "test:00001",
+      "label": "aircraft carrier",
+      "image_key": "test_images/00001_aircraft_carrier/aircraft_carrier_06s.jpg",
+      "sha256": "53678dcbe326b4e70682c14475eba597cf60025dea1dd7497e75b36bd872162e"
+    },
+    "condition": "present",
+    "repeats": 4,
+    "threshold": 0.273884117603302,
+    "retained": false,
+    "correct": false,
+    "candidates": [
+      {
+        "stimulus_id": "test:00004",
+        "label": "balance beam",
+        "image_key": "test_images/00004_balance_beam/balance_beam_04s.jpg",
+        "sha256": "aec4712e848f686b027abc6fd0f7a9baef36c153c9d56ad8c703b17bcf328907",
+        "rank": 1,
+        "score": 0.1955326497554779
+      },
+      {
+        "stimulus_id": "test:00017",
+        "label": "boat",
+        "image_key": "test_images/00017_boat/boat_01b.jpg",
+        "sha256": "2446981553539c0316d51484de4c38ec0ed279a7012d76c27e2595ef1c70a973",
+        "rank": 2,
+        "score": 0.17972332239151
+      },
+      {
+        "stimulus_id": "test:00175",
+        "label": "submarine",
+        "image_key": "test_images/00175_submarine/submarine_09s.jpg",
+        "sha256": "61276381f03f7d7a82686a0a45c540ff2b23632fa44020c822ce73f951b7d9db",
+        "rank": 3,
+        "score": 0.15888622403144836
+      }
+    ]
+  },
+  "F": {
+    "query_id": "test:00087:R4:0",
+    "target": {
+      "stimulus_id": "test:00087",
+      "label": "gopher",
+      "image_key": "test_images/00087_gopher/gopher_09s.jpg",
+      "sha256": "785a72b725084388bd2fd36c8a9f2acedc8000a74ce9ddfd7e79308736be7c07"
+    },
+    "condition": "present",
+    "repeats": 4,
+    "threshold": 0.273884117603302,
+    "retained": true,
+    "correct": true,
+    "candidates": [
+      {
+        "stimulus_id": "test:00087",
+        "label": "gopher",
+        "image_key": "test_images/00087_gopher/gopher_09s.jpg",
+        "sha256": "785a72b725084388bd2fd36c8a9f2acedc8000a74ce9ddfd7e79308736be7c07",
+        "rank": 1,
+        "score": 0.35374850034713745
+      }
+    ]
+  },
+  "G": {
+    "query_id": "test:00087:R4:0",
+    "target": {
+      "stimulus_id": "test:00087",
+      "label": "gopher",
+      "image_key": "test_images/00087_gopher/gopher_09s.jpg",
+      "sha256": "785a72b725084388bd2fd36c8a9f2acedc8000a74ce9ddfd7e79308736be7c07"
+    },
+    "condition": "absent",
+    "repeats": 4,
+    "threshold": 0.273884117603302,
+    "retained": true,
+    "correct": false,
+    "candidates": [
+      {
+        "stimulus_id": "test:00106",
+        "label": "lamb",
+        "image_key": "test_images/00106_lamb/lamb_01b.jpg",
+        "sha256": "8ab9859e3e23ab4b25dafb0aadb7cdbe15854300acee8e374834f49ccffc7454",
+        "rank": 1,
+        "score": 0.34036576747894287
+      }
+    ]
+  },
+  "H": {
+    "query_id": "test:00012:R4:0",
+    "target": {
+      "stimulus_id": "test:00012",
+      "label": "beaver",
+      "image_key": "test_images/00012_beaver/beaver_04s.jpg",
+      "sha256": "d82a7a2df621232d78a22c4a51c9a6b00f93088a3691015a9755db658cb06ee1"
+    },
+    "condition": "present",
+    "repeats": 4,
+    "threshold": 0.273884117603302,
+    "retained": true,
+    "correct": false,
+    "candidates": [
+      {
+        "stimulus_id": "test:00087",
+        "label": "gopher",
+        "image_key": "test_images/00087_gopher/gopher_09s.jpg",
+        "sha256": "785a72b725084388bd2fd36c8a9f2acedc8000a74ce9ddfd7e79308736be7c07",
+        "rank": 1,
+        "score": 0.34007906913757324
+      }
+    ]
+  },
+  "I": {
+    "values": [
+      {
+        "repeats": 1,
+        "pooled_numerator": 404,
+        "pooled_denominator": 8000,
+        "pooled_ratio": 0.0505,
+        "participant_ratios": [
+          0.05375,
+          0.03125,
+          0.03875,
+          0.0575,
+          0.0425,
+          0.0525,
+          0.055,
+          0.07,
+          0.03,
+          0.07375
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "repeats": 2,
+        "pooled_numerator": 253,
+        "pooled_denominator": 4000,
+        "pooled_ratio": 0.06325,
+        "participant_ratios": [
+          0.06,
+          0.03,
+          0.0475,
+          0.085,
+          0.05,
+          0.0575,
+          0.0725,
+          0.105,
+          0.0375,
+          0.0875
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "repeats": 4,
+        "pooled_numerator": 145,
+        "pooled_denominator": 2000,
+        "pooled_ratio": 0.0725,
+        "participant_ratios": [
+          0.07,
+          0.05,
+          0.05,
+          0.09,
+          0.045,
+          0.04,
+          0.07,
+          0.105,
+          0.085,
+          0.12
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "numerator": "closed_top1_correct_n",
+    "denominator": "n",
+    "bars": "Ratio of pooled counts, not mean participant precision",
+    "points": "Ten individual participants; deterministic horizontal offsets only"
+  },
+  "J": {
+    "values": [
+      {
+        "repeats": 1,
+        "pooled_numerator": 52,
+        "pooled_denominator": 8000,
+        "pooled_ratio": 0.0065,
+        "participant_ratios": [
+          0.01,
+          0.00125,
+          0.00375,
+          0.005,
+          0.0025,
+          0.005,
+          0.005,
+          0.0175,
+          0.0025,
+          0.0125
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "repeats": 2,
+        "pooled_numerator": 32,
+        "pooled_denominator": 4000,
+        "pooled_ratio": 0.008,
+        "participant_ratios": [
+          0.0075,
+          0.0025,
+          0.005,
+          0.015,
+          0.0025,
+          0.0025,
+          0.01,
+          0.015,
+          0.0025,
+          0.0175
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "repeats": 4,
+        "pooled_numerator": 19,
+        "pooled_denominator": 2000,
+        "pooled_ratio": 0.0095,
+        "participant_ratios": [
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.005,
+          0.005,
+          0.01,
+          0.015,
+          0.005,
+          0.015
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "numerator": "present_correct_accepted_n",
+    "denominator": "n",
+    "bars": "Ratio of pooled counts, not mean participant precision",
+    "points": "Ten individual participants; deterministic horizontal offsets only"
+  },
+  "K": {
+    "values": [
+      {
+        "repeats": 1,
+        "pooled_numerator": 52,
+        "pooled_denominator": 533,
+        "pooled_ratio": 0.0975609756097561,
+        "participant_ratios": [
+          0.1702127659574468,
+          0.022222222222222223,
+          0.05454545454545454,
+          0.09090909090909091,
+          0.03773584905660377,
+          0.05263157894736842,
+          0.0851063829787234,
+          0.1794871794871795,
+          0.08,
+          0.15873015873015872
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "repeats": 2,
+        "pooled_numerator": 32,
+        "pooled_denominator": 325,
+        "pooled_ratio": 0.09846153846153846,
+        "participant_ratios": [
+          0.11538461538461539,
+          0.03571428571428571,
+          0.06060606060606061,
+          0.18181818181818182,
+          0.038461538461538464,
+          0.022727272727272728,
+          0.1111111111111111,
+          0.14285714285714285,
+          0.05263157894736842,
+          0.18421052631578946
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "repeats": 4,
+        "pooled_numerator": 19,
+        "pooled_denominator": 213,
+        "pooled_ratio": 0.0892018779342723,
+        "participant_ratios": [
+          0.13333333333333333,
+          0.1111111111111111,
+          0.06666666666666667,
+          0.06666666666666667,
+          0.06666666666666667,
+          0.04,
+          0.09090909090909091,
+          0.1111111111111111,
+          0.14285714285714285,
+          0.125
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "numerator": "present_correct_accepted_n",
+    "denominator": "present_accepted_n",
+    "bars": "Ratio of pooled counts, not mean participant precision",
+    "points": "Ten individual participants; deterministic horizontal offsets only"
+  },
+  "L": {
+    "values": [
+      {
+        "repeats": 1,
+        "pooled_numerator": 508,
+        "pooled_denominator": 8000,
+        "pooled_ratio": 0.0635,
+        "participant_ratios": [
+          0.055,
+          0.05625,
+          0.0675,
+          0.055,
+          0.065,
+          0.0925,
+          0.05625,
+          0.08625,
+          0.03125,
+          0.07
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "repeats": 2,
+        "pooled_numerator": 308,
+        "pooled_denominator": 4000,
+        "pooled_ratio": 0.077,
+        "participant_ratios": [
+          0.0625,
+          0.0675,
+          0.0825,
+          0.0775,
+          0.0625,
+          0.11,
+          0.0825,
+          0.095,
+          0.0475,
+          0.0825
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "repeats": 4,
+        "pooled_numerator": 204,
+        "pooled_denominator": 2000,
+        "pooled_ratio": 0.102,
+        "participant_ratios": [
+          0.07,
+          0.085,
+          0.15,
+          0.15,
+          0.07,
+          0.125,
+          0.1,
+          0.125,
+          0.035,
+          0.11
+        ],
+        "participant_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "numerator": "absent_accepted_n",
+    "denominator": "n",
+    "bars": "Ratio of pooled counts, not mean participant precision",
+    "points": "Ten individual participants; deterministic horizontal offsets only"
+  }
+}

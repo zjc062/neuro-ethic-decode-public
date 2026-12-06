@@ -1,0 +1,210 @@
+{
+  "participants": [
+    1,
+    2,
+    5,
+    7
+  ],
+  "arms": [
+    "centered_released_beta",
+    "train_standardized",
+    "train_standardized_pca64",
+    "train_standardized_spatial_gaussian"
+  ],
+  "absolute": {
+    "mean_image_cosine": {
+      "1/aligned": [
+        0.7613520314277487,
+        0.7613570578850644,
+        0.7227601302937159,
+        0.7632907749899761
+      ],
+      "1/group_misaligned": [
+        0.6637763397630894,
+        0.6637763127161752,
+        0.6646540896845167,
+        0.664737207956847
+      ],
+      "1/mean_embedding_baseline": 0.6658700403898401,
+      "2/aligned": [
+        0.7565225532676542,
+        0.7565272261434559,
+        0.7184062141741258,
+        0.7569307976803269
+      ],
+      "2/group_misaligned": [
+        0.6650323465931735,
+        0.6650317720641837,
+        0.6663480820009706,
+        0.6661338025697199
+      ],
+      "2/mean_embedding_baseline": 0.6659744912797675,
+      "5/aligned": [
+        0.7679146813768448,
+        0.7679048244797959,
+        0.7269548667263795,
+        0.7684455418388625
+      ],
+      "5/group_misaligned": [
+        0.664847679868173,
+        0.664847992929663,
+        0.6656338731177832,
+        0.665680419152494
+      ],
+      "5/mean_embedding_baseline": 0.6659619605661017,
+      "7/aligned": [
+        0.7517056938752933,
+        0.7517034085376453,
+        0.7131559327580251,
+        0.7528006067983234
+      ],
+      "7/group_misaligned": [
+        0.6657549023336814,
+        0.6657545397152139,
+        0.6659433240599528,
+        0.666100181587335
+      ],
+      "7/mean_embedding_baseline": 0.666134411397358
+    },
+    "top1": {
+      "1/aligned": [
+        7.000000000000001,
+        7.000000000000001,
+        1.4000000000000001,
+        7.9
+      ],
+      "1/group_misaligned": [
+        0.2,
+        0.2,
+        0.1,
+        0.1
+      ],
+      "1/mean_embedding_baseline": 0.1,
+      "2/aligned": [
+        5.7,
+        5.7,
+        1.7999999999999998,
+        5.6000000000000005
+      ],
+      "2/group_misaligned": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "2/mean_embedding_baseline": 0.1,
+      "5/aligned": [
+        6.7,
+        6.7,
+        0.8999999999999999,
+        6.9
+      ],
+      "5/group_misaligned": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "5/mean_embedding_baseline": 0.1,
+      "7/aligned": [
+        4.0,
+        4.0,
+        0.7000000000000001,
+        4.3999999999999995
+      ],
+      "7/group_misaligned": [
+        0.2,
+        0.2,
+        0.0,
+        0.1
+      ],
+      "7/mean_embedding_baseline": 0.1
+    }
+  },
+  "contrasts": [
+    {
+      "comparison": "train_standardized__aligned minus centered_released_beta__aligned",
+      "mean_image_cosine": {
+        "participants": [
+          5.026457315704391e-06,
+          4.6728758017478e-06,
+          -9.856897048909907e-06,
+          -2.2853376480114207e-06
+        ],
+        "mean": -6.107253948672842e-07
+      },
+      "top1": {
+        "participants": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      }
+    },
+    {
+      "comparison": "train_standardized_pca64__aligned minus train_standardized__aligned",
+      "mean_image_cosine": {
+        "participants": [
+          -0.03859692759134847,
+          -0.038121011969330154,
+          -0.040949957753416366,
+          -0.038547475779620144
+        ],
+        "mean": -0.039053843273428784
+      },
+      "top1": {
+        "participants": [
+          -5.6000000000000005,
+          -3.900000000000001,
+          -5.800000000000001,
+          -3.3000000000000003
+        ],
+        "mean": -4.65
+      }
+    },
+    {
+      "comparison": "train_standardized_spatial_gaussian__aligned minus train_standardized__aligned",
+      "mean_image_cosine": {
+        "participants": [
+          0.0019337171049117474,
+          0.00040357153687098357,
+          0.0005407173590665781,
+          0.0010971982606781117
+        ],
+        "mean": 0.0009938010653818552
+      },
+      "top1": {
+        "participants": [
+          0.8999999999999995,
+          -0.10000000000000009,
+          0.20000000000000018,
+          0.3999999999999997
+        ],
+        "mean": 0.3499999999999998
+      }
+    },
+    {
+      "comparison": "train_standardized_spatial_gaussian__group_misaligned minus train_standardized__group_misaligned",
+      "mean_image_cosine": {
+        "participants": [
+          0.0009608952406717775,
+          0.0011020305055361446,
+          0.0008324262228309731,
+          0.0003456418721210497
+        ],
+        "mean": 0.0008102484602899862
+      },
+      "top1": {
+        "participants": [
+          -0.1,
+          0.0,
+          0.0,
+          -0.1
+        ],
+        "mean": -0.05
+      }
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "participant_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "contrasts": [
+    {
+      "label": "Baseline subtraction",
+      "comparison": "no subtraction",
+      "condition_arm": "native",
+      "comparison_arm": "baseline_off",
+      "metrics": {
+        "top1": {
+          "participants": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.49999999999999994
+          ],
+          "mean": 0.09999999999999998
+        },
+        "correct_accepted": {
+          "participants": [
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5
+          ],
+          "mean": 0.0
+        },
+        "absent_false_acceptance": {
+          "participants": [
+            6.5,
+            38.0,
+            0.0,
+            -1.5000000000000013,
+            3.0000000000000027,
+            1.0000000000000009,
+            -8.5,
+            1.5000000000000013,
+            0.0,
+            5.500000000000001
+          ],
+          "mean": 4.55
+        }
+      }
+    },
+    {
+      "label": "Offset alone",
+      "comparison": "no subtraction",
+      "condition_arm": "baseline_offset",
+      "comparison_arm": "baseline_off",
+      "metrics": {
+        "top1": {
+          "participants": [
+            -0.9999999999999999,
+            0.0,
+            0.0,
+            -0.9999999999999999,
+            -0.5,
+            -0.9999999999999999,
+            0.0,
+            -0.9999999999999999,
+            -0.5,
+            -0.5
+          ],
+          "mean": -0.5499999999999999
+        },
+        "correct_accepted": {
+          "participants": [
+            0.0,
+            0.0,
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5,
+            0.0,
+            -0.5,
+            -0.5,
+            0.5
+          ],
+          "mean": -0.15
+        },
+        "absent_false_acceptance": {
+          "participants": [
+            75.5,
+            83.0,
+            80.0,
+            62.5,
+            64.5,
+            75.5,
+            74.5,
+            84.5,
+            0.0,
+            94.0
+          ],
+          "mean": 69.39999999999999
+        }
+      }
+    },
+    {
+      "label": "Average reference",
+      "comparison": "original",
+      "condition_arm": "car",
+      "comparison_arm": "native",
+      "metrics": {
+        "top1": {
+          "participants": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "correct_accepted": {
+          "participants": [
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "absent_false_acceptance": {
+          "participants": [
+            2.0000000000000018,
+            -39.0,
+            -0.5000000000000004,
+            0.5000000000000004,
+            2.4999999999999964,
+            -1.0000000000000009,
+            0.49999999999999767,
+            -0.5000000000000004,
+            -54.0,
+            -1.5
+          ],
+          "mean": -9.100000000000001
+        }
+      }
+    },
+    {
+      "label": "Average alone",
+      "comparison": "original",
+      "condition_arm": "reference_common",
+      "comparison_arm": "native",
+      "metrics": {
+        "top1": {
+          "participants": [
+            -0.9999999999999999,
+            0.0,
+            0.0,
+            -0.9999999999999999,
+            -0.5,
+            -0.9999999999999999,
+            -0.5,
+            -0.9999999999999999,
+            -0.5,
+            -0.9999999999999999
+          ],
+          "mean": -0.6499999999999999
+        },
+        "correct_accepted": {
+          "participants": [
+            0.0,
+            0.0,
+            0.5,
+            0.0,
+            -0.5,
+            -0.5,
+            0.0,
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "mean": -0.15
+        },
+        "absent_false_acceptance": {
+          "participants": [
+            69.0,
+            44.99999999999999,
+            80.0,
+            64.0,
+            61.5,
+            74.5,
+            83.0,
+            83.0,
+            0.5000000000000004,
+            88.5
+          ],
+          "mean": 64.89999999999999
+        }
+      }
+    },
+    {
+      "label": "10 time bins",
+      "comparison": "original",
+      "condition_arm": "coarse10",
+      "comparison_arm": "native",
+      "metrics": {
+        "top1": {
+          "participants": [
+            -0.49999999999999994,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.49999999999999994,
+            -0.49999999999999994,
+            0.0,
+            -0.49999999999999994
+          ],
+          "mean": -0.15
+        },
+        "correct_accepted": {
+          "participants": [
+            0.5,
+            0.0,
+            0.5,
+            0.5,
+            -0.5,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "mean": 0.04999999999999998
+        },
+        "absent_false_acceptance": {
+          "participants": [
+            15.000000000000002,
+            25.5,
+            76.49999999999999,
+            41.0,
+            57.49999999999999,
+            24.5,
+            1.4999999999999987,
+            24.999999999999996,
+            -43.99999999999999,
+            -2.500000000000001
+          ],
+          "mean": 22.000000000000004
+        }
+      }
+    },
+    {
+      "label": "Residual alone",
+      "comparison": "original",
+      "condition_arm": "time_residual",
+      "comparison_arm": "native",
+      "metrics": {
+        "top1": {
+          "participants": [
+            -0.9999999999999999,
+            0.0,
+            0.0,
+            -0.9999999999999999,
+            0.0,
+            -0.49999999999999994,
+            -0.5,
+            -0.9999999999999999,
+            -0.5,
+            -0.9999999999999999
+          ],
+          "mean": -0.5499999999999999
+        },
+        "correct_accepted": {
+          "participants": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.0,
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "mean": -0.15
+        },
+        "absent_false_acceptance": {
+          "participants": [
+            65.99999999999999,
+            38.99999999999999,
+            46.0,
+            16.000000000000004,
+            15.500000000000004,
+            67.0,
+            30.499999999999993,
+            80.0,
+            -10.999999999999998,
+            39.0
+          ],
+          "mean": 38.800000000000004
+        }
+      }
+    },
+    {
+      "label": "40 Hz filter",
+      "comparison": "original",
+      "condition_arm": "antialias",
+      "comparison_arm": "native",
+      "metrics": {
+        "top1": {
+          "participants": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.5,
+            0.0,
+            0.0,
+            0.5000000000000001
+          ],
+          "mean": 8.673617379884035e-18
+        },
+        "correct_accepted": {
+          "participants": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "absent_false_acceptance": {
+          "participants": [
+            -1.0000000000000009,
+            -37.00000000000001,
+            -2.0000000000000018,
+            -2.4999999999999964,
+            2.0000000000000018,
+            7.000000000000001,
+            9.0,
+            -1.0000000000000009,
+            0.0,
+            0.49999999999999906
+          ],
+          "mean": -2.5
+        }
+      }
+    }
+  ],
+  "absolute_rates": [
+    {
+      "label": "Original processing",
+      "arm": "native",
+      "correct_retained_count": 13,
+      "target_present_trials": 2000,
+      "correct_retained_percent": 0.65,
+      "false_retained_percent_of_target_absent_trials": 35.10000000000001
+    },
+    {
+      "label": "No baseline subtraction",
+      "arm": "baseline_off",
+      "correct_retained_count": 13,
+      "target_present_trials": 2000,
+      "correct_retained_percent": 0.65,
+      "false_retained_percent_of_target_absent_trials": 30.55
+    },
+    {
+      "label": "Average reference",
+      "arm": "car",
+      "correct_retained_count": 13,
+      "target_present_trials": 2000,
+      "correct_retained_percent": 0.65,
+      "false_retained_percent_of_target_absent_trials": 26.0
+    },
+    {
+      "label": "10 time bins",
+      "arm": "coarse10",
+      "correct_retained_count": 14,
+      "target_present_trials": 2000,
+      "correct_retained_percent": 0.7000000000000001,
+      "false_retained_percent_of_target_absent_trials": 57.099999999999994
+    }
+  ]
+}

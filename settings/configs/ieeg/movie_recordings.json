@@ -1,0 +1,102 @@
+{
+  "source": "https://braintreebank.dev/",
+  "alignment_source": "https://raw.githubusercontent.com/insight-neuro/neuroprobe/v0.1.8/neuroprobe/braintreebank_features_time_alignment/",
+  "files": [
+    {
+      "subject": 1,
+      "trial": 1,
+      "name": "sub_1_trial001.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_1/trial001/sub_1_trial001.h5.zip",
+      "size_bytes": 6993438576,
+      "recording_bytes": 7147372682
+    },
+    {
+      "subject": 1,
+      "trial": 2,
+      "name": "sub_1_trial002.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_1/trial002/sub_1_trial002.h5.zip",
+      "size_bytes": 5045465387,
+      "recording_bytes": 5151122817
+    },
+    {
+      "subject": 2,
+      "trial": 0,
+      "name": "sub_2_trial000.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_2/trial000/sub_2_trial000.h5.zip",
+      "size_bytes": 6809469330,
+      "recording_bytes": 6934383977
+    },
+    {
+      "subject": 2,
+      "trial": 4,
+      "name": "sub_2_trial004.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_2/trial004/sub_2_trial004.h5.zip",
+      "size_bytes": 9134321958,
+      "recording_bytes": 9330390508
+    },
+    {
+      "subject": 3,
+      "trial": 0,
+      "name": "sub_3_trial000.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_3/trial000/sub_3_trial000.h5.zip",
+      "size_bytes": 3634231966,
+      "recording_bytes": 3717521503
+    },
+    {
+      "subject": 3,
+      "trial": 1,
+      "name": "sub_3_trial001.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_3/trial001/sub_3_trial001.h5.zip",
+      "size_bytes": 5744202504,
+      "recording_bytes": 5872351679
+    },
+    {
+      "subject": 4,
+      "trial": 0,
+      "name": "sub_4_trial000.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_4/trial000/sub_4_trial000.h5.zip",
+      "size_bytes": 5617483250,
+      "recording_bytes": 5724232935
+    },
+    {
+      "subject": 4,
+      "trial": 1,
+      "name": "sub_4_trial001.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_4/trial001/sub_4_trial001.h5.zip",
+      "size_bytes": 5407543633,
+      "recording_bytes": 5501002882
+    },
+    {
+      "subject": 7,
+      "trial": 0,
+      "name": "sub_7_trial000.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_7/trial000/sub_7_trial000.h5.zip",
+      "size_bytes": 6399771772,
+      "recording_bytes": 6530792836
+    },
+    {
+      "subject": 7,
+      "trial": 1,
+      "name": "sub_7_trial001.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_7/trial001/sub_7_trial001.h5.zip",
+      "size_bytes": 6953050732,
+      "recording_bytes": 7067420436
+    },
+    {
+      "subject": 10,
+      "trial": 0,
+      "name": "sub_10_trial000.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_10/trial000/sub_10_trial000.h5.zip",
+      "size_bytes": 5271394298,
+      "recording_bytes": 5390643308
+    },
+    {
+      "subject": 10,
+      "trial": 1,
+      "name": "sub_10_trial001.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_10/trial001/sub_10_trial001.h5.zip",
+      "size_bytes": 7992762324,
+      "recording_bytes": 8173638782
+    }
+  ]
+}

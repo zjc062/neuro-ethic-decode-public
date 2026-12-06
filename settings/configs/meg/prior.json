@@ -1,0 +1,5 @@
+{
+  "release_dir": "storage/datasets/farmako",
+  "scratch_dir": "storage/work/meg/prior_and_pairing",
+  "output_dir": "results/meg/prior_and_pairing"
+}

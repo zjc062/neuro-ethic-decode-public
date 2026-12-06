@@ -1,0 +1,46 @@
+{
+  "base_config": "settings/configs/image_core/reference.json",
+  "transfer_config": "settings/configs/image_core/transfer.json",
+  "results": "results/things_eeg2/session_refresh",
+  "cpu_threads": 2,
+  "subjects": [
+    1,
+    2,
+    3
+  ],
+  "seed": 33,
+  "source_sessions": [
+    1,
+    2
+  ],
+  "prefix_session": 3,
+  "test_session": 4,
+  "expected_queries": {
+    "1": 218,
+    "2": 204,
+    "3": 184
+  },
+  "expected_prefix_windows": 16540,
+  "arms": [
+    "native_no_refresh",
+    "prefix_normalization_only",
+    "prefix_normalization_plus_threshold",
+    "target_updates",
+    "source_replay_updates"
+  ],
+  "optimizer_steps": 64,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip": 5.0,
+  "temperature": 0.07,
+  "calibration_absent_far": 0.05,
+  "native_score_atol": 2e-06,
+  "native_score_rtol": 2e-05,
+  "limitations": [
+    "Three participants on previously examined test support.",
+    "Earlier and later refer to the dataset session order.",
+    "Normalization uses all retained session-three training windows. Label exposure for calibration and decoder updates is reported separately.",
+    "Each source replay update uses source training inputs and the source scaler. All refreshed queries use prefix normalization."
+  ]
+}

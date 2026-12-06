@@ -1,0 +1,119 @@
+{
+  "example": "original_word_sentence_abc3eb2d877f",
+  "participant": "Nieuwland2018Large/BIRM_1",
+  "sequence": "133.0",
+  "candidate_count": 197,
+  "word_position": 6,
+  "ids": {
+    "target": [
+      79,
+      75,
+      117,
+      149,
+      8,
+      131,
+      102,
+      172
+    ],
+    "oracle_CN": [
+      169,
+      185,
+      118,
+      20,
+      0,
+      122,
+      123,
+      172
+    ],
+    "shared_CN": [
+      169,
+      196,
+      9,
+      93,
+      93,
+      75,
+      9,
+      114
+    ],
+    "selected_CN": [
+      169,
+      193,
+      93,
+      120,
+      0,
+      65,
+      193,
+      30
+    ]
+  },
+  "words": {
+    "target": [
+      "he",
+      "has",
+      "never",
+      "seen",
+      "an",
+      "parade",
+      "like",
+      "this"
+    ],
+    "oracle_CN": [
+      "the",
+      "was",
+      "no",
+      "been",
+      "a",
+      "octopus",
+      "of",
+      "this"
+    ],
+    "shared_CN": [
+      "the",
+      "you",
+      "and",
+      "is",
+      "is",
+      "has",
+      "and",
+      "neck"
+    ],
+    "selected_CN": [
+      "the",
+      "world",
+      "is",
+      "not",
+      "a",
+      "flat",
+      "world",
+      "but"
+    ]
+  },
+  "prefixes": {
+    "oracle_CN": "he has never seen an",
+    "shared_CN": "when kim atlantic coal only",
+    "selected_CN": "the world is not a"
+  },
+  "prefix_ids": {
+    "oracle_CN": [
+      79,
+      75,
+      117,
+      149,
+      8
+    ],
+    "shared_CN": [
+      188,
+      99,
+      16,
+      39,
+      126
+    ],
+    "selected_CN": [
+      169,
+      193,
+      93,
+      120,
+      0
+    ]
+  }
+}

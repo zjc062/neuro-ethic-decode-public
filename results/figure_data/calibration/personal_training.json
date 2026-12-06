@@ -1,0 +1,175 @@
+{
+  "A": {
+    "participant_values": [
+      [
+        1.5,
+        1.0
+      ],
+      [
+        1.0,
+        1.5
+      ],
+      [
+        1.5,
+        1.5
+      ],
+      [
+        3.5000000000000004,
+        6.0
+      ],
+      [
+        2.5,
+        3.0
+      ],
+      [
+        5.0,
+        2.5
+      ],
+      [
+        4.0,
+        3.5000000000000004
+      ],
+      [
+        4.0,
+        4.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        4.5,
+        3.5000000000000004
+      ]
+    ],
+    "stored_means": [
+      2.8500000000000005,
+      2.8500000000000005
+    ],
+    "condition_labels": [
+      "Repeat A",
+      "A + new B"
+    ],
+    "condition_keys": [
+      "repeat_a",
+      "unique_ab"
+    ],
+    "participant_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "trials_per_participant": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "pooled_denominator": 2000,
+    "pooled_correct_counts": [
+      57,
+      57
+    ]
+  },
+  "B": {
+    "participant_values": [
+      [
+        1.5,
+        2.0,
+        1.5
+      ],
+      [
+        1.5,
+        1.5,
+        1.5
+      ],
+      [
+        1.5,
+        0.0,
+        1.5
+      ]
+    ],
+    "stored_means": [
+      1.5,
+      1.1666666666666667,
+      1.5
+    ],
+    "condition_labels": [
+      "2 people\n2 trials",
+      "4 people\n1 trial",
+      "4 people\n2 trials"
+    ],
+    "condition_keys": [
+      "two_people_two_trials",
+      "four_people_one_trial",
+      "four_people_two_trials"
+    ],
+    "participant_ids": [
+      1,
+      2,
+      3
+    ],
+    "trials_per_participant": [
+      200,
+      200,
+      200
+    ],
+    "pooled_denominator": 600,
+    "pooled_correct_counts": [
+      9,
+      7,
+      9
+    ]
+  },
+  "C": {
+    "participants": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P7",
+      "P10"
+    ],
+    "stored_effects_AUROC": [
+      0.03254047716789199,
+      -0.008637885578449023,
+      0.0027648033429644725,
+      0.016594700996270806,
+      0.0005312089704917478,
+      0.028357463470092492
+    ],
+    "stored_equal_person_mean_AUROC": 0.012025128061543747
+  },
+  "D": {
+    "participants": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P7",
+      "P10"
+    ],
+    "stored_effects_AUROC": [
+      0.01672979591836743,
+      -0.00908342857142852,
+      -0.011392979591836827,
+      -0.01007412244897965,
+      -0.05945309117170128,
+      0.04284636734693881
+    ],
+    "stored_equal_person_mean_AUROC": -0.005071243086440007
+  }
+}

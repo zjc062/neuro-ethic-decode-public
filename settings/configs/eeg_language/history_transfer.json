@@ -1,0 +1,26 @@
+{
+  "dataset": "data/Nieuwland2018Large",
+  "cache": "cache/eeg/word",
+  "family": "results/eeg/word/family",
+  "output": "results/eeg/word/history_transfer",
+  "device": "cuda",
+  "batch_size": 64,
+  "snapshot": "checkpoints/gpt2",
+  "menu": "results/context_and_neural_fusion/word_family/test/menu.json",
+  "oracle_calibration": "results/context_and_neural_fusion/word_family/calibrate_stage.json",
+  "splits": {
+    "val": {
+      "windows": "results/eeg/word/family/val_windows.csv",
+      "neural": "results/context_and_neural_fusion/word_family/val/neural_scores.npz"
+    },
+    "test": {
+      "windows": "results/eeg/word/family/test_windows.csv",
+      "neural": "results/context_and_neural_fusion/word_family/test/neural_scores.npz"
+    },
+    "london": {
+      "word_events": "results/eeg/word/history_transfer/london/word_events.csv",
+      "neural": "results/eeg/word/history_transfer/london/neural_scores.npz",
+      "targets": "results/eeg/word/history_transfer/london/targets.csv"
+    }
+  }
+}

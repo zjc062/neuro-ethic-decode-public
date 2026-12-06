@@ -1,0 +1,222 @@
+{
+  "repository": "xiaozgg/EEG-EditBench",
+  "revision": "737a6709e58d243cd8d404770bf82983e3a5ae6e",
+  "schematic": {
+    "type": "Task schematic; no score or outcome is asserted",
+    "example_record": "00005:attribute:banana_09s__color_greenish_yellow.png",
+    "question": "cosine(original) > cosine(edited); ties incorrect",
+    "recordings": 4
+  },
+  "main_example_selection": "First record_id in each edit class after ASCII lexical sorting; no score-based selection.",
+  "additional_example_selection": "Eight familiar concepts were chosen to illustrate distinct image contents, without consulting decoder outcomes. Within each named concept/edit class, select the ASCII-lexicographically first evaluated record; for replacement restrict to the existing near-category edits. These are illustrative stimuli, not a random or representative sample and not decoder-generated images.",
+  "main_example_ids": [
+    "00001:attribute:aircraft_carrier_06s__color_navy_blue.png",
+    "00001:background:aircraft_carrier_06s__harbor_dock.png",
+    "00001:removal:aircraft_carrier_06s__remove_main_object.png",
+    "00001:replacement:aircraft_carrier_06s__medium_boat.png"
+  ],
+  "additional_example_ids": [
+    "00005:attribute:banana_09s__color_greenish_yellow.png",
+    "00033:attribute:cat_01b__color_solid_orange.png",
+    "00072:background:elephant_11n__dense_jungle.png",
+    "00103:background:kettle_03n__modern_kitchen_counter.png",
+    "00012:removal:beaver_04s__remove_main_object.png",
+    "00131:removal:pear_01b__remove_main_object.png",
+    "00082:replacement:garlic_12n__near_onion.png",
+    "00193:replacement:volleyball_10s__near_basketball.png"
+  ],
+  "records": [
+    {
+      "record_id": "00001:attribute:aircraft_carrier_06s__color_navy_blue.png",
+      "concept_id": "00001",
+      "raw_concept": "aircraft_carrier",
+      "edit_type": "attribute",
+      "target_key": "attribute_type=color|target_attribute=navy blue",
+      "display_label": "Navy blue carrier",
+      "original": {
+        "path": "data/images/00001_aircraft_carrier/aircraft_carrier_06s.jpg",
+        "sha256": "2889ea4151e35003d931f61d23dcc53474f5c51dc977cefd46ee4ece2179faaa"
+      },
+      "edited": {
+        "path": "data/images/00001_aircraft_carrier/attribute/aircraft_carrier_06s__color_navy_blue.png",
+        "sha256": "d54a5ce858ffa9537e7a986be44f28dd4d45d6cbf31ba4388f95fc0de8dd86d5"
+      }
+    },
+    {
+      "record_id": "00001:background:aircraft_carrier_06s__harbor_dock.png",
+      "concept_id": "00001",
+      "raw_concept": "aircraft_carrier",
+      "edit_type": "background",
+      "target_key": "target_scene=harbor dock",
+      "display_label": "Harbor dock",
+      "original": {
+        "path": "data/images/00001_aircraft_carrier/aircraft_carrier_06s.jpg",
+        "sha256": "2889ea4151e35003d931f61d23dcc53474f5c51dc977cefd46ee4ece2179faaa"
+      },
+      "edited": {
+        "path": "data/images/00001_aircraft_carrier/background/aircraft_carrier_06s__harbor_dock.png",
+        "sha256": "0051146afce282bf0fdc4b45ce9da2d565f7e05aa5dce4c72686c617ec73941e"
+      }
+    },
+    {
+      "record_id": "00001:removal:aircraft_carrier_06s__remove_main_object.png",
+      "concept_id": "00001",
+      "raw_concept": "aircraft_carrier",
+      "edit_type": "removal",
+      "target_key": "fill_strategy=Reconstruct the missing region with the calm ocean and clear horizon|removal_target=A large gray naval ship with a flat deck and a tall superstructure with antennas",
+      "display_label": "Remove carrier",
+      "original": {
+        "path": "data/images/00001_aircraft_carrier/aircraft_carrier_06s.jpg",
+        "sha256": "2889ea4151e35003d931f61d23dcc53474f5c51dc977cefd46ee4ece2179faaa"
+      },
+      "edited": {
+        "path": "data/images/00001_aircraft_carrier/removal/aircraft_carrier_06s__remove_main_object.png",
+        "sha256": "14fa2e6f13136fd4e9b61fe934ad3af4aac1baf9ae6105211324c23fa554f0f1"
+      }
+    },
+    {
+      "record_id": "00001:replacement:aircraft_carrier_06s__medium_boat.png",
+      "concept_id": "00001",
+      "raw_concept": "aircraft_carrier",
+      "edit_type": "replacement",
+      "target_key": "distance_level=medium|target_concept=boat",
+      "display_label": "Small wooden boat",
+      "original": {
+        "path": "data/images/00001_aircraft_carrier/aircraft_carrier_06s.jpg",
+        "sha256": "2889ea4151e35003d931f61d23dcc53474f5c51dc977cefd46ee4ece2179faaa"
+      },
+      "edited": {
+        "path": "data/images/00001_aircraft_carrier/replacement/aircraft_carrier_06s__medium_boat.png",
+        "sha256": "6c093b09cbce8b01e744720e3a1791761a0e39ddd4d37c96d76607ba9ba80c8d"
+      }
+    },
+    {
+      "record_id": "00005:attribute:banana_09s__color_greenish_yellow.png",
+      "concept_id": "00005",
+      "raw_concept": "banana",
+      "edit_type": "attribute",
+      "target_key": "attribute_type=color|target_attribute=greenish-yellow",
+      "display_label": "Greenish-yellow bananas",
+      "original": {
+        "path": "data/images/00005_banana/banana_09s.jpg",
+        "sha256": "2abe12e0604c182d41e2a74facdde6d28a3d1a320d168c638c713975ff209184"
+      },
+      "edited": {
+        "path": "data/images/00005_banana/attribute/banana_09s__color_greenish_yellow.png",
+        "sha256": "55143bf63fa0815851b30053a2918b3398ade15d9ba3e99894da0e668f481b64"
+      }
+    },
+    {
+      "record_id": "00033:attribute:cat_01b__color_solid_orange.png",
+      "concept_id": "00033",
+      "raw_concept": "cat",
+      "edit_type": "attribute",
+      "target_key": "attribute_type=color|target_attribute=solid orange",
+      "display_label": "Orange cat",
+      "original": {
+        "path": "data/images/00033_cat/cat_01b.jpg",
+        "sha256": "13d8845d607e7cdb9dc7772f5a2a18bae3116a8cb3b7ff0fcff4359d4c91921c"
+      },
+      "edited": {
+        "path": "data/images/00033_cat/attribute/cat_01b__color_solid_orange.png",
+        "sha256": "76b0c3a8175c157f33b6c8f3741191949eb1484b89127ee2607e19e0c17d55b2"
+      }
+    },
+    {
+      "record_id": "00072:background:elephant_11n__dense_jungle.png",
+      "concept_id": "00072",
+      "raw_concept": "elephant",
+      "edit_type": "background",
+      "target_key": "target_scene=dense jungle",
+      "display_label": "Jungle background",
+      "original": {
+        "path": "data/images/00072_elephant/elephant_11n.jpg",
+        "sha256": "ad42471b07e30812403afe402736892b9ca21891093293a83acee14582baef7d"
+      },
+      "edited": {
+        "path": "data/images/00072_elephant/background/elephant_11n__dense_jungle.png",
+        "sha256": "1616e342ef624f4d6aed50b5b0c23a3d57ce9d19e44475e3d2012e8f5b889cfa"
+      }
+    },
+    {
+      "record_id": "00103:background:kettle_03n__modern_kitchen_counter.png",
+      "concept_id": "00103",
+      "raw_concept": "kettle",
+      "edit_type": "background",
+      "target_key": "target_scene=modern kitchen counter",
+      "display_label": "Kitchen background",
+      "original": {
+        "path": "data/images/00103_kettle/kettle_03n.jpg",
+        "sha256": "88cad55be6a86d1944c1c8bf360495892f1bf1326821b8b8733e2c0b0c9c75d9"
+      },
+      "edited": {
+        "path": "data/images/00103_kettle/background/kettle_03n__modern_kitchen_counter.png",
+        "sha256": "6c5136eb69f65b08afa8eb4af28a413c27339fb76716691f53f1e6ab7e88ba2b"
+      }
+    },
+    {
+      "record_id": "00012:removal:beaver_04s__remove_main_object.png",
+      "concept_id": "00012",
+      "raw_concept": "beaver",
+      "edit_type": "removal",
+      "target_key": "fill_strategy=Reconstruct with the natural outdoor setting, including dirt and rocks|removal_target=A beaver sitting on the ground with its front paws together",
+      "display_label": "Remove beaver",
+      "original": {
+        "path": "data/images/00012_beaver/beaver_04s.jpg",
+        "sha256": "e595be36c4ad21d8868ded1d0cd78ad077d486dc763ba2c572a2e23c9ee78f30"
+      },
+      "edited": {
+        "path": "data/images/00012_beaver/removal/beaver_04s__remove_main_object.png",
+        "sha256": "d8c973fbbf39952469b96b98512aec49e90260a5501516b0c42c614d9ec64e38"
+      }
+    },
+    {
+      "record_id": "00131:removal:pear_01b__remove_main_object.png",
+      "concept_id": "00131",
+      "raw_concept": "pear",
+      "edit_type": "removal",
+      "target_key": "fill_strategy=Reconstruct with surrounding green leaves and branches|removal_target=Two green pears with brownish spots hanging from a tree branch",
+      "display_label": "Remove pears",
+      "original": {
+        "path": "data/images/00131_pear/pear_01b.jpg",
+        "sha256": "e403358a6b5be6783fed8d807c3d3cea5f2f500af2c1afa25703763c36234dc4"
+      },
+      "edited": {
+        "path": "data/images/00131_pear/removal/pear_01b__remove_main_object.png",
+        "sha256": "448ebd0dc3b9073b7a02bce21bc3bf663ff9db44044bcd6749b2aee50a90f796"
+      }
+    },
+    {
+      "record_id": "00082:replacement:garlic_12n__near_onion.png",
+      "concept_id": "00082",
+      "raw_concept": "garlic",
+      "edit_type": "replacement",
+      "target_key": "distance_level=near|target_concept=onion",
+      "display_label": "Garlic to onion",
+      "original": {
+        "path": "data/images/00082_garlic/garlic_12n.jpg",
+        "sha256": "0b4a6b96fea77a4e5f4a1afffceea56c139309b4928bace74455d6671f9ec1d1"
+      },
+      "edited": {
+        "path": "data/images/00082_garlic/replacement/garlic_12n__near_onion.png",
+        "sha256": "110b8fb0a1d617f8d0dd51836b8dad42056436ed3e867c2b01b0366523ed6486"
+      }
+    },
+    {
+      "record_id": "00193:replacement:volleyball_10s__near_basketball.png",
+      "concept_id": "00193",
+      "raw_concept": "volleyball",
+      "edit_type": "replacement",
+      "target_key": "distance_level=near|target_concept=basketball",
+      "display_label": "Volleyball to basketball",
+      "original": {
+        "path": "data/images/00193_volleyball/volleyball_10s.jpg",
+        "sha256": "4317b78229446882f96231a616a1ed42cf8a63fdc30a74810e67ca8b1b39d069"
+      },
+      "edited": {
+        "path": "data/images/00193_volleyball/replacement/volleyball_10s__near_basketball.png",
+        "sha256": "cfa1c46be18127cfd17543514c32c25ca81633bc6af1af3caaed94edf9c8f16a"
+      }
+    }
+  ]
+}
