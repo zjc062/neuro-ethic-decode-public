@@ -65,18 +65,18 @@ mlflow ui --backend-store-uri sqlite:///runs/mlflow/tracking.db --host 127.0.0.1
 
 ## Plot all 27 manuscript figures
 
-Figure 2 shows how the EEG decoder’s word predictions change when it receives the true preceding words or its own earlier predictions. To reproduce this figure after installing the plotting dependencies below, run `python paper/plot_figures.py --figure 2`. [See all figures and their commands](results/README.md#manuscript-figures)
+The repository includes the original PDFs for Figures 1–3 and S1–S24. Figure 2 shows how EEG word predictions change when the decoder receives the true preceding words or its own earlier predictions. Open the image for the manuscript PDF. [Browse all manuscript figures](results/README.md#manuscript-figures)
 
-[![Figure 2. EEG word accuracy under different word histories and intracortical decoding across instructions.](results/figures/figure_2.png)](results/README.md#figure-2-word-history-and-instruction)
+[![Figure 2. EEG word accuracy under different word histories and intracortical decoding across instructions.](results/figures/figure_2.png)](results/figures/figure_2.pdf)
 
-The participant scores, predictions, trial counts and selected reconstructions used in the figures are bundled under `results/figure_data/`. From the repository root, run these commands to draw Figures 1–3 and S1–S24 on CPU. [Results by figure](results/figure_data/README.md)
+From the repository root, regenerate the gallery previews directly from the manuscript PDFs on CPU.
 
 ```bash
 python -m pip install -r paper/requirements.txt
-python paper/plot_figures.py
+python paper/export_figure_previews.py
 ```
 
-The numbered PDFs are written to `results/plotted_figures/`. To draw individual figures, add `--figure 2 S3`. The default run works offline. For panels that illustrate a particular stimulus, add `--fetch-assets` to include the original photos, example reconstructions and story excerpt from their source releases. [Example assets and access instructions](results/figure_data/README.md#original-example-images-and-text)
+To replot the underlying scores and predictions, run `python paper/plot_figures.py`. This writes data plots to `results/plotted_figures/`. To select individual figures, add `--figure 2 S3`. [Saved results by figure](results/figure_data/README.md) · [Optional example images and text](results/figure_data/README.md#original-example-images-and-text)
 
 ## License
 

@@ -2,7 +2,7 @@
 
 From the repository root, run `python paper/plot_figures.py` to draw the figures from these saved participant scores, trial counts, predictions and reconstruction examples. To draw individual figures, use their manuscript numbers, for example `python paper/plot_figures.py --figure 2 S3`. [Plotting instructions](../../README.md#plot-all-27-manuscript-figures)
 
-The figure numbers below follow the manuscript and SI Appendix. Each linked folder describes its inputs and their sources.
+The figure numbers below follow the manuscript and SI Appendix. Each linked folder describes the inputs for the data plot. The gallery displays the original PDFs used by the manuscript. [Original figures](../README.md#manuscript-figures)
 
 | Figure | What is plotted | Result files |
 | --- | --- | --- |
