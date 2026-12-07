@@ -65,12 +65,56 @@ def title(fig, x, y, letter, value):
     text(fig, x + 5, y, value, fontsize=9)
 
 
+def example_scores(fig, x, y, row):
+    text(
+        fig,
+        x,
+        y + 5,
+        f"P{row['subject']} · NSD {row['nsd_image_id']} · CLIP gain rank "
+        f"{row['clip_gain_rank_descending']:,}/1,000",
+        fontsize=7,
+    )
+    measures = [
+        ("clip_cosine", "CLIP"),
+        ("pixel_correlation", "Pixel correlation"),
+        ("ssim", "SSIM"),
+    ]
+    ax = axes(fig, x + 23, y + 12, 31, 16)
+    text(fig, x + 66, y + 9, "○ 1 → ● 40 sessions", fontsize=7, ha="center")
+    for index, (key, _) in enumerate(measures):
+        one, forty = row[f"one_{key}"], row[f"forty_{key}"]
+        ax.plot([one, forty], [index, index], lw=1.3, color=LIGHT)
+        ax.scatter(one, index, s=18, facecolor="white", edgecolor=BLUE, zorder=3)
+        ax.scatter(forty, index, s=10, color=BLUE, zorder=4)
+        ax.text(
+            1.39,
+            index,
+            f"{one:.3f} → {forty:.3f}",
+            transform=ax.get_yaxis_transform(),
+            ha="center",
+            va="center",
+            fontsize=7,
+        )
+    ax.set(
+        xlim=(0, 1),
+        xticks=[0, 0.5, 1],
+        ylim=(2.5, -0.5),
+        yticks=range(3),
+        yticklabels=[label for _, label in measures],
+        xlabel="Score",
+    )
+    clean(ax, "x")
+    ax.tick_params(axis="y", length=0, pad=2)
+    ax.tick_params(axis="x", pad=1, labelsize=6.5)
+    ax.xaxis.labelpad = 0
+
+
 def example_panels(fig, values, asset_dir):
     """Show the four chosen examples using their released images or saved scores."""
     headings = [
         "Flowers",
         "Elephants",
-        "Small score change",
+        "Small CLIP change" if asset_dir is None else "Small score change",
         "Lower score at 40 sessions",
     ]
     for i, (letter, heading) in enumerate(zip("ABCD", headings, strict=True)):
@@ -78,7 +122,9 @@ def example_panels(fig, values, asset_dir):
         panel = values[letter]
         row = panel["saved_values"]
         title(fig, x, y, letter, heading)
-        if asset_dir is not None:
+        if asset_dir is None:
+            example_scores(fig, x, y, row)
+        else:
             for j, (asset, label) in enumerate(
                 zip(panel["assets"], ["Viewed", "~1 h model", "~40 h model"], strict=True)
             ):
@@ -105,32 +151,6 @@ def example_panels(fig, values, asset_dir):
                 f"CLIP similarity: {row['one_clip_cosine']:.3f} → {row['forty_clip_cosine']:.3f}",
                 ha="center",
             )
-        else:
-            text(
-                fig,
-                x,
-                y + 5,
-                f"NSD {row['nsd_image_id']} · P1 · CLIP gain rank {row['clip_gain_rank_descending']}/1,000",
-                fontsize=7,
-                color=INK,
-            )
-            ax = axes(fig, x + 22, y + 12, 48, 15)
-            durations = ["~1 h", "~40 h"]
-            scores = [row["one_clip_cosine"], row["forty_clip_cosine"]]
-            ax.barh(durations, scores, color=[LIGHT, BLUE], height=0.63)
-            for j, score in enumerate(scores):
-                ax.text(
-                    score - 0.015,
-                    j,
-                    f"{score:.3f}",
-                    ha="right",
-                    va="center",
-                    color="white" if j == 1 else INK,
-                )
-            ax.set(xlim=(0, 1), xticks=[0, 0.5, 1], xlabel="CLIP similarity")
-            ax.invert_yaxis()
-            ax.tick_params(axis="y", length=0)
-            clean(ax, "x")
 
 
 def grouped_bars(fig, metrics):

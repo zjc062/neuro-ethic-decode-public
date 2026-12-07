@@ -114,8 +114,7 @@ def _photo(ax, path):
 def _speech_examples(ax, letter, heading, examples):
     ax.set_axis_off()
     _title(ax, letter, heading)
-    for top, example in zip((0.96, 0.45), examples):
-        ax.text(0, top, example["label"], fontsize=7.3, color=GRAY, va="top")
+    for top, example in zip((0.92, 0.41), examples):
         aligned = example["aligned"]
         rows = [
             (label, [item[key] or "—" for item in aligned], key)
@@ -142,7 +141,7 @@ def _speech_examples(ax, letter, heading, examples):
         ]
         edges = 0.20 + 0.80 * np.r_[0, np.cumsum(widths)] / sum(widths)
         for index, (label, words, key) in enumerate(rows):
-            y = top - 0.15 - index * 0.108
+            y = top - index * 0.145
             ax.text(0, y, label, fontsize=7, va="center", color=GRAY)
             for i, (word, item) in enumerate(zip(words, aligned)):
                 color = INK
@@ -160,7 +159,7 @@ def _speech_examples(ax, letter, heading, examples):
 
 
 def _word_changes(ax, data):
-    _title(ax, "C", "Word errors removed and added", x=-0.30)
+    _title(ax, "C", "Word errors removed and added", x=-0.26)
     for y, (removed, added) in enumerate(zip(data["removed"], data["introduced"])):
         ax.barh(y, -removed, height=0.40, color=TEAL)
         ax.barh(y, added, height=0.40, color=RUST)
@@ -215,24 +214,22 @@ def _participant_ratios(ax, letter, title, record, ylabel, color, yticks):
     ax.grid(axis="y", color="#e0e6e8", lw=0.55)
 
 
-def _retained_example(ax, letter, title, example, assets_dir):
+def _retained_photos(ax, letter, title, example, photos):
     ax.set_axis_off()
     _title(ax, letter, title)
     target, choice = example["target"], example["candidates"][0]
-    photos = _images(assets_dir, [target, choice])
     for i, (kind, entry) in enumerate((("Viewed", target), ("Selected", choice))):
         x = 0.22 + i * 0.55
         ax.text(x, 0.98, kind, color=GRAY, ha="center", va="top", fontsize=7.5)
-        if photos:
-            _photo(ax.inset_axes([x - 0.17, 0.44, 0.34, 0.38]), photos[i])
+        _photo(ax.inset_axes([x - 0.20, 0.33, 0.40, 0.50]), photos[i])
         ax.text(
             x,
-            0.34 if photos else 0.69,
+            0.26,
             entry["label"].capitalize(),
             ha="center",
             va="center",
         )
-    arrow_y = 0.63 if photos else 0.69
+    arrow_y = 0.58
     ax.annotate(
         "",
         xy=(0.585, arrow_y),
@@ -242,7 +239,7 @@ def _retained_example(ax, letter, title, example, assets_dir):
     color = TEAL if example["correct"] else RUST
     ax.text(
         0.50,
-        0.17 if photos else 0.38,
+        0.12,
         f"Score {choice['score']:.3f} > cutoff {example['threshold']:.3f}",
         color=color,
         ha="center",
@@ -252,7 +249,7 @@ def _retained_example(ax, letter, title, example, assets_dir):
     if example["condition"] == "absent":
         ax.text(
             0.50,
-            0.007 if photos else 0.19,
+            0.01,
             "Same four recordings as F",
             color=GRAY,
             ha="center",
@@ -260,13 +257,52 @@ def _retained_example(ax, letter, title, example, assets_dir):
         )
 
 
+def _retained_table(ax, examples):
+    ax.set_axis_off()
+    ax.set_title("Retained EEG image predictions", loc="left", fontweight="bold", pad=6)
+    columns = [0.0, 0.055, 0.24, 0.46, 0.62, 0.74, 0.88]
+    for x, label in zip(
+        columns,
+        [
+            "",
+            "Viewed image",
+            "In candidate list?",
+            "Selected",
+            "Score",
+            "Cutoff",
+            "Outcome",
+        ],
+    ):
+        ax.text(x, 0.90, label, fontsize=7.3, color=GRAY, va="center")
+    ax.axhline(0.80, color="#d9e2e4", lw=0.65)
+    for y, (letter, example) in zip([0.65, 0.40, 0.15], examples.items()):
+        top = example["candidates"][0]
+        fields = [
+            letter,
+            example["target"]["label"].capitalize(),
+            "Yes" if example["condition"] == "present" else "No",
+            top["label"].capitalize(),
+            f"{top['score']:.3f}",
+            f"{example['threshold']:.3f}",
+            "Correct" if example["correct"] else "Wrong",
+        ]
+        for x, value in zip(columns, fields):
+            ax.text(x, y, value, va="center", fontweight="bold" if x == 0 else "normal")
+
+
 def render_03(data_dir, output_pdf, assets_dir=None):
     """Draw both speech comparisons and the observed EEG retention outcomes."""
     panels = _panels(data_dir)
+    examples = {letter: panels[letter] for letter in "FGH"}
+    photos = {
+        letter: _images(assets_dir, [example["target"], example["candidates"][0]])
+        for letter, example in examples.items()
+    }
+    show_photos = all(photos.values())
     with rc_context(STYLE):
-        fig = plt.figure(figsize=(7.35, 5.6))
+        fig = plt.figure(figsize=(7.35, 5.5 if show_photos else 4.95))
         top = fig.add_gridspec(
-            1, 2, left=0.055, right=0.98, bottom=0.72, top=0.91, wspace=0.12
+            1, 2, left=0.045, right=0.98, bottom=0.735, top=0.932, wspace=0.12
         )
         for i, (letter, heading) in enumerate(
             (
@@ -276,9 +312,9 @@ def render_03(data_dir, output_pdf, assets_dir=None):
         ):
             _speech_examples(fig.add_subplot(top[i]), letter, heading, panels[letter])
         fig.text(
-            0.055,
-            0.667,
-            "Changed words: teal = correct, rust = incorrect. A dash marks a missing word.",
+            0.045,
+            0.69,
+            "Among changed words, teal marks a match, rust an error and a dash an omitted word.",
             color=GRAY,
             fontsize=7.2,
         )
@@ -287,9 +323,9 @@ def render_03(data_dir, output_pdf, assets_dir=None):
             3,
             left=0.135,
             right=0.975,
-            top=0.58,
-            bottom=0.39,
-            width_ratios=[1.28, 1, 1],
+            top=0.595,
+            bottom=0.425,
+            width_ratios=[1.5, 1, 1],
             wspace=0.65,
         )
         _word_changes(fig.add_subplot(middle[0]), panels["C"])
@@ -305,31 +341,37 @@ def render_03(data_dir, output_pdf, assets_dir=None):
         _participant_ratios(
             fig.add_subplot(middle[2]),
             "E",
-            "Viewed image absent",
+            "Target absent",
             panels["L"],
             "Retained (% of\nabsent predictions)",
             RUST,
             [0, 5, 10, 15],
         )
         fig.text(
-            0.055,
-            0.28,
-            f"C: {panels['D']['n']} utterances.   D–E: bars pool ten participants; dots show individuals.",
+            0.045,
+            0.301,
+            f"Across {panels['D']['n']} utterances, errors fell from {panels['C']['before']} to {panels['C']['after']}. "
+            "In D–E, bars pool ten participants and dots show individual results.",
             color=GRAY,
             fontsize=7.2,
         )
-        bottom = fig.add_gridspec(
-            1, 3, left=0.055, right=0.985, top=0.211, bottom=0.012, wspace=0.12
-        )
-        for i, (letter, title) in enumerate(
-            (
-                ("F", "Retained and correct"),
-                ("G", "Viewed image absent"),
-                ("H", "Retained but wrong"),
+        if show_photos:
+            bottom = fig.add_gridspec(
+                1, 3, left=0.045, right=0.985, top=0.232, bottom=0.018, wspace=0.12
             )
-        ):
-            _retained_example(
-                fig.add_subplot(bottom[i]), letter, title, panels[letter], assets_dir
+            titles = ("Retained and correct", "Viewed image absent", "Retained but wrong")
+            for slot, letter, title in zip(bottom, examples, titles):
+                _retained_photos(
+                    fig.add_subplot(slot), letter, title, examples[letter], photos[letter]
+                )
+        else:
+            _retained_table(fig.add_axes((0.045, 0.071, 0.91, 0.155)), examples)
+            fig.text(
+                0.045,
+                0.025,
+                "F and G use the same four recordings from participant 1.",
+                fontsize=7.2,
+                color=GRAY,
             )
         fig.savefig(output_pdf)
         plt.close(fig)
@@ -364,72 +406,62 @@ def _wer(ax, data):
         spine.set_visible(False)
 
 
-def _rejected_example(fig, example, assets_dir):
+def _rejected_example(ax, example, photos):
+    ax.set_axis_off()
+    _title(ax, "D", f"Image selection from {example['repeats']} averaged EEG recordings")
     target = example["target"]
     candidates = example["candidates"]
-    entries = [target, *candidates]
-    photos = _images(assets_dir, entries)
-    grid = fig.add_gridspec(
-        1,
-        2,
-        left=0.112,
-        right=0.91 if photos else 0.971,
-        top=0.36,
-        bottom=0.13,
-        width_ratios=[1.05, 1.5],
-        wspace=0.42,
-    )
-    detail = fig.add_subplot(grid[0])
-    detail.set_axis_off()
-    _title(detail, "D", "One rejected prediction")
-    info = (
-        f"Viewed: {target['label']}\n"
-        f"Participant 1 · {example['repeats']} recordings\n"
-        f"Top score {candidates[0]['score']:.3f} < cutoff {example['threshold']:.3f}"
-    )
+
+    def label(x, y, text, **kwargs):
+        ax.text(x, y, text, ha="center", va="center", **kwargs)
+
+    for x, heading in [
+        (0.075, "Viewed"),
+        (0.39, "Top 3 of 199 candidates"),
+        (0.72, "Top score vs. cutoff"),
+        (0.92, "Decision"),
+    ]:
+        label(x, 0.92, heading, color=GRAY, fontsize=7.5)
     if photos:
-        _photo(detail.inset_axes([0, 0.05, 0.28, 0.66]), photos[0])
-        detail.text(0.34, 0.78, info, fontsize=7, va="top", linespacing=1.55)
+        _photo(ax.inset_axes((0.015, 0.28, 0.12, 0.51)), photos[0])
+        label(0.075, 0.13, target["label"].capitalize(), fontsize=7)
+        for x, candidate, photo in zip((0.23, 0.38, 0.53), candidates, photos[1:]):
+            _photo(ax.inset_axes((x - 0.05, 0.34, 0.10, 0.45)), photo)
+            label(x, 0.22, candidate["label"].capitalize(), fontsize=7)
+            label(x, 0.06, f"{candidate['score']:.3f}", fontsize=7)
     else:
-        detail.text(0.01, 0.82, info, va="top", linespacing=1.75)
-    scores = fig.add_subplot(grid[1])
-    scores.set_title("Three leading candidates of 199", loc="left", fontsize=8)
-    scores.barh(
-        range(len(candidates)),
-        [e["score"] for e in candidates],
-        height=0.48,
-        color="#7f9da5",
+        label(0.075, 0.43, target["label"].capitalize())
+        for y, candidate in zip((0.675, 0.425, 0.175), candidates):
+            ax.text(
+                0.255,
+                y,
+                f"{candidate['rank']}. {candidate['label'].capitalize()}",
+                va="center",
+            )
+            label(0.53, y, f"{candidate['score']:.3f}")
+    score = candidates[0]["score"]
+    sign = "<" if score < example["threshold"] else "≥"
+    label(0.72, 0.43, f"{score:.3f} {sign} {example['threshold']:.3f}")
+    label(
+        0.92, 0.43, "Retained" if example["retained"] else "Withheld", fontweight="bold"
     )
-    scores.axvline(example["threshold"], lw=1.15, ls="--", color=RUST)
-    for i, entry in enumerate(candidates):
-        scores.annotate(
-            f"{entry['score']:.3f}",
-            (entry["score"], i),
-            (2, 0),
-            textcoords="offset points",
-            va="center",
-            fontsize=7,
-        )
-    scores.set(
-        yticks=range(len(candidates)),
-        yticklabels=[e["label"] for e in candidates],
-        xlabel="Decoder score",
-        xlim=(0, max(example["threshold"], candidates[0]["score"]) * 1.14),
+    ax.annotate(
+        "",
+        xy=(0.864, 0.43),
+        xytext=(0.796, 0.43),
+        arrowprops={"arrowstyle": "->", "color": GRAY, "lw": 0.8},
     )
-    scores.invert_yaxis()
-    scores.tick_params(axis="y", length=0)
-    if photos:
-        for i, photo in enumerate(photos[1:]):
-            _photo(scores.inset_axes([1.02, 0.73 - 0.335 * i, 0.16, 0.25]), photo)
 
 
 def render_s04(data_dir, output_pdf, assets_dir=None):
     """Draw word error rates, retrieval and retention, and the rejected query."""
     panels = _panels(data_dir)
     with rc_context(STYLE):
-        fig = plt.figure(figsize=(7.35, 4.6))
+        query = panels["E"]
+        photos = _images(assets_dir, [query["target"], *query["candidates"]])
+        fig = plt.figure(figsize=(7.35, 3.85 if photos else 3.65))
         top = fig.add_gridspec(
-            1, 3, left=0.115, right=0.975, top=0.88, bottom=0.60, wspace=0.78
+            1, 3, left=0.115, right=0.975, top=0.875, bottom=0.572, wspace=0.78
         )
         _wer(fig.add_subplot(top[0]), panels["D"])
         _participant_ratios(
@@ -452,12 +484,12 @@ def render_s04(data_dir, output_pdf, assets_dir=None):
         )
         fig.text(
             0.045,
-            0.455,
+            0.371,
             f"A: {panels['D']['n']} utterances, {panels['D']['reference_words']:,} reference words.   "
             "B: 200 candidates.   C: 199 candidates.   Bars pool ten participants; dots show individuals.",
             color=GRAY,
             fontsize=7.1,
         )
-        _rejected_example(fig, panels["E"], assets_dir)
+        _rejected_example(fig.add_axes((0.045, 0.045, 0.915, 0.225)), query, photos)
         fig.savefig(output_pdf)
         plt.close(fig)

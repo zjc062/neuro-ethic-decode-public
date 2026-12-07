@@ -1,11 +1,12 @@
 """Draw the THINGS-EEG2 image panels in Figure 1 and Supplementary Figure S2."""
 
 import argparse
+import csv
 import hashlib
 import json
+import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from textwrap import fill
 from urllib.request import urlopen
 
 import matplotlib.pyplot as plt
@@ -14,12 +15,12 @@ from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.lines import Line2D
 from PIL import Image
 
-BLUE = "#14658A"
-STEEL = "#6F9BB1"
-GRAY = "#66757E"
-NEUTRAL = "#B6BEC0"
-INK = "#263945"
-ORANGE = "#BD6338"
+BLUE = "#315F80"
+STEEL = "#6F91AA"
+GRAY = "#87949D"
+NEUTRAL = "#C4C7C9"
+INK = "#213442"
+ORANGE = "#B47750"
 
 
 def _load(data_dir, filename):
@@ -89,6 +90,57 @@ def _records(stimuli, ids):
     return [by_id[key] for key in ids]
 
 
+def _example_scores(data_dir):
+    """Read the matched four-recording decisions in participant order."""
+    scores = {}
+    with (Path(data_dir) / "images/example_scores.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            scores.setdefault(row["record_id"], {})[int(row["subject"])] = int(
+                row["original_preferred"]
+            )
+    return scores
+
+
+def export_example_scores(data_dir, runs_dir, stream):
+    """Extract the prespecified four-repeat matched queries from the run outputs."""
+    wanted = {r["record_id"] for r in _load(data_dir, "stimuli.json")["records"]}
+    participants = _load(data_dir, "scores.json")["participant_preference"][
+        "participant_ids"
+    ]
+    rows = []
+    for subject in participants:
+        path = runs_dir / f"sub-{subject:02d}/contrastive/comparisons.csv"
+        with path.open(newline="") as source:
+            selected = [
+                row
+                for row in csv.DictReader(source)
+                if row["model"] == "contrastive"
+                and row["variant"] == "aligned"
+                and row["repeats"] == "4"
+                and row["record_id"] in wanted
+            ]
+        if len(selected) != len(wanted) or {r["record_id"] for r in selected} != wanted:
+            raise ValueError(
+                f"Expected one four-recording query per selected edit in {path}"
+            )
+        for row in selected:
+            if int(row["subject"]) != subject or int(row["original_preferred"]) != (
+                float(row["margin"]) > 0
+            ):
+                raise ValueError(
+                    f"Inconsistent participant or preference for {row['record_id']} in {path}"
+                )
+        rows.extend(selected)
+    writer = csv.DictWriter(
+        stream,
+        ["subject", "query_id", "record_id", "original_preferred", "margin"],
+        extrasaction="ignore",
+        lineterminator="\n",
+    )
+    writer.writeheader()
+    writer.writerows(rows)
+
+
 def _with_heading(fig, slot, title):
     rows = slot.subgridspec(2, 1, height_ratios=[0.13, 0.87], hspace=0.04)
     heading = fig.add_subplot(rows[0])
@@ -98,36 +150,94 @@ def _with_heading(fig, slot, title):
 
 
 def _stimulus(ax, root, record, role, label=None):
-    if root is None:
-        text = (
-            record["raw_concept"].replace("_", " ")
-            if role == "original"
-            else record["display_label"]
-        )
-        ax.text(0.5, 0.5, fill(text, 12), ha="center", va="center", fontsize=7, color=INK)
-    else:
-        with Image.open(root / record[role]["path"]) as image:
-            ax.imshow(np.asarray(image.convert("RGB")))
+    with Image.open(root / record[role]["path"]) as image:
+        ax.imshow(np.asarray(image.convert("RGB")))
     if label:
         ax.set_title(label, fontsize=7.5, pad=2)
     ax.set_axis_off()
 
 
-def _carrier_panel(fig, slot, stimuli, gallery):
+def _carrier_panel(fig, slot, stimuli, gallery, data_dir):
     records = _records(stimuli, stimuli["main_example_ids"])
-    title = "C   Viewed image and four intended edits"
     if gallery is None:
-        title += " (stimulus descriptions)"
-    body = _with_heading(fig, slot, title)
-    columns = body.subgridspec(1, 5, wspace=0.08)
-    _stimulus(fig.add_subplot(columns[0]), gallery, records[0], "original", "Viewed")
-    for column, record in enumerate(records, start=1):
+        observed = _example_scores(data_dir)
+        concept = records[0]["raw_concept"].replace("_", " ").capitalize()
+        ax = fig.add_subplot(slot)
+        ax.set(xlim=(0, len(records)), ylim=(0, 1))
+        ax.set_axis_off()
+        ax.text(
+            0,
+            0.88,
+            f"C   {concept}: participants whose EEG decoder ranked the original higher",
+            fontsize=9,
+            weight="bold",
+            color=INK,
+            va="center",
+        )
+        for index, record in enumerate(records):
+            decisions = observed[record["record_id"]].values()
+            x = index + 0.5
+            ax.text(
+                x,
+                0.60,
+                record["edit_type"].capitalize(),
+                fontsize=7.5,
+                color=INK,
+                ha="center",
+                va="center",
+                weight="bold",
+            )
+            ax.text(
+                x,
+                0.39,
+                record["display_label"],
+                fontsize=7,
+                color=INK,
+                ha="center",
+                va="center",
+            )
+            ax.text(
+                x,
+                0.15,
+                f"{sum(decisions)} / {len(decisions)}",
+                fontsize=9,
+                color=BLUE,
+                ha="center",
+                va="center",
+                weight="bold",
+            )
+        return
+    layout = slot.subgridspec(
+        3, 5, height_ratios=[0.15, 0.13, 0.72], hspace=0, wspace=0.08
+    )
+    heading = fig.add_subplot(layout[0, :])
+    heading.set_axis_off()
+    heading.text(
+        0,
+        0.55,
+        "C   One viewed image, four intended edits",
+        va="center",
+        fontsize=9,
+        weight="bold",
+        color=INK,
+    )
+    for col, record in enumerate([records[0], *records]):
+        label = fig.add_subplot(layout[1, col])
+        label.set_axis_off()
+        label.text(
+            0.5,
+            0.5,
+            "Viewed" if col == 0 else record["edit_type"].capitalize(),
+            va="center",
+            ha="center",
+            fontsize=7.5,
+            color=INK,
+        )
         _stimulus(
-            fig.add_subplot(columns[column]),
+            fig.add_subplot(layout[2, col]),
             gallery,
             record,
-            "edited",
-            record["edit_type"].capitalize(),
+            "original" if col == 0 else "edited",
         )
 
 
@@ -154,7 +264,7 @@ def _preference_panel(ax, data):
     ax.axhline(50, color=GRAY, ls=(0, (3, 3)), lw=0.8, zorder=3)
     ax.set(ylim=(0, 92), xlim=(-0.55, 3.55), ylabel="Original preferred (%)")
     ax.set_yticks([0, 25, 50, 75])
-    ax.set_xticks(x, [c.capitalize() for c in categories], rotation=12)
+    ax.set_xticks(x, [c.capitalize() for c in categories])
     ax.tick_params(labelsize=7)
     ax.set_axisbelow(True)
     ax.grid(axis="y", alpha=0.25)
@@ -190,7 +300,7 @@ def _baseline_panel(ax, data):
     ax.set(
         ylim=(3.65, -0.65),
         xlim=(-105, 105),
-        xlabel="Matched EEG minus baseline (percentage points)",
+        xlabel="Gain (percentage points)",
     )
     ax.set_yticks(range(len(categories)), [c.capitalize() for c in categories])
     ax.set_xticks([-100, -50, 0, 50, 100])
@@ -212,30 +322,44 @@ def _baseline_panel(ax, data):
     return handles
 
 
-def draw_main(fig, slots, data_dir, assets_dir):
-    """Draw Figure 1C–E into three SubplotSpecs on the supplied figure."""
+def draw_main(fig, slots, data_dir, gallery):
+    """Draw Figure 1C–E with verified photos or recorded per-edit decisions."""
     scores = _load(data_dir, "scores.json")
     stimuli = _load(data_dir, "stimuli.json")
-    _carrier_panel(fig, slots[0], stimuli, _gallery(stimuli, assets_dir))
-    for slot, title, plot, data in [
+    _carrier_panel(fig, slots[0], stimuli, gallery, data_dir)
+    for slot, title, plot, data, left in [
         (
             slots[1],
             "D   Original image scored above its edit",
             _preference_panel,
             scores["participant_preference"],
+            0.17,
         ),
         (
             slots[2],
             "E   Matched EEG minus each baseline",
             _baseline_panel,
             scores["baseline_contrasts"],
+            0.24,
         ),
     ]:
         body = _with_heading(fig, slot, title)
         layout = body.subgridspec(2, 1, height_ratios=[0.13, 0.87], hspace=0.05)
         legend = fig.add_subplot(layout[0])
         legend.set_axis_off()
-        handles = plot(fig.add_subplot(layout[1]), data)
+        chart = layout[1].subgridspec(
+            2,
+            3,
+            width_ratios=[left, 0.97 - left, 0.03],
+            height_ratios=[0.78, 0.22],
+            hspace=0,
+            wspace=0,
+        )
+        ax = fig.add_subplot(chart[0, 1])
+        handles = plot(ax, data)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.spines[["left", "bottom"]].set_color(NEUTRAL)
+        ax.yaxis.label.set_size(7.5)
         legend.legend(
             handles=handles,
             loc="center",
@@ -248,6 +372,31 @@ def draw_main(fig, slots, data_dir, assets_dir):
 
 def _schematic(fig, slot, stimuli, gallery):
     row = _records(stimuli, [stimuli["schematic"]["example_record"]])[0]
+    count = stimuli["schematic"]["recordings"]
+    if gallery is None:
+        ax = fig.add_subplot(slot)
+        ax.set_axis_off()
+        ax.text(
+            0,
+            0.83,
+            "A   Can EEG distinguish the viewed image from an edit?",
+            color=INK,
+            fontsize=9,
+            weight="bold",
+            transform=ax.transAxes,
+        )
+        ax.text(
+            0,
+            0.28,
+            f"Average {count} EEG recordings per viewed image. Score the original and its edit by cosine similarity.\n"
+            "Count a win when the original scores higher; ties count as incorrect.",
+            color=INK,
+            fontsize=8,
+            va="center",
+            linespacing=1.4,
+            transform=ax.transAxes,
+        )
+        return
     body = _with_heading(
         fig, slot, "A   Does the recording distinguish the viewed image from its edit?"
     )
@@ -255,7 +404,6 @@ def _schematic(fig, slot, stimuli, gallery):
         1, 7, wspace=0.12, width_ratios=[1, 0.16, 1.2, 0.16, 1.55, 1, 1]
     )
     _stimulus(fig.add_subplot(cols[0]), gallery, row, "original", "Viewed")
-    count = stimuli["schematic"]["recordings"]
     for col, text in [
         (2, f"Average {count} EEG\nrecordings"),
         (
@@ -288,13 +436,7 @@ def _schematic(fig, slot, stimuli, gallery):
 
 
 def _example_pairs(fig, slot, records, gallery):
-    body = _with_heading(
-        fig,
-        slot,
-        "B–E   Original and edited stimuli"
-        + (" (descriptions)" if gallery is None else ""),
-    )
-    columns = body.subgridspec(1, 4, wspace=0.12)
+    columns = slot.subgridspec(1, 4, wspace=0.12)
     for i, category in enumerate(["attribute", "background", "removal", "replacement"]):
         pairs = [r for r in records if r["edit_type"] == category]
         panel = _with_heading(fig, columns[i], f"{'BCDE'[i]}   {category.capitalize()}")
@@ -308,12 +450,85 @@ def _example_pairs(fig, slot, records, gallery):
                 _stimulus(fig.add_subplot(grid[0, col]), gallery, record, role, name)
             axis = fig.add_subplot(grid[1, :])
             axis.set_axis_off()
-            text = (
-                record["display_label"]
-                if gallery is not None
-                else f"Concept {record['concept_id']}"
+            axis.text(
+                0.5,
+                0.5,
+                record["display_label"],
+                va="center",
+                ha="center",
+                fontsize=7,
+                color=INK,
             )
-            axis.text(0.5, 0.5, text, va="center", ha="center", fontsize=7, color=INK)
+
+
+def _example_decisions(fig, slot, records, decisions, participants):
+    """Show the actual matched EEG choice for each of the eight example edits."""
+    ax = fig.add_subplot(slot)
+    ax.set_axis_off()
+    ax.set(xlim=(0, 1), ylim=(len(records) + 0.55, -2.55))
+    ax.text(
+        0,
+        -2.1,
+        "B–E   Which participants’ EEG scores favored the viewed image?",
+        fontsize=9,
+        weight="bold",
+        color=INK,
+    )
+    dot_x = np.linspace(0.63, 0.89, len(participants))
+    for x, label in [
+        (0, "Edit class"),
+        (0.165, "Viewed"),
+        (0.31, "Intended edit"),
+        (dot_x[0], "Participant"),
+        (0.93, "Wins"),
+    ]:
+        ax.text(x, -1.28, label, fontsize=7.5, weight="bold", color=INK)
+    for x, participant in zip(dot_x, participants, strict=True):
+        ax.text(x, -0.68, str(participant), color=INK, ha="center", fontsize=6.8)
+    panel_ids = dict(
+        zip(("attribute", "background", "removal", "replacement"), "BCDE", strict=True)
+    )
+    last_category = None
+    for y, record in enumerate(records):
+        category = record["edit_type"]
+        if category != last_category:
+            ax.axhline(y - 0.46, color="#D8E0E3", lw=0.6)
+            ax.text(
+                0,
+                y,
+                f"{panel_ids[category]}   {category.capitalize()}",
+                fontsize=7.5,
+                va="center",
+                color=INK,
+                weight="bold",
+            )
+        last_category = category
+        ax.text(
+            0.165,
+            y,
+            record["raw_concept"].replace("_", " ").capitalize(),
+            fontsize=7.5,
+            va="center",
+            color=INK,
+        )
+        ax.text(0.31, y, record["display_label"], fontsize=7.5, va="center", color=INK)
+        row = [decisions[record["record_id"]][p] for p in participants]
+        ax.scatter(
+            dot_x,
+            np.full(len(row), y),
+            facecolors=[BLUE if win else "white" for win in row],
+            edgecolors=BLUE,
+            linewidths=0.65,
+            s=21,
+        )
+        ax.text(0.93, y, f"{sum(row)}/{len(row)}", fontsize=7.5, va="center", color=BLUE)
+    ax.text(
+        dot_x[0] - 0.01,
+        len(records) + 0.10,
+        "Filled = original scored higher",
+        fontsize=7,
+        color=INK,
+    )
 
 
 def render_s02(data_dir, output_pdf, assets_dir):
@@ -321,14 +536,25 @@ def render_s02(data_dir, output_pdf, assets_dir):
     scores = _load(data_dir, "scores.json")
     stimuli = _load(data_dir, "stimuli.json")
     gallery = _gallery(stimuli, assets_dir)
-    fig = plt.figure(figsize=(8.0, 6.6), layout="constrained")
+    photos = gallery is not None
+    fig = plt.figure(figsize=(8.0, 6.12 if photos else 5.35), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.12)
     try:
-        layout = fig.add_gridspec(3, 1, height_ratios=[1.15, 2.8, 1.5])
-        _schematic(fig, layout[0], stimuli, gallery)
-        _example_pairs(
-            fig, layout[1], _records(stimuli, stimuli["additional_example_ids"]), gallery
+        layout = fig.add_gridspec(
+            3, 1, height_ratios=[1.15, 2.8, 1.5] if photos else [0.50, 2.2, 1.58]
         )
+        _schematic(fig, layout[0], stimuli, gallery)
+        records = _records(stimuli, stimuli["additional_example_ids"])
+        if photos:
+            _example_pairs(fig, layout[1], records, gallery)
+        else:
+            _example_decisions(
+                fig,
+                layout[1],
+                records,
+                _example_scores(data_dir),
+                scores["participant_image_gain"]["participant_ids"],
+            )
         slot = _with_heading(
             fig,
             layout[2],
@@ -370,12 +596,20 @@ def render_s02(data_dir, output_pdf, assets_dir):
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(
-        description="Download the 21 EEG-EditBench files used in manuscript figures."
+    cli = argparse.ArgumentParser(description="Prepare EEG-EditBench figure inputs.")
+    actions = cli.add_mutually_exclusive_group(required=True)
+    actions.add_argument("--download-images", type=Path, metavar="ASSET_DIR")
+    actions.add_argument(
+        "--export-example-scores",
+        type=Path,
+        metavar="RUN_DIR",
+        help="Write the selected edit-comparison CSV to standard output.",
     )
-    cli.add_argument("--download-images", type=Path, metavar="ASSET_DIR", required=True)
     args = cli.parse_args()
     result_dir = Path(__file__).resolve().parents[2] / "results" / "figure_data"
-    print(
-        f"Selected EEG-EditBench files: {download_images(result_dir, args.download_images)}"
-    )
+    if args.export_example_scores:
+        export_example_scores(result_dir, args.export_example_scores, sys.stdout)
+    else:
+        print(
+            f"Selected EEG-EditBench files: {download_images(result_dir, args.download_images)}"
+        )

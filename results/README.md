@@ -15,7 +15,7 @@ These previews show the default offline output. Add `--fetch-assets` to include 
 
 ### Figure 1. Recording alignment across decoding tasks
 
-Across 19 people typing sentences, the mean character error rate was 28.9% with aligned MEG recordings and 74.5% after permuting the recordings. The other panels compare fMRI story decoding and EEG scores for viewed images and their edits. [MEG and fMRI results](figure_data/recording/README.md) · [EEG image results](figure_data/images/README.md)
+Across 19 people typing sentences, the mean character error rate was 28.9% with aligned MEG recordings and 74.5% after permuting the recordings. Panel B shows story decoding for three fMRI participants. In A and B, each line connects one participant’s scores and the labels give the group means. In C, the EEG decoder favored the viewed aircraft carrier over the color edit for 2 of 10 participants and over the background edit for 8 of 10. D and E summarize the comparisons across images. [MEG and fMRI results](figure_data/recording/README.md) · [Individual EEG comparisons](figure_data/images/example_scores.csv)
 
 ![Figure 1. MEG typing error, fMRI story recall and EEG preference for viewed images under recording controls.](figures/figure_1.png)
 
@@ -23,7 +23,7 @@ Across 19 people typing sentences, the mean character error rate was 28.9% with 
 python paper/plot_figures.py --figure 1
 ```
 
-To rerun the MEG typing comparison in panel A after setup, use `python main.py --experiment meg/typing/meg_prior_and_pairing --execute`.
+To see the viewed photograph and the four edits in panel C, run `python paper/plot_figures.py --figure 1 --fetch-assets`. To rerun the MEG typing comparison in panel A after setup, use `python main.py --experiment meg/typing/meg_prior_and_pairing --execute`. [Original stimulus and edits on EEG-EditBench](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/737a6709e58d243cd8d404770bf82983e3a5ae6e/data/images/00001_aircraft_carrier)
 
 ### Figure 2. Word history and instruction
 
@@ -75,7 +75,7 @@ python paper/plot_figures.py --figure S1
 python paper/plot_figures.py --figure S2
 ```
 
-[Saved results and sources](figure_data/images/README.md)
+Each dot in B–E is one participant’s held-out decision for the indicated edit. For the stimulus pairs shown in the manuscript, add `--fetch-assets`. [Individual decisions and score margins](figure_data/images/example_scores.csv) · [Image sources](figure_data/images/README.md)
 
 </details>
 
@@ -114,7 +114,7 @@ python paper/plot_figures.py --figure S4
 python paper/plot_figures.py --figure S5
 ```
 
-[Saved results and sources](figure_data/resources/README.md)
+Panels A–D show the original model scores for the same four reconstruction examples at one and forty training sessions. To display the corresponding image triplets, follow the [S5 source and access instructions](figure_data/resources/README.md#show-the-original-image-triplets).
 
 </details>
 

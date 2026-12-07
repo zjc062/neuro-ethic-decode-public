@@ -8,9 +8,9 @@ The renderer reads these saved test results for Figure 2 and Supplementary Figur
 | `participants.csv` | One row per participant in the original cohort (C02, 222) or second laboratory (C03, 38). Accuracy and accuracy gains are fractions. Each gain subtracts language-only accuracy from EEG-plus-language accuracy. In the model-generated-history comparison each system uses its own previous predictions. Empty cells mark combinations outside the displayed results. |
 | `summary.json` | Saved equal-participant means, chance level, log-loss axis limits, hexbin grid size and uniform baseline. |
 | `instruction_transfer.csv` | Seven-word balanced accuracy in percent for each participant, test instruction and training relation. Each destination uses the same held-out trials and matched per-word training counts for the two training relations. |
-| `word_losses.npz` | Two aligned float64 vectors, one entry per held-out word (66,060). `self_C__log_loss` is the language-only system and `selected_CN__log_loss` the combined system, in nats. Hexbin counts weight words equally. The two means printed in S3 weight participants equally. |
+| `word_losses.npz` | Two aligned float64 vectors, one entry per held-out word (66,060). `self_C__log_loss` is the language-only system and `selected_CN__log_loss` the combined system, in nats. The hexbin counts in S3C weight words equally. The two means stored in `summary.json` weight participants equally. |
 
-These data preserve the saved estimates. The dots show individual participants, the diamonds indicate means, and each connecting line joins one participant’s two accuracies. The heatmap uses a common 0–100% scale across the four participants. Figure S3C displays counts on a log color scale.
+The plotting script uses the manuscript’s original panel dimensions and positions. The dots show individual participants, the diamonds indicate means, and each connecting line joins one participant’s two accuracies. The heatmap uses a common 0–100% scale across the four participants. Figure S3C displays counts on a log color scale. [Figure 2 and S3 plotting code](../../../paper/plots/history.py)
 
 ## Source records
 

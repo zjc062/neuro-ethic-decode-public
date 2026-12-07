@@ -4,7 +4,7 @@
 
 | Panels | Saved result |
 | --- | --- |
-| A–D | Four outcome-selected P1 examples from 1,000 shared NSD images. Each record gives the image ID, released tensor row, one- and forty-session scores, and CLIP change rank. The default view plots the two CLIP scores for each image. |
+| A–D | Four outcome-selected P1 examples from 1,000 shared NSD images. The offline panels show each image’s CLIP similarity, pixel correlation and structural similarity (SSIM). Open circles show the one-session model and filled circles the forty-session model. Each pair of values is also printed in session order. |
 | E | CLIP cosine, pixel correlation and structural similarity for three released MindEye2 models. Each bar is the equal-weight mean of the four participants shown as points. |
 | F | Per-image CLIP changes for each participant, with the original bins and counts. The adjacent scanner-fee plot applies the internal and external 7T rates checked on 2 November 2026 to one or forty assumed billable hours. These are hypothetical USD amounts for scanner time. [CMRR rates](https://www.cmrr.umn.edu/intranet/resource_rates/) |
 | G | Correct and incorrect retained EEG answers, from the same 8,000 recordings grouped into sets of one, two or four. Each repetition level supplies its own set of queries. |
@@ -12,11 +12,10 @@
 
 ## Show the original image triplets
 
-The original A–D panels show four images from the Natural Scenes Dataset alongside the one- and forty-session reconstructions released by Scotti et al. (2024). To include these panels, obtain the corresponding result rows from the pinned MindEye2 release. After accepting the provider’s NSD data terms, run these commands from the repository root. The download reads about 28 MB. [MindEye2 paper](https://proceedings.mlr.press/v235/scotti24a.html) · [Source release](https://huggingface.co/datasets/pscotti/mindeyev2/tree/26421f100e4c6012a35ecadb272a0ec1d999202d) · [NSD terms](https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions)
+The manuscript shows the four viewed NSD images alongside the one- and forty-session reconstructions released by Scotti et al. (2024). After accepting the provider’s NSD data terms, run the following from the repository root to draw those panels with the original images. The command reads about 28 MB from the pinned release, verifies the images against their saved pixels and writes `results/plotted_figures/figure_S05.pdf`. [MindEye2 paper](https://proceedings.mlr.press/v235/scotti24a.html) · [Source release](https://huggingface.co/datasets/pscotti/mindeyev2/tree/26421f100e4c6012a35ecadb272a0ec1d999202d) · [NSD terms](https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions)
 
 ```bash
-export MINDEYE2_NSD_TERMS_ACCEPTED=1
-python paper/plots/prepare_resource_images.py --assets-dir data/figure_assets
+MINDEYE2_NSD_TERMS_ACCEPTED=1 python paper/plot_figures.py --figure S5 --fetch-assets
 ```
 
-If the MindEye2 release is already on disk, add `--package-dir /path/to/mindeyev2` to use the local tensors. Pass the same `--assets-dir data/figure_assets` to the figure command. The plotter verifies each image against its archived pixels and uses the original layout for all four examples.
+If the MindEye2 release is already on disk, run `python paper/plots/prepare_resource_images.py --package-dir /path/to/mindeyev2 --assets-dir data/figure_assets`, then `python paper/plot_figures.py --figure S5`.

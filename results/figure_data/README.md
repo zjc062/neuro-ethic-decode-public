@@ -10,7 +10,7 @@ The figure numbers below follow the manuscript and SI Appendix. Each linked fold
 | 2 | Word predictions under different supplied histories, participant differences in accuracy, and intracortical word decoding across instructions. | [Word history and instruction transfer](history/README.md) |
 | 3 | Words corrected or made incorrect by speech rescoring, and EEG image predictions retained with the target present or absent. | [Speech and image predictions](observed_outputs/README.md) |
 | S1 | MEG typing and fMRI story examples, sentence and story-window comparisons, and fMRI response encoding at four training budgets. | [Recording controls](recording/README.md) |
-| S2 | Viewed images and their intended edits, with matched-minus-mismatched EEG scores for each participant and image. | [Image edits](images/README.md) |
+| S2 | Held-out scores for the selected original/edit pairs and matched-minus-mismatched EEG scores for each participant and image. | [Image edits](images/README.md) · [Selected comparisons](images/example_scores.csv) |
 | S3 | Supplied histories and predictions for one word, cross-laboratory accuracy differences, and paired word-level log loss. | [Word history](history/README.md) |
 | S4 | Speech word errors before and after rescoring, EEG image retrieval and correct retained yield, and a rejected image prediction. | [Speech and image predictions](observed_outputs/README.md) |
 | S5 | fMRI reconstructions from one or forty training sessions, scanner-fee scenarios, EEG output counts by trial averaging and intracortical word accuracy by recording duration. | [Recording resources](resources/README.md) |

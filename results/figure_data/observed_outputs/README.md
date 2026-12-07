@@ -18,7 +18,9 @@ Each of the four selected speech examples has one error-free model output. The r
 
 The EEG bars use pooled numerators and denominators. Each of the ten points is one participant's ratio, in the same participant order across one, two and four recordings per prediction. The image examples preserve the original stimulus names, dataset-relative `image_key` paths and SHA-256 checksums.
 
-With `--fetch-assets`, the plotting command downloads the official 8.1 MB Gifford test-image archive and caches the seven selected photos after checking their hashes. To use existing photos, pass `--assets-dir` pointing to the directory that contains `test_images/`, or put that directory under `things_eeg2/` inside the asset directory. Without local photos the examples show the saved stimulus names, ranks and scores. [Gifford stimulus release](https://osf.io/y63gw/) · [Image terms](https://osf.io/download/3765v/)
+In the offline version, Figure 3F–H gives one row per observed prediction, including the viewed and selected items, candidate-list condition, score, cutoff and outcome. S4D follows a rejected prediction from the viewed aircraft carrier through the three highest-scoring candidates to the decision to withhold it.
+
+To include the original stimuli, run `python paper/plot_figures.py --figure 3 S4 --fetch-assets` from the repository root. The command downloads the 8.1 MB Gifford test-image archive and verifies the seven selected photos against their saved hashes. To use photos already on disk, pass `--assets-dir` pointing to the directory that contains `test_images/`, or put that directory under `things_eeg2/` inside the asset directory. [Gifford stimulus release](https://osf.io/y63gw/) · [Image terms](https://osf.io/download/3765v/)
 
 ## Source records
 

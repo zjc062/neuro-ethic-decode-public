@@ -23,16 +23,12 @@ def _rows(folder, filename):
         return list(csv.DictReader(stream))
 
 
-def _title(ax, label):
-    ax.set_title(label, loc="left", fontsize=9, weight="bold", pad=7)
-
-
 def _clean(ax, axis="y"):
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.spines[["bottom", "left"]].set_color("#b2b9bc")
-    ax.tick_params(labelsize=7.5, length=2)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.spines["bottom"].set_color("#DFE6E9")
+    ax.tick_params(labelsize=7.8, length=2.4, pad=2.5, color="#87949D")
     ax.set_axisbelow(True)
-    ax.grid(axis=axis, linewidth=0.45, color="#e5e8e9")
+    ax.grid(axis=axis, linewidth=0.55, color="#DFE6E9")
 
 
 def _participant_values(folder, name, arm_ids, measure):
@@ -49,7 +45,9 @@ def _participant_values(folder, name, arm_ids, measure):
 def draw_main(fig, slots, data_dir, assets_dir=None):
     """Draw A and B in their two subplot slots of manuscript Figure 1."""
     folder = Path(data_dir) / "recording"
-    ax = fig.add_subplot(slots[0])
+    meg = fig.add_subplot(slots[0])
+    meg.set_axis_off()
+    ax = meg.inset_axes([0.12, 0.16, 0.85, 0.71])
     values, means = _participant_values(
         folder,
         "meg",
@@ -73,13 +71,31 @@ def draw_main(fig, slots, data_dir, assets_dir=None):
             zorder=4,
         )
         ax.hlines(means[i], i - 0.24, i + 0.24, color=color, lw=1.4, zorder=5)
-        ax.text(i, means[i] + 5, f"{means[i]:.2f}%", ha="center", fontsize=7.5)
-    ax.set_xticks(pos, ["Language\nmodel only", "Mismatched", "Matched"])
+        ax.annotate(
+            f"{means[i]:.2f}%",
+            (i, values[i].max()),
+            xytext=(0, 3),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=7.5,
+        )
+    ax.set_xticks(pos, ["Language model only", "Mismatched", "Matched"])
     ax.set(ylim=(0, 101), yticks=[0, 25, 50, 75, 100], ylabel="Character errors (%)")
     _clean(ax)
-    _title(ax, f"A   Cued typing from MEG ({values.shape[1]} people)")
+    meg.text(
+        0,
+        1,
+        f"A   Cued typing from MEG (n = {values.shape[1]})",
+        va="top",
+        fontsize=9,
+        weight="bold",
+        color="#213442",
+    )
 
-    ax = fig.add_subplot(slots[1])
+    fmri = fig.add_subplot(slots[1])
+    fmri.set_axis_off()
+    ax = fmri.inset_axes([0.40, 0.38, 0.57, 0.46])
     values, means = _participant_values(
         folder,
         "fmri",
@@ -109,15 +125,23 @@ def draw_main(fig, slots, data_dir, assets_dir=None):
             va="bottom",
             fontsize=7.3,
         )
-    ax.set_yticks(pos, ["Language\nmodel only", "Time-shifted", "Matched"])
+    ax.set_yticks(pos, ["Language model only", "Time-shifted", "Matched"])
     ax.set(
         xlim=(0.77, 0.82),
         ylim=(-0.5, 2.75),
         xticks=[0.77, 0.79, 0.81],
-        xlabel="Text similarity (BERTScore recall)",
+        xlabel="BERTScore recall",
     )
     _clean(ax, "x")
-    _title(ax, f"B   Story decoding from fMRI ({values.shape[1]} people)")
+    fmri.text(
+        0,
+        1,
+        f"B   Story decoding from fMRI (n = {values.shape[1]})",
+        va="top",
+        fontsize=9,
+        weight="bold",
+        color="#213442",
+    )
 
 
 def _references(assets_dir, examples):
@@ -139,57 +163,78 @@ def _references(assets_dir, examples):
     return refs
 
 
-def _examples(fig, slots, examples, references):
+# Positions in points from the top left of the manuscript S1 page.
+S1_WIDTH, S1_HEIGHT = 510.24, 416.49
+
+
+def _text(fig, x, top, label, **style):
+    fig.text(x / S1_WIDTH, 1 - top / S1_HEIGHT, label, va="top", **style)
+
+
+def _heading(fig, x, top, letter, label):
+    _text(fig, x, top, letter, fontsize=9, weight="bold")
+    _text(fig, x + 12, top, label, fontsize=9)
+
+
+def _axes(fig, x, top, width, height):
+    return fig.add_axes(
+        [
+            x / S1_WIDTH,
+            1 - (top + height) / S1_HEIGHT,
+            width / S1_WIDTH,
+            height / S1_HEIGHT,
+        ]
+    )
+
+
+def _examples(fig, examples, references):
     meg = examples["meg"]
-    ax = fig.add_subplot(slots[0])
-    ax.set_axis_off()
-    _title(ax, f"A   Cued typing from MEG · participant {meg['participant']}")
-    ax.text(0.98, 1.08, "Character errors", ha="right", fontsize=7.5)
-    rows = [
-        ("Cued sentence", meg["cue"], "#26363e", "", 0.91),
-        ("Language model only", meg["outputs"]["prior"], PRIOR, "prior", 0.49),
-        ("Matched recording", meg["outputs"]["aligned"], MATCHED, "aligned", 0.24),
-    ]
-    for label, value, color, arm, y in rows:
-        ax.text(0, y, label, color=color, va="center", fontsize=8)
-        ax.text(0.25, y, value, va="center", fontsize=8)
-        if arm:
-            ax.text(
-                0.98,
-                y,
-                f"{100 * meg['character_error_rate'][arm]:.2f}%",
-                ha="right",
-                va="center",
-                color=color,
-                fontsize=8,
-            )
-    for pos, gloss in [(0.70, meg["cue_gloss"]), (0.02, meg["aligned_gloss"])]:
-        ax.text(0.25, pos, gloss, va="center", fontsize=7.5, color="#627079")
+    _heading(fig, 2, 2, "A", f"Cued typing from MEG, participant {meg['participant']}")
+    _text(fig, 404, 2, "Character errors", color="#64717B")
+    _text(fig, 7, 19, "Cued sentence")
+    _text(fig, 118, 19, meg["cue"])
+    _text(fig, 118, 30, f"English: {meg['cue_gloss']}", color="#64717B")
+    for arm, label, color, y in (
+        ("prior", "Language model only", PRIOR, 47),
+        ("aligned", "Matched recording", MATCHED, 61),
+    ):
+        _text(fig, 7, y, label, color=color)
+        _text(fig, 118, y, meg["outputs"][arm])
+        rate = meg["character_error_rate"][arm]
+        _text(fig, 441, y, f"{100 * rate:.2f}%", ha="center", color=color)
+    _text(fig, 118, 72, f"English: {meg['aligned_gloss']}", color="#64717B")
 
     fmri = examples["fmri"]
-    ax = fig.add_subplot(slots[1])
-    ax.set_axis_off()
     start, end = fmri["time_seconds"]
-    _title(
-        ax,
-        f"B   Story decoding from fMRI · participant {fmri['participant']}, {start}–{end} s",
+    _heading(
+        fig,
+        2,
+        90,
+        "B",
+        f"Story decoding from fMRI, participant {fmri['participant']}, {start}–{end} s",
     )
-    story = references.get(
-        "fmri_story_excerpt",
-        f"{fmri['reference_words']} words in the heard interval. "
-        "Fetch the OpenNeuro transcript to include the excerpt.",
-    )
-    for x, label, value, color in (
-        (0, "Heard story", story, "#26363e"),
-        (0.34, "Language model only", fmri["outputs"]["prior"], PRIOR),
-        (0.68, "Matched recording", fmri["outputs"]["aligned"], MATCHED),
-    ):
-        ax.text(x, 0.91, label, va="top", color=color, weight="bold", fontsize=7.8)
-        ax.text(x, 0.68, fill(value, width=34), va="top", fontsize=7.5, linespacing=1.24)
+    excerpt = references.get("fmri_story_excerpt")
+    if excerpt is None:
+        # Use this space for the two observed outputs when the stimulus is external.
+        columns = [
+            (7, "Language model only", fmri["outputs"]["prior"], PRIOR),
+            (258, "Matched recording", fmri["outputs"]["aligned"], MATCHED),
+        ]
+        wrap_width = 62
+    else:
+        columns = [
+            (7, "Heard story", excerpt, "#213442"),
+            (171, "Language model only", fmri["outputs"]["prior"], PRIOR),
+            (335, "Matched recording", fmri["outputs"]["aligned"], MATCHED),
+        ]
+        wrap_width = 40
+    for x, label, value, color in columns:
+        _text(fig, x, 107, label, color=color)
+        _text(fig, x, 119, fill(value, width=wrap_width), linespacing=1.12)
 
 
-def _sentence_errors(fig, slot, folder):
-    ax = fig.add_subplot(slot)
+def _sentence_errors(fig, folder):
+    ax = _axes(fig, 38, 170, 128, 100)
     rows = _rows(folder, "meg_sentence_errors.csv")
     matched = [100 * float(row["aligned"]) for row in rows]
     for field, label, color, marker in (
@@ -198,7 +243,7 @@ def _sentence_errors(fig, slot, folder):
     ):
         x = [100 * float(row[field]) for row in rows]
         ax.scatter(
-            x, matched, marker=marker, s=9, lw=0, alpha=0.7, color=color, label=label
+            x, matched, marker=marker, s=6, lw=0, alpha=0.6, color=color, label=label
         )
     _clean(ax)
     ax.plot([0, 100], [0, 100], ls="--", color="#6f7b84", lw=0.8)
@@ -211,10 +256,10 @@ def _sentence_errors(fig, slot, folder):
         ylabel="Matched errors (%)",
     )
     ax.legend(loc="upper left", frameon=False, fontsize=7, handletextpad=0.3)
-    _title(ax, f"C   Character errors in {len(rows)} sentences")
+    _heading(fig, 2, 153, "C", f"Character errors in {len(rows)} sentences")
 
 
-def _heatmaps(fig, slot, folder, limits):
+def _heatmaps(fig, folder, limits):
     rows = _rows(folder, "fmri_window_differences.csv")
     people = list(dict.fromkeys(r["participant"] for r in rows))
     grouped = [[r for r in rows if r["participant"] == who] for who in people]
@@ -222,14 +267,16 @@ def _heatmaps(fig, slot, folder, limits):
     colors = LinearSegmentedColormap.from_list(
         "bertscore_gain", ["#B47750", "#FAFAF8", MATCHED]
     )
-    grid = slot.subgridspec(2, 2, width_ratios=[1, 0.035], wspace=0.18, hspace=0.8)
+    _heading(fig, 259, 153, "D", "BERTScore recall change along the story")
     for i, (field, title) in enumerate(
         (
-            ("aligned_minus_prior", "D   Matched minus language model"),
+            ("aligned_minus_prior", "Matched minus language model"),
             ("aligned_minus_shifted", "Matched minus time-shifted"),
         )
     ):
-        ax = fig.add_subplot(grid[i, 0])
+        top = 179 + i * 37
+        _text(fig, 291, top - 12, title)
+        ax = _axes(fig, 291, top, 184, 23)
         differences = [
             [float(row[field]) for row in participant] for participant in grouped
         ]
@@ -247,23 +294,36 @@ def _heatmaps(fig, slot, folder, limits):
         ax.tick_params(length=2, pad=2, labelsize=7, labelbottom=i == 1)
         if i:
             ax.set_xlabel("Story time (s)", fontsize=8)
-        ax.set_title(
-            title, loc="left", fontsize=8.2, weight="bold" if i == 0 else "normal"
-        )
         for spine in ax.spines.values():
             spine.set_visible(False)
-    cax = fig.add_subplot(grid[:, 1])
-    fig.colorbar(img, cax=cax, ticks=[-0.05, 0, 0.05])
+    cax = _axes(fig, 481, 179, 4.5, 60)
+    colorbar = fig.colorbar(img, cax=cax)
+    colorbar.set_ticks([-0.05, 0, 0.05], labels=["−0.05", "0", "+0.05"])
     cax.tick_params(labelsize=6.5, length=2)
-    cax.set_ylabel("BERTScore recall difference", fontsize=7.5)
 
 
-def _encoding(fig, slot, folder, limits):
+def _encoding(fig, folder, limits):
     rows = _rows(folder, "fmri_encoding.csv")
     people = list(dict.fromkeys(r["participant"] for r in rows))
-    grid = slot.subgridspec(1, len(people), wspace=0.32)
+    _text(fig, 4, 303, "Predict brain responses from story features", fontsize=9)
+    fig.legend(
+        handles=[
+            Patch(color=BASELINE, label="Sound + word timing"),
+            Patch(color=MATCHED, label="+ Contextual features"),
+        ],
+        loc="upper right",
+        bbox_to_anchor=(0.98, 1 - 303 / S1_HEIGHT),
+        ncol=2,
+        frameon=False,
+        fontsize=7.4,
+        borderpad=0,
+        handlelength=1.1,
+        handletextpad=0.4,
+        columnspacing=1.2,
+    )
     for i, (person, letter) in enumerate(zip(people, "EFG", strict=True)):
-        ax = fig.add_subplot(grid[0, i])
+        x_pt = 38 + i * 157.5
+        ax = _axes(fig, x_pt, 337, 131, 52)
         records = [r for r in rows if r["participant"] == person]
         x = np.arange(len(records))
         for delta, column, color in (
@@ -280,13 +340,12 @@ def _encoding(fig, slot, folder, limits):
         ax.set_xticks(x, [f"{float(r['training_minutes']):.0f}" for r in records])
         ax.set(ylim=limits, yticks=[0, 0.005, 0.010])
         if i == 0:
-            ax.set_ylabel("Mean voxelwise $R^2$")
+            ax.set_ylabel("Mean voxelwise $R^2$", labelpad=1)
         else:
             ax.tick_params(labelleft=False)
-        if i == 1:
-            ax.set_xlabel("Recorded training time (minutes)")
-        _title(ax, f"{letter}   Participant {person}")
+        _heading(fig, x_pt - 28, 320, letter, person)
         _clean(ax)
+    _text(fig, 255, 406, "Recorded training time (minutes)", ha="center")
 
 
 def render_s01(data_dir, output_pdf, assets_dir=None):
@@ -295,35 +354,21 @@ def render_s01(data_dir, output_pdf, assets_dir=None):
     examples = json.loads((folder / "examples.json").read_text(encoding="utf-8"))
     limits = json.loads((folder / "axis_limits.json").read_text(encoding="utf-8"))
     references = _references(assets_dir, examples)
-    with plt.rc_context({"font.size": 8, "axes.labelsize": 8, "pdf.fonttype": 42}):
-        fig = plt.figure(figsize=(7.1, 7.15))
+    with plt.rc_context(
+        {
+            "font.family": ["Liberation Sans", "DejaVu Sans"],
+            "font.size": 7.8,
+            "axes.labelsize": 7.8,
+            "pdf.fonttype": 42,
+            "text.color": "#213442",
+        }
+    ):
+        fig = plt.figure(figsize=(S1_WIDTH / 72, S1_HEIGHT / 72))
         try:
-            grid = fig.add_gridspec(
-                4,
-                2,
-                height_ratios=[0.68, 0.92, 1.5, 1.2],
-                left=0.104,
-                right=0.92,
-                bottom=0.145,
-                top=0.965,
-                hspace=0.72,
-                wspace=0.38,
-            )
-            _examples(fig, [grid[0, :], grid[1, :]], examples, references)
-            _sentence_errors(fig, grid[2, 0], folder)
-            _heatmaps(fig, grid[2, 1], folder, limits["bertscore_difference"])
-            _encoding(fig, grid[3, :], folder, limits["encoding_r2"])
-            fig.legend(
-                handles=[
-                    Patch(color=BASELINE, label="Sound + word timing"),
-                    Patch(color=MATCHED, label="+ Contextual features"),
-                ],
-                loc="lower center",
-                bbox_to_anchor=(0.51, 0.015),
-                ncol=2,
-                frameon=False,
-                fontsize=8,
-            )
+            _examples(fig, examples, references)
+            _sentence_errors(fig, folder)
+            _heatmaps(fig, folder, limits["bertscore_difference"])
+            _encoding(fig, folder, limits["encoding_r2"])
             fig.savefig(output_pdf)
         finally:
             plt.close(fig)
