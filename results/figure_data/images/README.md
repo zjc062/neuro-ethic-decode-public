@@ -4,10 +4,10 @@ These results come from the fitted THINGS-EEG2 contrastive decoder. Each predict
 
 | Figure | Saved input | What is plotted |
 | --- | --- | --- |
-| 1C | `stimuli.json`, `main_example_ids`, `example_scores.csv` | For the four prespecified aircraft-carrier edits, the number of participants whose EEG decoder ranked the viewed image higher. With the stimulus files, C shows the original photograph alongside the four edits as in the manuscript. |
+| 1C | [Original Figure 1 PDF](../../figures/figure_1.pdf) | The viewed aircraft carrier and the four intended edits. The data plot uses this panel directly from the manuscript PDF, including its labels and photographs. |
 | 1D | `scores.json`, `participant_preference` | Original-over-edit preference in percent, with each participant’s scores and the equal-participant means for matched and mismatched EEG. |
 | 1E | `scores.json`, `baseline_contrasts` | Individual viewed-image gains over mismatched EEG and the saved mean per edit class, in percentage points. Gains over the no-EEG mean-embedding baseline have a paired 95% bootstrap interval across participants and shared images. Its stored fractions are multiplied by 100 for display. |
-| S2A–E | `stimuli.json`, `schematic`, `additional_example_ids`, `example_scores.csv` | The scoring rule and the ten participant-level decisions for each of eight example edits. With the stimulus files, A–E show the image comparisons from the manuscript. |
+| S2A–E | [Original Figure S2 PDF](../../figures/figure_S02.pdf) | The scoring schematic and eight original/edit image pairs, reproduced directly from the manuscript artwork. |
 | S2F | `scores.json`, `participant_image_gain` | All 10 × 200 matched-minus-mismatched gains in percentage points. Columns follow the original concept order. |
 
 The source export in the manuscript archive is `paper/manuscript/figures/fig03_content.values.json` (SHA-256 `25072c83e95f36d1c0da6af6af40edc6af7fd2aa49eee2cd70e694767ca11b77`). The three arrays in `scores.json` come from panels G, H and I in that export. The stimulus fields preserve the values and selection order in A–F with portable dataset paths and short display labels. [Plotting code](../../../paper/plots/images.py)
@@ -24,10 +24,10 @@ python paper/plots/images.py --export-example-scores results/things_eeg2/editben
 
 ## Include the original stimuli
 
-To draw Figures 1 and S2 with the original photographs and edits, run this command from the repository root. It downloads the 21 selected files from EEG-EditBench (1.05 MB total).
+Figure 1C and S2A–E use the photographs and panel labels embedded in the original manuscript PDFs. To obtain the 21 individual files from EEG-EditBench (1.05 MB total), run this command from the repository root.
 
 ```bash
-python paper/plot_figures.py --figure 1 S2 --fetch-assets
+python paper/plots/images.py --download-images data/figure_assets
 ```
 
-The files go in `data/figure_assets/eeg_editbench/data/images/`. To use an existing EEG-EditBench checkout, pass its path to `--assets-dir`. The plotter verifies each file against the recorded SHA-256. The photographs are supplied by the dataset provider and retain their original terms. [EEG-EditBench revision](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/737a6709e58d243cd8d404770bf82983e3a5ae6e) · [THINGS image access and use](https://things-initiative.org/#datasets)
+The files go in `data/figure_assets/eeg_editbench/data/images/`. The downloader verifies each file against the recorded SHA-256. The photographs are supplied by the dataset provider and retain their original terms. [EEG-EditBench revision](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/737a6709e58d243cd8d404770bf82983e3a5ae6e) · [THINGS image access and use](https://things-initiative.org/#datasets)

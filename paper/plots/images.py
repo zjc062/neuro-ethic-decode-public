@@ -11,9 +11,8 @@ from urllib.request import urlopen
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pymupdf
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
-from matplotlib.lines import Line2D
-from PIL import Image
 
 BLUE = "#315F80"
 STEEL = "#6F91AA"
@@ -69,38 +68,6 @@ def download_images(data_dir, assets_dir):
     return gallery
 
 
-def _gallery(stimuli, assets_dir):
-    """Use the complete verified stimulus set, or render the saved edit descriptions."""
-    root = _gallery_root(assets_dir)
-    if root is None or not (root / "data/images").is_dir():
-        return None
-    for relative, expected in _files(stimuli).items():
-        path = root / relative
-        if not path.is_file():
-            raise FileNotFoundError(f"Missing selected EEG-EditBench image: {path}")
-        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError(
-                f"Image differs from the recorded EEG-EditBench stimulus: {path}"
-            )
-    return root
-
-
-def _records(stimuli, ids):
-    by_id = {r["record_id"]: r for r in stimuli["records"]}
-    return [by_id[key] for key in ids]
-
-
-def _example_scores(data_dir):
-    """Read the matched four-recording decisions in participant order."""
-    scores = {}
-    with (Path(data_dir) / "images/example_scores.csv").open() as stream:
-        for row in csv.DictReader(stream):
-            scores.setdefault(row["record_id"], {})[int(row["subject"])] = int(
-                row["original_preferred"]
-            )
-    return scores
-
-
 def export_example_scores(data_dir, runs_dir, stream):
     """Extract the prespecified four-repeat matched queries from the run outputs."""
     wanted = {r["record_id"] for r in _load(data_dir, "stimuli.json")["records"]}
@@ -141,134 +108,47 @@ def export_example_scores(data_dir, runs_dir, stream):
     writer.writerows(rows)
 
 
-def _with_heading(fig, slot, title):
-    rows = slot.subgridspec(2, 1, height_ratios=[0.13, 0.87], hspace=0.04)
-    heading = fig.add_subplot(rows[0])
-    heading.set_axis_off()
-    heading.text(0, 0.5, title, va="center", weight="bold", fontsize=9, color=INK)
-    return rows[1]
-
-
-def _stimulus(ax, root, record, role, label=None):
-    with Image.open(root / record[role]["path"]) as image:
-        ax.imshow(np.asarray(image.convert("RGB")))
-    if label:
-        ax.set_title(label, fontsize=7.5, pad=2)
-    ax.set_axis_off()
-
-
-def _carrier_panel(fig, slot, stimuli, gallery, data_dir):
-    records = _records(stimuli, stimuli["main_example_ids"])
-    if gallery is None:
-        observed = _example_scores(data_dir)
-        concept = records[0]["raw_concept"].replace("_", " ").capitalize()
-        ax = fig.add_subplot(slot)
-        ax.set(xlim=(0, len(records)), ylim=(0, 1))
-        ax.set_axis_off()
-        ax.text(
-            0,
-            0.88,
-            f"C   {concept}: participants whose EEG decoder ranked the original higher",
-            fontsize=9,
-            weight="bold",
-            color=INK,
-            va="center",
-        )
-        for index, record in enumerate(records):
-            decisions = observed[record["record_id"]].values()
-            x = index + 0.5
-            ax.text(
-                x,
-                0.60,
-                record["edit_type"].capitalize(),
-                fontsize=7.5,
-                color=INK,
-                ha="center",
-                va="center",
-                weight="bold",
-            )
-            ax.text(
-                x,
-                0.39,
-                record["display_label"],
-                fontsize=7,
-                color=INK,
-                ha="center",
-                va="center",
-            )
-            ax.text(
-                x,
-                0.15,
-                f"{sum(decisions)} / {len(decisions)}",
-                fontsize=9,
-                color=BLUE,
-                ha="center",
-                va="center",
-                weight="bold",
-            )
-        return
-    layout = slot.subgridspec(
-        3, 5, height_ratios=[0.15, 0.13, 0.72], hspace=0, wspace=0.08
-    )
-    heading = fig.add_subplot(layout[0, :])
-    heading.set_axis_off()
-    heading.text(
-        0,
-        0.55,
-        "C   One viewed image, four intended edits",
-        va="center",
-        fontsize=9,
-        weight="bold",
-        color=INK,
-    )
-    for col, record in enumerate([records[0], *records]):
-        label = fig.add_subplot(layout[1, col])
-        label.set_axis_off()
-        label.text(
-            0.5,
-            0.5,
-            "Viewed" if col == 0 else record["edit_type"].capitalize(),
-            va="center",
-            ha="center",
-            fontsize=7.5,
-            color=INK,
-        )
-        _stimulus(
-            fig.add_subplot(layout[2, col]),
-            gallery,
-            record,
-            "original" if col == 0 else "edited",
-        )
+def _score_axes_style(ax, grid_axis):
+    ax.set_axisbelow(True)
+    ax.grid(axis=grid_axis, color="#D8DADD", lw=0.5)
+    ax.tick_params(length=2.5, pad=2, colors=INK, labelsize=7)
+    ax.spines[["top", "right"]].set_visible(False)
+    for side in ("bottom", "left"):
+        ax.spines[side].set_color("#D8DADD")
+        ax.spines[side].set_linewidth(0.65)
 
 
 def _preference_panel(ax, data):
     categories = data["categories"]
     x = np.arange(len(categories))
     offsets = np.linspace(-0.105, 0.105, len(data["participant_ids"]))
-    for field, mean_key, dx, color, label in [
-        ("mismatched_percent", "pairing_control", -0.19, NEUTRAL, "Mismatched EEG"),
-        ("matched_percent", "aligned", 0.19, BLUE, "Matched EEG"),
+    for field, mean_key, dx, color, outline in [
+        ("mismatched_percent", "pairing_control", -0.19, NEUTRAL, GRAY),
+        ("matched_percent", "aligned", 0.19, BLUE, INK),
     ]:
         mean = data["equal_participant_mean_percent"][mean_key]
-        ax.bar(x + dx, mean, width=0.32, color=color, label=label, zorder=2)
-        for xi, values in zip(x, np.asarray(data[field]).T):
+        ax.bar(x + dx, mean, width=0.32, color=color, edgecolor="none", zorder=2)
+        for xi, values in zip(x, np.asarray(data[field]).T, strict=True):
             ax.scatter(
                 xi + dx + offsets,
                 values,
-                s=11,
+                s=9,
                 facecolor="white",
-                edgecolor=INK,
-                linewidth=0.5,
+                edgecolor=outline,
+                linewidth=0.55,
                 zorder=4,
             )
-    ax.axhline(50, color=GRAY, ls=(0, (3, 3)), lw=0.8, zorder=3)
-    ax.set(ylim=(0, 92), xlim=(-0.55, 3.55), ylabel="Original preferred (%)")
-    ax.set_yticks([0, 25, 50, 75])
-    ax.set_xticks(x, [c.capitalize() for c in categories])
-    ax.tick_params(labelsize=7)
-    ax.set_axisbelow(True)
-    ax.grid(axis="y", alpha=0.25)
-    return ax.get_legend_handles_labels()[0]
+    ax.axhline(50, color=GRAY, ls=(0, (3, 3)), lw=0.65, zorder=3)
+    ax.set(
+        ylim=(0, 90),
+        xlim=(-0.55, 3.55),
+        ylabel="Original preferred (%)",
+        yticks=[0, 25, 50, 75],
+        xticks=x,
+        xticklabels=[c.capitalize() for c in categories],
+    )
+    _score_axes_style(ax, "y")
+    ax.tick_params(axis="x", length=0, labelsize=6.7)
 
 
 def _baseline_panel(ax, data):
@@ -278,9 +158,16 @@ def _baseline_panel(ax, data):
         results = data["mismatched_eeg"][category]
         points = results["gain_percentage_points"]
         jitter = ((np.arange(len(points)) * 0.61803398875) % 1 - 0.5) * 0.32
-        ax.scatter(points, y - 0.2 + jitter, s=5, c=STEEL, alpha=0.45, lw=0)
+        ax.scatter(points, y - 0.2 + jitter, s=4, c=STEEL, alpha=0.48, lw=0)
         ax.scatter(
-            results["saved_mean_percentage_points"], y - 0.2, marker="D", c=BLUE, s=19
+            results["saved_mean_percentage_points"],
+            y - 0.2,
+            marker="D",
+            facecolor=BLUE,
+            edgecolor="white",
+            lw=0.4,
+            s=19,
+            zorder=4,
         )
         row = no_eeg[category]
         center = row["mean"] * 100
@@ -290,309 +177,116 @@ def _baseline_panel(ax, data):
             y + 0.23,
             xerr=[[center - lower], [upper - center]],
             fmt="s",
-            color=INK,
+            ms=3.6,
             mfc="white",
-            ms=4,
+            mec=INK,
+            mew=0.8,
+            ecolor=INK,
             lw=0.8,
             capsize=2,
+            capthick=0.7,
+            zorder=5,
         )
-    ax.axvline(0, ls="--", lw=0.7, c=GRAY)
+    ax.axvline(0, ls=(0, (3, 3)), lw=0.65, c=GRAY)
     ax.set(
-        ylim=(3.65, -0.65),
+        ylim=(3.60, -0.60),
         xlim=(-105, 105),
-        xlabel="Gain (percentage points)",
+        xlabel="Matched EEG - baseline\n(percentage points)",
+        yticks=range(len(categories)),
+        yticklabels=[c.capitalize() for c in categories],
+        xticks=[-100, 0, 100],
     )
-    ax.set_yticks(range(len(categories)), [c.capitalize() for c in categories])
-    ax.set_xticks([-100, -50, 0, 50, 100])
-    ax.tick_params(labelsize=7)
-    ax.xaxis.label.set_size(7.5)
-    handles = [
-        Line2D([], [], marker="D", color=BLUE, ls="", ms=4, label="Mismatched EEG"),
-        Line2D(
-            [],
-            [],
-            marker="s",
-            color=INK,
-            mfc="white",
-            ms=4,
-            lw=0.8,
-            label="No EEG (95% interval)",
-        ),
-    ]
-    return handles
+    _score_axes_style(ax, "x")
 
 
-def draw_main(fig, slots, data_dir, gallery):
-    """Draw Figure 1C–E with verified photos or recorded per-edit decisions."""
+def draw_main_scores(fig, data_dir):
+    """Draw D and E in the axes rectangles of the original manuscript, in PDF points."""
     scores = _load(data_dir, "scores.json")
-    stimuli = _load(data_dir, "stimuli.json")
-    _carrier_panel(fig, slots[0], stimuli, gallery, data_dir)
-    for slot, title, plot, data, left in [
-        (
-            slots[1],
-            "D   Original image scored above its edit",
-            _preference_panel,
-            scores["participant_preference"],
-            0.17,
-        ),
-        (
-            slots[2],
-            "E   Matched EEG minus each baseline",
-            _baseline_panel,
-            scores["baseline_contrasts"],
-            0.24,
-        ),
-    ]:
-        body = _with_heading(fig, slot, title)
-        layout = body.subgridspec(2, 1, height_ratios=[0.13, 0.87], hspace=0.05)
-        legend = fig.add_subplot(layout[0])
-        legend.set_axis_off()
-        chart = layout[1].subgridspec(
-            2,
-            3,
-            width_ratios=[left, 0.97 - left, 0.03],
-            height_ratios=[0.78, 0.22],
-            hspace=0,
-            wspace=0,
-        )
-        ax = fig.add_subplot(chart[0, 1])
-        handles = plot(ax, data)
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.spines[["left", "bottom"]].set_color(NEUTRAL)
-        ax.yaxis.label.set_size(7.5)
-        legend.legend(
-            handles=handles,
-            loc="center",
-            ncol=2,
-            fontsize=6.8,
-            frameon=False,
-            handlelength=1,
-        )
-
-
-def _schematic(fig, slot, stimuli, gallery):
-    row = _records(stimuli, [stimuli["schematic"]["example_record"]])[0]
-    count = stimuli["schematic"]["recordings"]
-    if gallery is None:
-        ax = fig.add_subplot(slot)
-        ax.set_axis_off()
-        ax.text(
-            0,
-            0.83,
-            "A   Can EEG distinguish the viewed image from an edit?",
-            color=INK,
-            fontsize=9,
-            weight="bold",
-            transform=ax.transAxes,
-        )
-        ax.text(
-            0,
-            0.28,
-            f"Average {count} EEG recordings per viewed image. Score the original and its edit by cosine similarity.\n"
-            "Count a win when the original scores higher; ties count as incorrect.",
-            color=INK,
-            fontsize=8,
-            va="center",
-            linespacing=1.4,
-            transform=ax.transAxes,
-        )
-        return
-    body = _with_heading(
-        fig, slot, "A   Does the recording distinguish the viewed image from its edit?"
-    )
-    cols = body.subgridspec(
-        1, 7, wspace=0.12, width_ratios=[1, 0.16, 1.2, 0.16, 1.55, 1, 1]
-    )
-    _stimulus(fig.add_subplot(cols[0]), gallery, row, "original", "Viewed")
-    for col, text in [
-        (2, f"Average {count} EEG\nrecordings"),
-        (
-            4,
-            "Correct if the cosine score\nis higher for the original;\nties count as incorrect",
-        ),
-    ]:
-        ax = fig.add_subplot(cols[col])
-        ax.set_axis_off()
-        ax.text(
-            0.50,
-            0.50,
-            text,
-            ha="center",
-            va="center",
-            fontsize=7.5,
-            color=INK,
-            bbox={
-                "boxstyle": "round,pad=0.45",
-                "facecolor": "#EEF3F4",
-                "edgecolor": "#BDC9CD",
-            },
-        )
-    for col in [1, 3]:
-        ax = fig.add_subplot(cols[col])
-        ax.set_axis_off()
-        ax.text(0.5, 0.5, "→", ha="center", va="center", fontsize=13, color=GRAY)
-    _stimulus(fig.add_subplot(cols[5]), gallery, row, "original", "Original")
-    _stimulus(fig.add_subplot(cols[6]), gallery, row, "edited", "Edited")
-
-
-def _example_pairs(fig, slot, records, gallery):
-    columns = slot.subgridspec(1, 4, wspace=0.12)
-    for i, category in enumerate(["attribute", "background", "removal", "replacement"]):
-        pairs = [r for r in records if r["edit_type"] == category]
-        panel = _with_heading(fig, columns[i], f"{'BCDE'[i]}   {category.capitalize()}")
-        rows = panel.subgridspec(2, 1, hspace=0.12)
-        for row_idx, record in enumerate(pairs):
-            grid = rows[row_idx].subgridspec(
-                2, 2, height_ratios=[0.8, 0.2], wspace=0.08, hspace=0.05
+    width, height = fig.get_size_inches() * 72
+    with plt.rc_context(
+        {"font.family": "Liberation Sans", "axes.labelcolor": INK, "axes.labelsize": 7.5}
+    ):
+        for left, right, draw, values in [
+            (29.84646, 236.77559, _preference_panel, scores["participant_preference"]),
+            (359.00906, 506.41064, _baseline_panel, scores["baseline_contrasts"]),
+        ]:
+            top, bottom = 283.91159, 391.62814
+            ax = fig.add_axes(
+                [
+                    left / width,
+                    1 - bottom / height,
+                    (right - left) / width,
+                    (bottom - top) / height,
+                ]
             )
-            for col, role in enumerate(["original", "edited"]):
-                name = role.capitalize() if row_idx == 0 else None
-                _stimulus(fig.add_subplot(grid[0, col]), gallery, record, role, name)
-            axis = fig.add_subplot(grid[1, :])
-            axis.set_axis_off()
-            axis.text(
-                0.5,
-                0.5,
-                record["display_label"],
-                va="center",
-                ha="center",
-                fontsize=7,
-                color=INK,
-            )
-
-
-def _example_decisions(fig, slot, records, decisions, participants):
-    """Show the actual matched EEG choice for each of the eight example edits."""
-    ax = fig.add_subplot(slot)
-    ax.set_axis_off()
-    ax.set(xlim=(0, 1), ylim=(len(records) + 0.55, -2.55))
-    ax.text(
-        0,
-        -2.1,
-        "B–E   Which participants’ EEG scores favored the viewed image?",
-        fontsize=9,
-        weight="bold",
-        color=INK,
-    )
-    dot_x = np.linspace(0.63, 0.89, len(participants))
-    for x, label in [
-        (0, "Edit class"),
-        (0.165, "Viewed"),
-        (0.31, "Intended edit"),
-        (dot_x[0], "Participant"),
-        (0.93, "Wins"),
-    ]:
-        ax.text(x, -1.28, label, fontsize=7.5, weight="bold", color=INK)
-    for x, participant in zip(dot_x, participants, strict=True):
-        ax.text(x, -0.68, str(participant), color=INK, ha="center", fontsize=6.8)
-    panel_ids = dict(
-        zip(("attribute", "background", "removal", "replacement"), "BCDE", strict=True)
-    )
-    last_category = None
-    for y, record in enumerate(records):
-        category = record["edit_type"]
-        if category != last_category:
-            ax.axhline(y - 0.46, color="#D8E0E3", lw=0.6)
-            ax.text(
-                0,
-                y,
-                f"{panel_ids[category]}   {category.capitalize()}",
-                fontsize=7.5,
-                va="center",
-                color=INK,
-                weight="bold",
-            )
-        last_category = category
-        ax.text(
-            0.165,
-            y,
-            record["raw_concept"].replace("_", " ").capitalize(),
-            fontsize=7.5,
-            va="center",
-            color=INK,
-        )
-        ax.text(0.31, y, record["display_label"], fontsize=7.5, va="center", color=INK)
-        row = [decisions[record["record_id"]][p] for p in participants]
-        ax.scatter(
-            dot_x,
-            np.full(len(row), y),
-            facecolors=[BLUE if win else "white" for win in row],
-            edgecolors=BLUE,
-            linewidths=0.65,
-            s=21,
-        )
-        ax.text(0.93, y, f"{sum(row)}/{len(row)}", fontsize=7.5, va="center", color=BLUE)
-    ax.text(
-        dot_x[0] - 0.01,
-        len(records) + 0.10,
-        "Filled = original scored higher",
-        fontsize=7,
-        color=INK,
-    )
+            draw(ax, values)
 
 
 def render_s02(data_dir, output_pdf, assets_dir):
-    """Draw the comparison design, eight stimulus pairs and the 10 × 200 gain matrix."""
-    scores = _load(data_dir, "scores.json")
-    stimuli = _load(data_dir, "stimuli.json")
-    gallery = _gallery(stimuli, assets_dir)
-    photos = gallery is not None
-    fig = plt.figure(figsize=(8.0, 6.12 if photos else 5.35), layout="constrained")
-    fig.get_layout_engine().set(w_pad=0.12)
-    try:
-        layout = fig.add_gridspec(
-            3, 1, height_ratios=[1.15, 2.8, 1.5] if photos else [0.50, 2.2, 1.58]
-        )
-        _schematic(fig, layout[0], stimuli, gallery)
-        records = _records(stimuli, stimuli["additional_example_ids"])
-        if photos:
-            _example_pairs(fig, layout[1], records, gallery)
-        else:
-            _example_decisions(
-                fig,
-                layout[1],
-                records,
-                _example_scores(data_dir),
-                scores["participant_image_gain"]["participant_ids"],
+    """Use the manuscript artwork for A–E and plot F from the participant-by-image scores."""
+    from .manuscript_artwork import save_with_manuscript_panels
+
+    data = _load(data_dir, "scores.json")["participant_image_gain"]
+    gains = np.asarray(data["gain_percentage_points"])
+    subjects = data["participant_ids"]
+    images = [int(i) for i in data["concept_ids"]]
+    artwork = Path(__file__).resolve().parents[2] / "results/figures/figure_S02.pdf"
+    with (
+        pymupdf.open(artwork) as manuscript,
+        plt.rc_context(
+            {
+                "font.family": "Liberation Sans",
+                "font.size": 7.5,
+                "xtick.labelsize": 7,
+                "ytick.labelsize": 7,
+                "axes.labelcolor": INK,
+                "axes.edgecolor": "#DFE6E9",
+                "axes.linewidth": 0.65,
+                "axes.spines.top": False,
+                "axes.spines.right": False,
+                "pdf.fonttype": 42,
+                "savefig.dpi": 300,
+            }
+        ),
+    ):
+        page = manuscript[0].rect
+        fig = plt.figure(figsize=(page.width / 72, page.height / 72))
+        try:
+            # Positions in points on the manuscript page (Matplotlib origin at bottom left).
+            bottom = (page.height - 367.01) / page.height
+            height = 79.20 / page.height
+            ax = fig.add_axes([41.13 / page.width, bottom, 408.24 / page.width, height])
+            cmap = LinearSegmentedColormap.from_list(
+                "eeg_gain", [ORANGE, "#FBFAF8", BLUE]
             )
-        slot = _with_heading(
-            fig,
-            layout[2],
-            "F   Matched minus mismatched EEG across participants and images",
-        )
-        grid = slot.subgridspec(1, 2, width_ratios=[1, 0.028], wspace=0.05)
-        ax = fig.add_subplot(grid[0])
-        data = scores["participant_image_gain"]
-        gains = np.asarray(data["gain_percentage_points"])
-        subjects = data["participant_ids"]
-        images = [int(i) for i in data["concept_ids"]]
-        cmap = LinearSegmentedColormap.from_list("eeg_gain", [ORANGE, "#FBFAF8", BLUE])
-        matrix = ax.imshow(
-            gains,
-            interpolation="nearest",
-            aspect="auto",
-            cmap=cmap,
-            norm=TwoSlopeNorm(vcenter=0, vmin=-100, vmax=100),
-            extent=(
-                images[0] - 0.5,
-                images[-1] + 0.5,
-                subjects[-1] + 0.5,
-                subjects[0] - 0.5,
-            ),
-        )
-        ax.set(
-            xticks=[1, 50, 100, 150, 200],
-            yticks=[1, 5, 10],
-            xlabel="Source image",
-            ylabel="Participant",
-        )
-        colorbar = fig.colorbar(
-            matrix, cax=fig.add_subplot(grid[1]), ticks=[-100, 0, 100]
-        )
-        colorbar.set_label("Percentage points", fontsize=8)
-        fig.savefig(output_pdf, format="pdf")
-    finally:
-        plt.close(fig)
+            matrix = ax.imshow(
+                gains,
+                interpolation="nearest",
+                aspect="auto",
+                cmap=cmap,
+                norm=TwoSlopeNorm(vcenter=0, vmin=-100, vmax=100),
+                extent=(
+                    images[0] - 0.5,
+                    images[-1] + 0.5,
+                    subjects[-1] + 0.5,
+                    subjects[0] - 0.5,
+                ),
+            )
+            ax.set(
+                xticks=[1, 50, 100, 150, 200],
+                yticks=[1, 5, 10],
+                xlabel="Source image",
+                ylabel="Participant",
+            )
+            ax.tick_params(length=2, pad=2)
+            cax = fig.add_axes([457.77 / page.width, bottom, 5.10 / page.width, height])
+            colorbar = fig.colorbar(matrix, cax=cax, ticks=[-100, 0, 100])
+            colorbar.ax.tick_params(length=2, pad=2, labelsize=6.5)
+            # A–E, the F heading and the units above the color bar are manuscript artwork.
+            titles_and_examples = pymupdf.Rect(0, 0, page.width, 283)
+            save_with_manuscript_panels(fig, output_pdf, manuscript, titles_and_examples)
+        finally:
+            plt.close(fig)
 
 
 if __name__ == "__main__":

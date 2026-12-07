@@ -11,6 +11,8 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from PIL import Image
 
+from .manuscript_artwork import embedded_images
+
 # Distances in millimeters on the accepted single-page layout.
 W, H = 180.0, 249.0
 INK, TEAL, GRAY, RUST = "#263B48", "#187A83", "#82949F", "#C3836E"
@@ -65,56 +67,42 @@ def title(fig, x, y, letter, value):
     text(fig, x + 5, y, value, fontsize=9)
 
 
-def example_scores(fig, x, y, row):
-    text(
-        fig,
-        x,
-        y + 5,
-        f"P{row['subject']} · NSD {row['nsd_image_id']} · CLIP gain rank "
-        f"{row['clip_gain_rank_descending']:,}/1,000",
-        fontsize=7,
-    )
-    measures = [
-        ("clip_cosine", "CLIP"),
-        ("pixel_correlation", "Pixel correlation"),
-        ("ssim", "SSIM"),
-    ]
-    ax = axes(fig, x + 23, y + 12, 31, 16)
-    text(fig, x + 66, y + 9, "○ 1 → ● 40 sessions", fontsize=7, ha="center")
-    for index, (key, _) in enumerate(measures):
-        one, forty = row[f"one_{key}"], row[f"forty_{key}"]
-        ax.plot([one, forty], [index, index], lw=1.3, color=LIGHT)
-        ax.scatter(one, index, s=18, facecolor="white", edgecolor=BLUE, zorder=3)
-        ax.scatter(forty, index, s=10, color=BLUE, zorder=4)
-        ax.text(
-            1.39,
-            index,
-            f"{one:.3f} → {forty:.3f}",
-            transform=ax.get_yaxis_transform(),
-            ha="center",
-            va="center",
-            fontsize=7,
-        )
-    ax.set(
-        xlim=(0, 1),
-        xticks=[0, 0.5, 1],
-        ylim=(2.5, -0.5),
-        yticks=range(3),
-        yticklabels=[label for _, label in measures],
-        xlabel="Score",
-    )
-    clean(ax, "x")
-    ax.tick_params(axis="y", length=0, pad=2)
-    ax.tick_params(axis="x", pad=1, labelsize=6.5)
-    ax.xaxis.labelpad = 0
+def example_images(values, asset_dir):
+    """Read the displayed triplets from the figure PDF or the released model tensors."""
+    if asset_dir is None:
+        # PDF image objects 6–17 run left to right across rows A/B and C/D.
+        names = [
+            f"p1_nsd{image_id}_{condition}.png"
+            for image_id in (28341, 25111, 27287, 50882)
+            for condition in ("target", "one_session_refined", "forty_sessions_refined")
+        ]
+        # The manuscript PDF flips these stored image rows when placing each image.
+        return {
+            name: image.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+            for name, image in zip(
+                names, embedded_images("S05", range(6, 18)), strict=True
+            )
+        }
+
+    images = {}
+    for letter in "ABCD":
+        for asset in values[letter]["assets"]:
+            path = asset_dir / asset["filename"]
+            with Image.open(path) as image:
+                rgb = image.convert("RGB")
+            if hashlib.sha256(rgb.tobytes()).hexdigest() != asset["rgb_sha256"]:
+                raise ValueError(f"Image differs from the saved Figure S5 input: {path}")
+            images[asset["filename"]] = rgb
+    return images
 
 
 def example_panels(fig, values, asset_dir):
-    """Show the four chosen examples using their released images or saved scores."""
+    """Show the viewed image and both reconstructions for each chosen example."""
+    images = example_images(values, asset_dir)
     headings = [
         "Flowers",
         "Elephants",
-        "Small CLIP change" if asset_dir is None else "Small score change",
+        "Small score change",
         "Lower score at 40 sessions",
     ]
     for i, (letter, heading) in enumerate(zip("ABCD", headings, strict=True)):
@@ -122,35 +110,28 @@ def example_panels(fig, values, asset_dir):
         panel = values[letter]
         row = panel["saved_values"]
         title(fig, x, y, letter, heading)
-        if asset_dir is None:
-            example_scores(fig, x, y, row)
-        else:
-            for j, (asset, label) in enumerate(
-                zip(panel["assets"], ["Viewed", "~1 h model", "~40 h model"], strict=True)
-            ):
-                column = x + 27 * j
-                text(fig, column + 12, y + 5, label, ha="center")
-                path = asset_dir / asset["filename"]
-                ax = axes(fig, column, y + 8, 24, 24)
-                with Image.open(path) as im:
-                    rgb = im.convert("RGB")
-                    if hashlib.sha256(rgb.tobytes()).hexdigest() != asset["rgb_sha256"]:
-                        raise ValueError(
-                            f"Image differs from the saved Figure S5 input: {path}"
-                        )
-                    ax.imshow(np.asarray(rgb))
-                ax.set(xticks=[], yticks=[])
-                for spine in ax.spines.values():
-                    spine.set_visible(True)
-                    spine.set_color(["#DCE3E7", LIGHT, BLUE][j])
-                    spine.set_linewidth(0.65)
-            text(
-                fig,
-                x + 39,
-                y + 35,
-                f"CLIP similarity: {row['one_clip_cosine']:.3f} → {row['forty_clip_cosine']:.3f}",
-                ha="center",
-            )
+        for j, (asset, label) in enumerate(
+            zip(panel["assets"], ["Viewed", "~1 h model", "~40 h model"], strict=True)
+        ):
+            column = x + 27 * j
+            text(fig, column + 12, y + 5, label, ha="center")
+            ax = axes(fig, column, y + 8, 24, 24)
+            if asset["filename"] not in images:
+                raise ValueError(
+                    f"Supply the source image for {asset['filename']} via --assets-dir"
+                )
+            ax.imshow(images[asset["filename"]], aspect="auto")
+            ax.set(xticks=[], yticks=[])
+            for spine in ax.spines.values():
+                spine.set_color(["#DCE3E7", LIGHT, BLUE][j])
+                spine.set_linewidth(0.65)
+        text(
+            fig,
+            x + 39,
+            y + 35,
+            f"CLIP similarity: {row['one_clip_cosine']:.3f} → {row['forty_clip_cosine']:.3f}",
+            ha="center",
+        )
 
 
 def grouped_bars(fig, metrics):
@@ -417,6 +398,6 @@ def render_s05(data_dir, output_pdf, assets_dir=None):
             )
             retained_composition(fig, values["G"])
             window_detail(fig, values["H"])
-            fig.savefig(output_pdf, facecolor="white")
+            fig.savefig(output_pdf, dpi=300, facecolor="white")
         finally:
             plt.close(fig)

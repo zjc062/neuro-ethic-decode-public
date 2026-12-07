@@ -14,6 +14,8 @@ from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from PIL import Image
 
+from .manuscript_artwork import embedded_images
+
 _WIDTH, _HEIGHT = 170, 160  # millimetres in the manuscript
 _CONDITIONS = [
     ("aligned", "off"),
@@ -22,6 +24,9 @@ _CONDITIONS = [
     ("mismatch", "on"),
 ]
 _TARGETS = (7409, 38853)
+# The same stimulus can use a different nearest-neighbour sampling at another
+# page position. Each page maps its NSD image IDs to its own PDF image objects.
+_REFERENCE_OBJECTS = ({7409: 13, 38853: 14}, {38853: 35, 10507: 36})
 _SUBJECTS = (1, 2, 5, 7)
 _INK, _MUTED = "#263746", "#536472"
 _GALLERY_URL = (
@@ -52,7 +57,7 @@ def prepare_assets(data_dir, assets_dir):
         if os.environ.get("MINDEYE2_NSD_TERMS_ACCEPTED") != "1":
             raise PermissionError(
                 "For native stimulus pixels, accept the NSD data terms and set "
-                "MINDEYE2_NSD_TERMS_ACCEPTED=1. The bundled photographs work offline."
+                "MINDEYE2_NSD_TERMS_ACCEPTED=1. The manuscript figure works offline."
             )
         row = int(ref["gallery_index"])
         start = _GALLERY_OFFSET + row * _ROW_BYTES
@@ -104,7 +109,7 @@ def _image(figure, array, x, y, side):
     axes.set_axis_off()
 
 
-def _reference_pixels(ref, folder, assets_dir):
+def _reference_pixels(ref, manuscript_image, assets_dir):
     if assets_dir is not None:
         path = Path(assets_dir) / "reconstructions" / f"{ref['image_id']}.f32"
         if path.is_file():
@@ -114,21 +119,10 @@ def _reference_pixels(ref, folder, assets_dir):
             return (
                 np.frombuffer(data, dtype="<f4").reshape(3, 224, 224).transpose(1, 2, 0)
             )
-    with Image.open(folder / ref["photo_file"]) as image:
-        box = (int(ref["left"]), 0, int(ref["right"]), image.height)
-        crop = image.convert("RGB").crop(box).resize((425, 425), Image.Resampling.BICUBIC)
-        # Apply the gallery's bilinear sampling at 224 pixels without antialiasing.
-        scale = crop.width / 224
-        display = crop.transform(
-            (224, 224),
-            Image.Transform.AFFINE,
-            (scale, 0, 0, 0, scale, 0),
-            Image.Resampling.BILINEAR,
-        )
-        return np.array(display)
+    return np.asarray(manuscript_image)
 
 
-def _draw_page(figure, block, target, rows, references, folder, assets_dir):
+def _draw_page(figure, block, target, rows, reference_pixels, folder):
     suffix = " (continued)" if block else ""
     _label(
         figure,
@@ -169,20 +163,9 @@ def _draw_page(figure, block, target, rows, references, folder, assets_dir):
         ("Target", target, 23, 29),
         ("Source of\nmismatched recording", donor_ids.pop(), 84, 92),
     ):
-        ref = references[image_id]
         _label(figure, 20, label_y, role, ha="center", weight="bold")
-        _image(figure, _reference_pixels(ref, folder, assets_dir), 4, top, 32)
+        _image(figure, reference_pixels[image_id], 4, top, 32)
         _label(figure, 20, top + 36, f"Image {image_id}", ha="center")
-        _label(
-            figure,
-            20,
-            top + 43,
-            f"{ref['creator']}\n{ref['license']}",
-            ha="center",
-            size=7,
-            color=_MUTED,
-            url=ref["photo_url"],
-        )
 
     for row, person in enumerate(_SUBJECTS):
         top = 29 + 31 * row
@@ -200,7 +183,14 @@ def _draw_page(figure, block, target, rows, references, folder, assets_dir):
                 ha="center",
             )
 
-    _label(figure, 52, 157, "Saved CLIP similarity to the target", size=7.8, color=_MUTED)
+    _label(
+        figure,
+        52,
+        157,
+        "Values: saved CLIP similarity to the target",
+        size=7.8,
+        color=_MUTED,
+    )
 
 
 def render_s12(data_dir, output_pdf, assets_dir=None):
@@ -236,6 +226,12 @@ def render_s12(data_dir, output_pdf, assets_dir=None):
         ) as pdf,
     ):
         for block, target in enumerate(_TARGETS):
+            objects = _REFERENCE_OBJECTS[block]
+            images = embedded_images("S12", list(objects.values()))
+            reference_pixels = {
+                image_id: _reference_pixels(references[image_id], image, assets_dir)
+                for image_id, image in zip(objects, images, strict=True)
+            }
             figure = Figure(figsize=(_WIDTH / 25.4, _HEIGHT / 25.4))
-            _draw_page(figure, block, target, rows, references, folder, assets_dir)
+            _draw_page(figure, block, target, rows, reference_pixels, folder)
             pdf.savefig(figure, dpi=300)

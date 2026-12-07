@@ -69,14 +69,14 @@ The repository includes the original PDFs for Figures 1–3 and S1–S24. Figure
 
 [![Figure 2. EEG word accuracy under different word histories and intracortical decoding across instructions.](results/figures/figure_2.png)](results/figures/figure_2.pdf)
 
-From the repository root, regenerate the gallery previews directly from the manuscript PDFs on CPU.
+To export the 27 original PDFs to `results/plotted_figures/`, run `python paper/plot_figures.py` from the repository root. To export just Figure 2, add `--figure 2`. The gallery previews can also be regenerated from these PDFs.
 
 ```bash
 python -m pip install -r paper/requirements.txt
 python paper/export_figure_previews.py
 ```
 
-To replot the underlying scores and predictions, run `python paper/plot_figures.py`. This writes data plots to `results/plotted_figures/`. To select individual figures, add `--figure 2 S3`. [Saved results by figure](results/figure_data/README.md) · [Optional example images and text](results/figure_data/README.md#original-example-images-and-text)
+To draw the plots from saved scores and predictions, run `python paper/plot_figures.py --from-data`. This writes the results to `results/data_plots/`. For example, `python paper/plot_figures.py --from-data --figure 1` draws the quantitative panels and includes the manuscript’s five photographs in panel C. [Saved results by figure](results/figure_data/README.md)
 
 ## License
 

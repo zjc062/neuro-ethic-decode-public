@@ -11,28 +11,13 @@ from urllib.request import urlopen
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import rc_context
+from matplotlib.patches import FancyArrowPatch, Rectangle
 from PIL import Image
 
-INK = "#263946"
-GRAY = "#526775"
-TEAL = "#087e83"
-RUST = "#aa4931"
-STYLE = {
-    "font.family": "DejaVu Sans",
-    "font.size": 8,
-    "axes.labelsize": 8,
-    "axes.titlesize": 8.5,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "axes.edgecolor": "#a4b2b8",
-    "axes.labelcolor": INK,
-    "text.color": INK,
-    "xtick.color": GRAY,
-    "ytick.color": GRAY,
-    "xtick.labelsize": 7.5,
-    "ytick.labelsize": 7.5,
-    "pdf.fonttype": 42,
-}
+from .history import GRAY, GRID, INK, STYLE, TEAL, Panel
+from .manuscript_artwork import embedded_images
+
+RUST = "#c46b50"
 
 
 def _panels(data_dir):
@@ -79,90 +64,133 @@ def fetch_assets(data_dir, assets_dir):
             Path(temporary.name).replace(local)
 
 
-def _images(assets_dir, entries):
-    if assets_dir is None:
-        return []
-    paths = []
-    for entry in entries:
-        roots = [Path(assets_dir) / "things_eeg2", Path(assets_dir)]
-        path = next(
-            (
-                root / entry["image_key"]
-                for root in roots
-                if (root / entry["image_key"]).is_file()
-            ),
-            None,
-        )
+# Each (filename, PDF object ID) identifies one placement in the manuscript.
+# Even repeated photos can have distinct display rasters in the original PDF.
+MANUSCRIPT_PHOTOS = {
+    "F": [("gopher_09s.jpg", 37), ("gopher_09s.jpg", 38)],
+    "G": [("gopher_09s.jpg", 39), ("lamb_01b.jpg", 40)],
+    "H": [("beaver_04s.jpg", 41), ("gopher_09s.jpg", 42)],
+    "E": [
+        ("aircraft_carrier_06s.jpg", 28),
+        ("balance_beam_04s.jpg", 29),
+        ("boat_01b.jpg", 30),
+        ("submarine_09s.jpg", 31),
+    ],
+}
+
+
+def _images(figure, panel, assets_dir, entries):
+    roots = [Path(assets_dir) / "things_eeg2", Path(assets_dir)] if assets_dir else []
+    photos = []
+    for entry, (original, xref) in zip(entries, MANUSCRIPT_PHOTOS[panel], strict=True):
+        key = Path(entry["image_key"])
+        path = next((root / key for root in roots if (root / key).is_file()), None)
         if path is None:
-            return []
-        if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
-            raise ValueError(f"Unexpected image for {entry['stimulus_id']} at {path}")
-        paths.append(path)
-    return paths
+            if key.name != original:
+                raise FileNotFoundError(f"Supply the stimulus {key} through --assets-dir")
+            photos.extend(embedded_images(figure, [xref]))
+        else:
+            if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+                raise ValueError(f"Unexpected image for {entry['stimulus_id']} at {path}")
+            with Image.open(path) as image:
+                photos.append(image.convert("RGB"))
+    return photos
 
 
-def _title(ax, letter, label, x=0):
-    ax.set_title(f"{letter}   {label}", x=x, loc="left", fontweight="bold", pad=8)
+# The manuscript placed panels from one 180 × 204 mm plate on two final pages.
+# Offsets translate the original top-left coordinates into the printed page.
+def _plate(fig, dx_pt, dy_pt):
+    return Panel(fig, dx_pt * 25.4 / 72, dy_pt * 25.4 / 72)
 
 
-def _photo(ax, path):
-    with Image.open(path) as image:
-        ax.imshow(image.convert("RGB"))
-    ax.set_axis_off()
+def _text(panel, x, y, label, **kwargs):
+    return panel.text(x, y, label, va="center", color=kwargs.pop("color", INK), **kwargs)
 
 
-def _speech_examples(ax, letter, heading, examples):
-    ax.set_axis_off()
-    _title(ax, letter, heading)
-    for top, example in zip((0.92, 0.41), examples):
-        aligned = example["aligned"]
-        rows = [
-            (label, [item[key] or "—" for item in aligned], key)
-            for label, key in (("5-gram", "before"), ("+ OPT", "after"))
-        ]
-        # One decoder hypothesis in each selected example matched every reference word.
-        for _, words, key in rows:
-            if example["saved_transition_counts"][f"{key}_errors"] == 0:
-                phrase = " ".join(words)
-                if (
-                    hashlib.sha256(phrase.encode()).hexdigest()
-                    == example["reference_sha256"]
-                ):
-                    reference_words = words
-                    break
+def _heading(panel, x, y, letter, heading):
+    _text(panel, x, y, letter, fontsize=9, weight="bold")
+    # The final manuscript replaced G's title starting immediately after its letter.
+    offset = 3.355 if letter == "G" else 5
+    _text(panel, x + offset, y, heading, fontsize=9)
+
+
+def _grid(ax, axis):
+    ax.set_axisbelow(True)
+    ax.grid(axis=axis, color=GRID, lw=0.55)
+    ax.tick_params(length=3, color=GRAY, pad=4)
+
+
+def _photo(panel, image, x, y, size, border=None):
+    ax = panel.axis(x, y, size, size)
+    ax.imshow(image)
+    ax.set(xticks=[], yticks=[])
+    for spine in ax.spines.values():
+        spine.set_visible(border is not None)
+        if border:
+            spine.set_color(border)
+            spine.set_linewidth(1)
+
+
+def _arrow(panel, x1, x2, y):
+    panel.fig.add_artist(
+        FancyArrowPatch(
+            panel.point(x1, y),
+            panel.point(x2, y),
+            transform=panel.fig.transFigure,
+            arrowstyle="-|>",
+            mutation_scale=7,
+            lw=0.7,
+            color=GRAY,
+        )
+    )
+
+
+def _speech_examples(panel, x, letter, heading, examples):
+    _heading(panel, x, 4, letter, heading)
+    for i, example in enumerate(examples):
+        before, after = (
+            [item[key] or "—" for item in example["aligned"]]
+            for key in ("before", "after")
+        )
+        # One hypothesis in each illustration matches the saved reference verbatim.
+        for key, words in (("before", before), ("after", after)):
+            if (
+                example["saved_transition_counts"][f"{key}_errors"] == 0
+                and hashlib.sha256(" ".join(words).encode()).hexdigest()
+                == example["reference_sha256"]
+            ):
+                reference = words
+                break
         else:
             raise ValueError(
                 f"No verified error-free hypothesis for {example['sample_id']}"
             )
-        rows.insert(0, ("Reference", reference_words, None))
-        widths = [
-            1 + max(len(word) for word in column)
-            for column in zip(*(row[1] for row in rows))
-        ]
-        edges = 0.20 + 0.80 * np.r_[0, np.cumsum(widths)] / sum(widths)
-        for index, (label, words, key) in enumerate(rows):
-            y = top - index * 0.145
-            ax.text(0, y, label, fontsize=7, va="center", color=GRAY)
-            for i, (word, item) in enumerate(zip(words, aligned)):
+        rows = (reference, before, after)
+        widths = [1 + max(map(len, column)) for column in zip(*rows)]
+        edges = x + 18 + 62 * np.r_[0, np.cumsum(widths)] / sum(widths)
+        for j, (label, words) in enumerate(zip(("Reference", "Before", "After"), rows)):
+            y = 9 + i * 14 + j * 4
+            _text(panel, x, y, label, color=GRAY, fontsize=7)
+            for k, word in enumerate(words):
                 color = INK
-                if key and item["before"] != item["after"]:
-                    color = TEAL if item[f"{key}_op"] == "M" else RUST
-                ax.text(
-                    (edges[i] + edges[i + 1]) / 2,
+                if j and before[k] != after[k]:
+                    color = TEAL if word == reference[k] else RUST
+                _text(
+                    panel,
+                    (edges[k] + edges[k + 1]) / 2,
                     y,
                     word,
                     ha="center",
-                    va="center",
-                    fontsize=7.5,
                     color=color,
                 )
 
 
-def _word_changes(ax, data):
-    _title(ax, "C", "Word errors removed and added", x=-0.26)
+def _word_changes(panel, data, utterances):
+    _heading(panel, 6, 36, "C", f"Word errors removed and added, {utterances} utterances")
+    ax = panel.axis(32, 42, 55, 18)
     for y, (removed, added) in enumerate(zip(data["removed"], data["introduced"])):
-        ax.barh(y, -removed, height=0.40, color=TEAL)
-        ax.barh(y, added, height=0.40, color=RUST)
+        ax.barh(y, -removed, height=0.43, color=TEAL)
+        ax.barh(y, added, height=0.43, color=RUST)
         ax.annotate(
             f"−{removed}",
             (-removed, y),
@@ -178,78 +206,68 @@ def _word_changes(ax, data):
     ax.set(
         yticks=[0, 1],
         yticklabels=["Reference\nwords", "Insertions"],
-        xticks=[-100, -50, 0],
-        xlim=(-165, 48),
-        ylim=(1.65, -0.65),
+        xticks=[-100, -50, 0, 50],
+        xlim=(-145, 50),
+        ylim=(1.6, -0.6),
         xlabel="Change in word errors",
     )
-    ax.tick_params(axis="y", length=0)
+    _grid(ax, "x")
     ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
 
 
-def _participant_ratios(ax, letter, title, record, ylabel, color, yticks):
-    _title(ax, letter, title, x=-0.18)
-    for x, row in enumerate(record["values"]):
+def _participant_ratios(panel, x, letter, title, record, xlabel, ylabel, color, yticks):
+    _heading(panel, x - 11, 157, letter, title)
+    ax = panel.axis(x, 163, 28, 30)
+    values = record["values"]
+    for j, row in enumerate(values):
         ratios = np.array(row["participant_ratios"])
-        ax.bar(x, 100 * row["pooled_ratio"], width=0.66, color=color, alpha=0.58)
+        ax.bar(j, 100 * row["pooled_ratio"], width=0.66, color=color, alpha=0.57)
         ax.scatter(
-            x + np.linspace(-0.21, 0.21, len(ratios)),
+            j + np.linspace(-0.21, 0.21, len(ratios)),
             100 * ratios,
             facecolor="white",
             edgecolor=INK,
-            linewidth=0.55,
-            s=11,
+            linewidth=0.5,
+            s=10,
             zorder=3,
         )
     ax.set(
-        xticks=range(len(record["values"])),
-        xticklabels=[row["repeats"] for row in record["values"]],
-        xlim=(-0.55, len(record["values"]) - 0.45),
-        xlabel="Recordings averaged",
+        xlim=(-0.55, len(values) - 0.45),
+        xticks=range(len(values)),
+        xticklabels=[row["repeats"] for row in values],
+        xlabel=xlabel,
         ylabel=ylabel,
-        yticks=yticks,
-        ylim=(0, max(max(row["participant_ratios"]) for row in record["values"]) * 112),
+        ylim=(0, max(max(row["participant_ratios"]) for row in values) * 112),
     )
-    ax.set_axisbelow(True)
-    ax.grid(axis="y", color="#e0e6e8", lw=0.55)
+    ax.set_yticks(yticks)
+    _grid(ax, "y")
+    ax.tick_params(length=2, pad=2, labelsize=7.5)
 
 
-def _retained_photos(ax, letter, title, example, photos):
-    ax.set_axis_off()
-    _title(ax, letter, title)
-    target, choice = example["target"], example["candidates"][0]
-    for i, (kind, entry) in enumerate((("Viewed", target), ("Selected", choice))):
-        x = 0.22 + i * 0.55
-        ax.text(x, 0.98, kind, color=GRAY, ha="center", va="top", fontsize=7.5)
-        _photo(ax.inset_axes([x - 0.20, 0.33, 0.40, 0.50]), photos[i])
-        ax.text(
-            x,
-            0.26,
-            entry["label"].capitalize(),
-            ha="center",
-            va="center",
-        )
-    arrow_y = 0.58
-    ax.annotate(
-        "",
-        xy=(0.585, arrow_y),
-        xytext=(0.415, arrow_y),
-        arrowprops={"arrowstyle": "->", "color": GRAY, "lw": 0.8},
-    )
-    color = TEAL if example["correct"] else RUST
-    ax.text(
-        0.50,
-        0.12,
-        f"Score {choice['score']:.3f} > cutoff {example['threshold']:.3f}",
-        color=color,
+def _retained_photos(panel, x, letter, title, example, photos):
+    _heading(panel, x, 103, letter, title)
+    target, chosen = example["target"], example["candidates"][0]
+    for j, (kind, entry) in enumerate((("Viewed", target), ("Selected", chosen))):
+        center = x + 12.5 + 27 * j
+        _text(panel, center, 108, kind, color=GRAY, ha="center")
+        border = (TEAL if example["correct"] else RUST) if j else None
+        _photo(panel, photos[j], center - 11.5, 111, 23, border=border)
+        _text(panel, center, 137, entry["label"].capitalize(), ha="center")
+    _arrow(panel, x + 24.5, x + 27.5, 122.5)
+    _text(
+        panel,
+        x + 26,
+        142,
+        f"Score {chosen['score']:.3f} > cutoff {example['threshold']:.3f}",
         ha="center",
-        va="center",
-        fontsize=7.5,
+        fontsize=7,
     )
     if example["condition"] == "absent":
-        ax.text(
-            0.50,
-            0.01,
+        _text(
+            panel,
+            x + 26,
+            146,
             "Same four recordings as F",
             color=GRAY,
             ha="center",
@@ -257,141 +275,72 @@ def _retained_photos(ax, letter, title, example, photos):
         )
 
 
-def _retained_table(ax, examples):
-    ax.set_axis_off()
-    ax.set_title("Retained EEG image predictions", loc="left", fontweight="bold", pad=6)
-    columns = [0.0, 0.055, 0.24, 0.46, 0.62, 0.74, 0.88]
-    for x, label in zip(
-        columns,
-        [
-            "",
-            "Viewed image",
-            "In candidate list?",
-            "Selected",
-            "Score",
-            "Cutoff",
-            "Outcome",
-        ],
-    ):
-        ax.text(x, 0.90, label, fontsize=7.3, color=GRAY, va="center")
-    ax.axhline(0.80, color="#d9e2e4", lw=0.65)
-    for y, (letter, example) in zip([0.65, 0.40, 0.15], examples.items()):
-        top = example["candidates"][0]
-        fields = [
-            letter,
-            example["target"]["label"].capitalize(),
-            "Yes" if example["condition"] == "present" else "No",
-            top["label"].capitalize(),
-            f"{top['score']:.3f}",
-            f"{example['threshold']:.3f}",
-            "Correct" if example["correct"] else "Wrong",
-        ]
-        for x, value in zip(columns, fields):
-            ax.text(x, y, value, va="center", fontweight="bold" if x == 0 else "normal")
-
-
 def render_03(data_dir, output_pdf, assets_dir=None):
-    """Draw both speech comparisons and the observed EEG retention outcomes."""
+    """Rebuild Figure 3 on its manuscript page from speech and EEG results."""
     panels = _panels(data_dir)
-    examples = {letter: panels[letter] for letter in "FGH"}
-    photos = {
-        letter: _images(assets_dir, [example["target"], example["candidates"][0]])
-        for letter, example in examples.items()
-    }
-    show_photos = all(photos.values())
     with rc_context(STYLE):
-        fig = plt.figure(figsize=(7.35, 5.5 if show_photos else 4.95))
-        top = fig.add_gridspec(
-            1, 2, left=0.045, right=0.98, bottom=0.735, top=0.932, wspace=0.12
+        fig = plt.figure(figsize=(180 / 25.4, 364.957458 / 72), dpi=150)
+        speech = _plate(fig, -15.50787, -4.013672)
+        _speech_examples(speech, 6, "A", "Words corrected by rescoring", panels["A"])
+        _speech_examples(
+            speech, 94, "B", "Correct words changed by rescoring", panels["B"]
         )
-        for i, (letter, heading) in enumerate(
-            (
-                ("A", "Words corrected by rescoring"),
-                ("B", "Correct words changed by rescoring"),
-            )
-        ):
-            _speech_examples(fig.add_subplot(top[i]), letter, heading, panels[letter])
-        fig.text(
-            0.045,
-            0.69,
-            "Among changed words, teal marks a match, rust an error and a dash an omitted word.",
-            color=GRAY,
-            fontsize=7.2,
-        )
-        middle = fig.add_gridspec(
-            1,
-            3,
-            left=0.135,
-            right=0.975,
-            top=0.595,
-            bottom=0.425,
-            width_ratios=[1.5, 1, 1],
-            wspace=0.65,
-        )
-        _word_changes(fig.add_subplot(middle[0]), panels["C"])
+        _word_changes(_plate(fig, -15.50787, -1.736002), panels["C"], panels["D"]["n"])
+        metrics = _plate(fig, 16.84579, -344.728152)
         _participant_ratios(
-            fig.add_subplot(middle[1]),
+            metrics,
+            103,
             "D",
             "Correct among retained",
             panels["K"],
-            "Correct (% of\nretained predictions)",
+            "Recordings averaged",
+            "Correct\n(% of retained predictions)",
             TEAL,
             [0, 10, 20],
         )
         _participant_ratios(
-            fig.add_subplot(middle[2]),
+            metrics,
+            146,
             "E",
-            "Target absent",
+            "Viewed image absent",
             panels["L"],
-            "Retained (% of\nabsent predictions)",
+            "Recordings averaged",
+            "Retained\n(% of absent predictions)",
             RUST,
             [0, 5, 10, 15],
         )
-        fig.text(
-            0.045,
-            0.301,
-            f"Across {panels['D']['n']} utterances, errors fell from {panels['C']['before']} to {panels['C']['after']}. "
-            "In D–E, bars pool ten participants and dots show individual results.",
-            color=GRAY,
-            fontsize=7.2,
-        )
-        if show_photos:
-            bottom = fig.add_gridspec(
-                1, 3, left=0.045, right=0.985, top=0.232, bottom=0.018, wspace=0.12
+        examples = _plate(fig, -15.50784, -53.696352)
+        titles = [
+            "Retained and correct",
+            "Retained, viewed image absent",
+            "Retained but wrong",
+        ]
+        for i, (letter, title) in enumerate(zip("FGH", titles)):
+            case = panels[letter]
+            photos = _images(
+                "3", letter, assets_dir, [case["target"], case["candidates"][0]]
             )
-            titles = ("Retained and correct", "Viewed image absent", "Retained but wrong")
-            for slot, letter, title in zip(bottom, examples, titles):
-                _retained_photos(
-                    fig.add_subplot(slot), letter, title, examples[letter], photos[letter]
-                )
-        else:
-            _retained_table(fig.add_axes((0.045, 0.071, 0.91, 0.155)), examples)
-            fig.text(
-                0.045,
-                0.025,
-                "F and G use the same four recordings from participant 1.",
-                fontsize=7.2,
-                color=GRAY,
-            )
-        fig.savefig(output_pdf)
+            _retained_photos(examples, 6 + 58 * i, letter, title, case, photos)
+        fig.savefig(output_pdf, dpi=300)
         plt.close(fig)
 
 
-def _wer(ax, data):
-    _title(ax, "A", "Word error rate (%)")
-    values = np.array(data["word_error_percent"])
-    for i, row in enumerate(values):
+def _wer(panel, data):
+    _heading(panel, 97, 36, "A", "Recording control: word error (%)")
+    ax = panel.axis(127, 44, 42, 17)
+    for i, row in enumerate(data["word_error_percent"]):
         for j, value in enumerate(row):
             ax.add_patch(
-                plt.Rectangle(
+                Rectangle(
                     (j - 0.5, i - 0.5),
                     1,
                     1,
-                    facecolor=("#e2f0ee", "#f4e6df")[i],
+                    facecolor=("#edf4f4", "#f7ede9")[i],
                     edgecolor="white",
+                    lw=1.2,
                 )
             )
-            ax.text(j, i, f"{value:.2f}", ha="center", va="center")
+            ax.text(j, i, f"{value:.2f}", ha="center", va="center", fontsize=8)
     ax.set(
         xlim=(-0.5, 1.5),
         ylim=(1.5, -0.5),
@@ -399,97 +348,87 @@ def _wer(ax, data):
         yticklabels=["Matched", "Mismatched"],
         xticks=[0, 1],
         xticklabels=["Before", "After"],
-        xlabel="Language-model rescoring",
     )
-    ax.tick_params(length=0)
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0, pad=3)
     for spine in ax.spines.values():
         spine.set_visible(False)
+    _text(panel, 148, 66, "Language-model rescoring", ha="center")
 
 
-def _rejected_example(ax, example, photos):
-    ax.set_axis_off()
-    _title(ax, "D", f"Image selection from {example['repeats']} averaged EEG recordings")
-    target = example["target"]
-    candidates = example["candidates"]
-
-    def label(x, y, text, **kwargs):
-        ax.text(x, y, text, ha="center", va="center", **kwargs)
-
-    for x, heading in [
-        (0.075, "Viewed"),
-        (0.39, "Top 3 of 199 candidates"),
-        (0.72, "Top score vs. cutoff"),
-        (0.92, "Decision"),
-    ]:
-        label(x, 0.92, heading, color=GRAY, fontsize=7.5)
-    if photos:
-        _photo(ax.inset_axes((0.015, 0.28, 0.12, 0.51)), photos[0])
-        label(0.075, 0.13, target["label"].capitalize(), fontsize=7)
-        for x, candidate, photo in zip((0.23, 0.38, 0.53), candidates, photos[1:]):
-            _photo(ax.inset_axes((x - 0.05, 0.34, 0.10, 0.45)), photo)
-            label(x, 0.22, candidate["label"].capitalize(), fontsize=7)
-            label(x, 0.06, f"{candidate['score']:.3f}", fontsize=7)
-    else:
-        label(0.075, 0.43, target["label"].capitalize())
-        for y, candidate in zip((0.675, 0.425, 0.175), candidates):
-            ax.text(
-                0.255,
-                y,
-                f"{candidate['rank']}. {candidate['label'].capitalize()}",
-                va="center",
-            )
-            label(0.53, y, f"{candidate['score']:.3f}")
-    score = candidates[0]["score"]
-    sign = "<" if score < example["threshold"] else "≥"
-    label(0.72, 0.43, f"{score:.3f} {sign} {example['threshold']:.3f}")
-    label(
-        0.92, 0.43, "Retained" if example["retained"] else "Withheld", fontweight="bold"
+def _rejected_example(panel, case, photos):
+    _heading(
+        panel, 6, 71, "D", "Image selection: rank candidates, then apply a fixed cutoff"
     )
-    ax.annotate(
-        "",
-        xy=(0.864, 0.43),
-        xytext=(0.796, 0.43),
-        arrowprops={"arrowstyle": "->", "color": GRAY, "lw": 0.8},
+    _text(panel, 16, 76, "Viewed", ha="center")
+    _photo(panel, photos[0], 8, 79, 16)
+    _text(panel, 16, 98, case["target"]["label"].capitalize(), ha="center", fontsize=7)
+    _arrow(panel, 26, 33, 87)
+    ax = panel.axis(35, 80, 24, 14)
+    ax.add_patch(Rectangle((0.08, 0.12), 0.84, 0.76, fc="#edf2f4", ec=GRAY, lw=0.6))
+    ax.text(
+        0.5,
+        0.5,
+        f"{case['repeats']} EEG\nrecordings",
+        ha="center",
+        va="center",
+        color=INK,
+    )
+    ax.set_axis_off()
+    _arrow(panel, 61, 69, 87)
+    _text(panel, 89, 76, "Top 3 of 199", ha="center")
+    candidates = case["candidates"]
+    for j, candidate in enumerate(candidates):
+        x = 72 + j * 12
+        _photo(panel, photos[j + 1], x, 81, 10, border=INK if j == 0 else None)
+        _text(panel, x + 5, 95, f"{candidate['score']:.3f}", ha="center", fontsize=7)
+    _arrow(panel, 108, 116, 87)
+    score = candidates[0]["score"]
+    sign = "<" if score < case["threshold"] else "≥"
+    _text(panel, 132, 82, f"Score {sign} cutoff", ha="center")
+    _text(panel, 132, 88, f"{score:.3f} {sign} {case['threshold']:.3f}", ha="center")
+    _arrow(panel, 147, 154, 87)
+    _text(
+        panel,
+        165,
+        87,
+        "Retained" if case["retained"] else "Withheld",
+        ha="center",
+        color=GRAY,
     )
 
 
 def render_s04(data_dir, output_pdf, assets_dir=None):
-    """Draw word error rates, retrieval and retention, and the rejected query."""
+    """Rebuild Supplementary Figure 4 with its saved rejected EEG query."""
     panels = _panels(data_dir)
     with rc_context(STYLE):
-        query = panels["E"]
-        photos = _images(assets_dir, [query["target"], *query["candidates"]])
-        fig = plt.figure(figsize=(7.35, 3.85 if photos else 3.65))
-        top = fig.add_gridspec(
-            1, 3, left=0.115, right=0.975, top=0.875, bottom=0.572, wspace=0.78
-        )
-        _wer(fig.add_subplot(top[0]), panels["D"])
+        fig = plt.figure(figsize=(180 / 25.4, 224.660934 / 72), dpi=150)
+        _wer(_plate(fig, -273.46064, -94.722326), panels["D"])
+        metrics = _plate(fig, 260.62535, -437.714486)
         _participant_ratios(
-            fig.add_subplot(top[1]),
+            metrics,
+            17,
             "B",
-            "Unfiltered retrieval",
+            "Retrieval",
             panels["I"],
-            "Correct (% of\nall predictions)",
+            "Recordings / prediction",
+            "Correct\n(% of all predictions)",
             TEAL,
             [0, 5, 10],
         )
         _participant_ratios(
-            fig.add_subplot(top[2]),
+            metrics,
+            60,
             "C",
             "Correct and retained",
             panels["J"],
-            "Correct and retained (%\nof present predictions)",
+            "Recordings / prediction",
+            "Correct and retained\n(% of present predictions)",
             TEAL,
             [0, 0.5, 1, 1.5],
         )
-        fig.text(
-            0.045,
-            0.371,
-            f"A: {panels['D']['n']} utterances, {panels['D']['reference_words']:,} reference words.   "
-            "B: 200 candidates.   C: 199 candidates.   Bars pool ten participants; dots show individuals.",
-            color=GRAY,
-            fontsize=7.1,
-        )
-        _rejected_example(fig.add_axes((0.045, 0.045, 0.915, 0.225)), query, photos)
-        fig.savefig(output_pdf)
+        query = panels["E"]
+        photos = _images("S04", "E", assets_dir, [query["target"], *query["candidates"]])
+        _rejected_example(_plate(fig, -15.50783, -57.339116), query, photos)
+        fig.savefig(output_pdf, dpi=300)
         plt.close(fig)

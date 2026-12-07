@@ -1,16 +1,16 @@
 # Results behind the manuscript figures
 
-From the repository root, run `python paper/plot_figures.py` to draw the figures from these saved participant scores, trial counts, predictions and reconstruction examples. To draw individual figures, use their manuscript numbers, for example `python paper/plot_figures.py --figure 2 S3`. [Plotting instructions](../../README.md#plot-all-27-manuscript-figures)
+From the repository root, run `python paper/plot_figures.py --from-data` to draw figures from these saved participant scores, trial counts, predictions and reconstruction examples. To draw individual figures, use their manuscript numbers, for example `python paper/plot_figures.py --from-data --figure 2 S3`. The output is in `results/data_plots/`. [Plotting instructions](../../README.md#plot-all-27-manuscript-figures)
 
 The figure numbers below follow the manuscript and SI Appendix. Each linked folder describes the inputs for the data plot. The gallery displays the original PDFs used by the manuscript. [Original figures](../README.md#manuscript-figures)
 
 | Figure | What is plotted | Result files |
 | --- | --- | --- |
-| 1 | MEG typing errors and fMRI story decoding with matched recordings and controls (A–B). EEG scores for viewed images versus edited alternatives (C–E). | [Recording controls](recording/README.md) · [Image edits](images/README.md) |
+| 1 | MEG typing errors and fMRI story decoding (A–B). The viewed aircraft carrier and four edits (C), and EEG decoder scores for the viewed images and edits (D–E). | [Recording controls](recording/README.md) · [Image edits](images/README.md) |
 | 2 | Word predictions under different supplied histories, participant differences in accuracy, and intracortical word decoding across instructions. | [Word history and instruction transfer](history/README.md) |
 | 3 | Words corrected or made incorrect by speech rescoring, and EEG image predictions retained with the target present or absent. | [Speech and image predictions](observed_outputs/README.md) |
 | S1 | MEG typing and fMRI story examples, sentence and story-window comparisons, and fMRI response encoding at four training budgets. | [Recording controls](recording/README.md) |
-| S2 | Held-out scores for the selected original/edit pairs and matched-minus-mismatched EEG scores for each participant and image. | [Image edits](images/README.md) · [Selected comparisons](images/example_scores.csv) |
+| S2 | Eight pairs of viewed and edited images, with a heatmap of matched-minus-mismatched EEG scores for each participant and image. | [Image edits](images/README.md) · [Selected comparisons](images/example_scores.csv) |
 | S3 | Supplied histories and predictions for one word, cross-laboratory accuracy differences, and paired word-level log loss. | [Word history](history/README.md) |
 | S4 | Speech word errors before and after rescoring, EEG image retrieval and correct retained yield, and a rejected image prediction. | [Speech and image predictions](observed_outputs/README.md) |
 | S5 | fMRI reconstructions from one or forty training sessions, scanner-fee scenarios, EEG output counts by trial averaging and intracortical word accuracy by recording duration. | [Recording resources](resources/README.md) |
@@ -36,8 +36,8 @@ The figure numbers below follow the manuscript and SI Appendix. Each linked fold
 
 ## Original example images and text
 
-The saved numerical results plot offline. Add `--fetch-assets` to display the original stimulus photos in Figures 1, 3, S2 and S4 or the excerpt of the story heard in S1. [EEG-EditBench images](images/README.md) · [THINGS-EEG2 images](observed_outputs/README.md) · [Story transcript](recording/README.md)
+The data plots work offline. Figures 1 and S2 reuse the illustrated EEG-EditBench panels from the manuscript. Figures 3, S4 and S5 use the photographs in the original PDFs, and S1 uses the story excerpt shown in the manuscript. The source guides also explain how to access the original datasets. [EEG-EditBench images](images/README.md) · [THINGS-EEG2 images](observed_outputs/README.md) · [Story transcript](recording/README.md)
 
-S12 includes all 32 model reconstructions and independently sourced versions of the three stimulus photographs. To fetch the original MindEye2 image triplets for S5 or the exact NSD stimulus crops for S12, first accept the NSD data terms, then set `MINDEYE2_NSD_TERMS_ACCEPTED=1` and run the figure command with `--fetch-assets`. [NSD data terms](https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions) · [S5 inputs](resources/README.md) · [S12 inputs and photo credits](reconstructions/README.md)
+S12 pairs 32 saved reconstructions with the stimulus images displayed in the original PDF. To generate the S5 or S12 examples from the source image tensors, first accept the NSD data terms, then set `MINDEYE2_NSD_TERMS_ACCEPTED=1` and run the data plotting command with `--fetch-assets`. [NSD data terms](https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions) · [S5 inputs](resources/README.md) · [S12 inputs and photo credits](reconstructions/README.md)
 
 The source guides give the licenses and credits for the short text examples and the independently sourced photographs. [Nieuwland sentence](history/README.md) · [SpanishBCBL cue](recording/README.md) · [S12 photographs](reconstructions/README.md)

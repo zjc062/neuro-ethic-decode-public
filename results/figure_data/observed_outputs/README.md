@@ -18,9 +18,9 @@ Each of the four selected speech examples has one error-free model output. The r
 
 The EEG bars use pooled numerators and denominators. Each of the ten points is one participant's ratio, in the same participant order across one, two and four recordings per prediction. The image examples preserve the original stimulus names, dataset-relative `image_key` paths and SHA-256 checksums.
 
-In the offline version, Figure 3F–H gives one row per observed prediction, including the viewed and selected items, candidate-list condition, score, cutoff and outcome. S4D follows a rejected prediction from the viewed aircraft carrier through the three highest-scoring candidates to the decision to withhold it.
+The data plots read the stimulus photographs for Figure 3F–H and S4D directly from the bundled manuscript PDFs. Labels, scores, candidate ranks, cutoffs and decisions come from `panels.json`. [Figure 3 artwork](../../figures/figure_3.pdf) · [Figure S4 artwork](../../figures/figure_S04.pdf)
 
-To include the original stimuli, run `python paper/plot_figures.py --figure 3 S4 --fetch-assets` from the repository root. The command downloads the 8.1 MB Gifford test-image archive and verifies the seven selected photos against their saved hashes. To use photos already on disk, pass `--assets-dir` pointing to the directory that contains `test_images/`, or put that directory under `things_eeg2/` inside the asset directory. [Gifford stimulus release](https://osf.io/y63gw/) · [Image terms](https://osf.io/download/3765v/)
+To use the original stimulus JPEGs from the dataset release, run `python paper/plot_figures.py --from-data --figure 3 S4 --fetch-assets`. The command downloads the 8.1 MB Gifford test-image archive and verifies the seven selected photos against their saved hashes. To use photos already on disk, pass `--assets-dir` pointing to the directory that contains `test_images/`, or put that directory under `things_eeg2/` inside the asset directory. [Gifford stimulus release](https://osf.io/y63gw/) · [Image terms](https://osf.io/download/3765v/)
 
 ## Source records
 

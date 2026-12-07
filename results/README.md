@@ -13,7 +13,7 @@ python -m pip install -r paper/requirements.txt
 python paper/export_figure_previews.py
 ```
 
-Each entry also includes a command to replot the saved measurements into `results/plotted_figures/`. Those data plots use the examples available locally. The source guides describe the optional stimulus downloads and the inputs for rerunning each experiment. [Figure data and sources](figure_data/README.md) · [Experiment setup](../settings/README.md#inputs-by-experiment-family)
+The command beside each figure exports the original PDF to `results/plotted_figures/`. To draw the measurements from the bundled data, add `--from-data`, for example `python paper/plot_figures.py --from-data --figure 2`. Those plots are written to `results/data_plots/` and use the manuscript artwork for illustrated examples. [Figure data and sources](figure_data/README.md) · [Experiment setup](../settings/README.md#inputs-by-experiment-family)
 
 ### Figure 1. Recording alignment across decoding tasks
 
@@ -21,7 +21,7 @@ Across 19 people typing sentences, the mean character error rate was 28.9% with 
 
 [![Figure 1. MEG typing error, fMRI story recall and EEG preference for viewed images under recording controls.](figures/figure_1.png)](figures/figure_1.pdf)
 
-[Figure 1 (PDF)](figures/figure_1.pdf) · Replot the saved data with `python paper/plot_figures.py --figure 1`.
+[Figure 1 (PDF)](figures/figure_1.pdf) · Export this PDF with `python paper/plot_figures.py --figure 1`.
 
 To rerun the MEG typing comparison in panel A after setup, use `python main.py --experiment meg/typing/meg_prior_and_pairing --execute`. [Original stimulus and edits on EEG-EditBench](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/737a6709e58d243cd8d404770bf82983e3a5ae6e/data/images/00001_aircraft_carrier)
 
@@ -31,7 +31,7 @@ Across 222 participants, mean word accuracy with EEG was 31.0% when the decoder 
 
 [![Figure 2. A decoded sentence, EEG word accuracy under different word histories, and intracortical word decoding across instructions.](figures/figure_2.png)](figures/figure_2.pdf)
 
-[Figure 2 (PDF)](figures/figure_2.pdf) · Replot the saved data with `python paper/plot_figures.py --figure 2`.
+[Figure 2 (PDF)](figures/figure_2.pdf) · Export this PDF with `python paper/plot_figures.py --figure 2`.
 
 To rerun the EEG history comparison once the saved neural and language-model scores are in place, use `python main.py --experiment eeg/word/history_condition_comparison --execute`.
 
@@ -41,7 +41,7 @@ On the same 591 attempted utterances from one participant, OPT rescoring reduced
 
 [![Figure 3. Words corrected or made incorrect by rescoring, and correct or incorrect EEG image predictions retained by the decoder.](figures/figure_3.png)](figures/figure_3.pdf)
 
-[Figure 3 (PDF)](figures/figure_3.pdf) · Replot the saved data with `python paper/plot_figures.py --figure 3`.
+[Figure 3 (PDF)](figures/figure_3.pdf) · Export this PDF with `python paper/plot_figures.py --figure 3`.
 
 To rerun the speech analysis from the released decoder, use `python main.py --experiment ieeg/speech/speechbci_decoding_and_rescoring --execute` after setting up the CPU decoder and GPU rescoring environments. [SpeechBCI setup](../settings/configs/ieeg/README.md#willett-speech-decoding)
 
@@ -54,7 +54,7 @@ Expand a figure to view the manuscript artwork and find its saved inputs.
 
 [![Example sentences, decoding differences by sentence or story window, and fMRI encoding at four training budgets.](figures/figure_S01.png)](figures/figure_S01.pdf)
 
-[Figure S1 (PDF)](figures/figure_S01.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S1`.
+[Figure S1 (PDF)](figures/figure_S01.pdf) · Export this PDF with `python paper/plot_figures.py --figure S1`.
 
 [Saved results and sources](figure_data/recording/README.md)
 
@@ -65,7 +65,7 @@ Expand a figure to view the manuscript artwork and find its saved inputs.
 
 [![Image edits by class and matched-minus-mismatched EEG scores across 10 participants and 200 images.](figures/figure_S02.png)](figures/figure_S02.pdf)
 
-[Figure S2 (PDF)](figures/figure_S02.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S2`.
+[Figure S2 (PDF)](figures/figure_S02.pdf) · Export this PDF with `python paper/plot_figures.py --figure S2`.
 
 Panels B–E show eight pairs of viewed and edited images. Panel F shows the matched-minus-mismatched EEG score for each participant and viewed image. [Individual decisions and score margins](figure_data/images/example_scores.csv) · [Image sources](figure_data/images/README.md)
 
@@ -76,7 +76,7 @@ Panels B–E show eight pairs of viewed and edited images. Panel F shows the mat
 
 [![Word prefixes for a decoded example, participant accuracy gains and paired held-out word losses.](figures/figure_S03.png)](figures/figure_S03.pdf)
 
-[Figure S3 (PDF)](figures/figure_S03.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S3`.
+[Figure S3 (PDF)](figures/figure_S03.pdf) · Export this PDF with `python paper/plot_figures.py --figure S3`.
 
 [Saved results and sources](figure_data/history/README.md)
 
@@ -87,7 +87,7 @@ Panels B–E show eight pairs of viewed and edited images. Panel F shows the mat
 
 [![Speech error rates with matched and mismatched recordings, image retrieval and an example rejected by its score.](figures/figure_S04.png)](figures/figure_S04.pdf)
 
-[Figure S4 (PDF)](figures/figure_S04.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S4`.
+[Figure S4 (PDF)](figures/figure_S04.pdf) · Export this PDF with `python paper/plot_figures.py --figure S4`.
 
 [Saved results and sources](figure_data/observed_outputs/README.md)
 
@@ -98,7 +98,7 @@ Panels B–E show eight pairs of viewed and edited images. Panel F shows the mat
 
 [![Reconstruction similarity at two fMRI training budgets, scanner-fee scenarios, EEG trial averaging and intracortical word accuracy by recording duration.](figures/figure_S05.png)](figures/figure_S05.pdf)
 
-[Figure S5 (PDF)](figures/figure_S05.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S5`.
+[Figure S5 (PDF)](figures/figure_S05.pdf) · Export this PDF with `python paper/plot_figures.py --figure S5`.
 
 Panels A–D show four viewed images alongside participant 1’s MindEye2 reconstructions using one or forty training sessions. [S5 results and image sources](figure_data/resources/README.md)
 
@@ -109,7 +109,7 @@ Panels A–D show four viewed images alongside participant 1’s MindEye2 recons
 
 [![Participant-level changes in word prediction, log losses and a sentence example.](figures/figure_S06.png)](figures/figure_S06.pdf)
 
-[Figure S6 (PDF)](figures/figure_S06.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S6`.
+[Figure S6 (PDF)](figures/figure_S06.pdf) · Export this PDF with `python paper/plot_figures.py --figure S6`.
 
 [Saved results and sources](figure_data/context/README.md) · [Sentence and word losses](figure_data/history/README.md)
 
@@ -120,7 +120,7 @@ Panels A–D show four viewed images alongside participant 1’s MindEye2 recons
 
 [![Word retrieval and classification with language context alone or with EEG or depth-electrode scores.](figures/figure_S07.png)](figures/figure_S07.pdf)
 
-[Figure S7 (PDF)](figures/figure_S07.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S7`.
+[Figure S7 (PDF)](figures/figure_S07.pdf) · Export this PDF with `python paper/plot_figures.py --figure S7`.
 
 [Saved results and sources](figure_data/context/README.md)
 
@@ -131,7 +131,7 @@ Panels A–D show four viewed images alongside participant 1’s MindEye2 recons
 
 [![Retrieval and score filtering for two fixed 128-word lists.](figures/figure_S08.png)](figures/figure_S08.pdf)
 
-[Figure S8 (PDF)](figures/figure_S08.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S8`.
+[Figure S8 (PDF)](figures/figure_S08.pdf) · Export this PDF with `python paper/plot_figures.py --figure S8`.
 
 [Saved results and sources](figure_data/candidates/README.md)
 
@@ -142,7 +142,7 @@ Panels A–D show four viewed images alongside participant 1’s MindEye2 recons
 
 [![Matched recordings and controls for MEG typing, fMRI story decoding, fMRI reconstruction and intracortical speech.](figures/figure_S09.png)](figures/figure_S09.pdf)
 
-[Figure S9 (PDF)](figures/figure_S09.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S9`.
+[Figure S9 (PDF)](figures/figure_S09.pdf) · Export this PDF with `python paper/plot_figures.py --figure S9`.
 
 [Saved results and sources](figure_data/candidates/README.md)
 
@@ -153,7 +153,7 @@ Panels A–D show four viewed images alongside participant 1’s MindEye2 recons
 
 [![MEG typing, motor-imagery EEG and story fMRI with aligned recordings, mismatches and baselines.](figures/figure_S10.png)](figures/figure_S10.pdf)
 
-[Figure S10 (PDF)](figures/figure_S10.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S10`.
+[Figure S10 (PDF)](figures/figure_S10.pdf) · Export this PDF with `python paper/plot_figures.py --figure S10`.
 
 [Saved results and sources](figure_data/alignment/README.md)
 
@@ -164,7 +164,7 @@ Panels A–D show four viewed images alongside participant 1’s MindEye2 recons
 
 [![Alignment effects with image refinement or language-model scoring switched on or off.](figures/figure_S11.png)](figures/figure_S11.pdf)
 
-[Figure S11 (PDF)](figures/figure_S11.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S11`.
+[Figure S11 (PDF)](figures/figure_S11.pdf) · Export this PDF with `python paper/plot_figures.py --figure S11`.
 
 [Saved results and sources](figure_data/alignment/README.md)
 
@@ -177,7 +177,7 @@ Panels A–D show four viewed images alongside participant 1’s MindEye2 recons
 
 [![Target 2. Matched and mismatched fMRI reconstructions with and without refinement, across four participants.](figures/figure_S12_page_2.png)](figures/figure_S12.pdf)
 
-[Figure S12 (PDF)](figures/figure_S12.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S12`.
+[Figure S12 (PDF)](figures/figure_S12.pdf) · Export this PDF with `python paper/plot_figures.py --figure S12`.
 
 The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_data/reconstructions/scores.csv) · [Source photographs and credits](figure_data/reconstructions/README.md#reference-photographs)
 
@@ -188,7 +188,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![Retained EEG image predictions when the viewed image is present or absent.](figures/figure_S13.png)](figures/figure_S13.pdf)
 
-[Figure S13 (PDF)](figures/figure_S13.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S13`.
+[Figure S13 (PDF)](figures/figure_S13.pdf) · Export this PDF with `python paper/plot_figures.py --figure S13`.
 
 [Saved results and sources](figure_data/selection/README.md)
 
@@ -199,7 +199,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![Error among retained predictions and fraction retained across fourteen score cutoffs.](figures/figure_S14.png)](figures/figure_S14.pdf)
 
-[Figure S14 (PDF)](figures/figure_S14.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S14`.
+[Figure S14 (PDF)](figures/figure_S14.pdf) · Export this PDF with `python paper/plot_figures.py --figure S14`.
 
 [Saved results and sources](figure_data/selection/README.md)
 
@@ -210,7 +210,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![CBraMod retrieval on single EEG trials and four-trial averages under two initializations.](figures/figure_S15.png)](figures/figure_S15.pdf)
 
-[Figure S15 (PDF)](figures/figure_S15.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S15`.
+[Figure S15 (PDF)](figures/figure_S15.pdf) · Export this PDF with `python paper/plot_figures.py --figure S15`.
 
 [Saved results and sources](figure_data/pretraining_timing/README.md)
 
@@ -221,7 +221,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![Intracortical word prediction with shorter windows, fMRI story timing and MEG keystroke detection.](figures/figure_S16.png)](figures/figure_S16.pdf)
 
-[Figure S16 (PDF)](figures/figure_S16.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S16`.
+[Figure S16 (PDF)](figures/figure_S16.pdf) · Export this PDF with `python paper/plot_figures.py --figure S16`.
 
 [Saved results and sources](figure_data/pretraining_timing/README.md)
 
@@ -232,7 +232,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![Effects of training examples, participants and recordings on EEG retrieval and depth-electrode classification.](figures/figure_S17.png)](figures/figure_S17.pdf)
 
-[Figure S17 (PDF)](figures/figure_S17.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S17`.
+[Figure S17 (PDF)](figures/figure_S17.pdf) · Export this PDF with `python paper/plot_figures.py --figure S17`.
 
 [Saved results and sources](figure_data/calibration/README.md)
 
@@ -243,7 +243,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![ZuCo sentence retrieval and THINGS-EEG2 image retrieval with additional calibration data.](figures/figure_S18.png)](figures/figure_S18.pdf)
 
-[Figure S18 (PDF)](figures/figure_S18.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S18`.
+[Figure S18 (PDF)](figures/figure_S18.pdf) · Export this PDF with `python paper/plot_figures.py --figure S18`.
 
 [Saved results and sources](figure_data/calibration/README.md)
 
@@ -254,7 +254,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![NSD image-feature prediction and retrieval under different fMRI input-processing choices.](figures/figure_S19.png)](figures/figure_S19.pdf)
 
-[Figure S19 (PDF)](figures/figure_S19.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S19`.
+[Figure S19 (PDF)](figures/figure_S19.pdf) · Export this PDF with `python paper/plot_figures.py --figure S19`.
 
 [Saved results and sources](figure_data/processing/README.md)
 
@@ -265,7 +265,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![Image retrieval and score filtering under different EEG preprocessing choices.](figures/figure_S20.png)](figures/figure_S20.pdf)
 
-[Figure S20 (PDF)](figures/figure_S20.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S20`.
+[Figure S20 (PDF)](figures/figure_S20.pdf) · Export this PDF with `python paper/plot_figures.py --figure S20`.
 
 [Saved results and sources](figure_data/processing/README.md)
 
@@ -276,7 +276,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![Depth-electrode word-class and speech classification from temporal and frequency inputs.](figures/figure_S21.png)](figures/figure_S21.pdf)
 
-[Figure S21 (PDF)](figures/figure_S21.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S21`.
+[Figure S21 (PDF)](figures/figure_S21.pdf) · Export this PDF with `python paper/plot_figures.py --figure S21`.
 
 [Saved results and sources](figure_data/depth_clipping/README.md)
 
@@ -287,7 +287,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![ZuCo retrieval with unclipped EEG, clipped EEG and the component removed by clipping.](figures/figure_S22.png)](figures/figure_S22.pdf)
 
-[Figure S22 (PDF)](figures/figure_S22.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S22`.
+[Figure S22 (PDF)](figures/figure_S22.pdf) · Export this PDF with `python paper/plot_figures.py --figure S22`.
 
 [Saved results and sources](figure_data/depth_clipping/README.md)
 
@@ -298,7 +298,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![Pretrained and task-specific models compared with a baseline that ignores EEG.](figures/figure_S23.png)](figures/figure_S23.pdf)
 
-[Figure S23 (PDF)](figures/figure_S23.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S23`.
+[Figure S23 (PDF)](figures/figure_S23.pdf) · Export this PDF with `python paper/plot_figures.py --figure S23`.
 
 [Saved results and sources](figure_data/foundation/README.md)
 
@@ -309,7 +309,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 
 [![Scores in the original task units and sensitivity to the choice of summary across tasks.](figures/figure_S24.png)](figures/figure_S24.pdf)
 
-[Figure S24 (PDF)](figures/figure_S24.pdf) · Replot the saved data with `python paper/plot_figures.py --figure S24`.
+[Figure S24 (PDF)](figures/figure_S24.pdf) · Export this PDF with `python paper/plot_figures.py --figure S24`.
 
 [Saved results and sources](figure_data/foundation/README.md)
 
