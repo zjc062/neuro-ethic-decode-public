@@ -1,8 +1,8 @@
 # Results behind the manuscript figures
 
-From the repository root, run `python paper/plot_figures.py --from-data` to draw figures from these saved participant scores, trial counts, predictions and reconstruction examples. To draw individual figures, use their manuscript numbers, for example `python paper/plot_figures.py --from-data --figure 2 S3`. The output is in `results/data_plots/`. [Plotting instructions](../../README.md#plot-all-27-manuscript-figures)
+Each row below links a manuscript figure to its saved scores, trial counts, predictions or example images. For instance, Figure 2 uses participant-level word decoding scores. To plot it from the repository root, run `python paper/plot_figures.py --from-data --figure 2`. [Figure 2 source data](history/README.md)
 
-The figure numbers below follow the manuscript and SI Appendix. Each linked folder describes the inputs for the data plot. The gallery displays the original PDFs used by the manuscript. [Original figures](../README.md#manuscript-figures)
+To plot all figures, run `python paper/plot_figures.py --from-data`. The script writes the plots to `results/data_plots/`. The gallery links to the original PDFs for Figures 1–3 and S1–S24. [Manuscript figures](../README.md#manuscript-figures) · [Plotting instructions](../../README.md#plot-all-27-manuscript-figures)
 
 | Figure | What is plotted | Result files |
 | --- | --- | --- |

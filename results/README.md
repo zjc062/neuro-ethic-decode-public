@@ -4,7 +4,7 @@ Browse the [three main figures](#manuscript-figures), [supplementary figures](#s
 
 ## Manuscript figures
 
-The figures below are the artwork used in the manuscript and its SI Appendix. Click a figure to open its original PDF, including the stimulus photographs, story excerpts and model reconstructions. All 27 PDFs are included in [figures/](figures/).
+Click any of the three main figures or 24 supplementary figures below to open the original PDF from the manuscript or its SI Appendix. The PDFs include the stimulus photographs, story excerpts and model reconstructions. [All 27 figure PDFs](figures/)
 
 To regenerate the gallery images from those PDFs, run these commands from the repository root in Python 3.12. To export just Figure 1, use `python paper/export_figure_previews.py results/figures/figure_1.pdf`.
 
@@ -13,7 +13,7 @@ python -m pip install -r paper/requirements.txt
 python paper/export_figure_previews.py
 ```
 
-The command beside each figure exports the original PDF to `results/plotted_figures/`. To draw the measurements from the bundled data, add `--from-data`, for example `python paper/plot_figures.py --from-data --figure 2`. Those plots are written to `results/data_plots/` and use the manuscript artwork for illustrated examples. [Figure data and sources](figure_data/README.md) · [Experiment setup](../settings/README.md#inputs-by-experiment-family)
+The command beside each figure exports the original PDF to `results/plotted_figures/`. To draw the measurements from the bundled data, add `--from-data`, for example `python paper/plot_figures.py --from-data --figure 2`. This writes the plots to `results/data_plots/` and reuses images from the original figure PDFs where needed. [Figure data and sources](figure_data/README.md) · [Experiment setup](../settings/README.md#inputs-by-experiment-family)
 
 ### Figure 1. Recording alignment across decoding tasks
 
@@ -47,7 +47,7 @@ To rerun the speech analysis from the released decoder, use `python main.py --ex
 
 ### Supplementary figures
 
-Expand a figure to view the manuscript artwork and find its saved inputs.
+Expand a figure to see the version in the SI Appendix and find the data used to generate it.
 
 <details>
 <summary>Figure S1 · Recording controls for MEG typing and fMRI story decoding</summary>

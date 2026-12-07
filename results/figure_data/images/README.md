@@ -7,7 +7,7 @@ These results come from the fitted THINGS-EEG2 contrastive decoder. Each predict
 | 1C | [Original Figure 1 PDF](../../figures/figure_1.pdf) | The viewed aircraft carrier and the four intended edits. The data plot uses this panel directly from the manuscript PDF, including its labels and photographs. |
 | 1D | `scores.json`, `participant_preference` | Original-over-edit preference in percent, with each participant’s scores and the equal-participant means for matched and mismatched EEG. |
 | 1E | `scores.json`, `baseline_contrasts` | Individual viewed-image gains over mismatched EEG and the saved mean per edit class, in percentage points. Gains over the no-EEG mean-embedding baseline have a paired 95% bootstrap interval across participants and shared images. Its stored fractions are multiplied by 100 for display. |
-| S2A–E | [Original Figure S2 PDF](../../figures/figure_S02.pdf) | The scoring schematic and eight original/edit image pairs, reproduced directly from the manuscript artwork. |
+| S2A–E | [Original Figure S2 PDF](../../figures/figure_S02.pdf) | The scoring schematic and eight pairs of original and edited images, taken directly from panels A–E. |
 | S2F | `scores.json`, `participant_image_gain` | All 10 × 200 matched-minus-mismatched gains in percentage points. Columns follow the original concept order. |
 
 The source export in the manuscript archive is `paper/manuscript/figures/fig03_content.values.json` (SHA-256 `25072c83e95f36d1c0da6af6af40edc6af7fd2aa49eee2cd70e694767ca11b77`). The three arrays in `scores.json` come from panels G, H and I in that export. The stimulus fields preserve the values and selection order in A–F with portable dataset paths and short display labels. [Plotting code](../../../paper/plots/images.py)
