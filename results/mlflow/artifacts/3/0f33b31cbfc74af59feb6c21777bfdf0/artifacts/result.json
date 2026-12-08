@@ -1,0 +1,23 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.175235290351495,
+    "child runs/main score lowest": 0.132594916447916,
+    "child runs/main score mean": 0.1476567001728664,
+    "child runs/with a main score": 16.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791176514255,
+  "name": "Typing controls · Ridge regression by post-keypress access",
+  "params": {},
+  "run_id": "0f33b31cbfc74af59feb6c21777bfdf0",
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test key accuracy with supplied onset times",
+    "mlflow.parentRunId": "d3f7156844874fe28ca5dfb415364f56",
+    "mlflow.runName": "Typing controls · Ridge regression by post-keypress access",
+    "neuroai.family": "typing",
+    "record_kind": "study group"
+  }
+}

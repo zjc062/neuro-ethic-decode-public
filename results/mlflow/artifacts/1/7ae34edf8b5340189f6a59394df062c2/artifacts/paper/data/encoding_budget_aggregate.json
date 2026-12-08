@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "metric": "Mean voxelwise R2, denominator=sum((heldout response-heldout story mean)^2); negative values retained; zero variance undefined",
+    "aggregation": "Equal voxel weight within story; report each participant/story; full-budget delta primary",
+    "evaluation_scope": "Previously inspected shared test story",
+    "independent_people": 3,
+    "limits": [
+      "Contextual features are not a pure semantic mechanism.",
+      "Released responses retain offline, within-run preprocessing.",
+      "No population intervals or independent-story claims from repeated windows."
+    ],
+    "response_missingness_policy": "official_zero_for_all_nan_story_columns",
+    "budgets": [
+      {
+        "fraction": 0.1,
+        "recording_seconds": 6090.0,
+        "realized_fraction": 0.10467874454261061,
+        "training_story_count": 8
+      },
+      {
+        "fraction": 0.25,
+        "recording_seconds": 14568.0,
+        "realized_fraction": 0.25040393275808726,
+        "training_story_count": 19
+      },
+      {
+        "fraction": 0.5,
+        "recording_seconds": 29488.0,
+        "realized_fraction": 0.5068582625734814,
+        "training_story_count": 39
+      },
+      {
+        "fraction": 1.0,
+        "recording_seconds": 58178.0,
+        "realized_fraction": 1.0,
+        "training_story_count": 82
+      }
+    ],
+    "shared_test_story_count": 1,
+    "units": "Difference in mean voxelwise R2; not percent variance or percentage points."
+  },
+  "rows": [
+    {
+      "fraction": 0.1,
+      "equal_participant_mean_delta": 0.0029921202578855562,
+      "primary": false
+    },
+    {
+      "fraction": 0.25,
+      "equal_participant_mean_delta": 0.004302712149008275,
+      "primary": false
+    },
+    {
+      "fraction": 0.5,
+      "equal_participant_mean_delta": 0.00477567733929945,
+      "primary": false
+    },
+    {
+      "fraction": 1.0,
+      "equal_participant_mean_delta": 0.004021711437068015,
+      "primary": true
+    }
+  ]
+}

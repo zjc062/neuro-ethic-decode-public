@@ -1,0 +1,23 @@
+{
+  "family": "manuscript",
+  "history": {},
+  "key": "manuscript/run-758c848c2f1f45388d81450e44528ba1/eeg/typing/comparison::analysis",
+  "metrics": {},
+  "mlflow_end_time_ms": 1796263547404,
+  "mlflow_start_time_ms": 1796263542320,
+  "name": "EEG typing comparison · saved-result analysis",
+  "params": {},
+  "run_id": "f8ebb4e7019742088a22a0f20c38af22",
+  "source_end_time_ms": 1796263547404,
+  "source_start_time_ms": 1796263542320,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "EEG typing comparison · saved-result analysis",
+    "neuroai.family": "manuscript",
+    "neuroai.source_end_time_ms": "1796263547404",
+    "neuroai.source_start_time_ms": "1796263542320",
+    "outcome": "owner_verified",
+    "record_kind": "manuscript_operation",
+    "stage": "analysis"
+  }
+}

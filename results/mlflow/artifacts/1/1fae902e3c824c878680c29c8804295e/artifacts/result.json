@@ -1,0 +1,30 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "aligned.macro_top1_pct": 0.638976,
+    "gaussian.macro_top1_pct": 0.215934,
+    "main score": 0.638976,
+    "mismatched.macro_top1_pct": 0.57098,
+    "trainmean.macro_top1_pct": 0.506171,
+    "zero.macro_top1_pct": 0.295544
+  },
+  "mlflow_end_time_ms": 1791259299000,
+  "mlflow_start_time_ms": 1791259224000,
+  "name": "Sentence transfer controls · matched and control recordings",
+  "params": {},
+  "run_id": "1fae902e3c824c878680c29c8804295e",
+  "source_end_time_ms": 1791259299000,
+  "source_start_time_ms": 1791259224000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "top-1 accuracy with matched EEG, averaged across participants",
+    "mlflow.parentRunId": "fe373460ae4b4669a966d2a6842a8de4",
+    "mlflow.runName": "Sentence transfer controls · matched and control recordings",
+    "neuroai.family": "sentences",
+    "neuroai.source_end_time_ms": "1791259299000",
+    "neuroai.source_start_time_ms": "1791259224000",
+    "record_kind": "historical_owner_report",
+    "role": "frozen_model_evaluation"
+  }
+}

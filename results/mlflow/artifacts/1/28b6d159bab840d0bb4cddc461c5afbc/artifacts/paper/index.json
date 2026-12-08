@@ -1,0 +1,780 @@
+{
+  "figures": [
+    {
+      "artifact_runs": [
+        "saved:results/analyses/prediction_scope/encoding_budget/summary.json",
+        "saved:results/experiments/meg/language_model_interaction/summary.json",
+        "saved:results/experiments/speech/tang_native/final_report.json"
+      ],
+      "figure": "1",
+      "manuscript_source": "paper/manuscript/figures/fig02_prediction_uses.pdf",
+      "note": "MEG recording and language-model controls, Tang story decoding and the four nested response-encoding budgets. The paired encoding table gives the participant-by-budget outcomes.",
+      "presentation": "source_reference_only",
+      "presentation_note": "Panels A and D include displayed example language and neural decoder predictions.",
+      "run_keys": [
+        "saved:results/experiments/meg/prior_and_pairing/summary.json",
+        "saved:results/experiments/meg/language_model_interaction/summary.json",
+        "saved:results/experiments/speech/tang_native/final_report.json",
+        "saved:results/analyses/prediction_scope/encoding_budget/summary.json"
+      ],
+      "title": "Content prediction and response encoding"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/images/edited_image_contrastive/cohort_summary.json"
+      ],
+      "figure": "2",
+      "manuscript_source": "paper/manuscript/figures/fig03_content.pdf",
+      "note": "The edited-image cohort owns the pairing, prior, edit-category and crossed participant–concept contrasts. The contrastive reference identifies the underlying decoder. C06 uses ten people and 200 concepts.",
+      "presentation": "source_reference_only",
+      "presentation_note": "Panels B–F include selected original and edited image stimuli.",
+      "run_keys": [
+        "saved:results/experiments/images/edited_image_contrastive/cohort_summary.json",
+        "saved:results/experiments/images/contrastive_reference/contrastive_summary_n10.json"
+      ],
+      "title": "Original-versus-edited image comparisons"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/analyses/paper_evidence/word_history/summary.json",
+        "saved:results/analyses/prediction_scope/word_behavior_transfer/summary.json",
+        "saved:results/experiments/words/history_calibration_and_transfer/summary.json",
+        "saved:results/experiments/words/lond_history_transfer/summary.json"
+      ],
+      "figure": "3",
+      "manuscript_source": "paper/manuscript/figures/fig01_conditions.pdf",
+      "note": "EEG word-history comparisons use 222 original readers and a separate cohort of 38 readers. The intracortical comparison uses four participants with recording blocks held out. Each system can generate a different word history.",
+      "presentation": "source_reference_only",
+      "presentation_note": "Panel A includes a particular sentence with word histories and individual predictions.",
+      "run_keys": [
+        "saved:results/experiments/words/history_cpu_continuation/summary.json",
+        "saved:results/experiments/words/history_calibration_and_transfer/recursive/summary.json",
+        "saved:results/experiments/words/lond_history_transfer/summary.json",
+        "saved:results/analyses/prediction_scope/word_behavior_transfer/summary.json"
+      ],
+      "title": "Prediction depends on supplied history and instructed conditions"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/analyses/prediction_scope/eeg_repetitions/summary.json",
+        "saved:results/experiments/multimodal/meg_intracranial/M01_speechbci/paired_5gram_opt_summary.json",
+        "saved:results/experiments/multimodal/meg_intracranial/M01_speechbci/saved_factorial_v1/summary.json"
+      ],
+      "figure": "4",
+      "manuscript_source": "paper/manuscript/figures/fig04_observed_outputs.pdf",
+      "note": "The factorial speech comparison uses 591 common utterances. The aligned-only 600-utterance comparison is a separate support. The repetition evaluation uses personally fine-tuned, subsequently frozen CBraMod. Figure 5 reuses its counts.",
+      "presentation": "source_reference_only",
+      "presentation_note": "Panels A–B include selected reference and rescored word outputs; panels E–H include selected query and candidate images.",
+      "run_keys": [
+        "saved:results/experiments/multimodal/meg_intracranial/M01_speechbci/saved_factorial_v1/summary.json",
+        "saved:results/analyses/prediction_scope/eeg_repetitions/summary.json",
+        "saved:results/analyses/paper_evidence/reliability/summary.json",
+        "saved:results/experiments/images/cbramod_finetuning_cohort/summary.json",
+        "saved:results/experiments/multimodal/meg_intracranial/M01_speechbci/paired_5gram_opt_summary.json"
+      ],
+      "title": "Lexical changes and retained predictions"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/analyses/prediction_scope/eeg_repetitions/summary.json",
+        "saved:results/experiments/reconstruction/mindeye_reference/four_subject_summary.json",
+        "saved:results/experiments/words/intracortical_prefix_access/summary.json"
+      ],
+      "figure": "5",
+      "manuscript_source": "paper/manuscript/figures/fig05_resources.pdf",
+      "note": "Released one- and forty-session MindEye2 packages, the EEG repetition evaluation shared with Figure 4, and the stratified-fold intracortical word-window analysis are distinct comparisons. Scanner fees are hypothetical scenarios. The displayed reconstructions are selected examples.",
+      "presentation": "source_reference_only",
+      "presentation_note": "Panels A–D include target-linked participant reconstructions from the released MindEye2 models.",
+      "run_keys": [
+        "saved:results/experiments/reconstruction/mindeye_reference/four_subject_summary.json",
+        "saved:results/analyses/prediction_scope/eeg_repetitions/summary.json",
+        "saved:results/experiments/words/intracortical_prefix_access/summary.json"
+      ],
+      "title": "Recording requirements and output counts"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/analyses/paper_evidence/word_history/summary.json",
+        "saved:results/experiments/words/history_calibration_and_transfer/recursive/summary.json",
+        "saved:results/experiments/words/history_calibration_and_transfer/summary.json",
+        "saved:results/experiments/words/lond_history_transfer/summary.json"
+      ],
+      "figure": "S1",
+      "manuscript_source": "paper/manuscript/figures/supp_reader_history.pdf",
+      "note": "The original comparison retains its oracle-derived calibration. Follow-up generated-history calibration and new-laboratory transfer have distinct run keys. Intervals were not estimated.",
+      "presentation": "source_reference_only",
+      "presentation_note": "Panel D reproduces a cued sentence and three corresponding individual prediction sequences.",
+      "run_keys": [
+        "saved:results/experiments/words/history_cpu_continuation/summary.json",
+        "saved:results/experiments/words/history_calibration_and_transfer/recursive/summary.json",
+        "saved:results/experiments/words/lond_history_transfer/summary.json",
+        "saved:results/experiments/multimodal/context_and_neural_fusion/comparison.json#word_family/oracle_past_transcript"
+      ],
+      "title": "Word history sensitivity"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/movie/context_increment/M03/summary.json",
+        "saved:results/experiments/multimodal/context_and_neural_fusion/comparison.json#sentence/oracle_past_transcript",
+        "saved:results/experiments/multimodal/context_and_neural_fusion/comparison.json#speech/oracle_past_transcript",
+        "saved:results/experiments/multimodal/context_and_neural_fusion/comparison.json#word_family/oracle_past_transcript",
+        "saved:results/experiments/multimodal/context_and_neural_fusion/sentence_history_echo_diagnostic.json"
+      ],
+      "figure": "S2",
+      "manuscript_source": "paper/manuscript/figures/supp_fig02_context.pdf",
+      "note": "Word and speech accuracy, movie word-class AUC, and sentence-history copying use different populations, units and denominators. No confidence intervals were estimated.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/multimodal/context_and_neural_fusion/comparison.json#word_family/oracle_past_transcript",
+        "saved:results/experiments/multimodal/context_and_neural_fusion/comparison.json#speech/oracle_past_transcript",
+        "saved:results/experiments/movie/context_increment/M03/summary.json",
+        "saved:results/experiments/multimodal/context_and_neural_fusion/comparison.json#sentence/oracle_past_transcript",
+        "saved:results/experiments/multimodal/context_and_neural_fusion/sentence_history_echo_diagnostic.json"
+      ],
+      "title": "Context supplied to prediction models"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/words/candidate_access/summary.json"
+      ],
+      "figure": "S3",
+      "manuscript_source": "paper/manuscript/figures/supp_fig05_history_candidates.pdf",
+      "note": "Candidate access and continued word-history scoring use saved evaluations. Candidate-menu controls and retained predictions are conditioned on the supplied candidate lists.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/words/candidate_access/summary.json",
+        "saved:results/experiments/words/history_cpu_continuation/summary.json"
+      ],
+      "title": "Candidate access and retained predictions"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/multimodal/meg_intracranial/M01_speechbci/saved_factorial_v1/summary.json",
+        "saved:results/experiments/reconstruction/pairing_and_refinement/summary.json"
+      ],
+      "figure": "S4",
+      "manuscript_source": "paper/manuscript/figures/supp_reader_controls.pdf",
+      "note": "Panels A–D compare matched MEG recording to prior or mismatched recording, Tang fMRI decoding under prior and shifted controls, MindEye2 pairing with refinement, and matched versus mismatched SpeechBCI rescoring. The runs retain quantitative summaries. The accepted figure also shows individual sentences, story windows and participant traces.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/meg/prior_and_pairing/summary.json",
+        "saved:results/experiments/meg/language_model_interaction/summary.json",
+        "saved:results/experiments/speech/tang_native/final_report.json",
+        "saved:results/experiments/reconstruction/pairing_and_refinement/summary.json",
+        "saved:results/experiments/multimodal/meg_intracranial/M01_speechbci/saved_factorial_v1/summary.json"
+      ],
+      "title": "Matched-recording control comparisons"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/analyses/motor_imagery/summary.json",
+        "saved:results/experiments/meg/prior_and_pairing/summary.json",
+        "saved:results/experiments/speech/tang_native/final_report.json"
+      ],
+      "figure": "S5",
+      "manuscript_source": "paper/manuscript/figures/supp_fig03_alignment.pdf",
+      "note": "Panels A–B cover Farmako MEG. C–D cover held-out motor imagery. E–F use nonoverlapping blocks from the Tang story.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/meg/prior_and_pairing/summary.json",
+        "saved:results/analyses/motor_imagery/summary.json",
+        "saved:results/experiments/speech/tang_native/final_report.json"
+      ],
+      "title": "Recording alignment controls"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/meg/language_model_interaction/summary.json",
+        "saved:results/experiments/reconstruction/pairing_and_refinement/summary.json"
+      ],
+      "figure": "S6",
+      "manuscript_source": "paper/manuscript/figures/supp_fig04_output_interaction.pdf",
+      "note": "MindEye2 reconstruction and refinement occupy panels A–B. The MEG language-model interaction occupies panels C–D.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/reconstruction/pairing_and_refinement/summary.json",
+        "saved:results/experiments/meg/language_model_interaction/summary.json"
+      ],
+      "title": "Recording and output-model interactions"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/reconstruction/pairing_and_refinement/summary.json"
+      ],
+      "figure": "S7",
+      "manuscript_source": "paper/manuscript/figures/supp_fig12_examples.pdf",
+      "note": "These two illustrated held-out cases come from the four-condition MindEye2 pairing/refinement evaluation of four participants and 64 images. The logged aggregate describes that evaluation. The selected examples cannot estimate its prevalence.",
+      "presentation": "source_reference_only",
+      "presentation_note": "Both pages contain linked NSD stimulus images and selected participant reconstructions.",
+      "run_keys": [
+        "saved:results/experiments/reconstruction/pairing_and_refinement/summary.json"
+      ],
+      "title": "Saved reconstruction examples"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/analyses/paper_evidence/reliability/summary.json"
+      ],
+      "figure": "S8",
+      "manuscript_source": "paper/manuscript/figures/supp_reader_selection.pdf",
+      "note": "Target-present and target-absent retention under the matched random and pretrained CBraMod fine-tunes. Ten participants, one paired seed, single-trial and four-trial evaluations. Exact pooled counts are in supplementary table cb-counts.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/analyses/paper_evidence/reliability/summary.json",
+        "saved:results/experiments/images/cbramod_finetuning_cohort/summary.json"
+      ],
+      "title": "Retained and rejected predictions"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/analyses/paper_evidence/reliability/summary.json"
+      ],
+      "figure": "S9",
+      "manuscript_source": "paper/manuscript/figures/supp_risk_coverage.pdf",
+      "note": "The reliability analysis summarizes saved retrieval scores across thresholds and operating conditions. The threshold sweep reuses the fitted models.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/analyses/paper_evidence/reliability/summary.json"
+      ],
+      "title": "Risk and coverage across saved thresholds"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/images/cbramod_finetuning_cohort/summary.json"
+      ],
+      "figure": "S10",
+      "manuscript_source": "paper/manuscript/figures/supp_fig16_pretraining_retrieval.pdf",
+      "note": "The pretrained and random backbones were both fine-tuned with the same personal data and training recipe. Pretrained closed-list top-1 averages 5.05% (single trial) and 7.25% (four trials), versus 3.15% and 5.75% for random initialization. No across-seed interval was estimated.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/analyses/paper_evidence/reliability/summary.json",
+        "saved:results/experiments/images/cbramod_finetuning_cohort/summary.json"
+      ],
+      "title": "Image retrieval by initialization"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/speech/tang_native/final_report.json",
+        "saved:results/experiments/typing/continuous_detection/summary.json",
+        "saved:results/experiments/words/intracortical_prefix_access/summary.json"
+      ],
+      "figure": "S11",
+      "manuscript_source": "paper/manuscript/figures/supp_fig06_timing.pdf",
+      "note": "Panels A–B summarize four participants across three feature durations, C–D summarize three participants hearing one story, and E–F use twelve development periods for one typing participant. The published timing figure reports no confidence intervals.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/words/intracortical_prefix_access/summary.json",
+        "saved:results/experiments/speech/tang_native/final_report.json",
+        "saved:results/experiments/typing/continuous_detection/summary.json"
+      ],
+      "title": "Timing and instructed-condition controls"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/images/repeat_and_unique_training/training_summary.json",
+        "saved:results/experiments/images/training_source_diversity/training_summary.json",
+        "saved:results/experiments/movie/training_source/summary.json"
+      ],
+      "figure": "S12",
+      "manuscript_source": "paper/manuscript/figures/supp_fig07_personal_data.pdf",
+      "note": "The two THINGS-EEG2 comparisons and the movie-training-source analysis use different participants and outcomes. Each link points to its own cohort summary.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/images/repeat_and_unique_training/training_summary.json",
+        "saved:results/experiments/images/training_source_diversity/training_summary.json",
+        "saved:results/experiments/movie/training_source/summary.json"
+      ],
+      "title": "Personal training data and source diversity"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/images/session_refresh/summary.json",
+        "saved:results/experiments/sentences/calibration_dose/summary.json",
+        "saved:results/experiments/sentences/target_access/summary.json"
+      ],
+      "figure": "S13",
+      "manuscript_source": "paper/manuscript/figures/supp_fig07b_calibration_refresh.pdf",
+      "note": "Includes measured sentence calibration and target-access outcomes plus the image session-refresh study. Equal-participant image correct-retention and false-acceptance rates use different denominators. Session order does not establish transfer across days.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/sentences/calibration_dose/summary.json",
+        "saved:results/experiments/sentences/target_access/summary.json",
+        "saved:results/experiments/images/session_refresh/summary.json"
+      ],
+      "title": "Calibration amount and session refresh"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/reconstruction/cpu_training/evaluation/complete.json",
+        "saved:results/experiments/reconstruction/spatial_cpu_training/evaluation/complete.json"
+      ],
+      "figure": "S14",
+      "manuscript_source": "paper/manuscript/figures/supp_fig08_fmri_processing.pdf",
+      "note": "Both evaluations compare aligned and mismatched training. The spatial evaluation contributes Gaussian smoothing. The full-processing ledger reuses these contrasts.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/reconstruction/cpu_training/evaluation/complete.json",
+        "saved:results/experiments/reconstruction/spatial_cpu_training/evaluation/complete.json"
+      ],
+      "title": "fMRI processing choices"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/images/preprocessing/summary.json"
+      ],
+      "figure": "S15",
+      "manuscript_source": "paper/manuscript/figures/supp_fig09_eeg_processing.pdf",
+      "note": "The ten-participant THINGS-EEG2 comparison uses the saved equal-participant means and operating points. The figure reports paired observations without new intervals.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/images/preprocessing/summary.json"
+      ],
+      "title": "EEG processing choices"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/movie/preprocessing_attribution/M03_frequency/summary.json",
+        "saved:results/experiments/movie/preprocessing_attribution/M03_phase/summary.json",
+        "saved:results/experiments/movie/preprocessing_attribution/M03_temporal/summary.json"
+      ],
+      "figure": "S16",
+      "manuscript_source": "paper/manuscript/figures/supp_fig10_seeg_processing.pdf",
+      "note": "The temporal, frequency and phase comparison runs each report speech and word-class ROC AUC after averaging folds within the six participants. The accepted panels report observations and means without new intervals.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/movie/preprocessing_attribution/M03_temporal/summary.json",
+        "saved:results/experiments/movie/preprocessing_attribution/M03_frequency/summary.json",
+        "saved:results/experiments/movie/preprocessing_attribution/M03_phase/summary.json"
+      ],
+      "title": "Depth-electrode processing controls"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/controls/clipping_full_execution/summary.json"
+      ],
+      "figure": "S17",
+      "manuscript_source": "paper/manuscript/figures/supp_fig09b_clipping.pdf",
+      "note": "Reported clipping comparisons come from the completed control run. The accepted figure omits an earlier nonnumeric checklist.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/controls/clipping_full_execution/summary.json"
+      ],
+      "title": "Signal clipping controls"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/controls/public_controls/summary.json"
+      ],
+      "figure": "S18",
+      "manuscript_source": "paper/manuscript/figures/supp_fig11_foundation.pdf",
+      "note": "The 26 classification tasks summarize published NeuralBench balanced-accuracy scores. The project reanalyzed the released model-task cells.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/controls/public_controls/summary.json"
+      ],
+      "title": "Foundation-model classification comparisons"
+    },
+    {
+      "artifact_runs": [
+        "saved:results/experiments/controls/public_controls/summary.json"
+      ],
+      "figure": "S19",
+      "manuscript_source": "paper/manuscript/figures/supp_fig11b_foundation.pdf",
+      "note": "Shares the S18 public score snapshot. The 10 remaining tasks use their native metrics. Reported sensitivity contrasts are task-level reanalyses.",
+      "presentation": "attached_as_paper_artifact",
+      "run_keys": [
+        "saved:results/experiments/controls/public_controls/summary.json"
+      ],
+      "title": "Foundation-model native metrics and sensitivity"
+    }
+  ],
+  "historical_claims": [
+    {
+      "claim": "C01",
+      "question": "Does LM contribution depend on aligned MEG emissions?",
+      "run_keys": [
+        "saved:results/experiments/meg/language_model_interaction/summary.json"
+      ],
+      "scope": "Farmako 190-sentence matched support. The run includes the interaction and its participant-bootstrap interval."
+    },
+    {
+      "claim": "C02",
+      "question": "Does OPT contribution depend on SpeechBCI alignment?",
+      "run_keys": [
+        "saved:results/experiments/multimodal/meg_intracranial/M01_speechbci/saved_factorial_v1/summary.json"
+      ],
+      "scope": "The common-support factorial uses 591 utterances and 3,605 words. The study reports a descriptive result for one participant."
+    },
+    {
+      "claim": "C03",
+      "question": "What repair and damage underlie the average SpeechBCI gain?",
+      "run_keys": [
+        "saved:results/experiments/multimodal/meg_intracranial/M01_speechbci/saved_factorial_v1/summary.json",
+        "saved:results/experiments/multimodal/meg_intracranial/M01_speechbci/paired_5gram_opt_summary.json"
+      ],
+      "scope": "Keep the 591-utterance factorial and the matched-only 600-utterance report separate. Supplementary table speech-errors gives counts for both."
+    },
+    {
+      "claim": "C04",
+      "question": "Does native fMRI refinement improve recording-specific similarity?",
+      "run_keys": [
+        "saved:results/experiments/reconstruction/pairing_and_refinement/summary.json"
+      ],
+      "scope": "Four participants and 64 benchmark images, plus two illustrative reconstructions in S7."
+    },
+    {
+      "claim": "C05",
+      "question": "Does semantic alignment matter under two Tang timing rules?",
+      "run_keys": [
+        "saved:results/experiments/speech/tang_native/final_report.json"
+      ],
+      "scope": "Two timing rules for three people hearing one shared story."
+    },
+    {
+      "claim": "C06",
+      "question": "Which content differences are supported by original/edit scores?",
+      "run_keys": [
+        "saved:results/experiments/images/edited_image_contrastive/cohort_summary.json"
+      ],
+      "scope": "The published category intervals appear in the edit-deltas supplementary table. Participant-by-concept matrices remain in the scientific source."
+    },
+    {
+      "claim": "C07",
+      "question": "How do released personal-data packages differ?",
+      "run_keys": [
+        "saved:results/experiments/reconstruction/mindeye_reference/four_subject_summary.json"
+      ],
+      "scope": "Four released packages share 1,000 images. Interpret their paired comparisons within these fixed packages."
+    },
+    {
+      "claim": "C08",
+      "question": "What changes with true, self-generated or shared history?",
+      "run_keys": [
+        "saved:results/experiments/words/history_cpu_continuation/summary.json",
+        "saved:results/analyses/paper_evidence/word_history/summary.json"
+      ],
+      "scope": "The original 222-person word-history cohort uses calibration selected with the oracle policy."
+    },
+    {
+      "claim": "C09",
+      "question": "Does EEG add beyond measured eye features across access regimes?",
+      "run_keys": [
+        "saved:results/experiments/controls/nuisance_controls/zuco_eye_groups/summary.json"
+      ],
+      "scope": "Equal-person EEG increments beyond the available eye features are logged for both within-cohort and leave-person-out evaluation."
+    },
+    {
+      "claim": "C10",
+      "question": "Does matched backbone initialization improve retrieval?",
+      "run_keys": [
+        "saved:results/analyses/paper_evidence/reliability/summary.json",
+        "saved:results/experiments/images/cbramod_finetuning_cohort/summary.json"
+      ],
+      "scope": "Pretrained and random CBraMod backbones were personally fine-tuned with matched training settings and one seed."
+    },
+    {
+      "claim": "C11",
+      "question": "How reliable are accepted predictions?",
+      "run_keys": [
+        "saved:results/analyses/paper_evidence/reliability/summary.json"
+      ],
+      "scope": "Participant ratios and pooled accepted/rejected counts have distinct denominators."
+    },
+    {
+      "claim": "C12",
+      "question": "How broad is the public architecture comparison?",
+      "run_keys": [
+        "saved:results/experiments/controls/public_controls/summary.json"
+      ],
+      "scope": "Reanalysis of published benchmark cells. Upstream model fits belong to the cited releases."
+    },
+    {
+      "claim": "C13",
+      "question": "Why keep the two MEG versions separate?",
+      "run_keys": [
+        "saved:results/experiments/meg/prior_and_pairing/summary.json",
+        "saved:results/analyses/paper_evidence/core_evidence/evidence.json"
+      ],
+      "scope": "Farmako uses the matched 190-sentence support. Native MEG details are separately reported in the published meg-versions table, while the core reconciliation run only logs validation counters."
+    },
+    {
+      "claim": "C14",
+      "question": "Does the history comparison persist after removing direct and immediate eligible-history overlap?",
+      "run_keys": [
+        "saved:results/analyses/paper_evidence/word_history/summary.json"
+      ],
+      "scope": "The overlap sensitivity table supplies the subset counts and aggregate top-1 percentages."
+    },
+    {
+      "claim": "T01",
+      "question": "What can theory establish?",
+      "run_keys": [],
+      "scope": "Theoretical statement. No scientific execution underlies this claim."
+    },
+    {
+      "claim": "N01",
+      "question": "Does prediction warrant attributing endorsement or authorization?",
+      "run_keys": [],
+      "scope": "Normative statement. No scientific execution underlies this claim."
+    },
+    {
+      "claim": "H01",
+      "question": "Does generated-history DEV calibration change Word EEG performance on the original TEST support?",
+      "run_keys": [
+        "saved:results/experiments/words/history_calibration_and_transfer/summary.json",
+        "saved:results/experiments/words/history_calibration_and_transfer/recursive/summary.json"
+      ],
+      "scope": "Follow-up development calibration and recursive replay on the existing test support."
+    },
+    {
+      "claim": "H02",
+      "question": "How do frozen generated-history policies transfer to previously unused project LOND participants?",
+      "run_keys": [
+        "saved:results/experiments/words/lond_history_transfer/summary.json"
+      ],
+      "scope": "Frozen generated-history policies are evaluated on 38 participants in the London cohort."
+    }
+  ],
+  "tables": [
+    {
+      "kind": "interpretation framework",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/interpretation_framework.tex",
+      "table": "Table 1",
+      "title": "Four questions to address when a prediction is used to describe or represent a person."
+    },
+    {
+      "kind": "public dataset inventory",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/dataset_inventory.tex",
+      "table": "Table S1",
+      "title": "Publicly available recording datasets and the tasks evaluated in this study."
+    },
+    {
+      "kind": "outcome definitions",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/reference_answers.tex",
+      "table": "Table S2",
+      "title": "Prediction targets and evaluation measures."
+    },
+    {
+      "kind": "experimental design",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/comparison_logic.tex",
+      "table": "Table S3",
+      "title": "The main comparisons, what each holds fixed and the question it answers directly."
+    },
+    {
+      "kind": "study provenance",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/legacy_evidence_scope.tex",
+      "table": "Table S4",
+      "title": "Participants, evaluation samples and model sources."
+    },
+    {
+      "kind": "study and published benchmark summary",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/legacy_selected_results.tex",
+      "table": "Table S5",
+      "title": "Selected results using each task's original metric."
+    },
+    {
+      "kind": "comparison definitions",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/legacy_claim_controls.tex",
+      "table": "Table S6",
+      "title": "Definitions of the recording, output-component, access, processing and pretraining comparisons."
+    },
+    {
+      "kind": "model and analysis provenance",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/scope_model_sources.tex",
+      "table": "Table S7",
+      "title": "Model and analysis provenance for the added comparisons."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/word_sensitivity.tex",
+      "table": "Table S8",
+      "title": "Word EEG Top-1 accuracy after excluding overlapping recording windows."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/history_calibration_transfer.tex",
+      "table": "Table S9",
+      "title": "Calibration using predicted histories and evaluation at a held-out laboratory."
+    },
+    {
+      "kind": "accepted selected example",
+      "presentation": "source_reference_only",
+      "presentation_note": "The typeset table contains an individual word example including histories and outputs.",
+      "source": "paper/manuscript/tables/history_word_example.tex",
+      "table": "Table S10",
+      "title": "Inputs and predictions for word 6 of the sentence in main Figure 3."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/meg_error.tex",
+      "table": "Table S11",
+      "title": "Character error rate for the same 190 typed sentences from 19 participants; lower is better."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/tang_endpoints.tex",
+      "table": "Table S12",
+      "title": "Primary and secondary outcomes for the Tang fMRI story decoder."
+    },
+    {
+      "kind": "study and released prediction comparison",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/meg_versions.tex",
+      "table": "Table S13",
+      "title": "MEG model versions and evaluation samples."
+    },
+    {
+      "kind": "accepted selected examples",
+      "presentation": "source_reference_only",
+      "presentation_note": "The typeset table includes selected reference text and individual decoded outputs.",
+      "source": "paper/manuscript/tables/recording_text_examples.tex",
+      "table": "Table S14",
+      "title": "Complete text examples underlying main Figure 1."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/encoding_budget.tex",
+      "table": "Table S15",
+      "title": "Participant-level fMRI response encoding by training budget."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/word_transfer.tex",
+      "table": "Table S16",
+      "title": "Word classification under held-out instructions."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/condition_classification.tex",
+      "table": "Table S17",
+      "title": "Instruction classification across held-out words."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/image_background.tex",
+      "table": "Table S18",
+      "title": "Original-image selection rate after background changes: how often the original image was scored above its edited alternative, where choosing at random gives 50%."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/editbench_scores.tex",
+      "table": "Table S19",
+      "title": "Identification and detail discrimination across image edits."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/editbench_deltas.tex",
+      "table": "Table S20",
+      "title": "Within-participant differences between image edits."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/speech_errors.tex",
+      "table": "Table S21",
+      "title": "SpeechBCI error components, reported separately for the 591 utterances evaluated in all four conditions and for all 600 utterances evaluated with matched recordings."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/speech_transitions.tex",
+      "table": "Table S22",
+      "title": "SpeechBCI word errors corrected or introduced by OPT rescoring."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/repetition_results.tex",
+      "table": "Table S23",
+      "title": "Matched EEG repetition results for every participant and all-query pooled counts."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/repetition_controls.tex",
+      "table": "Table S24",
+      "title": "Retrieval and filtering under matched, mismatched and recording-free inputs."
+    },
+    {
+      "kind": "modeled prevalence scenarios",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/presence_scenarios.tex",
+      "table": "Table S25",
+      "title": "Target-presence scenarios with the measured conditional rates held fixed."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/cbramod_counts.tex",
+      "table": "Table S26",
+      "title": "CBraMod predictions retained above the score cutoff, summed over ten participants."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/mindeye_packages.tex",
+      "table": "Table S27",
+      "title": "Results of the released MindEye2 models for all four participants."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/zuco_absolute.tex",
+      "table": "Table S28",
+      "title": "ZuCo retrieval performance using eye measurements, participant identity and EEG on the same test windows."
+    },
+    {
+      "kind": "paper results",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/zuco_increments.tex",
+      "table": "Table S29",
+      "title": "Change in ZuCo retrieval performance when EEG is added to eye measurements or to participant identity alone."
+    },
+    {
+      "kind": "resource accounting",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/resource_summary.tex",
+      "table": "Table S30",
+      "title": "Recorded input support and allocated computation for the three added analyses."
+    },
+    {
+      "kind": "hypothetical fees",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/resource_scenarios.tex",
+      "table": "Table S31",
+      "title": "Hypothetical fees for reacquiring one participant's encoding training recordings."
+    },
+    {
+      "kind": "cost definitions",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/unknown_burdens.tex",
+      "table": "Table S32",
+      "title": "Acquisition and support cost components."
+    },
+    {
+      "kind": "prospective fees",
+      "presentation": "attached_as_paper_artifact",
+      "source": "paper/manuscript/tables/decoding_resource_fees.tex",
+      "table": "Table S33",
+      "title": "Prospective scanner-use fees at the two MindEye2 personal training budgets."
+    }
+  ]
+}

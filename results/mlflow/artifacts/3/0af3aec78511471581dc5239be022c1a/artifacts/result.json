@@ -1,0 +1,1448 @@
+{
+  "family": "typing",
+  "history": {
+    "epoch.elapsed_this_allocation_s": [
+      [
+        1,
+        447.0109212270472
+      ],
+      [
+        2,
+        601.7789395020809
+      ],
+      [
+        3,
+        902.2812555420678
+      ],
+      [
+        4,
+        1121.0132845590124
+      ],
+      [
+        5,
+        1283.8386068210239
+      ],
+      [
+        6,
+        1441.3284656220349
+      ],
+      [
+        7,
+        1599.6634244130692
+      ],
+      [
+        8,
+        1883.9399264530512
+      ],
+      [
+        9,
+        2042.7350551160052
+      ],
+      [
+        10,
+        2203.7067491300404
+      ],
+      [
+        11,
+        2455.2113487870665
+      ],
+      [
+        12,
+        2690.720353989047
+      ],
+      [
+        13,
+        2856.699738920084
+      ],
+      [
+        14,
+        3179.8663020740496
+      ],
+      [
+        15,
+        3359.349334617029
+      ],
+      [
+        16,
+        208.47604270791635
+      ],
+      [
+        17,
+        425.6294374461286
+      ],
+      [
+        18,
+        597.2000176771544
+      ],
+      [
+        19,
+        769.6799066131935
+      ],
+      [
+        20,
+        939.8696821532212
+      ],
+      [
+        21,
+        1218.0574598410167
+      ],
+      [
+        22,
+        1519.4078552662395
+      ],
+      [
+        23,
+        1691.0982962390408
+      ],
+      [
+        24,
+        1870.2293263408355
+      ],
+      [
+        25,
+        2160.3219887730666
+      ],
+      [
+        26,
+        2327.2219551592134
+      ],
+      [
+        27,
+        2550.4297762191854
+      ],
+      [
+        28,
+        2767.6375861512497
+      ],
+      [
+        29,
+        2934.6720966361463
+      ],
+      [
+        30,
+        3138.511344634928
+      ],
+      [
+        31,
+        3377.067414729856
+      ],
+      [
+        32,
+        3544.743935823906
+      ],
+      [
+        33,
+        3775.026555896271
+      ],
+      [
+        34,
+        3993.90490226727
+      ],
+      [
+        35,
+        4161.269111278001
+      ],
+      [
+        36,
+        4408.851434179116
+      ],
+      [
+        37,
+        4613.100354020018
+      ],
+      [
+        38,
+        4781.360839245841
+      ],
+      [
+        39,
+        5049.548633356113
+      ],
+      [
+        40,
+        5229.631027617026
+      ]
+    ],
+    "epoch.learning_rate": [
+      [
+        1,
+        1.8060255237485227e-05
+      ],
+      [
+        2,
+        5.200390522730631e-05
+      ],
+      [
+        3,
+        8.594526736326543e-05
+      ],
+      [
+        4,
+        9.999999999182896e-05
+      ],
+      [
+        5,
+        9.980965687417497e-05
+      ],
+      [
+        6,
+        9.924023371393616e-05
+      ],
+      [
+        7,
+        9.829606416518905e-05
+      ],
+      [
+        8,
+        9.698433392830474e-05
+      ],
+      [
+        9,
+        9.531502606243031e-05
+      ],
+      [
+        10,
+        9.330084500838071e-05
+      ],
+      [
+        11,
+        9.095711990017303e-05
+      ],
+      [
+        12,
+        8.830168790106065e-05
+      ],
+      [
+        13,
+        8.535475845195049e-05
+      ],
+      [
+        14,
+        8.213875946535492e-05
+      ],
+      [
+        15,
+        7.867816663543521e-05
+      ],
+      [
+        16,
+        7.499931716319015e-05
+      ],
+      [
+        17,
+        7.113020931445357e-05
+      ],
+      [
+        18,
+        6.710028933618554e-05
+      ],
+      [
+        19,
+        6.294022735275288e-05
+      ],
+      [
+        20,
+        5.8681683947763614e-05
+      ],
+      [
+        21,
+        5.435706920790858e-05
+      ],
+      [
+        22,
+        4.999929606263176e-05
+      ],
+      [
+        23,
+        4.564152979686416e-05
+      ],
+      [
+        24,
+        4.131693564317945e-05
+      ],
+      [
+        25,
+        3.7058426374348497e-05
+      ],
+      [
+        26,
+        3.289841181726532e-05
+      ],
+      [
+        27,
+        2.88685521945948e-05
+      ],
+      [
+        28,
+        2.4999517171361226e-05
+      ],
+      [
+        29,
+        2.1320752440278598e-05
+      ],
+      [
+        30,
+        1.786025562224937e-05
+      ],
+      [
+        31,
+        1.4644363187563834e-05
+      ],
+      [
+        32,
+        1.1697550019458879e-05
+      ],
+      [
+        33,
+        9.042243145478263e-06
+      ],
+      [
+        34,
+        6.698651054251054e-06
+      ],
+      [
+        35,
+        4.684609896691124e-06
+      ],
+      [
+        36,
+        3.015447742118785e-06
+      ],
+      [
+        37,
+        1.7038679223980053e-06
+      ],
+      [
+        38,
+        7.598523519104023e-07
+      ],
+      [
+        39,
+        1.9058555915958185e-07
+      ],
+      [
+        40,
+        4.000081710588967e-10
+      ]
+    ],
+    "epoch.steps": [
+      [
+        1,
+        4827.0
+      ],
+      [
+        2,
+        9654.0
+      ],
+      [
+        3,
+        14481.0
+      ],
+      [
+        4,
+        19308.0
+      ],
+      [
+        5,
+        24135.0
+      ],
+      [
+        6,
+        28962.0
+      ],
+      [
+        7,
+        33789.0
+      ],
+      [
+        8,
+        38616.0
+      ],
+      [
+        9,
+        43443.0
+      ],
+      [
+        10,
+        48270.0
+      ],
+      [
+        11,
+        53097.0
+      ],
+      [
+        12,
+        57924.0
+      ],
+      [
+        13,
+        62751.0
+      ],
+      [
+        14,
+        67578.0
+      ],
+      [
+        15,
+        72405.0
+      ],
+      [
+        16,
+        77232.0
+      ],
+      [
+        17,
+        82059.0
+      ],
+      [
+        18,
+        86886.0
+      ],
+      [
+        19,
+        91713.0
+      ],
+      [
+        20,
+        96540.0
+      ],
+      [
+        21,
+        101367.0
+      ],
+      [
+        22,
+        106194.0
+      ],
+      [
+        23,
+        111021.0
+      ],
+      [
+        24,
+        115848.0
+      ],
+      [
+        25,
+        120675.0
+      ],
+      [
+        26,
+        125502.0
+      ],
+      [
+        27,
+        130329.0
+      ],
+      [
+        28,
+        135156.0
+      ],
+      [
+        29,
+        139983.0
+      ],
+      [
+        30,
+        144810.0
+      ],
+      [
+        31,
+        149637.0
+      ],
+      [
+        32,
+        154464.0
+      ],
+      [
+        33,
+        159291.0
+      ],
+      [
+        34,
+        164118.0
+      ],
+      [
+        35,
+        168945.0
+      ],
+      [
+        36,
+        173772.0
+      ],
+      [
+        37,
+        178599.0
+      ],
+      [
+        38,
+        183426.0
+      ],
+      [
+        39,
+        188253.0
+      ],
+      [
+        40,
+        193080.0
+      ]
+    ],
+    "epoch.training_loss": [
+      [
+        1,
+        0.6809896193379364
+      ],
+      [
+        2,
+        0.6027141821361353
+      ],
+      [
+        3,
+        0.5764100555977675
+      ],
+      [
+        4,
+        0.5613689391977112
+      ],
+      [
+        5,
+        0.5501170893442261
+      ],
+      [
+        6,
+        0.5440993974023267
+      ],
+      [
+        7,
+        0.5398381484532062
+      ],
+      [
+        8,
+        0.5366890638861581
+      ],
+      [
+        9,
+        0.5344527726547772
+      ],
+      [
+        10,
+        0.531699431006289
+      ],
+      [
+        11,
+        0.5308175302973386
+      ],
+      [
+        12,
+        0.529740939161607
+      ],
+      [
+        13,
+        0.5283160512184578
+      ],
+      [
+        14,
+        0.5271635797226164
+      ],
+      [
+        15,
+        0.5265717207820098
+      ],
+      [
+        16,
+        0.5258222522290648
+      ],
+      [
+        17,
+        0.525546761305648
+      ],
+      [
+        18,
+        0.5241961674770239
+      ],
+      [
+        19,
+        0.523487552255725
+      ],
+      [
+        20,
+        0.5230762617456167
+      ],
+      [
+        21,
+        0.5231520869013185
+      ],
+      [
+        22,
+        0.5222965608218207
+      ],
+      [
+        23,
+        0.5219586102691379
+      ],
+      [
+        24,
+        0.5219171886196363
+      ],
+      [
+        25,
+        0.5211446714967464
+      ],
+      [
+        26,
+        0.5207612280706743
+      ],
+      [
+        27,
+        0.5206936502286243
+      ],
+      [
+        28,
+        0.5206001822188614
+      ],
+      [
+        29,
+        0.520717509440108
+      ],
+      [
+        30,
+        0.5200528444705881
+      ],
+      [
+        31,
+        0.5203366684549637
+      ],
+      [
+        32,
+        0.5200102074768262
+      ],
+      [
+        33,
+        0.5197944842166896
+      ],
+      [
+        34,
+        0.5194639166636134
+      ],
+      [
+        35,
+        0.5191452804266674
+      ],
+      [
+        36,
+        0.5197049977058509
+      ],
+      [
+        37,
+        0.5189398686830524
+      ],
+      [
+        38,
+        0.5189764306226783
+      ],
+      [
+        39,
+        0.5186761836313927
+      ],
+      [
+        40,
+        0.5193089157554587
+      ]
+    ],
+    "epoch.validation.accuracy": [
+      [
+        1,
+        0.6386710101840724
+      ],
+      [
+        2,
+        0.6474687414342042
+      ],
+      [
+        3,
+        0.667647120838341
+      ],
+      [
+        4,
+        0.6858751344171041
+      ],
+      [
+        5,
+        0.688421152508065
+      ],
+      [
+        6,
+        0.6978936049085964
+      ],
+      [
+        7,
+        0.6993432011301579
+      ],
+      [
+        8,
+        0.704514306196892
+      ],
+      [
+        9,
+        0.7068125751154406
+      ],
+      [
+        10,
+        0.7098171927383137
+      ],
+      [
+        11,
+        0.7048991081029793
+      ],
+      [
+        12,
+        0.7086469732430893
+      ],
+      [
+        13,
+        0.709131929069939
+      ],
+      [
+        14,
+        0.7094745609041263
+      ],
+      [
+        15,
+        0.7123315832753495
+      ],
+      [
+        16,
+        0.7119889514411623
+      ],
+      [
+        17,
+        0.7171020726590339
+      ],
+      [
+        18,
+        0.7050308895776667
+      ],
+      [
+        19,
+        0.7128007253252366
+      ],
+      [
+        20,
+        0.7160899909334345
+      ],
+      [
+        21,
+        0.7118255424125498
+      ],
+      [
+        22,
+        0.7194688679444199
+      ],
+      [
+        23,
+        0.722346975351593
+      ],
+      [
+        24,
+        0.7150146540999852
+      ],
+      [
+        25,
+        0.7190155396714951
+      ],
+      [
+        26,
+        0.7150041115820103
+      ],
+      [
+        27,
+        0.7156472051784848
+      ],
+      [
+        28,
+        0.7167330845299091
+      ],
+      [
+        29,
+        0.7185516688805954
+      ],
+      [
+        30,
+        0.7183724460750206
+      ],
+      [
+        31,
+        0.7183197334851456
+      ],
+      [
+        32,
+        0.7211398570434563
+      ],
+      [
+        33,
+        0.7187677904990828
+      ],
+      [
+        34,
+        0.7194583254264448
+      ],
+      [
+        35,
+        0.7220834124022182
+      ],
+      [
+        36,
+        0.7173340080544838
+      ],
+      [
+        37,
+        0.7189680983406077
+      ],
+      [
+        38,
+        0.7188784869378202
+      ],
+      [
+        39,
+        0.7204229658211567
+      ],
+      [
+        40,
+        0.7218251207118308
+      ]
+    ],
+    "epoch.validation.loss_batch_weighted_mean": [
+      [
+        1,
+        0.620753797004181
+      ],
+      [
+        2,
+        0.6160945703492313
+      ],
+      [
+        3,
+        0.5992898210733271
+      ],
+      [
+        4,
+        0.589445464466827
+      ],
+      [
+        5,
+        0.5920369324749596
+      ],
+      [
+        6,
+        0.583197605148158
+      ],
+      [
+        7,
+        0.5841017513389563
+      ],
+      [
+        8,
+        0.5811609851041394
+      ],
+      [
+        9,
+        0.5780916607532988
+      ],
+      [
+        10,
+        0.5750454618182438
+      ],
+      [
+        11,
+        0.5828607333770429
+      ],
+      [
+        12,
+        0.5797849788026731
+      ],
+      [
+        13,
+        0.5797877560144061
+      ],
+      [
+        14,
+        0.5802213063861296
+      ],
+      [
+        15,
+        0.5758949985946934
+      ],
+      [
+        16,
+        0.5784943388900236
+      ],
+      [
+        17,
+        0.5717960475661269
+      ],
+      [
+        18,
+        0.5900486462492316
+      ],
+      [
+        19,
+        0.5773146654473845
+      ],
+      [
+        20,
+        0.5717038970383993
+      ],
+      [
+        21,
+        0.5805469829001041
+      ],
+      [
+        22,
+        0.5699435229731468
+      ],
+      [
+        23,
+        0.563905015727622
+      ],
+      [
+        24,
+        0.5764518629746276
+      ],
+      [
+        25,
+        0.5711658497268104
+      ],
+      [
+        26,
+        0.5766100997648517
+      ],
+      [
+        27,
+        0.5738432403282093
+      ],
+      [
+        28,
+        0.5744781990462684
+      ],
+      [
+        29,
+        0.5713724788151644
+      ],
+      [
+        30,
+        0.5723523443377161
+      ],
+      [
+        31,
+        0.5721984477212765
+      ],
+      [
+        32,
+        0.5675756951513731
+      ],
+      [
+        33,
+        0.5715596753440405
+      ],
+      [
+        34,
+        0.5709438683761602
+      ],
+      [
+        35,
+        0.566398046678104
+      ],
+      [
+        36,
+        0.574168153746389
+      ],
+      [
+        37,
+        0.5712234984062141
+      ],
+      [
+        38,
+        0.5714984778839921
+      ],
+      [
+        39,
+        0.5690734955658584
+      ],
+      [
+        40,
+        0.5670366214489825
+      ]
+    ],
+    "epoch.validation.n": [
+      [
+        1,
+        189708.0
+      ],
+      [
+        2,
+        189708.0
+      ],
+      [
+        3,
+        189708.0
+      ],
+      [
+        4,
+        189708.0
+      ],
+      [
+        5,
+        189708.0
+      ],
+      [
+        6,
+        189708.0
+      ],
+      [
+        7,
+        189708.0
+      ],
+      [
+        8,
+        189708.0
+      ],
+      [
+        9,
+        189708.0
+      ],
+      [
+        10,
+        189708.0
+      ],
+      [
+        11,
+        189708.0
+      ],
+      [
+        12,
+        189708.0
+      ],
+      [
+        13,
+        189708.0
+      ],
+      [
+        14,
+        189708.0
+      ],
+      [
+        15,
+        189708.0
+      ],
+      [
+        16,
+        189708.0
+      ],
+      [
+        17,
+        189708.0
+      ],
+      [
+        18,
+        189708.0
+      ],
+      [
+        19,
+        189708.0
+      ],
+      [
+        20,
+        189708.0
+      ],
+      [
+        21,
+        189708.0
+      ],
+      [
+        22,
+        189708.0
+      ],
+      [
+        23,
+        189708.0
+      ],
+      [
+        24,
+        189708.0
+      ],
+      [
+        25,
+        189708.0
+      ],
+      [
+        26,
+        189708.0
+      ],
+      [
+        27,
+        189708.0
+      ],
+      [
+        28,
+        189708.0
+      ],
+      [
+        29,
+        189708.0
+      ],
+      [
+        30,
+        189708.0
+      ],
+      [
+        31,
+        189708.0
+      ],
+      [
+        32,
+        189708.0
+      ],
+      [
+        33,
+        189708.0
+      ],
+      [
+        34,
+        189708.0
+      ],
+      [
+        35,
+        189708.0
+      ],
+      [
+        36,
+        189708.0
+      ],
+      [
+        37,
+        189708.0
+      ],
+      [
+        38,
+        189708.0
+      ],
+      [
+        39,
+        189708.0
+      ],
+      [
+        40,
+        189708.0
+      ]
+    ],
+    "epoch.validation.official_bal_acc": [
+      [
+        1,
+        0.6361852884292603
+      ],
+      [
+        2,
+        0.6924076080322266
+      ],
+      [
+        3,
+        0.7048125267028809
+      ],
+      [
+        4,
+        0.718682050704956
+      ],
+      [
+        5,
+        0.7289992570877075
+      ],
+      [
+        6,
+        0.7305688858032227
+      ],
+      [
+        7,
+        0.7318777441978455
+      ],
+      [
+        8,
+        0.7381801605224609
+      ],
+      [
+        9,
+        0.74061119556427
+      ],
+      [
+        10,
+        0.7424544095993042
+      ],
+      [
+        11,
+        0.7384138703346252
+      ],
+      [
+        12,
+        0.7423292398452759
+      ],
+      [
+        13,
+        0.7461679577827454
+      ],
+      [
+        14,
+        0.7467457056045532
+      ],
+      [
+        15,
+        0.7464872598648071
+      ],
+      [
+        16,
+        0.7480562925338745
+      ],
+      [
+        17,
+        0.7519646286964417
+      ],
+      [
+        18,
+        0.7487195730209351
+      ],
+      [
+        19,
+        0.7491836547851562
+      ],
+      [
+        20,
+        0.7520103454589844
+      ],
+      [
+        21,
+        0.7510281801223755
+      ],
+      [
+        22,
+        0.7532713413238525
+      ],
+      [
+        23,
+        0.7498246431350708
+      ],
+      [
+        24,
+        0.753629207611084
+      ],
+      [
+        25,
+        0.754770040512085
+      ],
+      [
+        26,
+        0.7526623010635376
+      ],
+      [
+        27,
+        0.7521538138389587
+      ],
+      [
+        28,
+        0.7549710273742676
+      ],
+      [
+        29,
+        0.7531347274780273
+      ],
+      [
+        30,
+        0.7540826797485352
+      ],
+      [
+        31,
+        0.7548800706863403
+      ],
+      [
+        32,
+        0.7554144859313965
+      ],
+      [
+        33,
+        0.7555772066116333
+      ],
+      [
+        34,
+        0.7547368407249451
+      ],
+      [
+        35,
+        0.7557625770568848
+      ],
+      [
+        36,
+        0.7549658417701721
+      ],
+      [
+        37,
+        0.7551020383834839
+      ],
+      [
+        38,
+        0.7548801898956299
+      ],
+      [
+        39,
+        0.7545945644378662
+      ],
+      [
+        40,
+        0.7546843886375427
+      ]
+    ]
+  },
+  "metrics": {
+    "best_epoch": 35.0,
+    "best_val_bal_acc": 0.7557625770568848,
+    "completed_epochs": 40.0,
+    "global_steps": 193080.0,
+    "main score": 0.0,
+    "no_event.test.correct_key_precision": 0.0,
+    "no_event.test.correct_key_recall": 0.0,
+    "no_event.test.correct_key_recall_supported": 0.0,
+    "no_event.test.exposure_s": 8741.560000000007,
+    "no_event.test.f1": 0.0,
+    "no_event.test.false_alarms": 0.0,
+    "no_event.test.false_alarms_per_hour": 0.0,
+    "no_event.test.matched": 0.0,
+    "no_event.test.matched_correct_key": 0.0,
+    "no_event.test.matched_evaluable_key": 0.0,
+    "no_event.test.matched_key_accuracy": 0.0,
+    "no_event.test.precision": 0.0,
+    "no_event.test.predictions": 0.0,
+    "no_event.test.recall": 0.0,
+    "no_event.test.strict_background_false_alarms": 0.0,
+    "no_event.test.strict_background_false_alarms_per_hour": 0.0,
+    "no_event.test.strict_background_s": 125.63468454289358,
+    "no_event.test.supported_key_truths": 25571.0,
+    "no_event.test.truths": 26297.0,
+    "no_event.validation.correct_key_precision": 0.0,
+    "no_event.validation.correct_key_recall": 0.0,
+    "no_event.validation.correct_key_recall_supported": 0.0,
+    "no_event.validation.exposure_s": 10912.084999999994,
+    "no_event.validation.f1": 0.0,
+    "no_event.validation.false_alarms": 0.0,
+    "no_event.validation.false_alarms_per_hour": 0.0,
+    "no_event.validation.matched": 0.0,
+    "no_event.validation.matched_correct_key": 0.0,
+    "no_event.validation.matched_evaluable_key": 0.0,
+    "no_event.validation.matched_key_accuracy": 0.0,
+    "no_event.validation.precision": 0.0,
+    "no_event.validation.predictions": 0.0,
+    "no_event.validation.recall": 0.0,
+    "no_event.validation.strict_background_false_alarms": 0.0,
+    "no_event.validation.strict_background_false_alarms_per_hour": 0.0,
+    "no_event.validation.strict_background_s": 136.35354255677342,
+    "no_event.validation.supported_key_truths": 32381.0,
+    "no_event.validation.truths": 33269.0,
+    "oracle.test.correct_key_recall": 0.0002661900597026277,
+    "oracle.test.correct_key_recall_supported": 0.0002737476047084588,
+    "oracle.test.false_alarms": 0.0,
+    "oracle.test.matched_correct_key": 7.0,
+    "oracle.test.supported_key_truths": 25571.0,
+    "oracle.test.truths": 26297.0,
+    "oracle.validation.correct_key_recall": 0.00027052210766779887,
+    "oracle.validation.correct_key_recall_supported": 0.0002779407677341651,
+    "oracle.validation.false_alarms": 0.0,
+    "oracle.validation.matched_correct_key": 9.0,
+    "oracle.validation.supported_key_truths": 32381.0,
+    "oracle.validation.truths": 33269.0,
+    "trained_parameters": 2226.0,
+    "validation_at_most_60_false_alarms_per_hour.test.correct_key_precision": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.test.correct_key_recall": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.test.correct_key_recall_supported": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.test.delay_s.median": 0.03350000000000364,
+    "validation_at_most_60_false_alarms_per_hour.test.delay_s.p95": 0.09300000000007458,
+    "validation_at_most_60_false_alarms_per_hour.test.exposure_s": 8741.560000000007,
+    "validation_at_most_60_false_alarms_per_hour.test.f1": 0.04637595539637411,
+    "validation_at_most_60_false_alarms_per_hour.test.false_alarms": 158.0,
+    "validation_at_most_60_false_alarms_per_hour.test.false_alarms_per_hour": 65.06847747999208,
+    "validation_at_most_60_false_alarms_per_hour.test.matched": 628.0,
+    "validation_at_most_60_false_alarms_per_hour.test.matched_correct_key": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.test.matched_evaluable_key": 625.0,
+    "validation_at_most_60_false_alarms_per_hour.test.matched_key_accuracy": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.test.precision": 0.7989821882951654,
+    "validation_at_most_60_false_alarms_per_hour.test.predictions": 786.0,
+    "validation_at_most_60_false_alarms_per_hour.test.recall": 0.023881051070464312,
+    "validation_at_most_60_false_alarms_per_hour.test.strict_background_false_alarms": 6.0,
+    "validation_at_most_60_false_alarms_per_hour.test.strict_background_false_alarms_per_hour": 171.92704449880983,
+    "validation_at_most_60_false_alarms_per_hour.test.strict_background_s": 125.63468454289358,
+    "validation_at_most_60_false_alarms_per_hour.test.supported_key_truths": 25571.0,
+    "validation_at_most_60_false_alarms_per_hour.test.truths": 26297.0,
+    "validation_at_most_60_false_alarms_per_hour.threshold": 0.8887695466279983,
+    "validation_at_most_60_false_alarms_per_hour.validation.correct_key_precision": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.correct_key_recall": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.correct_key_recall_supported": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.delay_s.median": 0.03300000000001546,
+    "validation_at_most_60_false_alarms_per_hour.validation.delay_s.p95": 0.09500000000001733,
+    "validation_at_most_60_false_alarms_per_hour.validation.exposure_s": 10912.084999999994,
+    "validation_at_most_60_false_alarms_per_hour.validation.f1": 0.046042829179935144,
+    "validation_at_most_60_false_alarms_per_hour.validation.false_alarms": 172.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.false_alarms_per_hour": 56.74442601940879,
+    "validation_at_most_60_false_alarms_per_hour.validation.matched": 788.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.matched_correct_key": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.matched_evaluable_key": 788.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.matched_key_accuracy": 0.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.precision": 0.8208333333333333,
+    "validation_at_most_60_false_alarms_per_hour.validation.predictions": 960.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.recall": 0.023685713426913942,
+    "validation_at_most_60_false_alarms_per_hour.validation.strict_background_false_alarms": 1.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.strict_background_false_alarms_per_hour": 26.401954305668816,
+    "validation_at_most_60_false_alarms_per_hour.validation.strict_background_s": 136.35354255677342,
+    "validation_at_most_60_false_alarms_per_hour.validation.supported_key_truths": 32381.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.truths": 33269.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791247832624,
+  "name": "Typing controls · EEGNet continuous detector · EEG · seed 33",
+  "params": {
+    "condition": "eeg",
+    "seed": "33",
+    "setting/always_silent_probability_threshold": "1.000001",
+    "setting/continuous_stride_s": "0.05",
+    "setting/event_match_tolerance_s": "0.1",
+    "setting/max_false_alarms_per_hour": "60.0",
+    "setting/negative_clearance_s": "0.1",
+    "setting/positive_tolerance_s": "0.05",
+    "setting/prediction_refractory_s": "0.1",
+    "setting/seed": "33",
+    "setting/threshold_quantiles": "1001",
+    "setting/training/batch_size": "64",
+    "setting/training/best_epoch": "35",
+    "setting/training/best_val_bal_acc": "0.7557625770568848",
+    "setting/training/class_weights": "1.090741515159607, 0.9231969118118286",
+    "setting/training/completed_epochs": "40",
+    "setting/training/global_steps": "193080",
+    "setting/training/gradient_clip": "1.0",
+    "setting/training/label_smoothing": "0.1",
+    "setting/training/learning_rate": "0.0001",
+    "setting/training/max_epochs": "40",
+    "setting/training/onecycle_pct_start": "0.1",
+    "setting/training/patience": "5",
+    "setting/training/resume/epoch": "15",
+    "setting/training/resume/next_batch": "2998",
+    "setting/training/resume/steps": "75403",
+    "setting/training/scheduled_max_steps": "193080",
+    "setting/training/stop_reason": "validation_patience5",
+    "setting/training/trained_parameters": "2226",
+    "setting/training/training_counts": "141600, 167298",
+    "setting/training/weight_decay": "0.05",
+    "setting/unknown_guard_s": "0.1",
+    "setup": "continuous_detector"
+  },
+  "run_id": "0af3aec78511471581dc5239be022c1a",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "test correct-key recall at the development-selected false-alarm cutoff",
+    "mlflow.parentRunId": "cc678231596d425d912a43ba1ba9e87f",
+    "mlflow.runName": "Typing controls · EEGNet continuous detector · EEG · seed 33",
+    "neuroai.family": "typing"
+  }
+}

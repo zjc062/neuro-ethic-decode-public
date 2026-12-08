@@ -1,0 +1,36 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/521569",
+  "metrics": {
+    "completed_epochs_at_checkpoint": 8.0,
+    "fit_segment_elapsed_seconds": 1541.162786277011,
+    "global_step_at_checkpoint": 9128.0,
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "segment_epochs": 4.0,
+    "slurm_restarts": 0.0,
+    "starting_epochs": 4.0
+  },
+  "mlflow_end_time_ms": 1792200534000,
+  "mlflow_start_time_ms": 1792198986000,
+  "name": "slurm/marlowe/521569",
+  "params": {},
+  "run_id": "3b436277078b49c5a584f3976880cb9b",
+  "source_end_time_ms": 1792200534000,
+  "source_start_time_ms": 1792198986000,
+  "status": "FAILED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/521569",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1792200534000",
+    "neuroai.source_start_time_ms": "1792198986000",
+    "record_kind": "slurm_attempt",
+    "role": "training",
+    "roles": "Stieger EEGNet fit segment | archived_job | training",
+    "slurm_exit_code": "75:0",
+    "slurm_state": "FAILED",
+    "stage": "fit_segment",
+    "worker_state": "checkpointed"
+  }
+}

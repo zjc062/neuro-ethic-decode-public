@@ -1,0 +1,25 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}llrrrr@{}}
+\caption{Word prediction in each destination condition after within- or other-condition training.}\label{tab:word-transfer}\\
+\toprule Person & Destination & Trials & \shortstack{Within\\(\%)} & \shortstack{Other\\(\%)} & \shortstack{Difference\\(points)}\\ \midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Person & Destination & Trials & \shortstack{Within\\(\%)} & \shortstack{Other\\(\%)} & \shortstack{Difference\\(points)}\\ \midrule
+\endhead
+\midrule\multicolumn{6}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+T12 & imagined & 140 & 57.14 & 37.86 & -19.29\\
+T12 & attempted & 140 & 85.00 & 49.29 & -35.71\\
+T15 & imagined listening & 308 & 25.65 & 28.25 & +2.60\\
+T15 & attempted & 154 & 79.22 & 29.87 & -49.35\\
+T16 & imagined & 140 & 72.14 & 80.00 & +7.86\\
+T16 & mimed & 140 & 82.14 & 63.57 & -18.57\\
+T17 & imagined listening & 266 & 27.44 & 21.43 & -6.02\\
+T17 & attempted & 133 & 48.87 & 22.56 & -26.32\\
+\end{longtable}
+\begin{tablenote}
+Values are seven-word balanced accuracy. Other-condition and within-condition models predict identical destination trials, with per-word training counts matched inside each whole-block fold. Differences are calculated before rounding. Each person contributes the mean of their two directions; their equal-person mean is $-18.10$ percentage points. The source label \texttt{imaginedlistening} is written as imagined listening. T16 compares imagined with mimed behavior, and must not be relabeled as attempted speech. These are four previously examined people, each with one session; trials and folds do not increase the number of independent people.
+\end{tablenote}
+\par\endgroup

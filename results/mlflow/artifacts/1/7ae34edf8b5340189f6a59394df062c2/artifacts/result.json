@@ -1,0 +1,28 @@
+{
+  "family": "prediction_scope",
+  "history": {},
+  "metrics": {
+    "budget_0.1/equal_participant_mean_delta": 0.0029921202578855562,
+    "budget_0.25/equal_participant_mean_delta": 0.004302712149008275,
+    "budget_0.5/equal_participant_mean_delta": 0.00477567733929945,
+    "budget_1/equal_participant_mean_delta": 0.004021711437068015,
+    "main score": 0.004021711437068015
+  },
+  "mlflow_end_time_ms": 1793140773000,
+  "mlflow_start_time_ms": 1793139353000,
+  "name": "Response encoding budgets · cohort summary",
+  "params": {},
+  "run_id": "7ae34edf8b5340189f6a59394df062c2",
+  "source_end_time_ms": 1793140773000,
+  "source_start_time_ms": 1793139353000,
+  "status": "FINISHED",
+  "tags": {
+    "kind": "analysis",
+    "main score": "gain in explained response variance with all training stories, averaged across participants",
+    "mlflow.runName": "Response encoding budgets · cohort summary",
+    "neuroai.family": "prediction_scope",
+    "neuroai.source_end_time_ms": "1793140773000",
+    "neuroai.source_start_time_ms": "1793139353000",
+    "paper_figures": "Figure 1"
+  }
+}

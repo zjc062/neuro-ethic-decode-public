@@ -1,0 +1,24 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791544010000,
+  "name": "Image reconstruction search · training reference preparation",
+  "params": {
+    "documented_date": "2026-10-08",
+    "historical_group": "fact-base",
+    "version": "v0"
+  },
+  "run_id": "d1f3e76cb8f74e33add2c2a686134016",
+  "status": "FINISHED",
+  "tags": {
+    "evidence_scope": "dated_public_build_report",
+    "mlflow.parentRunId": "615a93803c1a41869a8e609db8fc7c9e",
+    "mlflow.runName": "Image reconstruction search · training reference preparation",
+    "neuroai.family": "reconstruction",
+    "provenance_scope": "earlier_reference",
+    "record_kind": "documented_batch",
+    "stage": "preparation"
+  }
+}

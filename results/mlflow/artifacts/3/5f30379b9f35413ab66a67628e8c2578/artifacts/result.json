@@ -1,0 +1,26 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 25.963407741859555,
+    "max_LM_call_seconds": 0.02396201901137829,
+    "max_group_seconds_per_query": 0.06337822388741188,
+    "unique_LM_calls": 228.0,
+    "val_queries": 128.0
+  },
+  "mlflow_end_time_ms": 1791934555000,
+  "mlflow_start_time_ms": 1791934513000,
+  "name": "Word history runtime · language-model timing profile",
+  "params": {},
+  "run_id": "5f30379b9f35413ab66a67628e8c2578",
+  "source_end_time_ms": 1791934555000,
+  "source_start_time_ms": 1791934513000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Word history runtime · language-model timing profile",
+    "neuroai.family": "words",
+    "neuroai.source_end_time_ms": "1791934555000",
+    "neuroai.source_start_time_ms": "1791934513000",
+    "run_kind": "profile"
+  }
+}

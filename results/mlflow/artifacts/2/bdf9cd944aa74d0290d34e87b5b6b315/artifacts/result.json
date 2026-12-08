@@ -1,0 +1,29 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/516441",
+  "metrics": {
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0
+  },
+  "mlflow_end_time_ms": 1791410251000,
+  "mlflow_start_time_ms": 1791410240000,
+  "name": "slurm/marlowe/516441",
+  "params": {},
+  "run_id": "bdf9cd944aa74d0290d34e87b5b6b315",
+  "source_end_time_ms": 1791410251000,
+  "source_start_time_ms": 1791410240000,
+  "status": "FAILED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/516441",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791410251000",
+    "neuroai.source_start_time_ms": "1791410240000",
+    "record_kind": "slurm_attempt",
+    "role": "Intracranial interactive allocation",
+    "roles": "Intracranial interactive allocation | M01 SpeechBCI",
+    "slurm_exit_code": "1:0",
+    "slurm_state": "FAILED"
+  }
+}

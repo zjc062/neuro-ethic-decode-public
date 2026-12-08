@@ -1,0 +1,352 @@
+{
+  "family": "sentences",
+  "history": {
+    "epoch_seconds": [
+      [
+        0,
+        0.0
+      ],
+      [
+        1,
+        3.4416699259891175
+      ],
+      [
+        2,
+        3.4343759719922673
+      ],
+      [
+        3,
+        3.49468220298877
+      ],
+      [
+        4,
+        3.6170294779876713
+      ],
+      [
+        5,
+        3.526216226979159
+      ],
+      [
+        6,
+        3.608772352017695
+      ],
+      [
+        7,
+        3.7048958049854264
+      ],
+      [
+        8,
+        3.624713764002081
+      ],
+      [
+        9,
+        3.6090444599976763
+      ],
+      [
+        10,
+        3.5968102940241806
+      ],
+      [
+        11,
+        3.659236731007695
+      ],
+      [
+        12,
+        3.7987726649735123
+      ],
+      [
+        13,
+        3.6497890280152205
+      ],
+      [
+        14,
+        3.4598388590093236
+      ],
+      [
+        15,
+        3.4609861250210088
+      ],
+      [
+        16,
+        3.444742708990816
+      ],
+      [
+        17,
+        3.441010982001899
+      ],
+      [
+        18,
+        3.444743052998092
+      ],
+      [
+        19,
+        3.4168091030151118
+      ],
+      [
+        20,
+        3.548447145993123
+      ]
+    ],
+    "train_residual_mse": [
+      [
+        1,
+        4.719788400986616
+      ],
+      [
+        2,
+        4.716946220397949
+      ],
+      [
+        3,
+        4.715620942957261
+      ],
+      [
+        4,
+        4.714831161499023
+      ],
+      [
+        5,
+        4.715706698473762
+      ],
+      [
+        6,
+        4.714461112302892
+      ],
+      [
+        7,
+        4.714225206936107
+      ],
+      [
+        8,
+        4.712316731284647
+      ],
+      [
+        9,
+        4.7110068994409895
+      ],
+      [
+        10,
+        4.7140665211397055
+      ],
+      [
+        11,
+        4.710485649669872
+      ],
+      [
+        12,
+        4.713359759835636
+      ],
+      [
+        13,
+        4.70802991474376
+      ],
+      [
+        14,
+        4.709079517196207
+      ],
+      [
+        15,
+        4.70826501902412
+      ],
+      [
+        16,
+        4.704413252437816
+      ],
+      [
+        17,
+        4.704615415685317
+      ],
+      [
+        18,
+        4.706588413014131
+      ],
+      [
+        19,
+        4.700518785364488
+      ],
+      [
+        20,
+        4.705069562126608
+      ]
+    ],
+    "validation_percentile_rank": [
+      [
+        0,
+        0.6082260074781887
+      ],
+      [
+        1,
+        0.6080875225038084
+      ],
+      [
+        2,
+        0.6087799473757097
+      ],
+      [
+        3,
+        0.6086414624013295
+      ],
+      [
+        4,
+        0.6078105525550479
+      ],
+      [
+        5,
+        0.6093338872732308
+      ],
+      [
+        6,
+        0.6080875225038083
+      ],
+      [
+        7,
+        0.6067026727600054
+      ],
+      [
+        8,
+        0.6078105525550478
+      ],
+      [
+        9,
+        0.6035175183492592
+      ],
+      [
+        10,
+        0.6061487328624844
+      ],
+      [
+        11,
+        0.6040714582467801
+      ],
+      [
+        12,
+        0.6061487328624844
+      ],
+      [
+        13,
+        0.6022711535798365
+      ],
+      [
+        14,
+        0.6006093338872733
+      ],
+      [
+        15,
+        0.6067026727600054
+      ],
+      [
+        16,
+        0.6040714582467801
+      ],
+      [
+        17,
+        0.6071181276831464
+      ],
+      [
+        18,
+        0.6042099432211605
+      ],
+      [
+        19,
+        0.6047638831186816
+      ],
+      [
+        20,
+        0.6076720675806676
+      ]
+    ]
+  },
+  "metrics": {
+    "alignment_control/sentence_ci95_lower": -0.00019083414271577395,
+    "alignment_control/sentence_ci95_upper": 0.00038440080619052804,
+    "alignment_control/sentence_weighted_delta": 9.90410527899838e-05,
+    "alignment_control/trial_weighted_delta": 7.197092374681379e-05,
+    "data/participants": 10.0,
+    "data/test": 471.0,
+    "data/train": 1700.0,
+    "data/trials": 2420.0,
+    "data/validation": 249.0,
+    "epochs_trained": 20.0,
+    "frozen_context_eyes/fraction_with_tied_candidates": 0.0,
+    "frozen_context_eyes/mrr": 0.0967000242339135,
+    "frozen_context_eyes/n": 471.0,
+    "frozen_context_eyes/percentile_rank": 0.5612652488394688,
+    "frozen_context_eyes/top1": 0.027600849256900213,
+    "frozen_context_eyes/top5": 0.10615711252653928,
+    "frozen_context_eyes_plus_eegnet/fraction_with_tied_candidates": 0.0,
+    "frozen_context_eyes_plus_eegnet/mrr": 0.09766095028978174,
+    "frozen_context_eyes_plus_eegnet/n": 471.0,
+    "frozen_context_eyes_plus_eegnet/percentile_rank": 0.5636762747849869,
+    "frozen_context_eyes_plus_eegnet/top1": 0.027600849256900213,
+    "frozen_context_eyes_plus_eegnet/top5": 0.11040339702760085,
+    "main score": 0.0020993784854744352,
+    "primary/sentence_ci95_lower": -0.000149559057559632,
+    "primary/sentence_ci95_upper": 0.004463809774604087,
+    "primary/sentence_weighted_delta": 0.0020993784854744352,
+    "primary/trial_weighted_delta": 0.00241102594551801,
+    "selected_epoch": 5.0,
+    "selected_validation_percentile_rank": 0.6093338872732308,
+    "test_eeg_shuffle_1033/fraction_with_tied_candidates": 0.0,
+    "test_eeg_shuffle_1033/mrr": 0.09659828156613941,
+    "test_eeg_shuffle_1033/n": 471.0,
+    "test_eeg_shuffle_1033/percentile_rank": 0.5638562020943538,
+    "test_eeg_shuffle_1033/top1": 0.025477707006369428,
+    "test_eeg_shuffle_1033/top5": 0.11040339702760085,
+    "test_eeg_shuffle_1133/fraction_with_tied_candidates": 0.0,
+    "test_eeg_shuffle_1133/mrr": 0.09641330680805034,
+    "test_eeg_shuffle_1133/n": 471.0,
+    "test_eeg_shuffle_1133/percentile_rank": 0.5633524056281262,
+    "test_eeg_shuffle_1133/top1": 0.025477707006369428,
+    "test_eeg_shuffle_1133/top5": 0.11040339702760085,
+    "test_eeg_shuffle_1233/fraction_with_tied_candidates": 0.0,
+    "test_eeg_shuffle_1233/mrr": 0.09659711642412316,
+    "test_eeg_shuffle_1233/n": 471.0,
+    "test_eeg_shuffle_1233/percentile_rank": 0.5637482457087337,
+    "test_eeg_shuffle_1233/top1": 0.025477707006369428,
+    "test_eeg_shuffle_1233/top5": 0.11040339702760085,
+    "test_eeg_shuffle_833/fraction_with_tied_candidates": 0.0,
+    "test_eeg_shuffle_833/mrr": 0.09656385792502457,
+    "test_eeg_shuffle_833/n": 471.0,
+    "test_eeg_shuffle_833/percentile_rank": 0.5635683183993667,
+    "test_eeg_shuffle_833/top1": 0.025477707006369428,
+    "test_eeg_shuffle_833/top5": 0.11040339702760085,
+    "test_eeg_shuffle_933/fraction_with_tied_candidates": 0.0,
+    "test_eeg_shuffle_933/mrr": 0.0965736565010736,
+    "test_eeg_shuffle_933/n": 471.0,
+    "test_eeg_shuffle_933/percentile_rank": 0.5634963474756199,
+    "test_eeg_shuffle_933/top1": 0.025477707006369428,
+    "test_eeg_shuffle_933/top5": 0.11040339702760085
+  },
+  "mlflow_end_time_ms": 1791145929000,
+  "mlflow_start_time_ms": 1791145800000,
+  "name": "Reading EEG contribution · EEGNet addition · 3-second windows",
+  "params": {
+    "batch_size": "32",
+    "bootstrap_replicates": "2000",
+    "epochs": "20",
+    "evaluation_checkpoint_role": "best_validation_percentile_rank",
+    "experiment": "ZuCo_fixed3s_EEGNet_residual_over_frozen_eyes_v1",
+    "eye_baseline_alpha": "1000.0",
+    "gallery": "60",
+    "gradient_clip_norm": "5.0",
+    "latest_checkpoint_role": "training_resume",
+    "learning_rate": "0.001",
+    "sampling_hz": "100",
+    "seed": "1733",
+    "setup": "fixed_window_residual_eegnet",
+    "shuffle_seeds": "833,933,1033,1133,1233",
+    "weight_decay": "0.001",
+    "window_samples": "300"
+  },
+  "run_id": "76b407491c4340b182ca6de7ee604765",
+  "source_end_time_ms": 1791145929000,
+  "source_start_time_ms": 1791145800000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "sentence-weighted retrieval percentile-rank gain from EEGNet",
+    "mlflow.runName": "Reading EEG contribution · EEGNet addition · 3-second windows",
+    "neuroai.family": "sentences",
+    "neuroai.source_end_time_ms": "1791145929000",
+    "neuroai.source_start_time_ms": "1791145800000"
+  }
+}

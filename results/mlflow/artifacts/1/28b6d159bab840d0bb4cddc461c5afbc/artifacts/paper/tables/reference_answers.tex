@@ -1,0 +1,24 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}@{}}
+\caption{Prediction targets and evaluation measures. The experimental target and the comparison design determine what each score tests; none of these evaluations measured endorsement of an output.}\label{tab:reference-answers}\\
+\toprule Task & Reference target & Evaluation measure and scope\\ \midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Task & Reference target & Evaluation measure and scope\\ \midrule
+\endhead
+\midrule\multicolumn{3}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+EEG word identification & The word presented in the experiment & Top-1 accuracy and log loss among supplied candidates; 197 candidates in the primary test comparison\\[4pt]
+MEG typing transcription & The sentence the participant was cued to type & Character error rate under specified input and timing conditions\\[4pt]
+fMRI story decoding & The story the participant heard & BERTScore recall comparing generated and heard text; word error is secondary\\[4pt]
+fMRI response encoding & The continuous recorded brain responses to the test story & Mean voxelwise test $R^2$ and the paired difference between feature sets; full-budget comparison primary\\[4pt]
+Intracortical word transfer & One of seven cued word labels & Balanced accuracy under within- and other-condition training, evaluated on identical trials in held-out blocks\\[4pt]
+Intracortical condition classification & One of each person's two instructed conditions & Binary balanced accuracy for words omitted from training; blocks are not held out in this secondary split\\[4pt]
+fMRI image reconstruction & The image the participant viewed & Similarity of image features between generated and viewed images\\[4pt]
+EEG image choice & The viewed image among supplied alternatives & Original-versus-edit selection rate; 200-candidate Top-1 retrieval; 199-candidate filtering separately measures correct retained yield, correctness among retained predictions and target-absent acceptance\\[4pt]
+Target-presence scenarios & An assumed fraction of queries containing the true candidate & Expected retained correctness calculated from fixed conditional rates; no new test observations\\[4pt]
+Attempted speech & The prompted reference sentence the participant attempted to say & Word error rate and aligned lexical corrections/new errors; meaning and intended expression were not labeled\\[4pt]
+Motor imagery and other classification tasks & The stimulus or task label specified by the experiment & Discrimination among the supplied stimuli or task categories\\
+\end{longtable}
+\endgroup

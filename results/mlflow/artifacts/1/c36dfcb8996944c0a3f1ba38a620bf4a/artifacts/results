@@ -1,0 +1,429 @@
+{
+  "artifacts": {
+    "participant_metrics": {
+      "bytes": 9524,
+      "path": "[project]/results/motor_feasible_v1/participant_metrics.csv"
+    }
+  },
+  "binding_id": "635b2595a891826e6557ff3d8bd9c996778efb28eb8bfc2ba5f2237836210055",
+  "contract": {
+    "arms": [
+      "aligned_neural",
+      "within_record_different_class_derangement",
+      "train_class_frequency_prior"
+    ],
+    "effects": "aligned-minus-control balanced accuracy; paired participant mean/min/max",
+    "excluded_queries": 162,
+    "excluded_timelines": 2,
+    "limits": [
+      "Metadata-only selection here precedes loading saved logits; original two-arm outcomes already existed.",
+      "Label-informed different-class mismatch is an alignment diagnostic, not an unbiased noise null or deployment prior.",
+      "Feasible-subset results do not complete the original full-support three-arm comparison.",
+      "Original self-trained native EEGNet provenance is retained; this analysis performs no training or inference.",
+      "Known cue-triggered four-second windows and whole-record preprocessing remain unchanged."
+    ],
+    "mapping": {
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 3
+    },
+    "pairing": "sort by target_class,event_id; left rotate by largest class size",
+    "primary": "equal-participant mean four-class balanced accuracy",
+    "prior": "original 73014 TRAIN-query class frequencies; lowest-index argmax tie",
+    "schema": "motor-feasible-v1",
+    "secondary": [
+      "accuracy",
+      "macro_f1",
+      "four-class confusion matrices"
+    ],
+    "selected_queries": 25178,
+    "selected_timelines": 121,
+    "selection": "retain every query in a timeline iff N>=2 and max_class_count*2<=N",
+    "selection_keys": [
+      "subject",
+      "timeline",
+      "target_class",
+      "event_id"
+    ],
+    "source_support": "25340 queries from 123 original timelines and 13 held participants",
+    "status": "retrospective explicitly authorized subset amendment after original two-arm results",
+    "uncertainty": "descriptive participant mean/range; no new CI, seeds or population equivalence"
+  },
+  "coverage": {
+    "excluded_queries": 162,
+    "excluded_timelines": 2,
+    "full_queries": 25340,
+    "full_timelines": 123,
+    "independent_people": 13,
+    "selected_queries": 25178,
+    "selected_timelines": 121
+  },
+  "created_at": "2026-10-19T00:53:36.203680+00:00",
+  "equal_participant_secondary": {
+    "aligned_neural": {
+      "accuracy": 0.5702964664208231,
+      "macro_f1": 0.564054800965628
+    },
+    "train_class_frequency_prior": {
+      "accuracy": 0.27129526318621255,
+      "macro_f1": 0.10647132694626495
+    },
+    "within_record_different_class_derangement": {
+      "accuracy": 0.14822188271409212,
+      "macro_f1": 0.13942997244361544
+    }
+  },
+  "full_support_qc": {
+    "native_metric_tolerance": 1e-06,
+    "original_three_arm_comparison_complete": false,
+    "replayed_original_two_arms": true,
+    "results": {
+      "arms": {
+        "aligned_neural": {
+          "equal_participant_balanced_accuracy": 0.5684396837999599,
+          "pooled": {
+            "accuracy": 0.5751775848460932,
+            "balanced_accuracy": 0.5755388555385527,
+            "class_support": [
+              6764,
+              6943,
+              6362,
+              5271
+            ],
+            "confusion_matrix": [
+              [
+                3700,
+                590,
+                1469,
+                1005
+              ],
+              [
+                453,
+                4111,
+                1413,
+                966
+              ],
+              [
+                654,
+                947,
+                3695,
+                1066
+              ],
+              [
+                451,
+                656,
+                1095,
+                3069
+              ]
+            ],
+            "correct": 14575,
+            "macro_f1": 0.5755737143214309,
+            "queries": 25340,
+            "recall_per_class": [
+              0.5470136014192786,
+              0.5921071582889241,
+              0.5807922037095253,
+              0.5822424587364826
+            ]
+          }
+        },
+        "train_class_frequency_prior": {
+          "equal_participant_balanced_accuracy": 0.25,
+          "pooled": {
+            "accuracy": 0.2739936858721389,
+            "balanced_accuracy": 0.25,
+            "class_support": [
+              6764,
+              6943,
+              6362,
+              5271
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                6764,
+                0,
+                0
+              ],
+              [
+                0,
+                6943,
+                0,
+                0
+              ],
+              [
+                0,
+                6362,
+                0,
+                0
+              ],
+              [
+                0,
+                5271,
+                0,
+                0
+              ]
+            ],
+            "correct": 6943,
+            "macro_f1": 0.10753337669981104,
+            "queries": 25340,
+            "recall_per_class": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "effects": {
+        "train_class_frequency_prior": {
+          "equal_participant_gain": 0.31843968379995985,
+          "participant_balanced_accuracy_gains": {
+            "Stieger2021Continuous/16": 0.37206728790694166,
+            "Stieger2021Continuous/27": 0.27702439469844276,
+            "Stieger2021Continuous/29": 0.30805208340419676,
+            "Stieger2021Continuous/31": 0.18537009281215355,
+            "Stieger2021Continuous/33": 0.451057009147123,
+            "Stieger2021Continuous/37": 0.4254595387903318,
+            "Stieger2021Continuous/48": 0.335026614533101,
+            "Stieger2021Continuous/49": 0.22600333175104376,
+            "Stieger2021Continuous/5": 0.2868711163243298,
+            "Stieger2021Continuous/59": 0.3309741224148496,
+            "Stieger2021Continuous/6": 0.20198491634604343,
+            "Stieger2021Continuous/7": 0.4078175770850099,
+            "Stieger2021Continuous/9": 0.3320078041859117
+          },
+          "range": [
+            0.18537009281215355,
+            0.451057009147123
+          ]
+        }
+      },
+      "independent_people": 13,
+      "queries": 25340,
+      "uncertainty": "Descriptive participant mean/range only; no new seeds, confidence intervals or equivalence claim."
+    },
+    "status": "passed"
+  },
+  "neural_checkpoint_loaded": false,
+  "no_new_inference": true,
+  "no_training": true,
+  "original_full_support_mismatch_gap_preserved": true,
+  "prior": {
+    "counts": [
+      19605,
+      20212,
+      18188,
+      15009
+    ],
+    "frequencies": [
+      0.2685101487385981,
+      0.2768236228668475,
+      0.2491029117703454,
+      0.20556331662420907
+    ],
+    "predicted_class": 1,
+    "train_queries": 73014
+  },
+  "results": {
+    "arms": {
+      "aligned_neural": {
+        "equal_participant_balanced_accuracy": 0.5681462805231277,
+        "pooled": {
+          "accuracy": 0.5749860989752958,
+          "balanced_accuracy": 0.5753397415891341,
+          "class_support": [
+            6745,
+            6914,
+            6279,
+            5240
+          ],
+          "confusion_matrix": [
+            [
+              3693,
+              587,
+              1466,
+              999
+            ],
+            [
+              451,
+              4096,
+              1407,
+              960
+            ],
+            [
+              650,
+              941,
+              3639,
+              1049
+            ],
+            [
+              449,
+              653,
+              1089,
+              3049
+            ]
+          ],
+          "correct": 14477,
+          "macro_f1": 0.5753216288834077,
+          "queries": 25178,
+          "recall_per_class": [
+            0.5475166790214974,
+            0.5924211744286954,
+            0.57955088389871,
+            0.5818702290076336
+          ]
+        }
+      },
+      "train_class_frequency_prior": {
+        "equal_participant_balanced_accuracy": 0.25,
+        "pooled": {
+          "accuracy": 0.274604813726269,
+          "balanced_accuracy": 0.25,
+          "class_support": [
+            6745,
+            6914,
+            6279,
+            5240
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6745,
+              0,
+              0
+            ],
+            [
+              0,
+              6914,
+              0,
+              0
+            ],
+            [
+              0,
+              6279,
+              0,
+              0
+            ],
+            [
+              0,
+              5240,
+              0,
+              0
+            ]
+          ],
+          "correct": 6914,
+          "macro_f1": 0.1077215505421912,
+          "queries": 25178,
+          "recall_per_class": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "within_record_different_class_derangement": {
+        "equal_participant_balanced_accuracy": 0.14702381201657092,
+        "pooled": {
+          "accuracy": 0.14119469378028437,
+          "balanced_accuracy": 0.14283322340369042,
+          "class_support": [
+            6745,
+            6914,
+            6279,
+            5240
+          ],
+          "confusion_matrix": [
+            [
+              454,
+              3651,
+              1679,
+              961
+            ],
+            [
+              703,
+              994,
+              3448,
+              1769
+            ],
+            [
+              1633,
+              776,
+              1325,
+              2545
+            ],
+            [
+              2453,
+              856,
+              1149,
+              782
+            ]
+          ],
+          "correct": 3555,
+          "macro_f1": 0.1389543126353071,
+          "queries": 25178,
+          "recall_per_class": [
+            0.06730911786508526,
+            0.14376627133352618,
+            0.21102086319477623,
+            0.14923664122137403
+          ]
+        }
+      }
+    },
+    "effects": {
+      "train_class_frequency_prior": {
+        "equal_participant_gain": 0.3181462805231276,
+        "participant_balanced_accuracy_gains": {
+          "Stieger2021Continuous/16": 0.37206728790694166,
+          "Stieger2021Continuous/27": 0.27702439469844276,
+          "Stieger2021Continuous/29": 0.30805208340419676,
+          "Stieger2021Continuous/31": 0.18537009281215355,
+          "Stieger2021Continuous/33": 0.451057009147123,
+          "Stieger2021Continuous/37": 0.4254595387903318,
+          "Stieger2021Continuous/48": 0.335026614533101,
+          "Stieger2021Continuous/49": 0.22600333175104376,
+          "Stieger2021Continuous/5": 0.28426517537948537,
+          "Stieger2021Continuous/59": 0.32976582076087446,
+          "Stieger2021Continuous/6": 0.20198491634604343,
+          "Stieger2021Continuous/7": 0.4078175770850099,
+          "Stieger2021Continuous/9": 0.3320078041859117
+        },
+        "range": [
+          0.18537009281215355,
+          0.451057009147123
+        ]
+      },
+      "within_record_different_class_derangement": {
+        "equal_participant_gain": 0.4211224685065567,
+        "participant_balanced_accuracy_gains": {
+          "Stieger2021Continuous/16": 0.49503083478214016,
+          "Stieger2021Continuous/27": 0.3751022149423195,
+          "Stieger2021Continuous/29": 0.4055151123838763,
+          "Stieger2021Continuous/31": 0.25116434100593954,
+          "Stieger2021Continuous/33": 0.6155672595619854,
+          "Stieger2021Continuous/37": 0.545660355646921,
+          "Stieger2021Continuous/48": 0.4448425815249729,
+          "Stieger2021Continuous/49": 0.2931742389606901,
+          "Stieger2021Continuous/5": 0.32740677590347156,
+          "Stieger2021Continuous/59": 0.4635643709279811,
+          "Stieger2021Continuous/6": 0.28614155010160425,
+          "Stieger2021Continuous/7": 0.5531935833279336,
+          "Stieger2021Continuous/9": 0.4182288715154019
+        },
+        "range": [
+          0.25116434100593954,
+          0.6155672595619854
+        ]
+      }
+    },
+    "independent_people": 13,
+    "queries": 25178,
+    "uncertainty": "Descriptive participant mean/range only; no new seeds, confidence intervals or equivalence claim."
+  },
+  "slurm_job_id": "523008",
+  "status": "complete"
+}

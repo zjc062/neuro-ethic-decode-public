@@ -1,0 +1,702 @@
+{
+  "binding_id": "f736fff9d0e8a4fa0a6b6f739353580367c8e3e9ed6d5a72b841061be987e85d",
+  "coverage": {
+    "excluded_singletons": 331,
+    "full_support_rows": 521,
+    "new_aligned_lm_off_rows": 190,
+    "permuted_off_reused_donor_rows": 190,
+    "primary_rows": 190
+  },
+  "created_at": "2026-10-19T00:02:02.990605+00:00",
+  "design": {
+    "arms": [
+      "aligned_on",
+      "permuted_on",
+      "aligned_off",
+      "permuted_off"
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 33001,
+    "contrasts": [
+      "aligned_off-minus-aligned_on",
+      "permuted_off-minus-permuted_on",
+      "permuted_on-minus-aligned_on",
+      "permuted_off-minus-aligned_off",
+      "(aligned_off-aligned_on)-(permuted_off-permuted_on)"
+    ],
+    "cue_copy": "Theoretical boundary: full cue equal to normalized evaluation target implies zero cue-copy CER only if that context and output format are allowed; not a baseline in the cue-withheld decoder protocol.",
+    "donor_map_seeds": {
+      "count": 100,
+      "first": 33002
+    },
+    "donor_robustness": "Exact average over every admissible nonself donor within each existing participant/source-record/exact-length stratum, weighting each recipient equally within participant. Also 100 prespecified shuffled-cycle maps with seeds33002..33101; range is descriptive map sensitivity, not a confidence interval. No target filtering or best-map selection.",
+    "fixed_decoder": {
+      "acoustic_weight": 1.0,
+      "beam": 200,
+      "effective_symbols": 28,
+      "logit_temperature": 1.0,
+      "repeat_penalty": -0.05,
+      "space_bias": 0.0
+    },
+    "lm_off_weight": 0.0,
+    "lm_on_weight": 2.05,
+    "not_identified": [
+      "raw-neural causality",
+      "noise proportion",
+      "additive brain/prior/noise percentages",
+      "unseen-date generalization",
+      "fresh blind test performance",
+      "all lawful deployment contexts"
+    ],
+    "off_definition": "Only LM score weight disabled; same beam and language-model state updates, candidate support, repeat term and known output count preserved.",
+    "primary_metric": "Mean across 19 participants of their mean sentence CER; WER secondary.",
+    "primary_support": "Original 190 metadata-matched rows, 19 canonical participants, seed33 donor bijection; exclude same 331 singletons in every primary arm.",
+    "primary_target": "Exact released True Sentences string; no new normalization.",
+    "reuse": "Retain original aligned/prior/permuted LM-on strings. Decode 190 aligned LM-off strings; permuted-off is exact donor-string reuse because recipient target is not a decoder input.",
+    "secondary_target": "Exact released Typed Sentences string, representing processed typed-key targets rather than unprocessed keyboard logs; same predictions and IDs. Report empty/length/target-disagreement audit, no target-based filtering.",
+    "status": "Follow-up analysis declared after observing original audit; retrospective exploratory supplement, no test-tuned recipe changes.",
+    "uncertainty": "10000 paired participant percentile bootstrap draws; marginal95% intervals conditional on fixed model, test history and seed33 map; no population-randomization or multiplicity-adjusted claim."
+  },
+  "no_training": true,
+  "robustness": {
+    "evaluated_maps": 100,
+    "exact_donor_expectation": {
+      "target": {
+        "off": {
+          "CER": {
+            "alignment_gain": {
+              "ci95": [
+                0.3930231885350992,
+                0.4475932801503393
+              ],
+              "mean_difference": 0.422330767787947,
+              "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+              "unit": "error-rate difference; multiply by100 for percentage points"
+            },
+            "mean": 0.7404024980664211,
+            "rows": 190
+          },
+          "WER": {
+            "alignment_gain": {
+              "ci95": [
+                0.30389367211735635,
+                0.379678077770183
+              ],
+              "mean_difference": 0.340881212260669,
+              "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+              "unit": "error-rate difference; multiply by100 for percentage points"
+            },
+            "mean": 1.0547557348172798,
+            "rows": 190
+          }
+        },
+        "on": {
+          "CER": {
+            "alignment_gain": {
+              "ci95": [
+                0.42142022651761996,
+                0.48332902954428486
+              ],
+              "mean_difference": 0.45529799020374323,
+              "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+              "unit": "error-rate difference; multiply by100 for percentage points"
+            },
+            "mean": 0.7440025117018968,
+            "rows": 190
+          },
+          "WER": {
+            "alignment_gain": {
+              "ci95": [
+                0.45696971675749265,
+                0.555832189410288
+              ],
+              "mean_difference": 0.5084827552187484,
+              "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+              "unit": "error-rate difference; multiply by100 for percentage points"
+            },
+            "mean": 1.0517410553509874,
+            "rows": 190
+          }
+        }
+      },
+      "typed": {
+        "off": {
+          "CER": {
+            "alignment_gain": {
+              "ci95": [
+                0.40545897494315636,
+                0.4592706345832276
+              ],
+              "mean_difference": 0.4342431188211612,
+              "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+              "unit": "error-rate difference; multiply by100 for percentage points"
+            },
+            "mean": 0.740961868834246,
+            "rows": 190
+          },
+          "WER": {
+            "alignment_gain": {
+              "ci95": [
+                0.302362874176784,
+                0.3823941482494115
+              ],
+              "mean_difference": 0.3418154357230879,
+              "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+              "unit": "error-rate difference; multiply by100 for percentage points"
+            },
+            "mean": 1.0641050512624608,
+            "rows": 190
+          }
+        },
+        "on": {
+          "CER": {
+            "alignment_gain": {
+              "ci95": [
+                0.4340433080857522,
+                0.4925203527286834
+              ],
+              "mean_difference": 0.46649728331227697,
+              "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+              "unit": "error-rate difference; multiply by100 for percentage points"
+            },
+            "mean": 0.7474364495166506,
+            "rows": 190
+          },
+          "WER": {
+            "alignment_gain": {
+              "ci95": [
+                0.45057747846448437,
+                0.5507776986333257
+              ],
+              "mean_difference": 0.502504790985418,
+              "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+              "unit": "error-rate difference; multiply by100 for percentage points"
+            },
+            "mean": 1.0622366878860936,
+            "rows": 190
+          }
+        }
+      }
+    },
+    "forced_single_donor_rows": 142,
+    "map_sensitivity": {
+      "target": {
+        "off": {
+          "CER": {
+            "alignment_gain": {
+              "maximum": 0.4253044963004699,
+              "mean": 0.42220668943735157,
+              "minimum": 0.4191948946353244
+            },
+            "permuted_error": {
+              "maximum": 0.7433762265789441,
+              "mean": 0.7402784197158258,
+              "minimum": 0.7372666249137986
+            }
+          },
+          "WER": {
+            "alignment_gain": {
+              "maximum": 0.34256062258184505,
+              "mean": 0.3408722768396792,
+              "minimum": 0.339201801939493
+            },
+            "permuted_error": {
+              "maximum": 1.056435145138456,
+              "mean": 1.0547467993962902,
+              "minimum": 1.0530763244961039
+            }
+          }
+        },
+        "on": {
+          "CER": {
+            "alignment_gain": {
+              "maximum": 0.4578958195865128,
+              "mean": 0.45528348390960255,
+              "minimum": 0.45246701561450786
+            },
+            "permuted_error": {
+              "maximum": 0.7466003410846664,
+              "mean": 0.7439880054077561,
+              "minimum": 0.7411715371126615
+            }
+          },
+          "WER": {
+            "alignment_gain": {
+              "maximum": 0.5105558971305999,
+              "mean": 0.508401628705194,
+              "minimum": 0.5064096133068967
+            },
+            "permuted_error": {
+              "maximum": 1.053814197262839,
+              "mean": 1.051659928837433,
+              "minimum": 1.0496679134391358
+            }
+          }
+        }
+      },
+      "typed": {
+        "off": {
+          "CER": {
+            "alignment_gain": {
+              "maximum": 0.437021036386741,
+              "mean": 0.4341473797092351,
+              "minimum": 0.43096755158448846
+            },
+            "permuted_error": {
+              "maximum": 0.7437397863998259,
+              "mean": 0.7408661297223199,
+              "minimum": 0.7376863015975733
+            }
+          },
+          "WER": {
+            "alignment_gain": {
+              "maximum": 0.34349484604426395,
+              "mean": 0.3418065003020982,
+              "minimum": 0.3401360254019119
+            },
+            "permuted_error": {
+              "maximum": 1.065784461583637,
+              "mean": 1.0640961158414712,
+              "minimum": 1.0624256409412849
+            }
+          }
+        },
+        "on": {
+          "CER": {
+            "alignment_gain": {
+              "maximum": 0.46941406405492975,
+              "mean": 0.4665113307000614,
+              "minimum": 0.46300402556119274
+            },
+            "permuted_error": {
+              "maximum": 0.7503532302593034,
+              "mean": 0.7474504969044351,
+              "minimum": 0.7439431917655664
+            }
+          },
+          "WER": {
+            "alignment_gain": {
+              "maximum": 0.5042646496892496,
+              "mean": 0.5023923361510616,
+              "minimum": 0.5007449322815865
+            },
+            "permuted_error": {
+              "maximum": 1.0639965465899253,
+              "mean": 1.0621242330517373,
+              "minimum": 1.0604768291822622
+            }
+          }
+        }
+      }
+    },
+    "matched_strata": 87,
+    "method": "Exact average over every admissible nonself donor within each existing participant/source-record/exact-length stratum, weighting each recipient equally within participant. Also 100 prespecified shuffled-cycle maps with seeds33002..33101; range is descriptive map sensitivity, not a confidence interval. No target filtering or best-map selection.",
+    "ordered_admissible_pairs": 238,
+    "range_interpretation": "Observed range of prespecified100 maps; neither confidence interval nor global extrema.",
+    "stratum_sizes": {
+      "2": 71,
+      "3": 16
+    },
+    "unique_maps": 100
+  },
+  "source_binding_id": "16d22ae32dbcec15f6efc5457d4f94c4d1c4b70b33b4b3d5f655a4812954c5d3",
+  "status": "complete",
+  "target_audit": {
+    "full521": {
+      "cue_copy_vs_processed_typed": {
+        "CER": {
+          "mean": 0.05986080471412032,
+          "rows": 521
+        },
+        "WER": {
+          "mean": 0.18179727370030332,
+          "rows": 521
+        }
+      },
+      "cue_copy_vs_true": "zero by identity under oracle cue access; not an evaluated cue-withheld baseline",
+      "different_target_strings": 325,
+      "empty_true": 0,
+      "empty_typed": 0,
+      "rows": 521,
+      "true_length_differs_from_steps": 256,
+      "typed_length_differs_from_steps": 0
+    },
+    "primary190": {
+      "cue_copy_vs_processed_typed": {
+        "CER": {
+          "mean": 0.041691886167152206,
+          "rows": 190
+        },
+        "WER": {
+          "mean": 0.1382129352421009,
+          "rows": 190
+        }
+      },
+      "cue_copy_vs_true": "zero by identity under oracle cue access; not an evaluated cue-withheld baseline",
+      "different_target_strings": 104,
+      "empty_true": 0,
+      "empty_typed": 0,
+      "rows": 190,
+      "true_length_differs_from_steps": 65,
+      "typed_length_differs_from_steps": 0
+    }
+  },
+  "targets": {
+    "target": {
+      "effects": {
+        "alignment_gain_off": {
+          "CER": {
+            "ci95": [
+              0.39547929448099006,
+              0.4503033412028447
+            ],
+            "mean_difference": 0.4248032562364379,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              0.3061884421307172,
+              0.3801970407445789
+            ],
+            "mean_difference": 0.342316957864496,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        },
+        "alignment_gain_on": {
+          "CER": {
+            "ci95": [
+              0.4220360944499777,
+              0.48428206221218345
+            ],
+            "mean_difference": 0.4560619587784722,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              0.4577789096868043,
+              0.5562921508316245
+            ],
+            "mean_difference": 0.5093633997581366,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        },
+        "interaction": {
+          "CER": {
+            "ci95": [
+              0.014623341833774095,
+              0.04829647629672329
+            ],
+            "mean_difference": 0.03125870254203431,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              0.13858012601433653,
+              0.19419491570807365
+            ],
+            "mean_difference": 0.16704644189364054,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        },
+        "lm_gain_aligned": {
+          "CER": {
+            "ci95": [
+              0.014037721462879089,
+              0.04415041654479845
+            ],
+            "mean_difference": 0.029367208780320602,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              0.13928436023512425,
+              0.20355940253860455
+            ],
+            "mean_difference": 0.17061622242437183,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        },
+        "lm_gain_permuted": {
+          "CER": {
+            "ci95": [
+              -0.009028918863737204,
+              0.0058856083395497525
+            ],
+            "mean_difference": -0.0018914937617137081,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              -0.02224032302979675,
+              0.03330035697183401
+            ],
+            "mean_difference": 0.003569780530731262,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        }
+      },
+      "full521_secondary": {
+        "aligned_on": {
+          "CER": {
+            "mean": 0.2896180657903078,
+            "rows": 521
+          },
+          "WER": {
+            "mean": 0.5494586586617506,
+            "rows": 521
+          }
+        },
+        "prior_on": {
+          "CER": {
+            "mean": 0.7996203444226688,
+            "rows": 521
+          },
+          "WER": {
+            "mean": 1.016802199791771,
+            "rows": 521
+          }
+        }
+      },
+      "primary": {
+        "aligned_off": {
+          "CER": {
+            "mean": 0.3180717302784742,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 0.7138745225566109,
+            "rows": 190
+          }
+        },
+        "aligned_on": {
+          "CER": {
+            "mean": 0.2887045214981536,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 0.5432583001322391,
+            "rows": 190
+          }
+        },
+        "permuted_off": {
+          "CER": {
+            "mean": 0.742874986514912,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 1.056191480421107,
+            "rows": 190
+          }
+        },
+        "permuted_on": {
+          "CER": {
+            "mean": 0.7447664802766257,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 1.0526216998903757,
+            "rows": 190
+          }
+        },
+        "prior_on": {
+          "CER": {
+            "mean": 0.8127959991192888,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 1.0019493177387915,
+            "rows": 190
+          }
+        }
+      }
+    },
+    "typed": {
+      "effects": {
+        "alignment_gain_off": {
+          "CER": {
+            "ci95": [
+              0.40733293508244206,
+              0.4613804870777917
+            ],
+            "mean_difference": 0.4360674773910053,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              0.3048357298193583,
+              0.38321480792588
+            ],
+            "mean_difference": 0.343251181326915,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        },
+        "alignment_gain_on": {
+          "CER": {
+            "ci95": [
+              0.43447059217861483,
+              0.49310076926746116
+            ],
+            "mean_difference": 0.46668039704282477,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              0.45185034102448607,
+              0.5514989292244932
+            ],
+            "mean_difference": 0.5036987187328262,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        },
+        "interaction": {
+          "CER": {
+            "ci95": [
+              0.013962188235599906,
+              0.04774221286026197
+            ],
+            "mean_difference": 0.030612919651819448,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              0.13149757729402406,
+              0.18889024300678442
+            ],
+            "mean_difference": 0.16044753740591117,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        },
+        "lm_gain_aligned": {
+          "CER": {
+            "ci95": [
+              0.011007138510426548,
+              0.03998266987598662
+            ],
+            "mean_difference": 0.025779583808711218,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              0.129051165813687,
+              0.19721637017234878
+            ],
+            "mean_difference": 0.16255771863869728,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        },
+        "lm_gain_permuted": {
+          "CER": {
+            "ci95": [
+              -0.011940307100387498,
+              0.0029643417799340463
+            ],
+            "mean_difference": -0.004833335843108229,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          },
+          "WER": {
+            "ci95": [
+              -0.02494474560931023,
+              0.032591962052912794
+            ],
+            "mean_difference": 0.002110181232786121,
+            "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
+            "unit": "error-rate difference; multiply by100 for percentage points"
+          }
+        }
+      },
+      "full521_secondary": {
+        "aligned_on": {
+          "CER": {
+            "mean": 0.27157189983068974,
+            "rows": 521
+          },
+          "WER": {
+            "mean": 0.5564186338017462,
+            "rows": 521
+          }
+        },
+        "prior_on": {
+          "CER": {
+            "mean": 0.8025209720665226,
+            "rows": 521
+          },
+          "WER": {
+            "mean": 1.0235290943282633,
+            "rows": 521
+          }
+        }
+      },
+      "primary": {
+        "aligned_off": {
+          "CER": {
+            "mean": 0.30671875001308485,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 0.722289615539373,
+            "rows": 190
+          }
+        },
+        "aligned_on": {
+          "CER": {
+            "mean": 0.2809391662043737,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 0.5597318969006757,
+            "rows": 190
+          }
+        },
+        "permuted_off": {
+          "CER": {
+            "mean": 0.7427862274040902,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 1.065540796866288,
+            "rows": 190
+          }
+        },
+        "permuted_on": {
+          "CER": {
+            "mean": 0.7476195632471984,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 1.0634306156335018,
+            "rows": 190
+          }
+        },
+        "prior_on": {
+          "CER": {
+            "mean": 0.8158394029688801,
+            "rows": 190
+          },
+          "WER": {
+            "mean": 1.0050251892357156,
+            "rows": 190
+          }
+        }
+      }
+    }
+  }
+}

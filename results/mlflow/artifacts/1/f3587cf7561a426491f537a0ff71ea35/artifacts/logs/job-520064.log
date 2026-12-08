@@ -1,0 +1,16 @@
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZAB", "queries": 13}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZDM", "queries": 24}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZDN", "queries": 18}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZGW", "queries": 18}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZJM", "queries": 12}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZJN", "queries": 35}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZJS", "queries": 11}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZKB", "queries": 15}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZKH", "queries": 11}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZKW", "queries": 35}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZMG", "queries": 27}
+{"stage": "validated", "subject": "Hollenstein2018Zuco/ZPH", "queries": 27}

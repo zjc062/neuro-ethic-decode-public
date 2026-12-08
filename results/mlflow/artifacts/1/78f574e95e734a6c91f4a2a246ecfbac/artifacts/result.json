@@ -1,0 +1,22 @@
+{
+  "family": "prediction_scope",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 19.375626384746283,
+    "fits": 8.0,
+    "test_features_extracted": 0.0,
+    "test_predictions": 0.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1793130067462,
+  "name": "Instructed condition transfer · training profile",
+  "params": {},
+  "run_id": "78f574e95e734a6c91f4a2a246ecfbac",
+  "status": "FINISHED",
+  "tags": {
+    "kind": "profile",
+    "mlflow.parentRunId": "e34464af81704715bb9f6c673559f3cc",
+    "mlflow.runName": "Instructed condition transfer · training profile",
+    "neuroai.family": "prediction_scope"
+  }
+}

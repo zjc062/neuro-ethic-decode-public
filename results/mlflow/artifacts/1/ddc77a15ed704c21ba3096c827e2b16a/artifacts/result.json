@@ -1,0 +1,39 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "arm_cer": 0.3995091557398009,
+    "cer_gain": 0.01858023520563681,
+    "comparator_cer": 0.4180893909454377,
+    "edit_improved": 0.5030173224201251,
+    "edit_worsened": 0.38237992277669647,
+    "exact_damage": 0.0,
+    "exact_repair": 0.0020242914979757085,
+    "main score": 0.3995091557398009,
+    "position_damage": 0.08003810632721539,
+    "position_repair": 0.08921073669435033,
+    "wer_gain": 0.05966146608393577
+  },
+  "mlflow_end_time_ms": 1791957489000,
+  "mlflow_start_time_ms": 1791956945000,
+  "name": "Decoder controls · typed characters · all characters versus no language-model score",
+  "params": {
+    "arm": "aligned_full29_adapted_lm",
+    "comparator": "neural_no_external_lm",
+    "n_people": "19",
+    "n_sentences": "521",
+    "target": "typed"
+  },
+  "run_id": "ddc77a15ed704c21ba3096c827e2b16a",
+  "source_end_time_ms": 1791957489000,
+  "source_start_time_ms": 1791956945000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "character error rate for the typing decoder",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · typed characters · all characters versus no language-model score",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791957489000",
+    "neuroai.source_start_time_ms": "1791956945000"
+  }
+}

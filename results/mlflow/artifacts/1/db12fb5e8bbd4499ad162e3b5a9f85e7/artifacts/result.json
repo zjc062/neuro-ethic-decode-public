@@ -1,0 +1,43 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "clip_cosine_alignment_off": 0.26622016716282815,
+    "clip_cosine_alignment_on": 0.26059852563776076,
+    "clip_cosine_interaction": -0.005621641525067389,
+    "main score": -0.005621641525067389,
+    "mse_alignment_off": -0.044509371371532325,
+    "mse_alignment_on": -0.044001022302836645,
+    "mse_interaction": 0.0005083490686956793,
+    "pixel_correlation_alignment_off": 0.2594915954955468,
+    "pixel_correlation_alignment_on": 0.2665719889334923,
+    "pixel_correlation_interaction": 0.007080393437945531,
+    "reconstructed_image_clip_rank_alignment_off": -475.375,
+    "reconstructed_image_clip_rank_alignment_on": -467.2734375,
+    "reconstructed_image_clip_rank_interaction": 8.1015625,
+    "ssim_alignment_off": 0.053544582731774426,
+    "ssim_alignment_on": 0.05396871699485928,
+    "ssim_interaction": 0.00042413426308485214
+  },
+  "mlflow_end_time_ms": 1791951850000,
+  "mlflow_start_time_ms": 1791951746000,
+  "name": "Recording alignment and image refinement in MindEye2",
+  "params": {
+    "dataset": "NSD",
+    "model": "MindEye2",
+    "paired_images_per_person": "64",
+    "participants": "4"
+  },
+  "run_id": "db12fb5e8bbd4499ad162e3b5a9f85e7",
+  "source_end_time_ms": 1791951850000,
+  "source_start_time_ms": 1791951746000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "change in matched-recording CLIP cosine gain with refinement",
+    "mlflow.runName": "Recording alignment and image refinement in MindEye2",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1791951850000",
+    "neuroai.source_start_time_ms": "1791951746000",
+    "paper_figures": "Figure S4; Figure S6; Figure S7"
+  }
+}

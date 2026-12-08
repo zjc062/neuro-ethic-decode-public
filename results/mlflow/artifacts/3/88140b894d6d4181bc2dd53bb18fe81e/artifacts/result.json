@@ -1,0 +1,172 @@
+{
+  "family": "typing",
+  "history": {
+    "epoch.training_loss": [
+      [
+        1,
+        2.8936283946823145
+      ],
+      [
+        2,
+        2.7471768242711065
+      ],
+      [
+        3,
+        2.738503238022023
+      ],
+      [
+        4,
+        2.7348464219769446
+      ],
+      [
+        5,
+        2.73245023488089
+      ],
+      [
+        6,
+        2.730218513147043
+      ],
+      [
+        7,
+        2.7301800794340827
+      ],
+      [
+        8,
+        2.7280772003250986
+      ],
+      [
+        9,
+        2.728487721039085
+      ],
+      [
+        10,
+        2.7263756852873695
+      ],
+      [
+        11,
+        2.7264291054369387
+      ],
+      [
+        12,
+        2.725829719631995
+      ],
+      [
+        13,
+        2.7255172632158495
+      ],
+      [
+        14,
+        2.7250766249339704
+      ],
+      [
+        15,
+        2.725669073985311
+      ]
+    ],
+    "epoch.validation.accuracy": [
+      [
+        1,
+        0.12841608929946113
+      ],
+      [
+        2,
+        0.13115858352578907
+      ],
+      [
+        3,
+        0.1300038491147036
+      ],
+      [
+        4,
+        0.1294264819091609
+      ],
+      [
+        5,
+        0.1317359507313318
+      ],
+      [
+        6,
+        0.12981139337952272
+      ],
+      [
+        7,
+        0.13115858352578907
+      ],
+      [
+        8,
+        0.13356428021555042
+      ],
+      [
+        9,
+        0.13202463433410316
+      ],
+      [
+        10,
+        0.13082178598922248
+      ],
+      [
+        11,
+        0.13188029253271746
+      ],
+      [
+        12,
+        0.13005196304849884
+      ],
+      [
+        13,
+        0.1317359507313318
+      ],
+      [
+        14,
+        0.13091801385681293
+      ],
+      [
+        15,
+        0.1313991531947652
+      ]
+    ]
+  },
+  "metrics": {
+    "best.validation.accuracy": 0.13356428021555042,
+    "best_epoch": 8.0,
+    "elapsed_s": 34.46884036064148,
+    "epochs": 15.0,
+    "main score": 0.13356428021555042,
+    "trained_parameters": 3540.0,
+    "training_n": 51121.0,
+    "validation_n": 20784.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791182340483,
+  "name": "Typing controls · EEGNet key fit · eye signals · 250 milliseconds",
+  "params": {
+    "latency_ms": "250",
+    "modality": "eog",
+    "model": "eegnet",
+    "role": "key",
+    "setting/batch_size": "256",
+    "setting/epochs": "15",
+    "setting/feature_batch_size": "256",
+    "setting/gradient_clip": "5.0",
+    "setting/latencies_s": "0.0, 0.1, 0.25, 0.5",
+    "setting/learning_rate": "0.001",
+    "setting/modalities": "eeg, eog, eeg_eog",
+    "setting/pilot/latency_s": "0.0",
+    "setting/pilot/modality": "eeg",
+    "setting/precision": "float32 for waveforms and models; no autocast",
+    "setting/seed": "264",
+    "setting/threshold_quantiles": "81",
+    "setting/waveform_bins": "100",
+    "setting/weight_decay": "0.0001",
+    "setting/window_seconds": "1.0"
+  },
+  "run_id": "88140b894d6d4181bc2dd53bb18fe81e",
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "model_fit",
+    "main score": "development key accuracy, EEGNet key fits",
+    "mlflow.parentRunId": "aa9f8053d05d485cbfe92900f1db4cb6",
+    "mlflow.runName": "Typing controls · EEGNet key fit · eye signals · 250 milliseconds",
+    "neuroai.family": "typing"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "profile_seconds": 9.220040354179218
+  },
+  "mlflow_end_time_ms": 1791932216000,
+  "mlflow_start_time_ms": 1791932193000,
+  "name": "Word candidate access · runtime profile",
+  "params": {},
+  "run_id": "f0d7f638060f47e8962b9f3908e5e455",
+  "source_end_time_ms": 1791932216000,
+  "source_start_time_ms": 1791932193000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "42b9eb4b4fb946fc973d9da755b5af45",
+    "mlflow.runName": "Word candidate access · runtime profile",
+    "neuroai.family": "words",
+    "neuroai.source_end_time_ms": "1791932216000",
+    "neuroai.source_start_time_ms": "1791932193000",
+    "run_kind": "profile"
+  }
+}

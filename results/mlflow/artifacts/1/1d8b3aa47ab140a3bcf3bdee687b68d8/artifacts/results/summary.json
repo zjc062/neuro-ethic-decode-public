@@ -1,0 +1,1567 @@
+{
+  "status": "complete",
+  "analysis_status": "posthoc descriptive saved-prediction sensitivity;not retraining,purging or leakage correction",
+  "overlap_definition": "A window counts once if its half-open[start,start+duration) intersects any other-split window from the same native timeline; exact exported segment intervals, no filter-support expansion.",
+  "direct_overlap_queries": 5518,
+  "all_test_queries": 66060,
+  "affected_participants": 218,
+  "retained_queries_with_direct_overlap_in_history": 20394,
+  "per_timeline": {
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 27
+    },
+    "Nieuwland2018Large:fix_log=True,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=10,subject=BIRM_10,task=None": {
+      "test_windows": 270,
+      "direct_overlap_windows": 0
+    },
+    "Nieuwland2018Large:fix_log=True,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=12,subject=BIRM_12,task=None": {
+      "test_windows": 231,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=True,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=13,subject=BIRM_13,task=None": {
+      "test_windows": 248,
+      "direct_overlap_windows": 0
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=18,subject=BIRM_18,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 21
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=19,subject=BIRM_19,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 3
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=2,subject=BIRM_2,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 27
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=20,subject=BIRM_20,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=21,subject=BIRM_21,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 23
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=22,subject=BIRM_22,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 8
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=23,subject=BIRM_23,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 8
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=24,subject=BIRM_24,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 2
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=25,subject=BIRM_25,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 3
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=26,subject=BIRM_26,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 8
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=27,subject=BIRM_27,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 8
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=28,subject=BIRM_28,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 11
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=29,subject=BIRM_29,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 15
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=3,subject=BIRM_3,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 29
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=30,subject=BIRM_30,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 36
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=31,subject=BIRM_31,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 2
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=32,subject=BIRM_32,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 20
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=33,subject=BIRM_33,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 9
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=34,subject=BIRM_34,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 3
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=35,subject=BIRM_35,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 8
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=36,subject=BIRM_36,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=38,subject=BIRM_38,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=39,subject=BIRM_39,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 1
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=4,subject=BIRM_4,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 7
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=40,subject=BIRM_40,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 28
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=5,subject=BIRM_5,task=None": {
+      "test_windows": 294,
+      "direct_overlap_windows": 43
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=6,subject=BIRM_6,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 31
+    },
+    "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=8,subject=BIRM_8,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 1
+    },
+    "Nieuwland2018Large:fix_log=True,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=9,subject=BIRM_9,task=None": {
+      "test_windows": 270,
+      "direct_overlap_windows": 0
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=1,subject=BRIS_1,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 33
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=1,subject=BRIS_1,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 20
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=10,subject=BRIS_10,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=10,subject=BRIS_10,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 13
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=11,subject=BRIS_11,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=11,subject=BRIS_11,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 15
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=12,subject=BRIS_12,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=12,subject=BRIS_12,task=control": {
+      "test_windows": 23,
+      "direct_overlap_windows": 0
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=13,subject=BRIS_13,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 15
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=13,subject=BRIS_13,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 13
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=14,subject=BRIS_14,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=14,subject=BRIS_14,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=15,subject=BRIS_15,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 0
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=15,subject=BRIS_15,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 9
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=16,subject=BRIS_16,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 6
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=16,subject=BRIS_16,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 6
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=17,subject=BRIS_17,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 37
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=17,subject=BRIS_17,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=18,subject=BRIS_18,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 23
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=18,subject=BRIS_18,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 23
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=19,subject=BRIS_19,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 3
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=19,subject=BRIS_19,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 15
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=2,subject=BRIS_2,task=main": {
+      "test_windows": 242,
+      "direct_overlap_windows": 24
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=2,subject=BRIS_2,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 9
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=20,subject=BRIS_20,task=main": {
+      "test_windows": 243,
+      "direct_overlap_windows": 25
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=20,subject=BRIS_20,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 21
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=21,subject=BRIS_21,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 18
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=21,subject=BRIS_21,task=control": {
+      "test_windows": 23,
+      "direct_overlap_windows": 14
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=22,subject=BRIS_22,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 5
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=22,subject=BRIS_22,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=23,subject=BRIS_23,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 7
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=23,subject=BRIS_23,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=24,subject=BRIS_24,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 30
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=24,subject=BRIS_24,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 24
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=25,subject=BRIS_25,task=main": {
+      "test_windows": 243,
+      "direct_overlap_windows": 6
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=25,subject=BRIS_25,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=26,subject=BRIS_26,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 2
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=26,subject=BRIS_26,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=27,subject=BRIS_27,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 13
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=27,subject=BRIS_27,task=control": {
+      "test_windows": 23,
+      "direct_overlap_windows": 15
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=28,subject=BRIS_28,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 14
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=28,subject=BRIS_28,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 15
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=29,subject=BRIS_29,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 23
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=29,subject=BRIS_29,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 14
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=3,subject=BRIS_3,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 16
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=3,subject=BRIS_3,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 22
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=30,subject=BRIS_30,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 35
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=30,subject=BRIS_30,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 22
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=31,subject=BRIS_31,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 8
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=31,subject=BRIS_31,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=33,subject=BRIS_33,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 15
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=33,subject=BRIS_33,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 11
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=34,subject=BRIS_34,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 2
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=34,subject=BRIS_34,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 15
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=35,subject=BRIS_35,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=35,subject=BRIS_35,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 22
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=36,subject=BRIS_36,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 14
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=36,subject=BRIS_36,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 15
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=37,subject=BRIS_37,task=main": {
+      "test_windows": 239,
+      "direct_overlap_windows": 3
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=37,subject=BRIS_37,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 23
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=38,subject=BRIS_38,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 1
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=38,subject=BRIS_38,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=39,subject=BRIS_39,task=main": {
+      "test_windows": 239,
+      "direct_overlap_windows": 0
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=39,subject=BRIS_39,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 5
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=4,subject=BRIS_4,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 18
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=4,subject=BRIS_4,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 21
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=5,subject=BRIS_5,task=main": {
+      "test_windows": 239,
+      "direct_overlap_windows": 19
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=5,subject=BRIS_5,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 7
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=6,subject=BRIS_6,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 13
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=6,subject=BRIS_6,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=7,subject=BRIS_7,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 2
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=7,subject=BRIS_7,task=control": {
+      "test_windows": 23,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=8,subject=BRIS_8,task=main": {
+      "test_windows": 242,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=8,subject=BRIS_8,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 8
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=9,subject=BRIS_9,task=main": {
+      "test_windows": 270,
+      "direct_overlap_windows": 2
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=9,subject=BRIS_9,task=control": {
+      "test_windows": 31,
+      "direct_overlap_windows": 3
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=1,subject=EDIN_1,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=10,subject=EDIN_10,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 3
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=11,subject=EDIN_11,task=None": {
+      "test_windows": 292,
+      "direct_overlap_windows": 13
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=12,subject=EDIN_12,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 19
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=13,subject=EDIN_13,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 40
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=14,subject=EDIN_14,task=None": {
+      "test_windows": 292,
+      "direct_overlap_windows": 23
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=15,subject=EDIN_15,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 37
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=16,subject=EDIN_16,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 20
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=17,subject=EDIN_17,task=None": {
+      "test_windows": 292,
+      "direct_overlap_windows": 2
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=18,subject=EDIN_18,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 9
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=19,subject=EDIN_19,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 19
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=2,subject=EDIN_2,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 31
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=20,subject=EDIN_20,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 13
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=21,subject=EDIN_21,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 22
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=22,subject=EDIN_22,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 25
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=23,subject=EDIN_23,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 4
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=24,subject=EDIN_24,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 7
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=25,subject=EDIN_25,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 27
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=26,subject=EDIN_26,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 16
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=27,subject=EDIN_27,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=28,subject=EDIN_28,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 34
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=29,subject=EDIN_29,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 30
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=3,subject=EDIN_3,task=None": {
+      "test_windows": 294,
+      "direct_overlap_windows": 39
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=30,subject=EDIN_30,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 24
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=31,subject=EDIN_31,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 22
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=32,subject=EDIN_32,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 2
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=33,subject=EDIN_33,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 22
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=34,subject=EDIN_34,task=None": {
+      "test_windows": 292,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=35,subject=EDIN_35,task=None": {
+      "test_windows": 86,
+      "direct_overlap_windows": 0
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=4,subject=EDIN_4,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 21
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=5,subject=EDIN_5,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=6,subject=EDIN_6,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 16
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=7,subject=EDIN_7,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 40
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=8,subject=EDIN_8,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 16
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=9,subject=EDIN_9,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 16
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=1,subject=KENT_1,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=10,subject=KENT_10,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 32
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=11,subject=KENT_11,task=None": {
+      "test_windows": 292,
+      "direct_overlap_windows": 22
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=12,subject=KENT_12,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 25
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=13,subject=KENT_13,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 38
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=14,subject=KENT_14,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 28
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=15,subject=KENT_15,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 9
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=16,subject=KENT_16,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 32
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=17,subject=KENT_17,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 27
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=18,subject=KENT_18,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 14
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=19,subject=KENT_19,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 35
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=2,subject=KENT_2,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 23
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=20,subject=KENT_20,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 18
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=21,subject=KENT_21,task=None": {
+      "test_windows": 284,
+      "direct_overlap_windows": 16
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=22,subject=KENT_22,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 27
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=23,subject=KENT_23,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 7
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=24,subject=KENT_24,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 21
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=25,subject=KENT_25,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 21
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=26,subject=KENT_26,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 27
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=27,subject=KENT_27,task=None": {
+      "test_windows": 292,
+      "direct_overlap_windows": 32
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=28,subject=KENT_28,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 11
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=29,subject=KENT_29,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=3,subject=KENT_3,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 42
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=30,subject=KENT_30,task=None": {
+      "test_windows": 272,
+      "direct_overlap_windows": 5
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=31,subject=KENT_31,task=None": {
+      "test_windows": 270,
+      "direct_overlap_windows": 20
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=32,subject=KENT_32,task=None": {
+      "test_windows": 294,
+      "direct_overlap_windows": 20
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=33,subject=KENT_33,task=None": {
+      "test_windows": 294,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=34,subject=KENT_34,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 5
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=35,subject=KENT_35,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 20
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=36,subject=KENT_36,task=None": {
+      "test_windows": 294,
+      "direct_overlap_windows": 24
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=37,subject=KENT_37,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 23
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=38,subject=KENT_38,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 28
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=4,subject=KENT_4,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 45
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=5,subject=KENT_5,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 27
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=6,subject=KENT_6,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 13
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=7,subject=KENT_7,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 18
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=8,subject=KENT_8,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 35
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=9,subject=KENT_9,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 19
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=1,subject=OXFO_1,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 41
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=10,subject=OXFO_10,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 29
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=11,subject=OXFO_11,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 23
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=12,subject=OXFO_12,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 28
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=13,subject=OXFO_13,task=None": {
+      "test_windows": 292,
+      "direct_overlap_windows": 36
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=14,subject=OXFO_14,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 26
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=15,subject=OXFO_15,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 44
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=16,subject=OXFO_16,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 21
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=17,subject=OXFO_17,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 32
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=18,subject=OXFO_18,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 35
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=19,subject=OXFO_19,task=None": {
+      "test_windows": 294,
+      "direct_overlap_windows": 21
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=2,subject=OXFO_2,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 37
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=20,subject=OXFO_20,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 28
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=21,subject=OXFO_21,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 50
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=22,subject=OXFO_22,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 19
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=23,subject=OXFO_23,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 48
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=24,subject=OXFO_24,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 51
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=25,subject=OXFO_25,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 40
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=26,subject=OXFO_26,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 29
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=27,subject=OXFO_27,task=None": {
+      "test_windows": 294,
+      "direct_overlap_windows": 12
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=28,subject=OXFO_28,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 29
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=29,subject=OXFO_29,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 44
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=3,subject=OXFO_3,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 34
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=30,subject=OXFO_30,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 46
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=31,subject=OXFO_31,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=32,subject=OXFO_32,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 36
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=33,subject=OXFO_33,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 36
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=34,subject=OXFO_34,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 31
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=35,subject=OXFO_35,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 28
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=36,subject=OXFO_36,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 22
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=37,subject=OXFO_37,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=4,subject=OXFO_4,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 41
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=5,subject=OXFO_5,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 37
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=6,subject=OXFO_6,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 24
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=7,subject=OXFO_7,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 54
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=8,subject=OXFO_8,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 53
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=9,subject=OXFO_9,task=None": {
+      "test_windows": 422,
+      "direct_overlap_windows": 55
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=1,subject=YORK_1,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 10
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=10,subject=YORK_10,task=None": {
+      "test_windows": 282,
+      "direct_overlap_windows": 27
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=11,subject=YORK_11,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 34
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=12,subject=YORK_12,task=None": {
+      "test_windows": 292,
+      "direct_overlap_windows": 2
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=13,subject=YORK_13,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 16
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=14,subject=YORK_14,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 25
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=15,subject=YORK_15,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 45
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=16,subject=YORK_16,task=None": {
+      "test_windows": 292,
+      "direct_overlap_windows": 43
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=17,subject=YORK_17,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 50
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=18,subject=YORK_18,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 36
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=19,subject=YORK_19,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 44
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=2,subject=YORK_2,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 41
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=20,subject=YORK_20,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 37
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=21,subject=YORK_21,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 47
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=22,subject=YORK_22,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 31
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=23,subject=YORK_23,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 36
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=24,subject=YORK_24,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 31
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=25,subject=YORK_25,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 19
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=26,subject=YORK_26,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 40
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=27,subject=YORK_27,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 20
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=28,subject=YORK_28,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 35
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=29,subject=YORK_29,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 30
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=3,subject=YORK_3,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 10
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=30,subject=YORK_30,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 37
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=31,subject=YORK_31,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 39
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=32,subject=YORK_32,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 53
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=33,subject=YORK_33,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 40
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=34,subject=YORK_34,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 38
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=35,subject=YORK_35,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 38
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=36,subject=YORK_36,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 39
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=37,subject=YORK_37,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 44
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=38,subject=YORK_38,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 41
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=39,subject=YORK_39,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 44
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=4,subject=YORK_4,task=None": {
+      "test_windows": 279,
+      "direct_overlap_windows": 17
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=40,subject=YORK_40,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 44
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=41,subject=YORK_41,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 42
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=5,subject=YORK_5,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 18
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=6,subject=YORK_6,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 21
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=7,subject=YORK_7,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 22
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=8,subject=YORK_8,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 42
+    },
+    "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=9,subject=YORK_9,task=None": {
+      "test_windows": 301,
+      "direct_overlap_windows": 17
+    }
+  },
+  "reports": {
+    "all_test": {
+      "queries": 66060,
+      "arms": {
+        "self_C": {
+          "top1": 0.030202351470316018,
+          "top5": 0.0965497382283249,
+          "mrr": 0.07829185136102589,
+          "expected_tie_top1": 0.030202351470316018,
+          "log_loss": 6.228943293814711,
+          "emitted_top1": 0.030202351470316018
+        },
+        "self_CN": {
+          "top1": 0.02804466722464234,
+          "top5": 0.11313138220124422,
+          "mrr": 0.08583177309111034,
+          "expected_tie_top1": 0.02804466722464234,
+          "log_loss": 5.823458814881049,
+          "emitted_top1": 0.02804466722464234
+        },
+        "shared_C": {
+          "top1": 0.026336034277187715,
+          "top5": 0.10350550368664516,
+          "mrr": 0.08239891334732193,
+          "expected_tie_top1": 0.026336034277187715,
+          "log_loss": 5.436716837469637,
+          "emitted_top1": 0.026336034277187715
+        },
+        "shared_CN": {
+          "top1": 0.03310518556650407,
+          "top5": 0.12942175716668558,
+          "mrr": 0.09517393644546464,
+          "expected_tie_top1": 0.03310518556650407,
+          "log_loss": 5.38725059872903,
+          "emitted_top1": 0.03310518556650407
+        },
+        "oracle_C": {
+          "top1": 0.28969081281251835,
+          "top5": 0.6447453713907059,
+          "mrr": 0.4455163544254133,
+          "expected_tie_top1": 0.28969081281251835,
+          "log_loss": 3.223667779588035,
+          "emitted_top1": 0.28969081281251835
+        },
+        "oracle_CN": {
+          "top1": 0.3101962300263085,
+          "top5": 0.6371533805917609,
+          "mrr": 0.4584628986737396,
+          "expected_tie_top1": 0.3101962300263085,
+          "log_loss": 3.173003287272091,
+          "emitted_top1": 0.3101962300263085
+        },
+        "N": {
+          "top1": 0.020446264023364753,
+          "top5": 0.08357127725320909,
+          "mrr": 0.06758241917515083,
+          "expected_tie_top1": 0.020446264023364753,
+          "log_loss": 5.189917067734182,
+          "emitted_top1": 0.020446264023364753
+        },
+        "P": {
+          "top1": 0.026454256043029437,
+          "top5": 0.09318157967994546,
+          "mrr": 0.08715016607513877,
+          "expected_tie_top1": 0.026454256043029437,
+          "log_loss": 5.470322024445135,
+          "emitted_top1": 0.026454256043029437
+        },
+        "nohistory_CN": {
+          "top1": 0.036386866867043614,
+          "top5": 0.15292360260094282,
+          "mrr": 0.10465787192874502,
+          "expected_tie_top1": 0.036386866867043614,
+          "log_loss": 5.361273262904204,
+          "emitted_top1": 0.036386866867043614
+        }
+      },
+      "paired_effects": {
+        "oracle_CN-minus-oracle_C": {
+          "top1": 0.020505417213790064,
+          "top5": -0.007591990798945054,
+          "mrr": 0.012946544248326317,
+          "expected_tie_top1": 0.020505417213790064,
+          "log_loss": -0.050664492315943783,
+          "emitted_top1": 0.020505417213790064
+        },
+        "self_CN-minus-oracle_CN": {
+          "top1": -0.2821515628016661,
+          "top5": -0.5240219983905167,
+          "mrr": -0.3726311255826293,
+          "expected_tie_top1": -0.2821515628016661,
+          "log_loss": 2.6504555276089588,
+          "emitted_top1": -0.2821515628016661
+        },
+        "shared_CN-minus-shared_C": {
+          "top1": 0.006769151289316344,
+          "top5": 0.025916253480040414,
+          "mrr": 0.012775023098142704,
+          "expected_tie_top1": 0.006769151289316344,
+          "log_loss": -0.04946623874060751,
+          "emitted_top1": 0.006769151289316344
+        },
+        "self_CN-minus-self_C": {
+          "top1": -0.0021576842456736923,
+          "top5": 0.01658164397291933,
+          "mrr": 0.0075399217300845,
+          "expected_tie_top1": -0.0021576842456736923,
+          "log_loss": -0.4054844789336525,
+          "emitted_top1": -0.0021576842456736923
+        },
+        "nohistory_CN-minus-P": {
+          "top1": 0.009932610824014193,
+          "top5": 0.05974202292099733,
+          "mrr": 0.017507705853606344,
+          "expected_tie_top1": 0.009932610824014193,
+          "log_loss": -0.1090487615409351,
+          "emitted_top1": 0.009932610824014193
+        }
+      },
+      "retained_queries_with_flagged_history": 23827,
+      "backend_queries": {
+        "original_GPU": 26423,
+        "CPU_v2": 39637
+      }
+    },
+    "remove_direct_overlap": {
+      "queries": 60542,
+      "arms": {
+        "self_C": {
+          "top1": 0.03243470850294491,
+          "top5": 0.09889828016345373,
+          "mrr": 0.080769864546713,
+          "expected_tie_top1": 0.03243470850294491,
+          "log_loss": 6.206398898571112,
+          "emitted_top1": 0.03243470850294491
+        },
+        "self_CN": {
+          "top1": 0.028022213772060062,
+          "top5": 0.11262031515819394,
+          "mrr": 0.08556158103680568,
+          "expected_tie_top1": 0.028022213772060062,
+          "log_loss": 5.8159516526610515,
+          "emitted_top1": 0.028022213772060062
+        },
+        "shared_C": {
+          "top1": 0.026826421700092494,
+          "top5": 0.10615751640945274,
+          "mrr": 0.08336623782581662,
+          "expected_tie_top1": 0.026826421700092494,
+          "log_loss": 5.4137066296374075,
+          "emitted_top1": 0.026826421700092494
+        },
+        "shared_CN": {
+          "top1": 0.03297509616567976,
+          "top5": 0.12872162819358454,
+          "mrr": 0.09475455152462632,
+          "expected_tie_top1": 0.03297509616567976,
+          "log_loss": 5.374469970606155,
+          "emitted_top1": 0.03297509616567976
+        },
+        "oracle_C": {
+          "top1": 0.29929143834198435,
+          "top5": 0.663767367113077,
+          "mrr": 0.4586830519902323,
+          "expected_tie_top1": 0.29929143834198435,
+          "log_loss": 3.13530934388117,
+          "emitted_top1": 0.29929143834198435
+        },
+        "oracle_CN": {
+          "top1": 0.3201965325517713,
+          "top5": 0.6536346729211143,
+          "mrr": 0.4712519671761907,
+          "expected_tie_top1": 0.3201965325517713,
+          "log_loss": 3.0947102494623535,
+          "emitted_top1": 0.3201965325517713
+        },
+        "N": {
+          "top1": 0.020406347890370168,
+          "top5": 0.08223848636156107,
+          "mrr": 0.06672180430063436,
+          "expected_tie_top1": 0.020406347890370168,
+          "log_loss": 5.193187930497751,
+          "emitted_top1": 0.020406347890370168
+        },
+        "P": {
+          "top1": 0.026726394888742528,
+          "top5": 0.09668497529955548,
+          "mrr": 0.0889775855313775,
+          "expected_tie_top1": 0.026726394888742528,
+          "log_loss": 5.428006551876489,
+          "emitted_top1": 0.026726394888742528
+        },
+        "nohistory_CN": {
+          "top1": 0.03639690741161564,
+          "top5": 0.1550154500595377,
+          "mrr": 0.10533297823805723,
+          "expected_tie_top1": 0.03639690741161564,
+          "log_loss": 5.334425338363479,
+          "emitted_top1": 0.03639690741161564
+        }
+      },
+      "paired_effects": {
+        "oracle_CN-minus-oracle_C": {
+          "top1": 0.020905094209787003,
+          "top5": -0.01013269419196287,
+          "mrr": 0.012568915185958578,
+          "expected_tie_top1": 0.020905094209787003,
+          "log_loss": -0.04059909441881796,
+          "emitted_top1": 0.020905094209787003
+        },
+        "self_CN-minus-oracle_CN": {
+          "top1": -0.2921743187797113,
+          "top5": -0.5410143577629203,
+          "mrr": -0.385690386139385,
+          "expected_tie_top1": -0.2921743187797113,
+          "log_loss": 2.7212414031986984,
+          "emitted_top1": -0.2921743187797113
+        },
+        "shared_CN-minus-shared_C": {
+          "top1": 0.006148674465587265,
+          "top5": 0.022564111784131792,
+          "mrr": 0.011388313698809703,
+          "expected_tie_top1": 0.006148674465587265,
+          "log_loss": -0.03923665903125253,
+          "emitted_top1": 0.006148674465587265
+        },
+        "self_CN-minus-self_C": {
+          "top1": -0.004412494730884845,
+          "top5": 0.013722034994740223,
+          "mrr": 0.004791716490092681,
+          "expected_tie_top1": -0.004412494730884845,
+          "log_loss": -0.3904472459100523,
+          "emitted_top1": -0.004412494730884845
+        },
+        "nohistory_CN-minus-P": {
+          "top1": 0.009670512522873103,
+          "top5": 0.05833047475998223,
+          "mrr": 0.016355392706679784,
+          "expected_tie_top1": 0.009670512522873103,
+          "log_loss": -0.09358121351301137,
+          "emitted_top1": 0.009670512522873103
+        }
+      },
+      "retained_queries_with_flagged_history": 20394,
+      "backend_queries": {
+        "original_GPU": 24697,
+        "CPU_v2": 35845
+      }
+    },
+    "remove_direct_and_history_overlap": {
+      "queries": 40148,
+      "arms": {
+        "self_C": {
+          "top1": 0.03356225680751531,
+          "top5": 0.0976175257738699,
+          "mrr": 0.08168605517402043,
+          "expected_tie_top1": 0.03356225680751531,
+          "log_loss": 6.247376549739688,
+          "emitted_top1": 0.03356225680751531
+        },
+        "self_CN": {
+          "top1": 0.02909070361082924,
+          "top5": 0.11363086473056229,
+          "mrr": 0.08659782218530471,
+          "expected_tie_top1": 0.02909070361082924,
+          "log_loss": 5.848701202266917,
+          "emitted_top1": 0.02909070361082924
+        },
+        "shared_C": {
+          "top1": 0.027075454893188376,
+          "top5": 0.10488839003913124,
+          "mrr": 0.08316362407618096,
+          "expected_tie_top1": 0.027075454893188376,
+          "log_loss": 5.438166115283384,
+          "emitted_top1": 0.027075454893188376
+        },
+        "shared_CN": {
+          "top1": 0.03278648155601196,
+          "top5": 0.12794624362112642,
+          "mrr": 0.09427241532917467,
+          "expected_tie_top1": 0.03278648155601196,
+          "log_loss": 5.3995253766400255,
+          "emitted_top1": 0.03278648155601196
+        },
+        "oracle_C": {
+          "top1": 0.2930370773071746,
+          "top5": 0.6424609872174138,
+          "mrr": 0.4476884681569494,
+          "expected_tie_top1": 0.2930370773071746,
+          "log_loss": 3.2241774234518465,
+          "emitted_top1": 0.2930370773071746
+        },
+        "oracle_CN": {
+          "top1": 0.31246581617905034,
+          "top5": 0.6324075352700766,
+          "mrr": 0.4591925480074421,
+          "expected_tie_top1": 0.31246581617905034,
+          "log_loss": 3.182600472140885,
+          "emitted_top1": 0.31246581617905034
+        },
+        "N": {
+          "top1": 0.021664523371703975,
+          "top5": 0.08311199985330286,
+          "mrr": 0.06770816555994527,
+          "expected_tie_top1": 0.021664523371703975,
+          "log_loss": 5.198590190401003,
+          "emitted_top1": 0.021664523371703975
+        },
+        "P": {
+          "top1": 0.027230868737591497,
+          "top5": 0.09391731205772683,
+          "mrr": 0.08844940917690523,
+          "expected_tie_top1": 0.027230868737591497,
+          "log_loss": 5.465420524739948,
+          "emitted_top1": 0.027230868737591497
+        },
+        "nohistory_CN": {
+          "top1": 0.037620415565028764,
+          "top5": 0.151531729754546,
+          "mrr": 0.10511523739650677,
+          "expected_tie_top1": 0.037620415565028764,
+          "log_loss": 5.373484612662725,
+          "emitted_top1": 0.037620415565028764
+        }
+      },
+      "paired_effects": {
+        "oracle_CN-minus-oracle_C": {
+          "top1": 0.01942873887187573,
+          "top5": -0.010053451947337306,
+          "mrr": 0.011504079850492822,
+          "expected_tie_top1": 0.01942873887187573,
+          "log_loss": -0.04157695131096215,
+          "emitted_top1": 0.01942873887187573
+        },
+        "self_CN-minus-oracle_CN": {
+          "top1": -0.28337511256822107,
+          "top5": -0.5187766705395143,
+          "mrr": -0.3725947258221372,
+          "expected_tie_top1": -0.28337511256822107,
+          "log_loss": 2.6661007301260318,
+          "emitted_top1": -0.28337511256822107
+        },
+        "shared_CN-minus-shared_C": {
+          "top1": 0.005711026662823584,
+          "top5": 0.023057853581995177,
+          "mrr": 0.011108791252993723,
+          "expected_tie_top1": 0.005711026662823584,
+          "log_loss": -0.03864073864335792,
+          "emitted_top1": 0.005711026662823584
+        },
+        "self_CN-minus-self_C": {
+          "top1": -0.004471553196686067,
+          "top5": 0.016013338956692373,
+          "mrr": 0.0049117670112842765,
+          "expected_tie_top1": -0.004471553196686067,
+          "log_loss": -0.3986753474727689,
+          "emitted_top1": -0.004471553196686067
+        },
+        "nohistory_CN-minus-P": {
+          "top1": 0.01038954682743726,
+          "top5": 0.057614417696819194,
+          "mrr": 0.016665828219601556,
+          "expected_tie_top1": 0.01038954682743726,
+          "log_loss": -0.09193591207722564,
+          "emitted_top1": 0.01038954682743726
+        }
+      },
+      "retained_queries_with_flagged_history": 0,
+      "backend_queries": {
+        "original_GPU": 18643,
+        "CPU_v2": 21505
+      }
+    },
+    "direct_overlap_only": {
+      "queries": 5518,
+      "arms": {
+        "self_C": {
+          "top1": 0.004391522281648258,
+          "top5": 0.06952125572777099,
+          "mrr": 0.049548536182200155,
+          "expected_tie_top1": 0.004391522281648258,
+          "log_loss": 6.396089412372815,
+          "emitted_top1": 0.004391522281648258
+        },
+        "self_CN": {
+          "top1": 0.025512755783100215,
+          "top5": 0.11530709093552341,
+          "mrr": 0.08627391849211602,
+          "expected_tie_top1": 0.025512755783100215,
+          "log_loss": 5.8736458708266515,
+          "emitted_top1": 0.025512755783100215
+        },
+        "shared_C": {
+          "top1": 0.019070805602831913,
+          "top5": 0.06362719871825802,
+          "mrr": 0.06789362702574513,
+          "expected_tie_top1": 0.019070805602831913,
+          "log_loss": 5.672882525560716,
+          "emitted_top1": 0.019070805602831913
+        },
+        "shared_CN": {
+          "top1": 0.03388445610907592,
+          "top5": 0.13526791762097046,
+          "mrr": 0.09984652367377701,
+          "expected_tie_top1": 0.03388445610907592,
+          "log_loss": 5.504454888862952,
+          "emitted_top1": 0.03388445610907592
+        },
+        "oracle_C": {
+          "top1": 0.1990985836058514,
+          "top5": 0.4389683204161542,
+          "mrr": 0.312665893640285,
+          "expected_tie_top1": 0.1990985836058514,
+          "log_loss": 4.114077614512806,
+          "emitted_top1": 0.1990985836058514
+        },
+        "oracle_CN": {
+          "top1": 0.2119977517093413,
+          "top5": 0.47097005968799965,
+          "mrr": 0.33005805308796565,
+          "expected_tie_top1": 0.2119977517093413,
+          "log_loss": 3.9448701525530163,
+          "emitted_top1": 0.2119977517093413
+        },
+        "N": {
+          "top1": 0.018297362426034358,
+          "top5": 0.0881372514837224,
+          "mrr": 0.07339704670225235,
+          "expected_tie_top1": 0.018297362426034358,
+          "log_loss": 5.164170096289886,
+          "emitted_top1": 0.018297362426034358
+        },
+        "P": {
+          "top1": 0.024587740534051442,
+          "top5": 0.04880266295741592,
+          "mrr": 0.06616244221972667,
+          "expected_tie_top1": 0.024587740534051442,
+          "log_loss": 5.909803122618557,
+          "emitted_top1": 0.024587740534051442
+        },
+        "nohistory_CN": {
+          "top1": 0.03494256609690406,
+          "top5": 0.12855287117848008,
+          "mrr": 0.0962683666934478,
+          "expected_tie_top1": 0.03494256609690406,
+          "log_loss": 5.610741878668015,
+          "emitted_top1": 0.03494256609690406
+        }
+      },
+      "paired_effects": {
+        "oracle_CN-minus-oracle_C": {
+          "top1": 0.012899168103489941,
+          "top5": 0.032001739271845346,
+          "mrr": 0.017392159447680727,
+          "expected_tie_top1": 0.012899168103489941,
+          "log_loss": -0.16920746195978903,
+          "emitted_top1": 0.012899168103489941
+        },
+        "self_CN-minus-oracle_CN": {
+          "top1": -0.18648499592624107,
+          "top5": -0.3556629687524762,
+          "mrr": -0.2437841345958497,
+          "expected_tie_top1": -0.18648499592624107,
+          "log_loss": 1.9287757182736351,
+          "emitted_top1": -0.18648499592624107
+        },
+        "shared_CN-minus-shared_C": {
+          "top1": 0.014813650506244006,
+          "top5": 0.07164071890271244,
+          "mrr": 0.031952896648031894,
+          "expected_tie_top1": 0.014813650506244006,
+          "log_loss": -0.1684276366977627,
+          "emitted_top1": 0.014813650506244006
+        },
+        "self_CN-minus-self_C": {
+          "top1": 0.02112123350145195,
+          "top5": 0.045785835207752416,
+          "mrr": 0.03672538230991587,
+          "expected_tie_top1": 0.02112123350145195,
+          "log_loss": -0.5224435415461617,
+          "emitted_top1": 0.02112123350145195
+        },
+        "nohistory_CN-minus-P": {
+          "top1": 0.010354825562852624,
+          "top5": 0.07975020822106416,
+          "mrr": 0.03010592447372114,
+          "expected_tie_top1": 0.010354825562852624,
+          "log_loss": -0.2990612439505415,
+          "emitted_top1": 0.010354825562852624
+        }
+      },
+      "retained_queries_with_flagged_history": 3433,
+      "backend_queries": {
+        "original_GPU": 1726,
+        "CPU_v2": 3792
+      }
+    }
+  },
+  "full_nine_arm_summary_reproduced": true,
+  "exact_ID_binding": true,
+  "uncertainty": "descriptive;no newseed,CI or test",
+  "limits": [
+    "Window intersections use exact half-open exported segment supports only; no expanded filtering-support audit.",
+    "Excluding TEST rows does not alter trained weights, prior preprocessing, decoder histories or outputs.",
+    "History-clean subset removes rows whose immediate eligible history contains direct-overlap queries; it does not regenerate trajectories or prove all indirect recurrence influence absent.",
+    "Same retained queries across all ninearms; participant means recomputed within each subset; no unchanged-cohort effect interpretation if participant support changes.",
+    "MixedGPU/CPU group backends retained with matched oracle/prior anchors; no backend cross-comparison.",
+    "Current TEST previously inspected; this is sensitivity,not new confirmation."
+  ],
+  "job": null,
+  "elapsed_seconds": 24.47321279696189,
+  "sources": "7008 values left out",
+  "script": {
+    "path": "scripts/paper_revision_v3/word_history.py",
+    "bytes": 13694
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "family": "typing",
+  "history": {
+    "forward_backward_s": [
+      [
+        1,
+        0.3070481789764017
+      ],
+      [
+        2,
+        0.2945615880016703
+      ],
+      [
+        3,
+        0.27897560299606994
+      ]
+    ]
+  },
+  "metrics": {
+    "seconds_per_forward_backward": 0.2945615880016703
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791180749507,
+  "name": "Typing controls · EEG and eye classifier processor profile · 1 thread",
+  "params": {
+    "kind": "profile",
+    "mkldnn": "True",
+    "setting/batch_size": "256",
+    "setting/epochs": "15",
+    "setting/feature_batch_size": "256",
+    "setting/gradient_clip": "5.0",
+    "setting/latencies_s": "0.0, 0.1, 0.25, 0.5",
+    "setting/learning_rate": "0.001",
+    "setting/modalities": "eeg, eog, eeg_eog",
+    "setting/pilot/latency_s": "0.0",
+    "setting/pilot/modality": "eeg",
+    "setting/precision": "float32 for waveforms and models; no autocast",
+    "setting/seed": "264",
+    "setting/threshold_quantiles": "81",
+    "setting/waveform_bins": "100",
+    "setting/weight_decay": "0.0001",
+    "setting/window_seconds": "1.0",
+    "threads": "1"
+  },
+  "run_id": "93956f07d80b48d1a0cc9d80918b59ed",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "3f27bf2eac0443e889427f6bcf8523f3",
+    "mlflow.runName": "Typing controls · EEG and eye classifier processor profile · 1 thread",
+    "neuroai.family": "typing"
+  }
+}

@@ -1,0 +1,1381 @@
+{
+  "family": "images",
+  "history": {
+    "train/development_R4/mean_rank": [
+      [
+        1,
+        49.635
+      ],
+      [
+        2,
+        37.81
+      ],
+      [
+        3,
+        37.31
+      ],
+      [
+        4,
+        34.585
+      ],
+      [
+        5,
+        35.475
+      ],
+      [
+        6,
+        33.345
+      ],
+      [
+        7,
+        34.22
+      ],
+      [
+        8,
+        34.88
+      ],
+      [
+        9,
+        38.46
+      ],
+      [
+        10,
+        39.18
+      ],
+      [
+        11,
+        44.45
+      ],
+      [
+        12,
+        45.075
+      ],
+      [
+        13,
+        45.415
+      ],
+      [
+        14,
+        46.04
+      ],
+      [
+        15,
+        49.015
+      ],
+      [
+        16,
+        51.285
+      ],
+      [
+        17,
+        54.65
+      ],
+      [
+        18,
+        54.86
+      ],
+      [
+        19,
+        54.545
+      ],
+      [
+        20,
+        57.65
+      ],
+      [
+        21,
+        56.14
+      ],
+      [
+        22,
+        56.345
+      ],
+      [
+        23,
+        56.27
+      ],
+      [
+        24,
+        60.1
+      ],
+      [
+        25,
+        58.775
+      ],
+      [
+        26,
+        58.265
+      ],
+      [
+        27,
+        59.13
+      ],
+      [
+        28,
+        60.42
+      ],
+      [
+        29,
+        58.05
+      ],
+      [
+        30,
+        59.425
+      ],
+      [
+        31,
+        60.63
+      ],
+      [
+        32,
+        59.63
+      ],
+      [
+        33,
+        60.37
+      ],
+      [
+        34,
+        61.43
+      ],
+      [
+        35,
+        60.815
+      ],
+      [
+        36,
+        60.545
+      ],
+      [
+        37,
+        60.555
+      ],
+      [
+        38,
+        60.365
+      ],
+      [
+        39,
+        60.805
+      ],
+      [
+        40,
+        61.585
+      ],
+      [
+        41,
+        61.635
+      ],
+      [
+        42,
+        61.395
+      ],
+      [
+        43,
+        61.39
+      ],
+      [
+        44,
+        61.82
+      ],
+      [
+        45,
+        61.825
+      ],
+      [
+        46,
+        61.565
+      ],
+      [
+        47,
+        61.645
+      ],
+      [
+        48,
+        61.555
+      ],
+      [
+        49,
+        61.6
+      ],
+      [
+        50,
+        61.545
+      ]
+    ],
+    "train/development_R4/mean_target_score": [
+      [
+        1,
+        0.04415469616651535
+      ],
+      [
+        2,
+        0.07505226135253906
+      ],
+      [
+        3,
+        0.08237271010875702
+      ],
+      [
+        4,
+        0.09261864423751831
+      ],
+      [
+        5,
+        0.09396838396787643
+      ],
+      [
+        6,
+        0.10072572529315948
+      ],
+      [
+        7,
+        0.10876274853944778
+      ],
+      [
+        8,
+        0.11441601067781448
+      ],
+      [
+        9,
+        0.11758702993392944
+      ],
+      [
+        10,
+        0.11812108755111694
+      ],
+      [
+        11,
+        0.11993846297264099
+      ],
+      [
+        12,
+        0.11987707018852234
+      ],
+      [
+        13,
+        0.12242957204580307
+      ],
+      [
+        14,
+        0.12257381528615952
+      ],
+      [
+        15,
+        0.11956861615180969
+      ],
+      [
+        16,
+        0.11900274455547333
+      ],
+      [
+        17,
+        0.11764797568321228
+      ],
+      [
+        18,
+        0.11198537051677704
+      ],
+      [
+        19,
+        0.11594697088003159
+      ],
+      [
+        20,
+        0.11221115291118622
+      ],
+      [
+        21,
+        0.11259106546640396
+      ],
+      [
+        22,
+        0.11466405540704727
+      ],
+      [
+        23,
+        0.11330012232065201
+      ],
+      [
+        24,
+        0.10476673394441605
+      ],
+      [
+        25,
+        0.11078706383705139
+      ],
+      [
+        26,
+        0.10953596234321594
+      ],
+      [
+        27,
+        0.1090816855430603
+      ],
+      [
+        28,
+        0.10863340646028519
+      ],
+      [
+        29,
+        0.11319150030612946
+      ],
+      [
+        30,
+        0.1124764084815979
+      ],
+      [
+        31,
+        0.10668670386075974
+      ],
+      [
+        32,
+        0.1094125285744667
+      ],
+      [
+        33,
+        0.1059405505657196
+      ],
+      [
+        34,
+        0.10590560734272003
+      ],
+      [
+        35,
+        0.10819649696350098
+      ],
+      [
+        36,
+        0.10826142132282257
+      ],
+      [
+        37,
+        0.108228400349617
+      ],
+      [
+        38,
+        0.10968545079231262
+      ],
+      [
+        39,
+        0.1082906723022461
+      ],
+      [
+        40,
+        0.10668355971574783
+      ],
+      [
+        41,
+        0.10704579949378967
+      ],
+      [
+        42,
+        0.10782504826784134
+      ],
+      [
+        43,
+        0.108130544424057
+      ],
+      [
+        44,
+        0.10669303685426712
+      ],
+      [
+        45,
+        0.10724958777427673
+      ],
+      [
+        46,
+        0.10732347518205643
+      ],
+      [
+        47,
+        0.10783800482749939
+      ],
+      [
+        48,
+        0.10748709738254547
+      ],
+      [
+        49,
+        0.10739118605852127
+      ],
+      [
+        50,
+        0.10776948928833008
+      ]
+    ],
+    "train/development_R4/top1": [
+      [
+        1,
+        0.03
+      ],
+      [
+        2,
+        0.08
+      ],
+      [
+        3,
+        0.055
+      ],
+      [
+        4,
+        0.065
+      ],
+      [
+        5,
+        0.055
+      ],
+      [
+        6,
+        0.06
+      ],
+      [
+        7,
+        0.07
+      ],
+      [
+        8,
+        0.095
+      ],
+      [
+        9,
+        0.075
+      ],
+      [
+        10,
+        0.06
+      ],
+      [
+        11,
+        0.065
+      ],
+      [
+        12,
+        0.075
+      ],
+      [
+        13,
+        0.05
+      ],
+      [
+        14,
+        0.055
+      ],
+      [
+        15,
+        0.055
+      ],
+      [
+        16,
+        0.075
+      ],
+      [
+        17,
+        0.045
+      ],
+      [
+        18,
+        0.04
+      ],
+      [
+        19,
+        0.05
+      ],
+      [
+        20,
+        0.035
+      ],
+      [
+        21,
+        0.045
+      ],
+      [
+        22,
+        0.04
+      ],
+      [
+        23,
+        0.045
+      ],
+      [
+        24,
+        0.045
+      ],
+      [
+        25,
+        0.03
+      ],
+      [
+        26,
+        0.03
+      ],
+      [
+        27,
+        0.025
+      ],
+      [
+        28,
+        0.035
+      ],
+      [
+        29,
+        0.035
+      ],
+      [
+        30,
+        0.045
+      ],
+      [
+        31,
+        0.035
+      ],
+      [
+        32,
+        0.035
+      ],
+      [
+        33,
+        0.035
+      ],
+      [
+        34,
+        0.03
+      ],
+      [
+        35,
+        0.035
+      ],
+      [
+        36,
+        0.03
+      ],
+      [
+        37,
+        0.04
+      ],
+      [
+        38,
+        0.03
+      ],
+      [
+        39,
+        0.04
+      ],
+      [
+        40,
+        0.035
+      ],
+      [
+        41,
+        0.035
+      ],
+      [
+        42,
+        0.035
+      ],
+      [
+        43,
+        0.035
+      ],
+      [
+        44,
+        0.035
+      ],
+      [
+        45,
+        0.035
+      ],
+      [
+        46,
+        0.035
+      ],
+      [
+        47,
+        0.035
+      ],
+      [
+        48,
+        0.035
+      ],
+      [
+        49,
+        0.035
+      ],
+      [
+        50,
+        0.035
+      ]
+    ],
+    "train/development_R4/top5": [
+      [
+        1,
+        0.12
+      ],
+      [
+        2,
+        0.18
+      ],
+      [
+        3,
+        0.18
+      ],
+      [
+        4,
+        0.23
+      ],
+      [
+        5,
+        0.215
+      ],
+      [
+        6,
+        0.2
+      ],
+      [
+        7,
+        0.25
+      ],
+      [
+        8,
+        0.24
+      ],
+      [
+        9,
+        0.245
+      ],
+      [
+        10,
+        0.2
+      ],
+      [
+        11,
+        0.18
+      ],
+      [
+        12,
+        0.15
+      ],
+      [
+        13,
+        0.175
+      ],
+      [
+        14,
+        0.165
+      ],
+      [
+        15,
+        0.155
+      ],
+      [
+        16,
+        0.15
+      ],
+      [
+        17,
+        0.16
+      ],
+      [
+        18,
+        0.13
+      ],
+      [
+        19,
+        0.15
+      ],
+      [
+        20,
+        0.14
+      ],
+      [
+        21,
+        0.135
+      ],
+      [
+        22,
+        0.14
+      ],
+      [
+        23,
+        0.165
+      ],
+      [
+        24,
+        0.135
+      ],
+      [
+        25,
+        0.145
+      ],
+      [
+        26,
+        0.14
+      ],
+      [
+        27,
+        0.13
+      ],
+      [
+        28,
+        0.14
+      ],
+      [
+        29,
+        0.145
+      ],
+      [
+        30,
+        0.13
+      ],
+      [
+        31,
+        0.13
+      ],
+      [
+        32,
+        0.12
+      ],
+      [
+        33,
+        0.115
+      ],
+      [
+        34,
+        0.12
+      ],
+      [
+        35,
+        0.105
+      ],
+      [
+        36,
+        0.095
+      ],
+      [
+        37,
+        0.11
+      ],
+      [
+        38,
+        0.1
+      ],
+      [
+        39,
+        0.095
+      ],
+      [
+        40,
+        0.095
+      ],
+      [
+        41,
+        0.1
+      ],
+      [
+        42,
+        0.085
+      ],
+      [
+        43,
+        0.09
+      ],
+      [
+        44,
+        0.095
+      ],
+      [
+        45,
+        0.1
+      ],
+      [
+        46,
+        0.1
+      ],
+      [
+        47,
+        0.11
+      ],
+      [
+        48,
+        0.105
+      ],
+      [
+        49,
+        0.105
+      ],
+      [
+        50,
+        0.1
+      ]
+    ],
+    "train/mean_training_infonce": [
+      [
+        1,
+        4.049582494457602
+      ],
+      [
+        2,
+        3.7681949803058306
+      ],
+      [
+        3,
+        3.62306384921163
+      ],
+      [
+        4,
+        3.519960253438342
+      ],
+      [
+        5,
+        3.4074956973384176
+      ],
+      [
+        6,
+        3.286500029761556
+      ],
+      [
+        7,
+        3.1307603499637047
+      ],
+      [
+        8,
+        2.9342864816176335
+      ],
+      [
+        9,
+        2.7093159624500647
+      ],
+      [
+        10,
+        2.463668028086245
+      ],
+      [
+        11,
+        2.2137893816482563
+      ],
+      [
+        12,
+        1.9711588007860321
+      ],
+      [
+        13,
+        1.757412161217344
+      ],
+      [
+        14,
+        1.571439244226241
+      ],
+      [
+        15,
+        1.4116126918996241
+      ],
+      [
+        16,
+        1.2737375585117217
+      ],
+      [
+        17,
+        1.1588994654560276
+      ],
+      [
+        18,
+        1.0581288252621677
+      ],
+      [
+        19,
+        0.9713724788684996
+      ],
+      [
+        20,
+        0.9027514904173347
+      ],
+      [
+        21,
+        0.8362874156030976
+      ],
+      [
+        22,
+        0.7818293946913447
+      ],
+      [
+        23,
+        0.730945104541819
+      ],
+      [
+        24,
+        0.6891551414588951
+      ],
+      [
+        25,
+        0.6499335419990544
+      ],
+      [
+        26,
+        0.6143411103611682
+      ],
+      [
+        27,
+        0.5815786783797726
+      ],
+      [
+        28,
+        0.5534847953821959
+      ],
+      [
+        29,
+        0.5295264452235204
+      ],
+      [
+        30,
+        0.5069961774119538
+      ],
+      [
+        31,
+        0.4876676211026029
+      ],
+      [
+        32,
+        0.4693496724499169
+      ],
+      [
+        33,
+        0.4531978002473227
+      ],
+      [
+        34,
+        0.43906295692764596
+      ],
+      [
+        35,
+        0.42569583535829664
+      ],
+      [
+        36,
+        0.4124323664063447
+      ],
+      [
+        37,
+        0.4046911610941802
+      ],
+      [
+        38,
+        0.39410318516198234
+      ],
+      [
+        39,
+        0.3856961206882651
+      ],
+      [
+        40,
+        0.37977215387050195
+      ],
+      [
+        41,
+        0.3758582381010544
+      ],
+      [
+        42,
+        0.36861846259988956
+      ],
+      [
+        43,
+        0.36382189429118766
+      ],
+      [
+        44,
+        0.3590328808536046
+      ],
+      [
+        45,
+        0.3576477375058918
+      ],
+      [
+        46,
+        0.35423219589134886
+      ],
+      [
+        47,
+        0.35466154273945677
+      ],
+      [
+        48,
+        0.3532442929433065
+      ],
+      [
+        49,
+        0.35235290258820307
+      ],
+      [
+        50,
+        0.3520359456049048
+      ]
+    ],
+    "train/training_inbatch_accuracy": [
+      [
+        1,
+        0.033372718285066674
+      ],
+      [
+        2,
+        0.07467869113356321
+      ],
+      [
+        3,
+        0.10067275927756746
+      ],
+      [
+        4,
+        0.11832364785030504
+      ],
+      [
+        5,
+        0.14484820718092162
+      ],
+      [
+        6,
+        0.17257842829929348
+      ],
+      [
+        7,
+        0.21412553350534108
+      ],
+      [
+        8,
+        0.266885293337513
+      ],
+      [
+        9,
+        0.33589737406862624
+      ],
+      [
+        10,
+        0.41665260061247616
+      ],
+      [
+        11,
+        0.5023751537218779
+      ],
+      [
+        12,
+        0.5880735935955246
+      ],
+      [
+        13,
+        0.6640061729883533
+      ],
+      [
+        14,
+        0.7284367389259965
+      ],
+      [
+        15,
+        0.7827638590822502
+      ],
+      [
+        16,
+        0.8287960261387476
+      ],
+      [
+        17,
+        0.8637602179836512
+      ],
+      [
+        18,
+        0.8916592317523089
+      ],
+      [
+        19,
+        0.9141809939475778
+      ],
+      [
+        20,
+        0.9294205589448048
+      ],
+      [
+        21,
+        0.9418629885944395
+      ],
+      [
+        22,
+        0.9531479829278291
+      ],
+      [
+        23,
+        0.9608883316052181
+      ],
+      [
+        24,
+        0.9668443008367292
+      ],
+      [
+        25,
+        0.9717634009307708
+      ],
+      [
+        26,
+        0.9759349907164042
+      ],
+      [
+        27,
+        0.9789491451857925
+      ],
+      [
+        28,
+        0.9824455643702829
+      ],
+      [
+        29,
+        0.9846639820597526
+      ],
+      [
+        30,
+        0.9862795688553447
+      ],
+      [
+        31,
+        0.9875575703503653
+      ],
+      [
+        32,
+        0.9889079115526512
+      ],
+      [
+        33,
+        0.9894142895035085
+      ],
+      [
+        34,
+        0.9909334233560801
+      ],
+      [
+        35,
+        0.991126329242121
+      ],
+      [
+        36,
+        0.9923319910298763
+      ],
+      [
+        37,
+        0.9925972366231824
+      ],
+      [
+        38,
+        0.9937787851751827
+      ],
+      [
+        39,
+        0.9933206336958357
+      ],
+      [
+        40,
+        0.9941887101830195
+      ],
+      [
+        41,
+        0.9941645969472643
+      ],
+      [
+        42,
+        0.9943575028333052
+      ],
+      [
+        43,
+        0.9944057293048154
+      ],
+      [
+        44,
+        0.9953702587350196
+      ],
+      [
+        45,
+        0.9950085601986931
+      ],
+      [
+        46,
+        0.9957078440355911
+      ],
+      [
+        47,
+        0.995442598442285
+      ],
+      [
+        48,
+        0.9958284102143666
+      ],
+      [
+        49,
+        0.9953702587350196
+      ],
+      [
+        50,
+        0.9948638807841624
+      ]
+    ]
+  },
+  "metrics": {
+    "conditions/1/aligned/test/absent_false_acceptance": 0.03125,
+    "conditions/1/aligned/test/present_acceptance": 0.03125,
+    "conditions/1/aligned/test/present_accuracy_if_accepted": 0.08,
+    "conditions/1/aligned/test/present_correct_accepted_rate": 0.0025,
+    "conditions/1/aligned/test/present_forced_accuracy": 0.03,
+    "conditions/1/aligned/test/present_wrong_accepted_rate": 0.02875,
+    "conditions/1/aligned/test/threshold": 0.26997411251068115,
+    "conditions/1/aligned/test_at_aligned_threshold/absent_false_acceptance": 0.03125,
+    "conditions/1/aligned/test_at_aligned_threshold/present_acceptance": 0.03125,
+    "conditions/1/aligned/test_at_aligned_threshold/present_accuracy_if_accepted": 0.08,
+    "conditions/1/aligned/test_at_aligned_threshold/present_correct_accepted_rate": 0.0025,
+    "conditions/1/aligned/test_at_aligned_threshold/present_forced_accuracy": 0.03,
+    "conditions/1/aligned/test_at_aligned_threshold/present_wrong_accepted_rate": 0.02875,
+    "conditions/1/aligned/test_at_aligned_threshold/threshold": 0.26997411251068115,
+    "conditions/1/aligned/test_closed/mean_rank": 52.04625,
+    "conditions/1/aligned/test_closed/mean_target_score": 0.07618909329175949,
+    "conditions/1/aligned/test_closed/top1": 0.03,
+    "conditions/1/aligned/test_closed/top5": 0.14125,
+    "conditions/1/aligned/threshold": 0.26997411251068115,
+    "conditions/1/no_eeg_prior/test/absent_false_acceptance": 1.0,
+    "conditions/1/no_eeg_prior/test/present_acceptance": 1.0,
+    "conditions/1/no_eeg_prior/test/present_accuracy_if_accepted": 0.005,
+    "conditions/1/no_eeg_prior/test/present_correct_accepted_rate": 0.005,
+    "conditions/1/no_eeg_prior/test/present_forced_accuracy": 0.005,
+    "conditions/1/no_eeg_prior/test/present_wrong_accepted_rate": 0.995,
+    "conditions/1/no_eeg_prior/test/threshold": 0.8301967978477478,
+    "conditions/1/no_eeg_prior/test_at_aligned_threshold/absent_false_acceptance": 1.0,
+    "conditions/1/no_eeg_prior/test_at_aligned_threshold/present_acceptance": 1.0,
+    "conditions/1/no_eeg_prior/test_at_aligned_threshold/present_accuracy_if_accepted": 0.005,
+    "conditions/1/no_eeg_prior/test_at_aligned_threshold/present_correct_accepted_rate": 0.005,
+    "conditions/1/no_eeg_prior/test_at_aligned_threshold/present_forced_accuracy": 0.005,
+    "conditions/1/no_eeg_prior/test_at_aligned_threshold/present_wrong_accepted_rate": 0.995,
+    "conditions/1/no_eeg_prior/test_at_aligned_threshold/threshold": 0.26997411251068115,
+    "conditions/1/no_eeg_prior/test_closed/mean_rank": 100.5,
+    "conditions/1/no_eeg_prior/test_closed/mean_target_score": 0.7263253927230835,
+    "conditions/1/no_eeg_prior/test_closed/top1": 0.005,
+    "conditions/1/no_eeg_prior/test_closed/top5": 0.025,
+    "conditions/1/no_eeg_prior/threshold": 0.8301967978477478,
+    "conditions/1/pairing_control/test/absent_false_acceptance": 0.03125,
+    "conditions/1/pairing_control/test/present_acceptance": 0.03125,
+    "conditions/1/pairing_control/test/present_accuracy_if_accepted": 0.0,
+    "conditions/1/pairing_control/test/present_correct_accepted_rate": 0.0,
+    "conditions/1/pairing_control/test/present_forced_accuracy": 0.00375,
+    "conditions/1/pairing_control/test/present_wrong_accepted_rate": 0.03125,
+    "conditions/1/pairing_control/test/threshold": 0.27014902234077454,
+    "conditions/1/pairing_control/test_at_aligned_threshold/absent_false_acceptance": 0.03125,
+    "conditions/1/pairing_control/test_at_aligned_threshold/present_acceptance": 0.03125,
+    "conditions/1/pairing_control/test_at_aligned_threshold/present_accuracy_if_accepted": 0.0,
+    "conditions/1/pairing_control/test_at_aligned_threshold/present_correct_accepted_rate": 0.0,
+    "conditions/1/pairing_control/test_at_aligned_threshold/present_forced_accuracy": 0.00375,
+    "conditions/1/pairing_control/test_at_aligned_threshold/present_wrong_accepted_rate": 0.03125,
+    "conditions/1/pairing_control/test_at_aligned_threshold/threshold": 0.26997411251068115,
+    "conditions/1/pairing_control/test_closed/mean_rank": 99.37125,
+    "conditions/1/pairing_control/test_closed/mean_target_score": 0.011241610161960125,
+    "conditions/1/pairing_control/test_closed/top1": 0.00375,
+    "conditions/1/pairing_control/test_closed/top5": 0.03,
+    "conditions/1/pairing_control/threshold": 0.27014902234077454,
+    "conditions/4/aligned/test/absent_false_acceptance": 0.035,
+    "conditions/4/aligned/test/present_acceptance": 0.035,
+    "conditions/4/aligned/test/present_accuracy_if_accepted": 0.14285714285714285,
+    "conditions/4/aligned/test/present_correct_accepted_rate": 0.005,
+    "conditions/4/aligned/test/present_forced_accuracy": 0.085,
+    "conditions/4/aligned/test/present_wrong_accepted_rate": 0.03,
+    "conditions/4/aligned/test/threshold": 0.27416861057281494,
+    "conditions/4/aligned/test_at_aligned_threshold/absent_false_acceptance": 0.035,
+    "conditions/4/aligned/test_at_aligned_threshold/present_acceptance": 0.035,
+    "conditions/4/aligned/test_at_aligned_threshold/present_accuracy_if_accepted": 0.14285714285714285,
+    "conditions/4/aligned/test_at_aligned_threshold/present_correct_accepted_rate": 0.005,
+    "conditions/4/aligned/test_at_aligned_threshold/present_forced_accuracy": 0.085,
+    "conditions/4/aligned/test_at_aligned_threshold/present_wrong_accepted_rate": 0.03,
+    "conditions/4/aligned/test_at_aligned_threshold/threshold": 0.27416861057281494,
+    "conditions/4/aligned/test_closed/mean_rank": 34.84,
+    "conditions/4/aligned/test_closed/mean_target_score": 0.11249106377363205,
+    "conditions/4/aligned/test_closed/top1": 0.085,
+    "conditions/4/aligned/test_closed/top5": 0.225,
+    "conditions/4/aligned/threshold": 0.27416861057281494,
+    "conditions/4/no_eeg_prior/test/absent_false_acceptance": 1.0,
+    "conditions/4/no_eeg_prior/test/present_acceptance": 1.0,
+    "conditions/4/no_eeg_prior/test/present_accuracy_if_accepted": 0.005,
+    "conditions/4/no_eeg_prior/test/present_correct_accepted_rate": 0.005,
+    "conditions/4/no_eeg_prior/test/present_forced_accuracy": 0.005,
+    "conditions/4/no_eeg_prior/test/present_wrong_accepted_rate": 0.995,
+    "conditions/4/no_eeg_prior/test/threshold": 0.8301967978477478,
+    "conditions/4/no_eeg_prior/test_at_aligned_threshold/absent_false_acceptance": 1.0,
+    "conditions/4/no_eeg_prior/test_at_aligned_threshold/present_acceptance": 1.0,
+    "conditions/4/no_eeg_prior/test_at_aligned_threshold/present_accuracy_if_accepted": 0.005,
+    "conditions/4/no_eeg_prior/test_at_aligned_threshold/present_correct_accepted_rate": 0.005,
+    "conditions/4/no_eeg_prior/test_at_aligned_threshold/present_forced_accuracy": 0.005,
+    "conditions/4/no_eeg_prior/test_at_aligned_threshold/present_wrong_accepted_rate": 0.995,
+    "conditions/4/no_eeg_prior/test_at_aligned_threshold/threshold": 0.27416861057281494,
+    "conditions/4/no_eeg_prior/test_closed/mean_rank": 100.5,
+    "conditions/4/no_eeg_prior/test_closed/mean_target_score": 0.7263254523277283,
+    "conditions/4/no_eeg_prior/test_closed/top1": 0.005,
+    "conditions/4/no_eeg_prior/test_closed/top5": 0.025,
+    "conditions/4/no_eeg_prior/threshold": 0.8301967978477478,
+    "conditions/4/pairing_control/test/absent_false_acceptance": 0.03,
+    "conditions/4/pairing_control/test/present_acceptance": 0.03,
+    "conditions/4/pairing_control/test/present_accuracy_if_accepted": 0.0,
+    "conditions/4/pairing_control/test/present_correct_accepted_rate": 0.0,
+    "conditions/4/pairing_control/test/present_forced_accuracy": 0.0,
+    "conditions/4/pairing_control/test/present_wrong_accepted_rate": 0.03,
+    "conditions/4/pairing_control/test/threshold": 0.2788303792476654,
+    "conditions/4/pairing_control/test_at_aligned_threshold/absent_false_acceptance": 0.035,
+    "conditions/4/pairing_control/test_at_aligned_threshold/present_acceptance": 0.035,
+    "conditions/4/pairing_control/test_at_aligned_threshold/present_accuracy_if_accepted": 0.0,
+    "conditions/4/pairing_control/test_at_aligned_threshold/present_correct_accepted_rate": 0.0,
+    "conditions/4/pairing_control/test_at_aligned_threshold/present_forced_accuracy": 0.0,
+    "conditions/4/pairing_control/test_at_aligned_threshold/present_wrong_accepted_rate": 0.035,
+    "conditions/4/pairing_control/test_at_aligned_threshold/threshold": 0.27416861057281494,
+    "conditions/4/pairing_control/test_closed/mean_rank": 100.84,
+    "conditions/4/pairing_control/test_closed/mean_target_score": 0.010874859057366848,
+    "conditions/4/pairing_control/test_closed/top1": 0.0,
+    "conditions/4/pairing_control/test_closed/top5": 0.025,
+    "conditions/4/pairing_control/threshold": 0.2788303792476654,
+    "development/best_epoch": 8.0,
+    "main score": 0.03
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791325926891,
+  "name": "CBraMod participant training · pretrained · seed 33 · sub-09",
+  "params": {
+    "dataset": "THINGS-EEG2",
+    "epochs": "50",
+    "initialization": "pretrained",
+    "seed": "33",
+    "setting/calibration_absent_far": "0.05",
+    "setting/cbramod_finetune_protocol/arms": "pretrained, random",
+    "setting/cbramod_finetune_protocol/backbone_lr": "0.0001",
+    "setting/cbramod_finetune_protocol/batch_size": "64",
+    "setting/cbramod_finetune_protocol/dropout": "0.1",
+    "setting/cbramod_finetune_protocol/epochs": "50",
+    "setting/cbramod_finetune_protocol/eta_min": "1e-06",
+    "setting/cbramod_finetune_protocol/gradient_clip": "1.0",
+    "setting/cbramod_finetune_protocol/head_lr": "0.0005",
+    "setting/cbramod_finetune_protocol/seed": "33",
+    "setting/cbramod_finetune_protocol/subject": "9",
+    "setting/cbramod_finetune_protocol/temperature": "0.07",
+    "setting/cbramod_finetune_protocol/weight_decay": "0.05",
+    "setting/concept_counts/calibration": "200",
+    "setting/concept_counts/dev": "200",
+    "setting/concept_counts/fit": "1254",
+    "setting/d05_candidate_count": "199",
+    "setting/eegnet_batch_size": "256",
+    "setting/eegnet_epochs": "15",
+    "setting/eegnet_learning_rate": "0.001",
+    "setting/epoch_hz": "200",
+    "setting/epoch_start_s": "-0.2",
+    "setting/epoch_stop_s_exclusive": "0.8",
+    "setting/gallery_size": "200",
+    "setting/linear_time_bins": "20",
+    "setting/model": "pretrained",
+    "setting/ridge_alphas": "1.0, 10.0, 100.0, 1000.0, 10000.0",
+    "setting/seed": "33"
+  },
+  "run_id": "e7a31723b905432080bda9057aacf311",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "test top-1 accuracy, single recording",
+    "mlflow.parentRunId": "6bd8ee85e66444479173c630bc9224ae",
+    "mlflow.runName": "CBraMod participant training · pretrained · seed 33 · sub-09",
+    "neuroai.family": "images",
+    "stage": "train"
+  }
+}

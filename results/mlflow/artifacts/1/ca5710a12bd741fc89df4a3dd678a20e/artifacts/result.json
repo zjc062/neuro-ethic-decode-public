@@ -1,0 +1,39 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "A_native_accuracy": 0.5744193778382108,
+    "A_native_auroc": 0.6121552326587102,
+    "A_native_cross_entropy": 1.2495886435111363,
+    "B_window_accuracy": 0.5218753542543934,
+    "B_window_auroc": 0.5353531916714762,
+    "B_window_cross_entropy": 3.853049079577128,
+    "context_neural_auroc_gain": -0.2705767847673522,
+    "context_neural_cross_entropy_gain": -0.8224285120765368,
+    "context_plus_A_accuracy": 0.5751617096656968,
+    "context_plus_A_auroc": 0.6128882688827518,
+    "context_plus_A_cross_entropy": 1.2475016663471858,
+    "main score": -0.07680204098723387,
+    "normalization_auroc_B_minus_A": -0.07680204098723387,
+    "oracle_past_context_accuracy": 0.7911290507197218,
+    "oracle_past_context_auroc": 0.8834650536501041,
+    "oracle_past_context_cross_entropy": 0.42507315427064896,
+    "training_prior_accuracy": 0.5001859265352645,
+    "training_prior_auroc": 0.5,
+    "training_prior_cross_entropy": 0.6931471805599453
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791570881345,
+  "name": "Decoder controls · Brain Treebank · part of speech",
+  "params": {
+    "task": "word_part_speech"
+  },
+  "run_id": "ca5710a12bd741fc89df4a3dd678a20e",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "discrimination change from window normalization, area under the curve",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · Brain Treebank · part of speech",
+    "neuroai.family": "multimodal"
+  }
+}

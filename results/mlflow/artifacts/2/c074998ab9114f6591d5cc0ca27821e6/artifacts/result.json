@@ -1,0 +1,18 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267879921,
+  "mlflow_start_time_ms": 1796267879903,
+  "name": "Farmako language-model interaction · aligned_lm_score_off · 522985",
+  "params": {},
+  "run_id": "c074998ab9114f6591d5cc0ca27821e6",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Farmako language-model interaction · aligned_lm_score_off · 522985",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "aligned_lm_score_off",
+    "slurm_state": "COMPLETED"
+  }
+}

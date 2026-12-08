@@ -1,0 +1,35 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/519099",
+  "metrics": {
+    "allocated_cpus": 2.0,
+    "elapsed_seconds": 372.0,
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0
+  },
+  "mlflow_end_time_ms": 1791953981000,
+  "mlflow_start_time_ms": 1791953609000,
+  "name": "slurm/marlowe/519099",
+  "params": {
+    "dataset": "THINGS-EEG2",
+    "setup": "repeat_and_unique_training"
+  },
+  "run_id": "c3bba3be8dbe4717a92af689a2d6bce1",
+  "source_end_time_ms": 1791953981000,
+  "source_start_time_ms": 1791953609000,
+  "status": "KILLED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/519099",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791953981000",
+    "neuroai.source_start_time_ms": "1791953609000",
+    "record_kind": "slurm_attempt",
+    "role": "training",
+    "roles": "train | training",
+    "slurm_exit_code": "0:0",
+    "slurm_state": "PREEMPTED",
+    "stage": "train"
+  }
+}

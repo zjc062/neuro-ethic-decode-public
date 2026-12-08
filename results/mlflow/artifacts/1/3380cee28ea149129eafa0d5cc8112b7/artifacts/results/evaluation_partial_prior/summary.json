@@ -1,0 +1,191 @@
+{
+  "status": "available_two_original_arms_complete_original_comparison_incomplete",
+  "contract": {
+    "partial_signature": "2bdda495decc7dd31876cf569850aee92491ecd428f698bfb6f55d14480b5b06",
+    "evaluation_sources": [
+      {
+        "path": "[project]/scripts/motor_native_v1/evaluate_partial_prior.py",
+        "bytes": 14523
+      },
+      {
+        "path": "[project]/scripts/motor_native_v1/evaluate_partial_prior.sbatch",
+        "bytes": 646
+      },
+      {
+        "path": "[project]/scripts/motor_native_v1/evaluate.py",
+        "bytes": 11875
+      },
+      {
+        "path": "[project]/scripts/motor_native_v1/evaluation_support.py",
+        "bytes": 4447
+      },
+      {
+        "path": "[project]/scripts/motor_native_v1/test_evaluation.py",
+        "bytes": 1576
+      },
+      {
+        "path": "[project]/configs/motor_native_v1.json",
+        "bytes": 3796
+      },
+      {
+        "path": "[project]/repo/neuroai/neuralbench-repo/neuralbench/callbacks.py",
+        "bytes": 38211
+      }
+    ],
+    "training_signature": "72d662c17d154e35d92d93a1251ba332eeb1446a77dfbacdce746d47261dec56",
+    "training_complete": {
+      "path": "[project]/results/motor_native_v1/training_complete.json",
+      "bytes": 35629
+    },
+    "best_checkpoint": {
+      "path": "[scratch]/experiments/motor_imagery/official_reference_v1/full_native_fit/best.ckpt",
+      "bytes": 22881
+    },
+    "prepared": {
+      "path": "[project]/results/motor_native_v1/prepared.json",
+      "bytes": 4022
+    },
+    "feasibility_audit": {
+      "path": "[project]/results/motor_native_v1/evaluation_feasibility_20261016/audit.json",
+      "bytes": 55247
+    },
+    "original_three_arm_comparison_complete": false
+  },
+  "results": {
+    "independent_people": 13,
+    "queries": 25340,
+    "arms": {
+      "aligned_neural": {
+        "pooled": {
+          "queries": 25340,
+          "correct": 14575,
+          "accuracy": 0.5751775848460932,
+          "balanced_accuracy": 0.5755388555385527,
+          "macro_f1": 0.5755737143214309,
+          "recall_per_class": [
+            0.5470136014192786,
+            0.5921071582889241,
+            0.5807922037095253,
+            0.5822424587364826
+          ],
+          "class_support": [
+            6764,
+            6943,
+            6362,
+            5271
+          ],
+          "confusion_matrix": [
+            [
+              3700,
+              590,
+              1469,
+              1005
+            ],
+            [
+              453,
+              4111,
+              1413,
+              966
+            ],
+            [
+              654,
+              947,
+              3695,
+              1066
+            ],
+            [
+              451,
+              656,
+              1095,
+              3069
+            ]
+          ]
+        },
+        "equal_participant_balanced_accuracy": 0.5684396837999599
+      },
+      "train_class_frequency_prior": {
+        "pooled": {
+          "queries": 25340,
+          "correct": 6943,
+          "accuracy": 0.2739936858721389,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.10753337669981104,
+          "recall_per_class": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "class_support": [
+            6764,
+            6943,
+            6362,
+            5271
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6764,
+              0,
+              0
+            ],
+            [
+              0,
+              6943,
+              0,
+              0
+            ],
+            [
+              0,
+              6362,
+              0,
+              0
+            ],
+            [
+              0,
+              5271,
+              0,
+              0
+            ]
+          ]
+        },
+        "equal_participant_balanced_accuracy": 0.25
+      }
+    },
+    "effects": {
+      "train_class_frequency_prior": {
+        "participant_balanced_accuracy_gains": {
+          "Stieger2021Continuous/16": 0.37206728790694166,
+          "Stieger2021Continuous/27": 0.27702439469844276,
+          "Stieger2021Continuous/29": 0.30805208340419676,
+          "Stieger2021Continuous/31": 0.18537009281215355,
+          "Stieger2021Continuous/33": 0.451057009147123,
+          "Stieger2021Continuous/37": 0.4254595387903318,
+          "Stieger2021Continuous/48": 0.335026614533101,
+          "Stieger2021Continuous/49": 0.22600333175104376,
+          "Stieger2021Continuous/5": 0.2868711163243298,
+          "Stieger2021Continuous/59": 0.3309741224148496,
+          "Stieger2021Continuous/6": 0.20198491634604343,
+          "Stieger2021Continuous/7": 0.4078175770850099,
+          "Stieger2021Continuous/9": 0.3320078041859117
+        },
+        "equal_participant_gain": 0.31843968379995985,
+        "range": [
+          0.18537009281215355,
+          0.451057009147123
+        ]
+      }
+    },
+    "unavailable_original_arms": {
+      "within_record_different_class_derangement": "Frozen full-query within-timeline different-class bijection is infeasible in two timelines. No replacement control or row exclusion."
+    },
+    "original_three_arm_comparison_complete": false,
+    "uncertainty": "Descriptive participant mean/range only; no new seeds, confidence intervals or equivalence claim."
+  },
+  "limits": [
+    "Original strict mismatch control remains infeasible and unscored; this is not the completed three-arm experiment.",
+    "Single seed and original held-person split; no population equivalence or additive information/noise fraction.",
+    "Known four-second cue windows and original whole-record normalization retained.",
+    "Gain is relative to the specified TRAIN class-frequency prior; no general context-only claim."
+  ]
+}

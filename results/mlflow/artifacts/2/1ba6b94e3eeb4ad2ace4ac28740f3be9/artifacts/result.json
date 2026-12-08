@@ -1,0 +1,33 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/518732",
+  "metrics": {
+    "allocated_cpu_seconds": 228.0,
+    "allocated_gpu_seconds": 0.0,
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0
+  },
+  "mlflow_end_time_ms": 1791929237000,
+  "mlflow_start_time_ms": 1791929180000,
+  "name": "slurm/marlowe/518732",
+  "params": {},
+  "run_id": "1ba6b94e3eeb4ad2ace4ac28740f3be9",
+  "source_end_time_ms": 1791929237000,
+  "source_start_time_ms": 1791929180000,
+  "status": "FAILED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/518732",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791929237000",
+    "neuroai.source_start_time_ms": "1791929180000",
+    "observed_slurm_states": "FAILED | UNKNOWN",
+    "record_kind": "slurm_attempt",
+    "role": "archived_job",
+    "roles": "Brain2Qwerty language model preparation | M02 Brain2Qwerty | archived_job",
+    "slurm_exit_code": "1:0",
+    "slurm_state": "FAILED",
+    "worker_state": "failed"
+  }
+}

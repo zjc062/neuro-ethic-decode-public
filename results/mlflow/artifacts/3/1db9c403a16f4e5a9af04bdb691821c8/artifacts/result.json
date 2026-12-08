@@ -1,0 +1,125 @@
+{
+  "family": "typing",
+  "history": {
+    "batch_latency_ms.raw": [
+      [
+        1,
+        1.643981
+      ],
+      [
+        2,
+        1.72732
+      ],
+      [
+        3,
+        1.494585
+      ],
+      [
+        4,
+        1.627328
+      ],
+      [
+        5,
+        1.590232
+      ],
+      [
+        6,
+        1.57353
+      ],
+      [
+        7,
+        1.650343
+      ],
+      [
+        8,
+        1.545069
+      ],
+      [
+        9,
+        1.591814
+      ],
+      [
+        10,
+        1.616993
+      ],
+      [
+        11,
+        1.567054
+      ],
+      [
+        12,
+        1.522878
+      ],
+      [
+        13,
+        1.588774
+      ],
+      [
+        14,
+        1.663728
+      ],
+      [
+        15,
+        1.551224
+      ],
+      [
+        16,
+        1.577808
+      ],
+      [
+        17,
+        1.567657
+      ],
+      [
+        18,
+        1.488243
+      ],
+      [
+        19,
+        1.623325
+      ],
+      [
+        20,
+        1.597829
+      ]
+    ]
+  },
+  "metrics": {
+    "batch_latency_ms.mean": 1.59048575,
+    "batch_latency_ms.median": 1.589503,
+    "batch_latency_ms.p95": 1.6669076,
+    "checkpoint_and_input_load_s": 5.519456583890133,
+    "child_elapsed_s": 7.159505537012592,
+    "import_s": 1.5733023470966145,
+    "measured_forwards": 20.0,
+    "median_amortized_ms_per_window": 0.198687875,
+    "memory.final_rss_mib": 684.65625,
+    "memory.loaded_rss_mib": 677.1875,
+    "memory.peak_process_rss_mib": 684.65625,
+    "memory.warmed_rss_mib": 684.44140625,
+    "timed_forward_sum_s": 0.031809715,
+    "warmup_s": 0.01282358996104449,
+    "windows_per_second": 5029.9098875925165
+  },
+  "mlflow_end_time_ms": 1791254292000,
+  "mlflow_start_time_ms": 1791254266000,
+  "name": "Typing controls · EEGNet inference profile · batch size 8",
+  "params": {
+    "batch_size": "8",
+    "kind": "profile",
+    "parameters": "3501",
+    "setting/model": "native_typing_eegnet",
+    "warmup_forwards": "5"
+  },
+  "run_id": "1db9c403a16f4e5a9af04bdb691821c8",
+  "source_end_time_ms": 1791254292000,
+  "source_start_time_ms": 1791254266000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "3f27bf2eac0443e889427f6bcf8523f3",
+    "mlflow.runName": "Typing controls · EEGNet inference profile · batch size 8",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791254292000",
+    "neuroai.source_start_time_ms": "1791254266000"
+  }
+}

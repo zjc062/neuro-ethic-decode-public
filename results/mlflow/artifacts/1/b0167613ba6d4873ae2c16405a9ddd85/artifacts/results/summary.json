@@ -1,0 +1,7 @@
+{
+  "estimand": "Matched-count source B versus A on unchanged B TEST; movie+recording shift",
+  "equal_person_effects": {
+    "word_part_speech": 0.012025128061543747,
+    "speech": -0.005071243086440007
+  }
+}

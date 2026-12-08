@@ -1,0 +1,784 @@
+{
+  "tasks": [
+    {
+      "dummy": 25.0,
+      "group_means": {
+        "classic": 34.83625,
+        "foundation": 35.38333333333333
+      },
+      "heldout_participants": false,
+      "model_scores": {
+        "classic": {
+          "atcnet": 28.373,
+          "bdtcn": 23.889,
+          "ctnet": 32.738,
+          "deep4net": 51.111,
+          "eegconformer": 29.643,
+          "eegnet": 28.889,
+          "shallow_fbcsp_net": 24.206,
+          "simpleconv_time_agg": 59.841
+        },
+        "foundation": {
+          "bendr": 41.865,
+          "biot": 26.071,
+          "cbramod": 31.111,
+          "labram": 36.587,
+          "luna": 26.19,
+          "reve": 50.476
+        }
+      },
+      "normalized_difference": 0.0072944444444444645,
+      "task": "audiovisual_stimulus"
+    },
+    {
+      "dummy": 5.0,
+      "group_means": {
+        "classic": 43.145375,
+        "foundation": 60.73416666666667
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 56.841,
+          "bdtcn": 4.989,
+          "ctnet": 80.326,
+          "deep4net": 6.3,
+          "eegconformer": 36.237,
+          "eegnet": 59.474,
+          "shallow_fbcsp_net": 31.563,
+          "simpleconv_time_agg": 69.433
+        },
+        "foundation": {
+          "bendr": 18.789,
+          "biot": 4.704,
+          "cbramod": 87.063,
+          "labram": 87.6,
+          "luna": 87.156,
+          "reve": 79.093
+        }
+      },
+      "normalized_difference": 0.18514517543859643,
+      "task": "cvep"
+    },
+    {
+      "dummy": 33.333,
+      "group_means": {
+        "classic": 41.01625,
+        "foundation": 39.1825
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 40.27,
+          "bdtcn": 33.202,
+          "ctnet": 37.42,
+          "deep4net": 41.315,
+          "eegconformer": 44.227,
+          "eegnet": 44.003,
+          "shallow_fbcsp_net": 41.246,
+          "simpleconv_time_agg": 46.447
+        },
+        "foundation": {
+          "bendr": 33.095,
+          "biot": 42.82,
+          "cbramod": 32.774,
+          "labram": 41.319,
+          "luna": 44.297,
+          "reve": 40.79
+        }
+      },
+      "normalized_difference": -0.027506112469437655,
+      "task": "dementia_diagnosis"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 83.2925,
+        "foundation": 86.31233333333333
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 80.584,
+          "bdtcn": 77.044,
+          "ctnet": 83.647,
+          "deep4net": 86.546,
+          "eegconformer": 85.964,
+          "eegnet": 83.521,
+          "shallow_fbcsp_net": 86.783,
+          "simpleconv_time_agg": 82.251
+        },
+        "foundation": {
+          "bendr": 85.709,
+          "biot": 86.723,
+          "cbramod": 87.338,
+          "labram": 86.68,
+          "luna": 84.435,
+          "reve": 86.989
+        }
+      },
+      "normalized_difference": 0.060396666666666654,
+      "task": "depression_diagnosis"
+    },
+    {
+      "dummy": 11.111,
+      "group_means": {
+        "classic": 21.850625,
+        "foundation": 24.278166666666667
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 21.228,
+          "bdtcn": 14.101,
+          "ctnet": 26.772,
+          "deep4net": 18.885,
+          "eegconformer": 28.165,
+          "eegnet": 23.152,
+          "shallow_fbcsp_net": 23.85,
+          "simpleconv_time_agg": 18.652
+        },
+        "foundation": {
+          "bendr": 11.872,
+          "biot": 12.486,
+          "cbramod": 29.434,
+          "labram": 28.023,
+          "luna": 32.335,
+          "reve": 31.519
+        }
+      },
+      "normalized_difference": 0.027309809612737976,
+      "task": "emotion"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 74.7485,
+        "foundation": 75.13266666666667
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 61.981,
+          "bdtcn": 64.397,
+          "ctnet": 82.576,
+          "deep4net": 81.774,
+          "eegconformer": 69.638,
+          "eegnet": 79.67,
+          "shallow_fbcsp_net": 75.262,
+          "simpleconv_time_agg": 82.69
+        },
+        "foundation": {
+          "bendr": 76.802,
+          "biot": 46.368,
+          "cbramod": 81.085,
+          "labram": 83.292,
+          "luna": 81.868,
+          "reve": 81.381
+        }
+      },
+      "normalized_difference": 0.007683333333333264,
+      "task": "ern"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 67.94275,
+        "foundation": 71.92783333333334
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 56.498,
+          "bdtcn": 55.015,
+          "ctnet": 76.24,
+          "deep4net": 79.451,
+          "eegconformer": 62.462,
+          "eegnet": 73.15,
+          "shallow_fbcsp_net": 63.001,
+          "simpleconv_time_agg": 77.725
+        },
+        "foundation": {
+          "bendr": 70.546,
+          "biot": 50.214,
+          "cbramod": 77.973,
+          "labram": 78.885,
+          "luna": 74.736,
+          "reve": 79.213
+        }
+      },
+      "normalized_difference": 0.07970166666666673,
+      "task": "lrp"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 59.0525,
+        "foundation": 67.89033333333333
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 56.151,
+          "bdtcn": 50.198,
+          "ctnet": 61.508,
+          "deep4net": 52.315,
+          "eegconformer": 66.997,
+          "eegnet": 48.479,
+          "shallow_fbcsp_net": 69.709,
+          "simpleconv_time_agg": 67.063
+        },
+        "foundation": {
+          "bendr": 68.122,
+          "biot": 63.955,
+          "cbramod": 68.452,
+          "labram": 68.651,
+          "luna": 64.286,
+          "reve": 73.876
+        }
+      },
+      "normalized_difference": 0.17675666666666662,
+      "task": "mental_arithmetic"
+    },
+    {
+      "dummy": 20.0,
+      "group_means": {
+        "classic": 26.23575,
+        "foundation": 22.8125
+      },
+      "heldout_participants": false,
+      "model_scores": {
+        "classic": {
+          "atcnet": 23.505,
+          "bdtcn": 21.848,
+          "ctnet": 28.114,
+          "deep4net": 23.333,
+          "eegconformer": 28.914,
+          "eegnet": 28.762,
+          "shallow_fbcsp_net": 33.124,
+          "simpleconv_time_agg": 22.286
+        },
+        "foundation": {
+          "bendr": 20.914,
+          "biot": 27.505,
+          "cbramod": 20.152,
+          "labram": 21.79,
+          "luna": 20.933,
+          "reve": 25.581
+        }
+      },
+      "normalized_difference": -0.04279062500000001,
+      "task": "mental_imagery"
+    },
+    {
+      "dummy": 33.333,
+      "group_means": {
+        "classic": 62.182125,
+        "foundation": 59.26983333333333
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 63.674,
+          "bdtcn": 58.841,
+          "ctnet": 63.789,
+          "deep4net": 41.871,
+          "eegconformer": 58.642,
+          "eegnet": 62.764,
+          "shallow_fbcsp_net": 74.754,
+          "simpleconv_time_agg": 73.122
+        },
+        "foundation": {
+          "bendr": 48.703,
+          "biot": 39.339,
+          "cbramod": 60.745,
+          "labram": 70.559,
+          "luna": 68.414,
+          "reve": 67.859
+        }
+      },
+      "normalized_difference": -0.04368415657921715,
+      "task": "mental_workload"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 54.876374999999996,
+        "foundation": 55.635
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 50.924,
+          "bdtcn": 51.5,
+          "ctnet": 59.813,
+          "deep4net": 59.693,
+          "eegconformer": 52.154,
+          "eegnet": 58.044,
+          "shallow_fbcsp_net": 50.565,
+          "simpleconv_time_agg": 56.318
+        },
+        "foundation": {
+          "bendr": 50.745,
+          "biot": 50.104,
+          "cbramod": 59.326,
+          "labram": 58.734,
+          "luna": 57.208,
+          "reve": 57.693
+        }
+      },
+      "normalized_difference": 0.015172499999999992,
+      "task": "mismatch_negativity"
+    },
+    {
+      "dummy": 6.25,
+      "group_means": {
+        "classic": 39.488125,
+        "foundation": 45.05016666666667
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 21.531,
+          "bdtcn": 17.647,
+          "ctnet": 55.309,
+          "deep4net": 46.283,
+          "eegconformer": 47.329,
+          "eegnet": 46.303,
+          "shallow_fbcsp_net": 39.265,
+          "simpleconv_time_agg": 42.238
+        },
+        "foundation": {
+          "bendr": 33.841,
+          "biot": 23.842,
+          "cbramod": 51.01,
+          "labram": 53.925,
+          "luna": 48.912,
+          "reve": 58.771
+        }
+      },
+      "normalized_difference": 0.05932844444444446,
+      "task": "motor_execution"
+    },
+    {
+      "dummy": 25.0,
+      "group_means": {
+        "classic": 58.068875,
+        "foundation": 61.7005
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 58.489,
+          "bdtcn": 49.767,
+          "ctnet": 62.141,
+          "deep4net": 54.402,
+          "eegconformer": 59.703,
+          "eegnet": 58.579,
+          "shallow_fbcsp_net": 59.595,
+          "simpleconv_time_agg": 61.875
+        },
+        "foundation": {
+          "bendr": 60.712,
+          "biot": 48.062,
+          "cbramod": 64.062,
+          "labram": 65.305,
+          "luna": 64.021,
+          "reve": 68.041
+        }
+      },
+      "normalized_difference": 0.04842166666666664,
+      "task": "motor_imagery"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 65.773625,
+        "foundation": 67.48283333333333
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 57.109,
+          "bdtcn": 58.125,
+          "ctnet": 71.797,
+          "deep4net": 73.602,
+          "eegconformer": 58.403,
+          "eegnet": 67.804,
+          "shallow_fbcsp_net": 65.642,
+          "simpleconv_time_agg": 73.707
+        },
+        "foundation": {
+          "bendr": 66.224,
+          "biot": 50.365,
+          "cbramod": 70.738,
+          "labram": 72.752,
+          "luna": 69.28,
+          "reve": 75.538
+        }
+      },
+      "normalized_difference": 0.03418416666666668,
+      "task": "n170"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 59.205875,
+        "foundation": 59.045
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 50.729,
+          "bdtcn": 55.052,
+          "ctnet": 61.875,
+          "deep4net": 65.326,
+          "eegconformer": 54.779,
+          "eegnet": 62.969,
+          "shallow_fbcsp_net": 60.365,
+          "simpleconv_time_agg": 62.552
+        },
+        "foundation": {
+          "bendr": 53.307,
+          "biot": 50.273,
+          "cbramod": 61.602,
+          "labram": 63.099,
+          "luna": 60.703,
+          "reve": 65.286
+        }
+      },
+      "normalized_difference": -0.0032174999999999843,
+      "task": "n2pc"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 60.403625,
+        "foundation": 61.07066666666667
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 51.701,
+          "bdtcn": 58.09,
+          "ctnet": 64.549,
+          "deep4net": 64.062,
+          "eegconformer": 59.549,
+          "eegnet": 63.09,
+          "shallow_fbcsp_net": 60.278,
+          "simpleconv_time_agg": 61.91
+        },
+        "foundation": {
+          "bendr": 61.632,
+          "biot": 50.556,
+          "cbramod": 61.076,
+          "labram": 63.924,
+          "luna": 64.757,
+          "reve": 64.479
+        }
+      },
+      "normalized_difference": 0.01334083333333333,
+      "task": "n400"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 60.2355,
+        "foundation": 62.13666666666667
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 54.302,
+          "bdtcn": 53.374,
+          "ctnet": 67.418,
+          "deep4net": 67.129,
+          "eegconformer": 57.134,
+          "eegnet": 65.188,
+          "shallow_fbcsp_net": 51.981,
+          "simpleconv_time_agg": 65.358
+        },
+        "foundation": {
+          "bendr": 66.516,
+          "biot": 50.201,
+          "cbramod": 62.998,
+          "labram": 65.16,
+          "luna": 62.563,
+          "reve": 65.382
+        }
+      },
+      "normalized_difference": 0.0380233333333333,
+      "task": "p3"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 64.8455,
+        "foundation": 70.68316666666666
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 65.834,
+          "bdtcn": 53.914,
+          "ctnet": 66.105,
+          "deep4net": 65.29,
+          "eegconformer": 69.377,
+          "eegnet": 63.228,
+          "shallow_fbcsp_net": 63.515,
+          "simpleconv_time_agg": 71.501
+        },
+        "foundation": {
+          "bendr": 67.482,
+          "biot": 77.247,
+          "cbramod": 69.953,
+          "labram": 73.113,
+          "luna": 66.964,
+          "reve": 69.34
+        }
+      },
+      "normalized_difference": 0.11675333333333338,
+      "task": "parkinsons_diagnosis"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 79.36125,
+        "foundation": 79.13866666666667
+      },
+      "heldout_participants": null,
+      "model_scores": {
+        "classic": {
+          "atcnet": 80.564,
+          "bdtcn": 78.318,
+          "ctnet": 80.118,
+          "deep4net": 78.108,
+          "eegconformer": 78.466,
+          "eegnet": 79.446,
+          "shallow_fbcsp_net": 79.442,
+          "simpleconv_time_agg": 80.428
+        },
+        "foundation": {
+          "bendr": 81.753,
+          "biot": 76.593,
+          "cbramod": 79.669,
+          "labram": 78.523,
+          "luna": 80.25,
+          "reve": 78.044
+        }
+      },
+      "normalized_difference": -0.0044516666666665206,
+      "task": "pathology"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 60.660375,
+        "foundation": 58.40416666666667
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 72.859,
+          "bdtcn": 52.774,
+          "ctnet": 67.192,
+          "deep4net": 69.429,
+          "eegconformer": 51.036,
+          "eegnet": 67.554,
+          "shallow_fbcsp_net": 58.935,
+          "simpleconv_time_agg": 45.504
+        },
+        "foundation": {
+          "bendr": 60.48,
+          "biot": 58.229,
+          "cbramod": 57.749,
+          "labram": 63.702,
+          "luna": 66.588,
+          "reve": 43.677
+        }
+      },
+      "normalized_difference": -0.04512416666666669,
+      "task": "schizophrenia_diagnosis"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 83.1885,
+        "foundation": 78.2355
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 82.821,
+          "bdtcn": 85.541,
+          "ctnet": 83.294,
+          "deep4net": 80.315,
+          "eegconformer": 84.253,
+          "eegnet": 84.969,
+          "shallow_fbcsp_net": 84.38,
+          "simpleconv_time_agg": 79.935
+        },
+        "foundation": {
+          "bendr": 78.893,
+          "biot": 76.387,
+          "cbramod": 81.632,
+          "labram": 80.756,
+          "luna": 74.137,
+          "reve": 77.608
+        }
+      },
+      "normalized_difference": -0.09905999999999993,
+      "task": "seizure"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 89.252375,
+        "foundation": 82.5
+      },
+      "heldout_participants": null,
+      "model_scores": {
+        "classic": {
+          "atcnet": 89.419,
+          "bdtcn": 85.585,
+          "ctnet": 89.971,
+          "deep4net": 89.416,
+          "eegconformer": 89.703,
+          "eegnet": 89.937,
+          "shallow_fbcsp_net": 91.044,
+          "simpleconv_time_agg": 88.944
+        },
+        "foundation": {
+          "bendr": 69.079,
+          "biot": 69.063,
+          "cbramod": 87.727,
+          "labram": 88.486,
+          "luna": 89.915,
+          "reve": 90.73
+        }
+      },
+      "normalized_difference": -0.1350475,
+      "task": "sex"
+    },
+    {
+      "dummy": 50.0,
+      "group_means": {
+        "classic": 56.842375000000004,
+        "foundation": 56.390166666666666
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 57.354,
+          "bdtcn": 56.078,
+          "ctnet": 56.896,
+          "deep4net": 58.433,
+          "eegconformer": 57.131,
+          "eegnet": 55.205,
+          "shallow_fbcsp_net": 55.996,
+          "simpleconv_time_agg": 57.646
+        },
+        "foundation": {
+          "bendr": 50.0,
+          "biot": 56.404,
+          "cbramod": 59.458,
+          "labram": 57.228,
+          "luna": 59.526,
+          "reve": 55.725
+        }
+      },
+      "normalized_difference": -0.009044166666666659,
+      "task": "sleep_arousal"
+    },
+    {
+      "dummy": 20.0,
+      "group_means": {
+        "classic": 68.080625,
+        "foundation": 71.37416666666667
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 70.781,
+          "bdtcn": 62.512,
+          "ctnet": 70.762,
+          "deep4net": 66.331,
+          "eegconformer": 68.487,
+          "eegnet": 67.53,
+          "shallow_fbcsp_net": 68.295,
+          "simpleconv_time_agg": 69.947
+        },
+        "foundation": {
+          "bendr": 70.065,
+          "biot": 69.087,
+          "cbramod": 72.926,
+          "labram": 72.505,
+          "luna": 72.481,
+          "reve": 71.181
+        }
+      },
+      "normalized_difference": 0.04116927083333333,
+      "task": "sleep_stage"
+    },
+    {
+      "dummy": 2.5,
+      "group_means": {
+        "classic": 18.1175,
+        "foundation": 53.91866666666667
+      },
+      "heldout_participants": true,
+      "model_scores": {
+        "classic": {
+          "atcnet": 4.821,
+          "bdtcn": 4.484,
+          "ctnet": 10.734,
+          "deep4net": 9.067,
+          "eegconformer": 10.675,
+          "eegnet": 8.988,
+          "shallow_fbcsp_net": 19.008,
+          "simpleconv_time_agg": 77.163
+        },
+        "foundation": {
+          "bendr": 11.29,
+          "biot": 58.869,
+          "cbramod": 49.008,
+          "labram": 96.488,
+          "luna": 11.786,
+          "reve": 96.071
+        }
+      },
+      "normalized_difference": 0.36719145299145306,
+      "task": "ssvep"
+    },
+    {
+      "dummy": 3.448,
+      "group_means": {
+        "classic": 3.561125,
+        "foundation": 4.5705
+      },
+      "heldout_participants": null,
+      "model_scores": {
+        "classic": {
+          "atcnet": 3.16,
+          "bdtcn": 3.089,
+          "ctnet": 3.334,
+          "deep4net": 3.91,
+          "eegconformer": 3.879,
+          "eegnet": 3.589,
+          "shallow_fbcsp_net": 3.688,
+          "simpleconv_time_agg": 3.84
+        },
+        "foundation": {
+          "bendr": 3.448,
+          "biot": 4.916,
+          "cbramod": 4.322,
+          "labram": 4.504,
+          "luna": 3.831,
+          "reve": 6.402
+        }
+      },
+      "normalized_difference": 0.010454211202253705,
+      "task": "typing"
+    }
+  ]
+}

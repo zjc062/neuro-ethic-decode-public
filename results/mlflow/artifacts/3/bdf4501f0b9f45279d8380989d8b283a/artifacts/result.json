@@ -1,0 +1,28 @@
+{
+  "family": "controls",
+  "history": {},
+  "metrics": {
+    "main score": 0.01523229293525219,
+    "parity.cpu.top1": 0.015232292003929615,
+    "parity.cpu.top5": 0.09786748141050339,
+    "parity.gpu.top1": 0.01523229293525219,
+    "parity.gpu.top5": 0.09786748141050339,
+    "parity.max_score_abs_error": 3.814697265625e-06
+  },
+  "mlflow_end_time_ms": 1791935941000,
+  "mlflow_start_time_ms": 1791935869000,
+  "name": "Clipping learner checks · failed assertion check",
+  "params": {},
+  "run_id": "bdf4501f0b9f45279d8380989d8b283a",
+  "source_end_time_ms": 1791935941000,
+  "source_start_time_ms": 1791935869000,
+  "status": "FAILED",
+  "tags": {
+    "main score": "GPU top-1 in the CPU and GPU parity check",
+    "mlflow.runName": "Clipping learner checks · failed assertion check",
+    "neuroai.family": "controls",
+    "neuroai.source_end_time_ms": "1791935941000",
+    "neuroai.source_start_time_ms": "1791935869000",
+    "stage": "profile"
+  }
+}

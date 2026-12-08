@@ -1,0 +1,49 @@
+{
+  "accounting": {
+    "sources": [
+      "results/experiments/movie/preprocessing_attribution/M03/allocation_accounting.psv",
+      "protocols/history/initial_execution_wave.json",
+      "sources/paper-slurm-accounting.tsv",
+      "runs.tsv"
+    ],
+    "status": "The six individually identified array tasks have completed exit receipts. No separate terminal receipt for the bare array identifier.",
+    "tasks": [
+      {
+        "array_parent": "518490",
+        "child_job": "518490_0",
+        "exit_code": "0:0",
+        "scheduler_state": "COMPLETED"
+      },
+      {
+        "array_parent": "518490",
+        "child_job": "518490_1",
+        "exit_code": "0:0",
+        "scheduler_state": "COMPLETED"
+      },
+      {
+        "array_parent": "518490",
+        "child_job": "518490_2",
+        "exit_code": "0:0",
+        "scheduler_state": "COMPLETED"
+      },
+      {
+        "array_parent": "518490",
+        "child_job": "518490_3",
+        "exit_code": "0:0",
+        "scheduler_state": "COMPLETED"
+      },
+      {
+        "array_parent": "518490",
+        "child_job": "518490_4",
+        "exit_code": "0:0",
+        "scheduler_state": "COMPLETED"
+      },
+      {
+        "array_parent": "518490",
+        "child_job": "518490_5",
+        "exit_code": "0:0",
+        "scheduler_state": "COMPLETED"
+      }
+    ]
+  }
+}

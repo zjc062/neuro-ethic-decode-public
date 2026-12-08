@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "splits": {
+    "train": {
+      "keys": 32548,
+      "sentences": 878,
+      "class_ids": "29 values left out",
+      "batches": 509,
+      "tensor_queries": 12
+    },
+    "val": {
+      "keys": 14397,
+      "sentences": 382,
+      "class_ids": "29 values left out",
+      "batches": 8,
+      "tensor_queries": 12
+    },
+    "test": {
+      "keys": 12054,
+      "sentences": 314,
+      "class_ids": "29 values left out",
+      "batches": 6,
+      "tensor_queries": 0
+    }
+  },
+  "parity": "24 values left out",
+  "contract_tests": {
+    "valid_chronology": true,
+    "duplicate_key_rejected": true,
+    "reversed_or_equal_dates_rejected": true,
+    "split_recording_rejected": true,
+    "split_sentence_rejected": true
+  },
+  "all58999_key_identities_and_chronological_splits_exact": true,
+  "native_tensor_recipe_and_subject_channel_feature_encodings_unchanged": true,
+  "test_tensor_access": false,
+  "model_constructed": false,
+  "model_or_threshold_fit": false,
+  "limitation": [
+    "Same whole-record offline preprocessing and unlabeled target-record normalization; not a streaming or causal preprocessing claim.",
+    "All test cues occurred in earlier personalTRAIN; futureday familiar-cue stability only.",
+    "Native known cue-assisted retained key onsets,count and sentence grouping retained; not event/count-free.",
+    "All class and metadata targets were previously audited; exploratory analysis, no untouched TEST claim.",
+    "Existing pooled random-split neural weights cannot be reused: they saw later-date targets. Any scientific fit starts from fresh seed33 native-family initialization.",
+    "This loader profile neither trains a model nor establishes a measured full-training budget."
+  ],
+  "next_stage": "From-scratch native-family TRAIN/VAL fit, source-only LM/context controls and measured separate training release remain required",
+  "job_id": "518932",
+  "ticket": {
+    "status": "authorized",
+    "job_id": "518932",
+    "comment": "e01-chronological-adapter-v1",
+    "prior_cpu_seconds": 39,
+    "reserved_cpu_seconds": 900,
+    "all_live_reserved_cpu_seconds": 900,
+    "cap_cpu_seconds": 7200,
+    "cpus": 1,
+    "gpus": 0
+  },
+  "elapsed_seconds": 139.01650016894564,
+  "runtime": {
+    "torch": "2.6.0",
+    "neuralset": "0.2.2",
+    "exca": "0.5.22",
+    "pandas": "2.2.3",
+    "mne": "1.11.0"
+  }
+}

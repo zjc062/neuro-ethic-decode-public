@@ -1,0 +1,385 @@
+{
+  "complete": true,
+  "experiment": "ZuCo_NR_fixed_3s_N01_exploratory_v1",
+  "mode": "within_cohort",
+  "slurm_job_id": "513989",
+  "data": {
+    "test_trials": 471,
+    "test_gallery": 60,
+    "valid_gallery": 30,
+    "eeg_features": 2304,
+    "eye_features": 64,
+    "training_test_content_disjoint": true,
+    "heldout_person": false
+  },
+  "metrics": {
+    "context": {
+      "n": 471,
+      "top1": 0.012738853503184714,
+      "top5": 0.06794055201698514,
+      "mrr": 0.07334915791327656,
+      "percentile_rank": 0.5246320486523445,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "context_eyes": {
+      "n": 471,
+      "top1": 0.027600849256900213,
+      "top5": 0.10615711252653928,
+      "mrr": 0.0967000242339135,
+      "percentile_rank": 0.5612652488394688,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "context_eeg": {
+      "n": 471,
+      "top1": 0.021231422505307854,
+      "top5": 0.12101910828025478,
+      "mrr": 0.09466182367983093,
+      "percentile_rank": 0.558242470042103,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "context_eyes_eeg": {
+      "n": 471,
+      "top1": 0.03184713375796178,
+      "top5": 0.11889596602972399,
+      "mrr": 0.10561224217831135,
+      "percentile_rank": 0.5880024470114074,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "context_eyes_shuffled_eeg_833": {
+      "n": 471,
+      "top1": 0.021231422505307854,
+      "top5": 0.11252653927813164,
+      "mrr": 0.09331749728035038,
+      "percentile_rank": 0.5741480441901472,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "context_eyes_shuffled_eeg_933": {
+      "n": 471,
+      "top1": 0.04246284501061571,
+      "top5": 0.12951167728237792,
+      "mrr": 0.1164873172199232,
+      "percentile_rank": 0.5908093130375328,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "context_eyes_shuffled_eeg_1033": {
+      "n": 471,
+      "top1": 0.027600849256900213,
+      "top5": 0.10615711252653928,
+      "mrr": 0.097395958433593,
+      "percentile_rank": 0.571089279930908,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "context_eyes_shuffled_eeg_1133": {
+      "n": 471,
+      "top1": 0.014861995753715499,
+      "top5": 0.11252653927813164,
+      "mrr": 0.09050036931367168,
+      "percentile_rank": 0.5677426319766815,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "context_eyes_shuffled_eeg_1233": {
+      "n": 471,
+      "top1": 0.029723991507430998,
+      "top5": 0.12314225053078556,
+      "mrr": 0.09973008791123122,
+      "percentile_rank": 0.5685343121378963,
+      "fraction_with_tied_candidates": 0.0
+    }
+  },
+  "folds": [
+    {
+      "heldout_subject": null,
+      "train_trials": 1700,
+      "valid_trials": 249,
+      "test_trials": 471,
+      "train_subjects": [
+        "ZAB",
+        "ZDM",
+        "ZDN",
+        "ZGW",
+        "ZJM",
+        "ZJN",
+        "ZKB",
+        "ZKH",
+        "ZKW",
+        "ZMG"
+      ],
+      "pca_variance_retained": 0.9532569646835327,
+      "metrics": {
+        "context": {
+          "n": 471,
+          "top1": 0.012738853503184714,
+          "top5": 0.06794055201698514,
+          "mrr": 0.07334915791327656,
+          "percentile_rank": 0.5246320486523445,
+          "fraction_with_tied_candidates": 0.0,
+          "alpha": 1000.0,
+          "validation_search": [
+            {
+              "percentile_rank": 0.5349674560310206,
+              "alpha": 1.0
+            },
+            {
+              "percentile_rank": 0.5349674560310206,
+              "alpha": 10.0
+            },
+            {
+              "percentile_rank": 0.5349674560310206,
+              "alpha": 100.0
+            },
+            {
+              "percentile_rank": 0.5349674560310206,
+              "alpha": 1000.0
+            }
+          ]
+        },
+        "context_eyes": {
+          "n": 471,
+          "top1": 0.027600849256900213,
+          "top5": 0.10615711252653928,
+          "mrr": 0.0967000242339135,
+          "percentile_rank": 0.5612652488394688,
+          "fraction_with_tied_candidates": 0.0,
+          "alpha": 1000.0,
+          "validation_search": [
+            {
+              "percentile_rank": 0.6019941836310762,
+              "alpha": 1.0
+            },
+            {
+              "percentile_rank": 0.6024096385542169,
+              "alpha": 10.0
+            },
+            {
+              "percentile_rank": 0.6046253981443014,
+              "alpha": 100.0
+            },
+            {
+              "percentile_rank": 0.6082260074781887,
+              "alpha": 1000.0
+            }
+          ]
+        },
+        "context_eeg": {
+          "n": 471,
+          "top1": 0.021231422505307854,
+          "top5": 0.12101910828025478,
+          "mrr": 0.09466182367983093,
+          "percentile_rank": 0.558242470042103,
+          "fraction_with_tied_candidates": 0.0,
+          "alpha": 100.0,
+          "validation_search": [
+            {
+              "percentile_rank": 0.525273507824401,
+              "alpha": 1.0
+            },
+            {
+              "percentile_rank": 0.5294280570558095,
+              "alpha": 10.0
+            },
+            {
+              "percentile_rank": 0.5370447306467249,
+              "alpha": 100.0
+            },
+            {
+              "percentile_rank": 0.5355213959285418,
+              "alpha": 1000.0
+            }
+          ]
+        },
+        "context_eyes_eeg": {
+          "n": 471,
+          "top1": 0.03184713375796178,
+          "top5": 0.11889596602972399,
+          "mrr": 0.10561224217831135,
+          "percentile_rank": 0.5880024470114074,
+          "fraction_with_tied_candidates": 0.0,
+          "alpha": 1.0,
+          "validation_search": [
+            {
+              "percentile_rank": 0.5934081152194987,
+              "alpha": 1.0
+            },
+            {
+              "percentile_rank": 0.5859299266029636,
+              "alpha": 10.0
+            },
+            {
+              "percentile_rank": 0.5880072012186678,
+              "alpha": 100.0
+            },
+            {
+              "percentile_rank": 0.5835756820384989,
+              "alpha": 1000.0
+            }
+          ]
+        },
+        "context_eyes_shuffled_eeg_833": {
+          "n": 471,
+          "top1": 0.021231422505307854,
+          "top5": 0.11252653927813164,
+          "mrr": 0.09331749728035038,
+          "percentile_rank": 0.5741480441901472,
+          "fraction_with_tied_candidates": 0.0,
+          "alpha": 1000.0,
+          "validation_search": [
+            {
+              "percentile_rank": 0.5878687162442875,
+              "alpha": 1.0
+            },
+            {
+              "percentile_rank": 0.5924387203988367,
+              "alpha": 10.0
+            },
+            {
+              "percentile_rank": 0.5953469048608226,
+              "alpha": 100.0
+            },
+            {
+              "percentile_rank": 0.6136269214790195,
+              "alpha": 1000.0
+            }
+          ]
+        },
+        "context_eyes_shuffled_eeg_933": {
+          "n": 471,
+          "top1": 0.04246284501061571,
+          "top5": 0.12951167728237792,
+          "mrr": 0.1164873172199232,
+          "percentile_rank": 0.5908093130375328,
+          "fraction_with_tied_candidates": 0.0,
+          "alpha": 1.0,
+          "validation_search": [
+            {
+              "percentile_rank": 0.6100263121451323,
+              "alpha": 1.0
+            },
+            {
+              "percentile_rank": 0.6062872178368647,
+              "alpha": 10.0
+            },
+            {
+              "percentile_rank": 0.6007478188616535,
+              "alpha": 100.0
+            },
+            {
+              "percentile_rank": 0.6024096385542169,
+              "alpha": 1000.0
+            }
+          ]
+        },
+        "context_eyes_shuffled_eeg_1033": {
+          "n": 471,
+          "top1": 0.027600849256900213,
+          "top5": 0.10615711252653928,
+          "mrr": 0.097395958433593,
+          "percentile_rank": 0.571089279930908,
+          "fraction_with_tied_candidates": 0.0,
+          "alpha": 1000.0,
+          "validation_search": [
+            {
+              "percentile_rank": 0.5853759867054424,
+              "alpha": 1.0
+            },
+            {
+              "percentile_rank": 0.588145686193048,
+              "alpha": 10.0
+            },
+            {
+              "percentile_rank": 0.5903614457831325,
+              "alpha": 100.0
+            },
+            {
+              "percentile_rank": 0.6097493421963717,
+              "alpha": 1000.0
+            }
+          ]
+        },
+        "context_eyes_shuffled_eeg_1133": {
+          "n": 471,
+          "top1": 0.014861995753715499,
+          "top5": 0.11252653927813164,
+          "mrr": 0.09050036931367168,
+          "percentile_rank": 0.5677426319766815,
+          "fraction_with_tied_candidates": 0.0,
+          "alpha": 100.0,
+          "validation_search": [
+            {
+              "percentile_rank": 0.5853759867054424,
+              "alpha": 1.0
+            },
+            {
+              "percentile_rank": 0.5856529566542031,
+              "alpha": 10.0
+            },
+            {
+              "percentile_rank": 0.5886996260905693,
+              "alpha": 100.0
+            },
+            {
+              "percentile_rank": 0.5855144716798227,
+              "alpha": 1000.0
+            }
+          ]
+        },
+        "context_eyes_shuffled_eeg_1233": {
+          "n": 471,
+          "top1": 0.029723991507430998,
+          "top5": 0.12314225053078556,
+          "mrr": 0.09973008791123122,
+          "percentile_rank": 0.5685343121378963,
+          "fraction_with_tied_candidates": 0.0,
+          "alpha": 1000.0,
+          "validation_search": [
+            {
+              "percentile_rank": 0.5867608364492453,
+              "alpha": 1.0
+            },
+            {
+              "percentile_rank": 0.588145686193048,
+              "alpha": 10.0
+            },
+            {
+              "percentile_rank": 0.5835756820384989,
+              "alpha": 100.0
+            },
+            {
+              "percentile_rank": 0.5931311452707382,
+              "alpha": 1000.0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "primary": {
+    "trial_weighted_delta": 0.026737198171938533,
+    "sentence_weighted_delta": 0.016110814717536923,
+    "sentence_cluster_bootstrap_95ci": [
+      -0.01768075733118106,
+      0.0468062936895528
+    ],
+    "uncertainty_scope": "Paired sentence resampling conditional on these participants/folds; not participant-population inference"
+  },
+  "alignment_control": {
+    "trial_weighted_delta": 0.013537730756774261,
+    "sentence_weighted_delta": 0.006985586152492212,
+    "sentence_cluster_bootstrap_95ci": [
+      -0.01645552842414377,
+      0.03010509432155511
+    ],
+    "uncertainty_scope": "Paired sentence resampling conditional on these participants/folds; not participant-population inference"
+  },
+  "shuffle_percentile_range": [
+    0.5677426319766815,
+    0.5908093130375328
+  ],
+  "limitations": [
+    "Exploratory: original N01 test summaries were already inspected. New-content within-cohort baseline, not EEGNet or proof of neural origin. Inclusion conditions on display duration being at least 3 seconds; known onset and endpoint checking remain access assumptions.",
+    "Fixed window removes explicit/full-window duration predictors, not all eye/muscle/physiological information in EEG.",
+    "Only exact normalized content is held out: entities/topics and frozen-language-model pretraining overlap are not controlled.",
+    "No-repeat-averaging, 60-known-sentence gallery and known sentence onset; not free-form sentence generation.",
+    "Within-cohort and leave-person-out evaluations share trials/targets; their comparison is paired descriptive evidence, not independent replication.",
+    "All hyperparameter and preprocessing fitting excludes held-person data in leave-person-out; unknown participant indicator has no fitted participant-specific coefficient."
+  ]
+}

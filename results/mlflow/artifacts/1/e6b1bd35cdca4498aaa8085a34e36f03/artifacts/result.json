@@ -1,0 +1,23 @@
+{
+  "family": "movie",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.6121552326587101,
+    "child runs/main score lowest": 0.6121552326587101,
+    "child runs/main score mean": 0.6121552326587101,
+    "child runs/with a main score": 2.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791919331839,
+  "name": "Brain Treebank preprocessing choices",
+  "params": {},
+  "run_id": "e6b1bd35cdca4498aaa8085a34e36f03",
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "word-class discrimination with full frequency or temporal features, area under the curve",
+    "mlflow.runName": "Brain Treebank preprocessing choices",
+    "neuroai.family": "movie",
+    "paper_figures": "Figure S16",
+    "record_kind": "study"
+  }
+}

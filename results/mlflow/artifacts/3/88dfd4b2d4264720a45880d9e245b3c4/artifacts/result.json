@@ -1,0 +1,25 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791544010000,
+  "name": "Image reconstruction search · generated candidates · initial development",
+  "params": {
+    "documented_date": "2026-10-08",
+    "documented_episodes": "9",
+    "historical_group": "dev-batch",
+    "version": "v0"
+  },
+  "run_id": "88dfd4b2d4264720a45880d9e245b3c4",
+  "status": "FINISHED",
+  "tags": {
+    "evidence_scope": "dated_public_batch_completion",
+    "mlflow.parentRunId": "615a93803c1a41869a8e609db8fc7c9e",
+    "mlflow.runName": "Image reconstruction search · generated candidates · initial development",
+    "neuroai.family": "reconstruction",
+    "provenance_scope": "earlier_reference",
+    "record_kind": "documented_batch",
+    "stage": "evaluation"
+  }
+}

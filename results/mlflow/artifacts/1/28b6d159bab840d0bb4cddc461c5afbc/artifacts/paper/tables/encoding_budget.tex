@@ -1,0 +1,29 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{Response prediction for every participant and training budget.}\label{tab:encoding-budget}\\
+\toprule Person & Stories & \shortstack{Recorded\\minutes} & \shortstack{Baseline\\$R^2$} & \shortstack{With context\\$R^2$} & \shortstack{Paired\\difference}\\ \midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Person & Stories & \shortstack{Recorded\\minutes} & \shortstack{Baseline\\$R^2$} & \shortstack{With context\\$R^2$} & \shortstack{Paired\\difference}\\ \midrule
+\endhead
+\midrule\multicolumn{6}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+S1 & 8 & 101.5 & 0.001968 & 0.002630 & +0.000662\\
+S2 & 8 & 101.5 & 0.000246 & 0.003344 & +0.003098\\
+S3 & 8 & 101.5 & 0.000175 & 0.005392 & +0.005217\\
+S1 & 19 & 242.8 & 0.002041 & 0.004428 & +0.002387\\
+S2 & 19 & 242.8 & 0.001173 & 0.004266 & +0.003093\\
+S3 & 19 & 242.8 & 0.000542 & 0.007970 & +0.007428\\
+S1 & 39 & 491.5 & 0.002302 & 0.004620 & +0.002318\\
+S2 & 39 & 491.5 & 0.001168 & 0.003980 & +0.002812\\
+S3 & 39 & 491.5 & 0.001051 & 0.010247 & +0.009196\\
+S1 & 82 & 969.6 & 0.002610 & 0.004728 & +0.002117\\
+S2 & 82 & 969.6 & 0.001297 & 0.002399 & +0.001101\\
+S3 & 82 & 969.6 & 0.001336 & 0.010183 & +0.008846\\
+\end{longtable}
+\begin{tablenote}
+Baseline: acoustic features and word timing. With context: the same features plus fixed contextual language-model features. Values average voxelwise test-story $R^2$ over all 81,126 (S1), 94,251 (S2) and 95,556 (S3) released response columns; all have defined $R^2$ on the same 287 scored rows of one previously inspected story. The full-budget difference, averaged equally over participants, is +0.004022 and is the primary comparison. The twelve rows reuse three people and the same test story. Recorded minutes include all training and internal-validation stories and are rounded here; unrounded values and secondary correlations are included in the accompanying analysis files. The 8/19/39/82-story prefixes span 2/4/8/15 source sessions, respectively. They change story composition as well as duration.
+\end{tablenote}
+\par\endgroup

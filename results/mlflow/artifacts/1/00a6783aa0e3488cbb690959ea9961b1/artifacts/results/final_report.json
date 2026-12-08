@@ -1,0 +1,556 @@
+{
+  "status": "complete_18_outputs_scored_and_pairing_arithmetic_validated",
+  "job_id": "522151",
+  "conditions": [
+    "aligned_neural_timing",
+    "shifted_neural_timing",
+    "prior_neural_timing",
+    "aligned_train_timing",
+    "shifted_train_timing",
+    "prior_train_timing"
+  ],
+  "independent_people": 3,
+  "shared_test_stories": 1,
+  "final_block_seconds": 42,
+  "score_files": [
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S1/aligned_neural_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S1/shifted_neural_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S1/prior_neural_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S1/aligned_train_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S1/shifted_train_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S1/prior_train_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S2/aligned_neural_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S2/shifted_neural_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S2/prior_neural_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S2/aligned_train_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S2/shifted_train_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S2/prior_train_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S3/aligned_neural_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S3/shifted_neural_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S3/prior_neural_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S3/aligned_train_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S3/shifted_train_timing.json"
+    },
+    {
+      "path": "[scratch]/experiments/tang_native_v1/evaluation/S3/prior_train_timing.json"
+    }
+  ],
+  "effects": [
+    {
+      "left": "aligned_neural_timing",
+      "right": "aligned_train_timing",
+      "scheme": "blocks60s",
+      "role": "secondary_timing",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_neural_timing",
+          "right": "aligned_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0034497964013483107,
+          "wer_reduction": -0.013183446134977109
+        },
+        "S2": {
+          "left": "aligned_neural_timing",
+          "right": "aligned_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0036171945099978103,
+          "wer_reduction": -0.00971865435618152
+        },
+        "S3": {
+          "left": "aligned_neural_timing",
+          "right": "aligned_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0014006077628774742,
+          "wer_reduction": -0.017596713967383448
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.002822532891407865,
+      "equal_participant_mean_wer_reduction": -0.013499604819514024
+    },
+    {
+      "left": "aligned_neural_timing",
+      "right": "aligned_train_timing",
+      "scheme": "native20s",
+      "role": "secondary_timing",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_neural_timing",
+          "right": "aligned_train_timing",
+          "scheme": "native20s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0031281671557926156,
+          "wer_reduction": -0.011405421928646266
+        },
+        "S2": {
+          "left": "aligned_neural_timing",
+          "right": "aligned_train_timing",
+          "scheme": "native20s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0029476553889828507,
+          "wer_reduction": -0.0034299131306322374
+        },
+        "S3": {
+          "left": "aligned_neural_timing",
+          "right": "aligned_train_timing",
+          "scheme": "native20s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.001380691308111323,
+          "wer_reduction": -0.007742941878253148
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.0024855046176289297,
+      "equal_participant_mean_wer_reduction": -0.00752609231251055
+    },
+    {
+      "left": "aligned_neural_timing",
+      "right": "prior_neural_timing",
+      "scheme": "blocks60s",
+      "role": "secondary",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_neural_timing",
+          "right": "prior_neural_timing",
+          "scheme": "blocks60s",
+          "role": "secondary",
+          "bert_recall_gain": 0.030993274192220158,
+          "wer_reduction": 0.02100698320097178
+        },
+        "S2": {
+          "left": "aligned_neural_timing",
+          "right": "prior_neural_timing",
+          "scheme": "blocks60s",
+          "role": "secondary",
+          "bert_recall_gain": 0.03222347842049353,
+          "wer_reduction": 0.006034787863761675
+        },
+        "S3": {
+          "left": "aligned_neural_timing",
+          "right": "prior_neural_timing",
+          "scheme": "blocks60s",
+          "role": "secondary",
+          "bert_recall_gain": 0.03676770089827862,
+          "wer_reduction": 0.019677314668372557
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.03332815117033077,
+      "equal_participant_mean_wer_reduction": 0.015573028577702005
+    },
+    {
+      "left": "aligned_neural_timing",
+      "right": "prior_neural_timing",
+      "scheme": "native20s",
+      "role": "secondary",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_neural_timing",
+          "right": "prior_neural_timing",
+          "scheme": "native20s",
+          "role": "secondary",
+          "bert_recall_gain": 0.028691766317106692,
+          "wer_reduction": 0.021365385424992674
+        },
+        "S2": {
+          "left": "aligned_neural_timing",
+          "right": "prior_neural_timing",
+          "scheme": "native20s",
+          "role": "secondary",
+          "bert_recall_gain": 0.02621164563282345,
+          "wer_reduction": 0.008315322763901303
+        },
+        "S3": {
+          "left": "aligned_neural_timing",
+          "right": "prior_neural_timing",
+          "scheme": "native20s",
+          "role": "secondary",
+          "bert_recall_gain": 0.03002609008158926,
+          "wer_reduction": 0.023036782426741807
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.028309834010506466,
+      "equal_participant_mean_wer_reduction": 0.017572496871878594
+    },
+    {
+      "left": "aligned_neural_timing",
+      "right": "shifted_neural_timing",
+      "scheme": "blocks60s",
+      "role": "primary",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_neural_timing",
+          "right": "shifted_neural_timing",
+          "scheme": "blocks60s",
+          "role": "primary",
+          "bert_recall_gain": 0.01417651311638429,
+          "wer_reduction": 0.017182036895229597
+        },
+        "S2": {
+          "left": "aligned_neural_timing",
+          "right": "shifted_neural_timing",
+          "scheme": "blocks60s",
+          "role": "primary",
+          "bert_recall_gain": 0.015433943763221662,
+          "wer_reduction": 0.019645065217981966
+        },
+        "S3": {
+          "left": "aligned_neural_timing",
+          "right": "shifted_neural_timing",
+          "scheme": "blocks60s",
+          "role": "primary",
+          "bert_recall_gain": 0.019600726894496642,
+          "wer_reduction": 0.024910222445867193
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.016403727924700864,
+      "equal_participant_mean_wer_reduction": 0.020579108186359583
+    },
+    {
+      "left": "aligned_neural_timing",
+      "right": "shifted_neural_timing",
+      "scheme": "native20s",
+      "role": "primary",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_neural_timing",
+          "right": "shifted_neural_timing",
+          "scheme": "native20s",
+          "role": "primary",
+          "bert_recall_gain": 0.015524188430440573,
+          "wer_reduction": 0.01677488849832963
+        },
+        "S2": {
+          "left": "aligned_neural_timing",
+          "right": "shifted_neural_timing",
+          "scheme": "native20s",
+          "role": "primary",
+          "bert_recall_gain": 0.017292168911142842,
+          "wer_reduction": 0.02160554556099606
+        },
+        "S3": {
+          "left": "aligned_neural_timing",
+          "right": "shifted_neural_timing",
+          "scheme": "native20s",
+          "role": "primary",
+          "bert_recall_gain": 0.01968148832422802,
+          "wer_reduction": 0.031772042094794374
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.01749928188860381,
+      "equal_participant_mean_wer_reduction": 0.023384158718040022
+    },
+    {
+      "left": "aligned_train_timing",
+      "right": "prior_train_timing",
+      "scheme": "blocks60s",
+      "role": "secondary",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_train_timing",
+          "right": "prior_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary",
+          "bert_recall_gain": 0.030114069427411582,
+          "wer_reduction": 0.02499308153044242
+        },
+        "S2": {
+          "left": "aligned_train_timing",
+          "right": "prior_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary",
+          "bert_recall_gain": 0.02983748113986143,
+          "wer_reduction": 0.023934227048626477
+        },
+        "S3": {
+          "left": "aligned_train_timing",
+          "right": "prior_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary",
+          "bert_recall_gain": 0.03693631875146296,
+          "wer_reduction": 0.039842860005456185
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.03229595643957866,
+      "equal_participant_mean_wer_reduction": 0.02959005619484169
+    },
+    {
+      "left": "aligned_train_timing",
+      "right": "prior_train_timing",
+      "scheme": "native20s",
+      "role": "secondary",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_train_timing",
+          "right": "prior_train_timing",
+          "scheme": "native20s",
+          "role": "secondary",
+          "bert_recall_gain": 0.026982624725592496,
+          "wer_reduction": 0.028919508246111808
+        },
+        "S2": {
+          "left": "aligned_train_timing",
+          "right": "prior_train_timing",
+          "scheme": "native20s",
+          "role": "secondary",
+          "bert_recall_gain": 0.025996335975653748,
+          "wer_reduction": 0.0243184632374144
+        },
+        "S3": {
+          "left": "aligned_train_timing",
+          "right": "prior_train_timing",
+          "scheme": "native20s",
+          "role": "secondary",
+          "bert_recall_gain": 0.03156562374497815,
+          "wer_reduction": 0.03963788749492926
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.028181528148741464,
+      "equal_participant_mean_wer_reduction": 0.030958619659485154
+    },
+    {
+      "left": "aligned_train_timing",
+      "right": "shifted_train_timing",
+      "scheme": "blocks60s",
+      "role": "primary",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_train_timing",
+          "right": "shifted_train_timing",
+          "scheme": "blocks60s",
+          "role": "primary",
+          "bert_recall_gain": 0.012873644681320977,
+          "wer_reduction": 0.01690048165589681
+        },
+        "S2": {
+          "left": "aligned_train_timing",
+          "right": "shifted_train_timing",
+          "scheme": "blocks60s",
+          "role": "primary",
+          "bert_recall_gain": 0.011698929304929124,
+          "wer_reduction": 0.02034191665302689
+        },
+        "S3": {
+          "left": "aligned_train_timing",
+          "right": "shifted_train_timing",
+          "scheme": "blocks60s",
+          "role": "primary",
+          "bert_recall_gain": 0.018888581659376007,
+          "wer_reduction": 0.03417698653886478
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.01448705188187537,
+      "equal_participant_mean_wer_reduction": 0.023806461615929492
+    },
+    {
+      "left": "aligned_train_timing",
+      "right": "shifted_train_timing",
+      "scheme": "native20s",
+      "role": "primary",
+      "participant_effects": {
+        "S1": {
+          "left": "aligned_train_timing",
+          "right": "shifted_train_timing",
+          "scheme": "native20s",
+          "role": "primary",
+          "bert_recall_gain": 0.015370031233155706,
+          "wer_reduction": 0.023176802705042677
+        },
+        "S2": {
+          "left": "aligned_train_timing",
+          "right": "shifted_train_timing",
+          "scheme": "native20s",
+          "role": "primary",
+          "bert_recall_gain": 0.013738930225372314,
+          "wer_reduction": 0.018423431687751055
+        },
+        "S3": {
+          "left": "aligned_train_timing",
+          "right": "shifted_train_timing",
+          "scheme": "native20s",
+          "role": "primary",
+          "bert_recall_gain": 0.01995634386848599,
+          "wer_reduction": 0.035799901078437744
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.016355101775671337,
+      "equal_participant_mean_wer_reduction": 0.02580004515707716
+    },
+    {
+      "left": "prior_neural_timing",
+      "right": "prior_train_timing",
+      "scheme": "blocks60s",
+      "role": "secondary_timing",
+      "participant_effects": {
+        "S1": {
+          "left": "prior_neural_timing",
+          "right": "prior_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0025705916365397347,
+          "wer_reduction": -0.009197347805506472
+        },
+        "S2": {
+          "left": "prior_neural_timing",
+          "right": "prior_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0012311972293657127,
+          "wer_reduction": 0.008180784828683282
+        },
+        "S3": {
+          "left": "prior_neural_timing",
+          "right": "prior_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0015692256160618103,
+          "wer_reduction": 0.0025688313697001764
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.0017903381606557526,
+      "equal_participant_mean_wer_reduction": 0.000517422797625662
+    },
+    {
+      "left": "prior_neural_timing",
+      "right": "prior_train_timing",
+      "scheme": "native20s",
+      "role": "secondary_timing",
+      "participant_effects": {
+        "S1": {
+          "left": "prior_neural_timing",
+          "right": "prior_train_timing",
+          "scheme": "native20s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0014190255642784213,
+          "wer_reduction": -0.0038512991075271338
+        },
+        "S2": {
+          "left": "prior_neural_timing",
+          "right": "prior_train_timing",
+          "scheme": "native20s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0027323457318131497,
+          "wer_reduction": 0.012573227342880857
+        },
+        "S3": {
+          "left": "prior_neural_timing",
+          "right": "prior_train_timing",
+          "scheme": "native20s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.002920224971500214,
+          "wer_reduction": 0.008858163189934312
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.0023571987558639283,
+      "equal_participant_mean_wer_reduction": 0.005860030475096011
+    },
+    {
+      "left": "shifted_neural_timing",
+      "right": "shifted_train_timing",
+      "scheme": "blocks60s",
+      "role": "secondary_timing",
+      "participant_effects": {
+        "S1": {
+          "left": "shifted_neural_timing",
+          "right": "shifted_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0021469279662849976,
+          "wer_reduction": -0.013465001374309896
+        },
+        "S2": {
+          "left": "shifted_neural_timing",
+          "right": "shifted_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary_timing",
+          "bert_recall_gain": -0.00011781994829472807,
+          "wer_reduction": -0.009021802921136598
+        },
+        "S3": {
+          "left": "shifted_neural_timing",
+          "right": "shifted_train_timing",
+          "scheme": "blocks60s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0006884625277568385,
+          "wer_reduction": -0.008329949874385862
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.0009058568485823693,
+      "equal_participant_mean_wer_reduction": -0.01027225138994412
+    },
+    {
+      "left": "shifted_neural_timing",
+      "right": "shifted_train_timing",
+      "scheme": "native20s",
+      "role": "secondary_timing",
+      "participant_effects": {
+        "S1": {
+          "left": "shifted_neural_timing",
+          "right": "shifted_train_timing",
+          "scheme": "native20s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0029740099585077477,
+          "wer_reduction": -0.005003507721933223
+        },
+        "S2": {
+          "left": "shifted_neural_timing",
+          "right": "shifted_train_timing",
+          "scheme": "native20s",
+          "role": "secondary_timing",
+          "bert_recall_gain": -0.0006055832967876753,
+          "wer_reduction": -0.006612027003877242
+        },
+        "S3": {
+          "left": "shifted_neural_timing",
+          "right": "shifted_train_timing",
+          "scheme": "native20s",
+          "role": "secondary_timing",
+          "bert_recall_gain": 0.0016555468523692916,
+          "wer_reduction": -0.0037150828946097775
+        }
+      },
+      "equal_participant_mean_bert_recall_gain": 0.0013413245046964546,
+      "equal_participant_mean_wer_reduction": -0.005110205873473414
+    }
+  ],
+  "validation": "All18 artifact hashes, fixed-window coverage, WER edit arithmetic, paired values and descriptive means checked independently. BERTScore numerical path qualified separately onTRAIN; not a second recomputation of allBERTembeddings.",
+  "limits": [
+    "Descriptive three participants on one shared story; no CI, significance or equivalence claim.",
+    "Aligned/shifted response effects are conditional on timing and fixed native decoder; shifts do not isolate physiological noise.",
+    "Neural timing is itself brain-derived access; prior_train_timing uses onlyTRAINmean rate and recording duration.",
+    "Released fitted models and their upstream preprocessing are retained; this does not quantify allpreprocessing loss or additive information fractions."
+  ]
+}

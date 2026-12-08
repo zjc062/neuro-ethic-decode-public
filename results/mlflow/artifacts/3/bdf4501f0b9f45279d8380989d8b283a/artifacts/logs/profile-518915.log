@@ -1,0 +1,15 @@
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+Traceback (most recent call last):
+  File "[project]/scripts/clipping_gpu_v1/gpu_profile.py", line 85, in <module>
+    try:main()
+        ^^^^^^
+  File "[project]/scripts/clipping_gpu_v1/gpu_profile.py", line 55, in main
+    probe=continuation(c,net,opt,sch,data[arm],order,batches,out/f'{arm}_engineering_checkpoint_{allocation["job_id"]}.pt')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[project]/scripts/clipping_gpu_v1/core.py", line 119, in continuation
+    assert same(official,snapshot(net,opt,sch,official['step']))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,39 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "calibration_refined.clip_cosine_mean_delta": 0.10470370991528034,
+    "calibration_refined.pixel_correlation_mean_delta": 0.11420264043278075,
+    "calibration_refined.ssim_mean_delta": 0.018848498610546813,
+    "forty_sessions_refined.clip_cosine": 0.7005273199900985,
+    "forty_sessions_refined.pixel_correlation": 0.2756052527207357,
+    "forty_sessions_refined.ssim": 0.21980735705280677,
+    "forty_sessions_unrefined.clip_cosine": 0.7235423526763916,
+    "forty_sessions_unrefined.pixel_correlation": 0.26900745508943513,
+    "forty_sessions_unrefined.ssim": 0.1904072845254559,
+    "main score": 0.7005273199900985,
+    "one_session_refined.clip_cosine": 0.5958236100748181,
+    "one_session_refined.pixel_correlation": 0.16140261228795497,
+    "one_session_refined.ssim": 0.20095885844225997,
+    "refinement_40_sessions.clip_cosine_mean_delta": -0.023015032686293124,
+    "refinement_40_sessions.pixel_correlation_mean_delta": 0.006597797631300637,
+    "refinement_40_sessions.ssim_mean_delta": 0.029400072527350857
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791145404273,
+  "name": "Personal training and refinement in MindEye2 reconstruction",
+  "params": {
+    "dataset": "NSD",
+    "images_per_person": "1000",
+    "model": "MindEye2",
+    "participants": "4"
+  },
+  "run_id": "52a98c1ea2694650b8adc09bbe640970",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "CLIP image-feature cosine, forty training sessions with refinement",
+    "mlflow.runName": "Personal training and refinement in MindEye2 reconstruction",
+    "neuroai.family": "reconstruction",
+    "paper_figures": "Figure 5"
+  }
+}

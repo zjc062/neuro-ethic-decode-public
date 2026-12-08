@@ -1,0 +1,96 @@
+{
+  "status": "complete",
+  "config": {
+    "version": "sentence_gallery_sensitivity_v1",
+    "question": "How does candidate-set size affect the same completed native sentence EEGNet predictions?",
+    "seed": 33,
+    "native_completion": "[project]/results/official_reference_v1/sentence/complete.json",
+    "results": "[project]/results/sentence_gallery_sensitivity_v1",
+    "gallery_sizes": [
+      2,
+      10,
+      50,
+      100,
+      "full"
+    ],
+    "gallery": "Unique exact test-text identities, lexicographically ordered. Representative target is first canonical saved window for that text. All repeated-text train-scaled GPT2 target vectors must agree at atol=rtol=1e-6 before any y_pred access/scoring.",
+    "distractors": "Sort other exact texts by SHA256 of f'{seed}|sentence_gallery_v1|{query_text}|{candidate_text}', then candidate text as deterministic tie-break. Truth is always first, with nested prefixes of distractors. The same query text has identical candidate sets across participants/repeated windows.",
+    "similarity": "Actual native ClipLoss(norm_kind=y, temperature=False, symmetric=False).get_scores on saved float32 predictions and train-scaled target vectors. Do not normalize predictions or refit the target scaler.",
+    "metrics": "Native zero-based midrank tie convention; top1=(rank<1), top_min5K=(rank<min(5,K)), MRR=1/(rank+1). Top_min5K is necessarily1 for K<=5. Equal-participant means of raw per-participant window metrics; original trial/text/window counts separate.",
+    "resources": {
+      "cpus": 1,
+      "memory_gib": 8,
+      "minutes": 5,
+      "maximum_attempts": 1,
+      "requeue": false
+    },
+    "scope": "No model fitting, new seeds, CIs, significance, participant contrasts, thresholds or rejection analysis. Preserve all saved predictions and original native outputs. Full unique-text per-window retrieval is separate from native batch/grouped retrieval. Nested menus are descriptive, not independent random draws or open-ended generation."
+  },
+  "job_id": "515263",
+  "native_completion": "[project]/results/official_reference_v1/sentence/complete.json",
+  "gallery_contract": "[project]/results/sentence_gallery_sensitivity_v1/gallery_contract.json",
+  "query_ranks": "[project]/results/sentence_gallery_sensitivity_v1/query_ranks.npz",
+  "participant_metrics": "[project]/results/sentence_gallery_sensitivity_v1/participant_metrics.csv",
+  "condition_means": [
+    {
+      "condition": "2",
+      "gallery_size": 2,
+      "topk": 2,
+      "windows": 5767,
+      "original_sentence_trials": 2482,
+      "unique_query_texts": 241,
+      "top1": 0.5564128747798417,
+      "top_min5K": 1.0,
+      "mean_reciprocal_rank": 0.7782064427932104
+    },
+    {
+      "condition": "10",
+      "gallery_size": 10,
+      "topk": 5,
+      "windows": 5767,
+      "original_sentence_trials": 2482,
+      "unique_query_texts": 241,
+      "top1": 0.1322683088799791,
+      "top_min5K": 0.5726756590028579,
+      "mean_reciprocal_rank": 0.33279818544785184
+    },
+    {
+      "condition": "50",
+      "gallery_size": 50,
+      "topk": 5,
+      "windows": 5767,
+      "original_sentence_trials": 2482,
+      "unique_query_texts": 241,
+      "top1": 0.030518724065647106,
+      "top_min5K": 0.13504689303727832,
+      "mean_reciprocal_rank": 0.11094753506282966
+    },
+    {
+      "condition": "100",
+      "gallery_size": 100,
+      "topk": 5,
+      "windows": 5767,
+      "original_sentence_trials": 2482,
+      "unique_query_texts": 241,
+      "top1": 0.013800327365920849,
+      "top_min5K": 0.06587845481892736,
+      "mean_reciprocal_rank": 0.06423099680493276
+    },
+    {
+      "condition": "full",
+      "gallery_size": 241,
+      "topk": 5,
+      "windows": 5767,
+      "original_sentence_trials": 2482,
+      "unique_query_texts": 241,
+      "top1": 0.006389760758023858,
+      "top_min5K": 0.03184517477245604,
+      "mean_reciprocal_rank": 0.03295717046906551
+    }
+  ],
+  "excluded_conditions": [],
+  "aggregation": "Equal-participant mean of window-level native-midrank metrics; no participant differences/CIs.",
+  "full_gallery_scope": "Unique exact-text per-window retrieval; not native batch64 or native grouped full-gallery retrieval.",
+  "test_predictions_refit": false,
+  "elapsed_s": 11.635015470998042
+}

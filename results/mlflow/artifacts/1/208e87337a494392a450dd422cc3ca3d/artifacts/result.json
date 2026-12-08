@@ -1,0 +1,40 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "development.aligned.mean_image_cosine": 0.7396816762966306,
+    "development.aligned.mean_image_mse": 0.0008834806736559498,
+    "development.group_misaligned.mean_image_cosine": 0.6554852833354222,
+    "development.group_misaligned.mean_image_mse": 0.0011141184389324515,
+    "main score": 0.7396816762966306
+  },
+  "mlflow_end_time_ms": 1792045787000,
+  "mlflow_start_time_ms": 1792045137000,
+  "name": "fMRI spatial smoothing · fit both pairings · penalty 0.1 · sub-07",
+  "params": {
+    "alpha": "0.1",
+    "dataset": "NSD",
+    "model": "Ridge",
+    "paired_alignments": "aligned,group_misaligned",
+    "participant_unit": "unit-D",
+    "selected_aligned": "True",
+    "selected_group_misaligned": "False",
+    "setting/bytes": "9618",
+    "split": "train/dev",
+    "transform": "train_standardized_spatial_gaussian"
+  },
+  "run_id": "208e87337a494392a450dd422cc3ca3d",
+  "source_end_time_ms": 1792045787000,
+  "source_start_time_ms": 1792045137000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "development image-feature cosine, aligned recordings, one participant",
+    "mlflow.parentRunId": "d6d244aa596a4cb6a644aa2cb2b4da96",
+    "mlflow.runName": "fMRI spatial smoothing · fit both pairings · penalty 0.1 · sub-07",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792045787000",
+    "neuroai.source_start_time_ms": "1792045137000",
+    "run_kind": "candidate_fit",
+    "tracking_detail": "reviewed_fit_metadata"
+  }
+}

@@ -1,0 +1,7 @@
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+{"arm": "retained", "status": "profile_complete", "step_max": 1.472563206218183, "validation_seconds": 1.4232978830114007}
+{"arm": "full", "status": "profile_complete", "step_max": 0.05935733579099178, "validation_seconds": 1.5430760188028216}
+{"arm": "residual", "status": "profile_complete", "step_max": 0.059148410335183144, "validation_seconds": 1.55480478098616}

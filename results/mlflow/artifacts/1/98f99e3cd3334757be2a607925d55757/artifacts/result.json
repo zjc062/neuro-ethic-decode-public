@@ -1,0 +1,33 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "main score": 0.6038525639788164,
+    "test_accuracy": 0.5623318385650224,
+    "test_roc_auc": 0.6038525639788164,
+    "train_accuracy": 1.0,
+    "train_roc_auc": 1.0
+  },
+  "mlflow_end_time_ms": 1791402634000,
+  "mlflow_start_time_ms": 1791402474000,
+  "name": "Decoder controls · Brain Treebank · part of speech across sessions",
+  "params": {
+    "folds_completed": "1",
+    "independent_participants": "1",
+    "split": "CrossSession",
+    "target": "VERB versus NOUN"
+  },
+  "run_id": "98f99e3cd3334757be2a607925d55757",
+  "source_end_time_ms": 1791402634000,
+  "source_start_time_ms": 1791402474000,
+  "status": "FINISHED",
+  "tags": {
+    "comparison_scope": "single_participant_reference",
+    "main score": "word-class discrimination across recording sessions, area under the curve",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · Brain Treebank · part of speech across sessions",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791402634000",
+    "neuroai.source_start_time_ms": "1791402474000"
+  }
+}

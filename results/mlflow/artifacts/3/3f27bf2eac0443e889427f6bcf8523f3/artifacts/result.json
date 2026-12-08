@@ -1,0 +1,21 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1791254292000,
+  "mlflow_start_time_ms": 1791227460000,
+  "name": "Typing controls · Compute profiles",
+  "params": {},
+  "run_id": "3f27bf2eac0443e889427f6bcf8523f3",
+  "source_end_time_ms": 1791254292000,
+  "source_start_time_ms": 1791227460000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "d3f7156844874fe28ca5dfb415364f56",
+    "mlflow.runName": "Typing controls · Compute profiles",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791254292000",
+    "neuroai.source_start_time_ms": "1791227460000",
+    "record_kind": "study group"
+  }
+}

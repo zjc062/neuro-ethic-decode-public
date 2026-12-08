@@ -1,0 +1,35 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "main score": 0.6646540896845167,
+    "mean_image_cosine": 0.6646540896845167,
+    "top1": 0.001
+  },
+  "mlflow_end_time_ms": 1792046628000,
+  "mlflow_start_time_ms": 1792046462000,
+  "name": "fMRI processing · 64 principal components · test · mismatched training · sub-01",
+  "params": {
+    "alignment": "group_misaligned",
+    "alpha": "10.0",
+    "dataset": "NSD",
+    "model": "Ridge",
+    "participant_unit": "unit-A",
+    "split": "test",
+    "transform": "train_standardized_pca64"
+  },
+  "run_id": "fc0918d298414332a16bad73d3257af4",
+  "source_end_time_ms": 1792046628000,
+  "source_start_time_ms": 1792046462000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "test image-feature cosine, three repetitions averaged",
+    "mlflow.parentRunId": "75984deb9948410b998ca73ef9d4757b",
+    "mlflow.runName": "fMRI processing · 64 principal components · test · mismatched training · sub-01",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792046628000",
+    "neuroai.source_start_time_ms": "1792046462000",
+    "run_kind": "condition_evaluation",
+    "tracking_detail": "published_figure_endpoints"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796268191597,
+  "mlflow_start_time_ms": 1796268191583,
+  "name": "Delta / dinov2-prefetch / 22550822",
+  "params": {},
+  "run_id": "13bafc4c7091442ebd113d2f8a8c57ab",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Delta / dinov2-prefetch / 22550822",
+    "neuroai.family": "scheduler",
+    "phase": "prefetch",
+    "record_kind": "slurm_attempt",
+    "role": "prefetch",
+    "slurm_state": "COMPLETED"
+  }
+}

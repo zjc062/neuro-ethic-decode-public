@@ -1,0 +1,24 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.245\linewidth}>{\raggedright\arraybackslash}p{0.335\linewidth}>{\raggedright\arraybackslash}p{0.365\linewidth}@{}}
+\caption{Publicly available recording datasets and the tasks evaluated in this study.}\label{tab:dataset-inventory}\\
+\toprule Dataset and recording approach & Prediction task & Analysed participants and scope \\ \midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Dataset and recording approach & Prediction task & Analysed participants and scope \\ \midrule
+\endhead
+\midrule\multicolumn{3}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Nieuwland language comprehension; scalp EEG \citep{nieuwland2018} & Identify a presented word from supplied candidates; vary the preceding words available to the decoder & 222 participants in the original evaluation; 38 held-out participants from another laboratory \\[5pt]
+Brennan--Hale naturalistic listening; scalp EEG \citep{brennan2019} & Identify speech content from supplied candidates & 31 participants; 13,330 test words \\[5pt]
+ZuCo natural reading; scalp EEG \citep{zuco2018} & Identify sentences; compare adaptation and measured eye features & 12 participants for retrieval and adaptation; 10 for the matched eye-feature comparison \\[5pt]
+THINGS-EEG2 (EEG-EditBench and CBraMod analyses); scalp EEG \citep{gifford2022} & Identify images and distinguish original from edited images; vary training and score cutoffs & 10 participants in the main matched analyses; separate transfer analyses include 3 held-out participants \\[5pt]
+Stieger motor imagery; scalp EEG \citep{stieger2021} & Classify four task categories in a cued motor-imagery experiment & 13 held-out participants; 25,178 eligible test trials \\[5pt]
+Brain2Qwerty typing (public version of the decoder); MEG \citep{brain2qwerty,farmako2026} & Transcribe cued typed sentences; examine known event timing & 19 participants; 190 of 521 sentences in the main matched comparison; a separate event diagnostic uses one record \\[5pt]
+Tang story listening (training and decoder test releases); fMRI \citep{lebel2023,tang2023} & Produce text describing heard language; predict recorded responses from story features & The same 3 participants; 82 encoding training stories and one shared test story; linked releases \texttt{ds003020} and \texttt{ds004510} \\[5pt]
+Natural Scenes Dataset (MindEye2); fMRI \citep{nsd} & Reconstruct or identify viewed images & 4 participants; 64 shared images for the matched-versus-mismatched and refinement comparison and 1,000 for the separate personal-training comparison \\[5pt]
+Brain Treebank; depth-electrode EEG \citep{braintreebank} & Classify linguistic features and detect speech, using the Neuroprobe task suite \citep{neuroprobe} & 6 participants; two movie-based evaluation folds per participant; 14,811 part-of-speech test rows \\[5pt]
+Willett speech neuroprosthesis (SpeechBCI); intracortical arrays \citep{willett2023} & Transcribe attempted speech; examine changes after language-model rescoring & 1 participant; 591 utterances in the matched-versus-mismatched comparison, with the full 600-utterance sample reported separately \\[5pt]
+Kunz verbal behaviors; intracortical arrays \citep{kunz2025} & Classify cued words and verbal behavior; vary observation duration and training condition & 4 participants; 1,421 trials; earlier timing analysis uses ten folds; new word transfer holds out blocks in 10/5/10/4 folds \\[5pt]
+\end{longtable}
+\endgroup

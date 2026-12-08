@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "metric": "Top-1_accuracy",
+    "direction": "higher_is_better",
+    "independent_unit": "participant",
+    "candidates": 197,
+    "cohorts": {
+      "C02": {
+        "label": "Original cohort",
+        "participants": 222,
+        "queries": 66060
+      },
+      "C03": {
+        "label": "New participants at another laboratory",
+        "participants": 38,
+        "queries": 11366
+      }
+    },
+    "uncertainty": "Descriptive paired participant values only; no population confidence intervals or equivalence test.",
+    "interpretation": {
+      "shared_history": "Both shared C and CN contain earlier neural-derived predictions; current-score on/off holds this history fixed. Shared C is not brain-free.",
+      "recursive_history": "C and CN generate their own histories; CN-minus-C is a whole-system comparison.",
+      "C02": "Previously inspected TEST, original raw-support overlap, offline windows and fixed menus remain. A retains audited mixed GPU/CPU saved TEST scores; B uses a matched current backend for selected and old anchors.",
+      "C03": "New people/site/acquisition under the same fixed families, vocabulary, decoder and known word schedule; not an isolated site effect or new-stimulus replication.",
+      "C03_access": [
+        "known word timing and output count",
+        "offline -0.5 to+2.5sec EEG windows",
+        "native record-wise preprocessing and normalization",
+        "120Hz representation and frozen74-channel order,34present40nativezero-fill",
+        "same public target families and fixed vocabulary"
+      ],
+      "C03_historical_use": "LOND was excluded from audited project Word pipelines and their 260-record cache; no claim of universal historical noninspection.",
+      "generalization": "No separate identification of participant, site and acquisition effects; no independent-stimulus, online-decoding, robust-to-all-calibration or population-significance claim."
+    },
+    "additional_boundaries": [
+      "Shared decoded history already contains information from earlier recordings; its contrast isolates only the current recording conditional on that history.",
+      "Separate recursive histories compare whole systems and do not isolate the current recording.",
+      "Laboratory, participants and acquisition change together; stimulus families and vocabulary remain shared.",
+      "Selected recalibration parameters equal the original settings, so the primary recalibration difference is zero by construction.",
+      "The 197-item uniform-chance reference is not a substitute for the fitted context-only comparator."
+    ],
+    "aggregation": "Saved group summaries; mean and intervals copied without recomputation.",
+    "value_scale": "All probabilities, error rates, accuracies and their differences are fractions unless a field explicitly says percent or percentage_points. Multiply by 100 for percent display. CLIP cosine, BERTScore and log-loss retain native units."
+  },
+  "rows": [
+    {
+      "id": "oracle_CN-minus-oracle_C",
+      "mean": 0.020505417213790064,
+      "ci95": null,
+      "cohort": "C02",
+      "history": "true",
+      "log_loss_difference_nats": -0.050664492315943783
+    },
+    {
+      "id": "nohistory_CN-minus-P",
+      "mean": 0.009932610824014193,
+      "ci95": null,
+      "cohort": "C02",
+      "history": "no_history",
+      "log_loss_difference_nats": -0.1090487615409351
+    },
+    {
+      "id": "shared_CN-minus-shared_C",
+      "mean": 0.006769151289316344,
+      "ci95": null,
+      "cohort": "C02",
+      "history": "shared",
+      "log_loss_difference_nats": -0.04946623874060751
+    },
+    {
+      "id": "selected_CN-minus-self_C",
+      "mean": -0.0021576842456736923,
+      "ci95": null,
+      "cohort": "C02",
+      "history": "recursive",
+      "log_loss_difference_nats": -0.40550573504715587
+    },
+    {
+      "id": "shared_CN-minus-shared_C",
+      "mean": 0.0010667038714675865,
+      "ci95": null,
+      "cohort": "C03",
+      "history": "shared",
+      "log_loss_difference_nats": 0.01858887368701754
+    },
+    {
+      "id": "selected_recursive_CN-minus-recursive_C",
+      "mean": -0.004856959704520673,
+      "ci95": null,
+      "cohort": "C03",
+      "history": "recursive",
+      "log_loss_difference_nats": -0.24949033933072787
+    }
+  ]
+}

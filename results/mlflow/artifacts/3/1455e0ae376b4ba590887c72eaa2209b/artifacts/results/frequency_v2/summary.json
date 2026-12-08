@@ -1,0 +1,67 @@
+{
+  "job": "514044",
+  "training_job": "514043",
+  "retained_test_sentence_groups": 33,
+  "retained_test_keys": 13695,
+  "observed_person_sentence_cells": 320,
+  "model_selection": "Fixed15epochs, validation accuracy only; no test-based checkpoint or hyperparameter selection",
+  "pooled_accuracy": {
+    "aligned": 0.18342460752099307,
+    "frequency_prior": 0.14581964220518437,
+    "pairing_control_mean": 0.1239576487769259
+  },
+  "equal_person_then_sentence_accuracy": {
+    "aligned": 0.18173168142244814,
+    "frequency_prior": 0.14965328592458152,
+    "pairing_control_mean": 0.12708225039170035
+  },
+  "paired_effects": {
+    "aligned_minus_frequency_prior": {
+      "equal_person_then_sentence_difference": 0.03207839549786659,
+      "descriptive_crossed_bootstrap_95ci": [
+        0.012086003757826556,
+        0.049420899205816916
+      ]
+    },
+    "aligned_minus_pairing_control_mean": {
+      "equal_person_then_sentence_difference": 0.05464943103074779,
+      "descriptive_crossed_bootstrap_95ci": [
+        0.03605729366338218,
+        0.07114747417375512
+      ]
+    }
+  },
+  "timing_jitter": {
+    "0.0": {
+      "accuracy": 0.18342460752099307,
+      "balanced_accuracy": 0.05719495113393066,
+      "macro_f1": 0.041948472265627854,
+      "top5": 0.6075940124132895
+    },
+    "0.1": {
+      "accuracy": 0.16356334428623584,
+      "balanced_accuracy": 0.05033017851350971,
+      "macro_f1": 0.0359409153703819,
+      "top5": 0.5687477181453086
+    },
+    "0.25": {
+      "accuracy": 0.13537787513691127,
+      "balanced_accuracy": 0.041135297570097346,
+      "macro_f1": 0.028311609724401093,
+      "top5": 0.5198977729098211
+    },
+    "0.5": {
+      "accuracy": 0.12676159182183278,
+      "balanced_accuracy": 0.038343186835416126,
+      "macro_f1": 0.025983424455779686,
+      "top5": 0.5009857612267251
+    }
+  },
+  "limitations": [
+    "Exploratory follow-up after inspecting class-balanced v1; not a pristine confirmatory test.",
+    "Inference conditions on these fitted models, observed retention and same-person train/test design; not unseen-person transfer.",
+    "Paired intervals independently resample people and shared sentence groups, retaining missing cells; they do not include model refitting or initialization uncertainty.",
+    "Five shifts are controls, not additional participants or a formal randomization p-value.",
+    "Signals consume -0.2 to +0.8 seconds relative to a known event; this is not causal online detection or continuous-text decoding."
+  ]
+}

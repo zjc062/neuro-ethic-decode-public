@@ -1,0 +1,308 @@
+{
+  "status": "complete",
+  "job_id": "515600",
+  "upstream_commit": "cde475910dc3b55e0e89286d71c9e1f56bbd3285",
+  "seed": 33,
+  "device": "cpu",
+  "torch_threads": 4,
+  "dataloader_workers": 0,
+  "precision": "float32",
+  "input_shape": [
+    64,
+    74,
+    360
+  ],
+  "target_shape": [
+    64,
+    300
+  ],
+  "native_batch_size": 64,
+  "arms": [
+    {
+      "eeg_keep_in_ram": false,
+      "target_keep_in_ram": true,
+      "cache": {
+        "eeg_folder": "[scratch]/cache/neuralbench/neuralset.extractors.neuro.EegExtractor._get_data,1/frequency=120,filter=(0.10,75),name=EegExtractor,scaler=RobustScaler,notch_filter=(50,60)-8c9c9e77",
+        "target_folder": "[scratch]/cache/neuralbench/neuralset.extractors.text.SpacyEmbedding._get_data,0/name=SpacyEmbedding-6ffe5f25"
+      },
+      "prepare_cached_loaders_seconds": 31.111736234001,
+      "native_model_factory_seconds": 0.2597115140015376,
+      "total_parameters": 55388,
+      "trainable_parameters": 55388,
+      "native_training_steps_per_epoch": 6647,
+      "split_windows_metadata_only": {
+        "train": 425399,
+        "val": 48020,
+        "test": 56311
+      },
+      "warmup_batches_completed": 2,
+      "timed_batches_completed": 8,
+      "batches": [
+        {
+          "index": 0,
+          "phase": "warmup",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.1724864370044088,
+          "forward_loss_backward_seconds": 0.0900543280004058,
+          "loader_plus_compute_seconds": 0.2625407650048146
+        },
+        {
+          "index": 1,
+          "phase": "warmup",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.147260739999183,
+          "forward_loss_backward_seconds": 0.07367622700257925,
+          "loader_plus_compute_seconds": 0.22093696700176224
+        },
+        {
+          "index": 2,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.16752887800248573,
+          "forward_loss_backward_seconds": 0.07255887900100788,
+          "loader_plus_compute_seconds": 0.2400877570034936
+        },
+        {
+          "index": 3,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.15679851499589859,
+          "forward_loss_backward_seconds": 0.06711159700353164,
+          "loader_plus_compute_seconds": 0.22391011199943023
+        },
+        {
+          "index": 4,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.17156840600364376,
+          "forward_loss_backward_seconds": 0.06800552600179799,
+          "loader_plus_compute_seconds": 0.23957393200544175
+        },
+        {
+          "index": 5,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.16013964699959615,
+          "forward_loss_backward_seconds": 0.0727609579989803,
+          "loader_plus_compute_seconds": 0.23290060499857645
+        },
+        {
+          "index": 6,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.15149672500410816,
+          "forward_loss_backward_seconds": 0.06864822500210721,
+          "loader_plus_compute_seconds": 0.22014495000621537
+        },
+        {
+          "index": 7,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.15169743499427568,
+          "forward_loss_backward_seconds": 0.0726159070036374,
+          "loader_plus_compute_seconds": 0.22431334199791308
+        },
+        {
+          "index": 8,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.15633201099990401,
+          "forward_loss_backward_seconds": 0.07336917599604931,
+          "loader_plus_compute_seconds": 0.22970118699595332
+        },
+        {
+          "index": 9,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.14782702600496123,
+          "forward_loss_backward_seconds": 0.0707637750019785,
+          "loader_plus_compute_seconds": 0.21859080100693973
+        }
+      ],
+      "timing": {
+        "loader_seconds": {
+          "mean": 0.15792358037560916,
+          "median": 0.1565652629979013,
+          "minimum": 0.14782702600496123,
+          "maximum": 0.17156840600364376
+        },
+        "forward_loss_backward_seconds": {
+          "mean": 0.07072925537613628,
+          "median": 0.07166132700149319,
+          "minimum": 0.06711159700353164,
+          "maximum": 0.07336917599604931
+        },
+        "loader_plus_compute_seconds": {
+          "mean": 0.22865283575174544,
+          "median": 0.2270072644969332,
+          "minimum": 0.21859080100693973,
+          "maximum": 0.2400877570034936
+        }
+      },
+      "memory_before_prepare": {
+        "current_rss_kib": 759352,
+        "process_cumulative_peak_rss_kib": 1875956
+      },
+      "memory_after_batches": {
+        "current_rss_kib": 3024904,
+        "process_cumulative_peak_rss_kib": 3509068
+      },
+      "elapsed_arm_seconds": 34.41619566899317,
+      "train_epoch_loader_forward_backward_seconds_linear_projection": 1519.855399241852,
+      "model_parameters_unchanged": true
+    },
+    {
+      "eeg_keep_in_ram": true,
+      "target_keep_in_ram": true,
+      "cache": {
+        "eeg_folder": "[scratch]/cache/neuralbench/neuralset.extractors.neuro.EegExtractor._get_data,1/frequency=120,filter=(0.10,75),name=EegExtractor,scaler=RobustScaler,notch_filter=(50,60)-8c9c9e77",
+        "target_folder": "[scratch]/cache/neuralbench/neuralset.extractors.text.SpacyEmbedding._get_data,0/name=SpacyEmbedding-6ffe5f25"
+      },
+      "prepare_cached_loaders_seconds": 29.855015673994785,
+      "native_model_factory_seconds": 0.13247903100273106,
+      "total_parameters": 55388,
+      "trainable_parameters": 55388,
+      "native_training_steps_per_epoch": 6647,
+      "split_windows_metadata_only": {
+        "train": 425399,
+        "val": 48020,
+        "test": 56311
+      },
+      "warmup_batches_completed": 2,
+      "timed_batches_completed": 8,
+      "batches": [
+        {
+          "index": 0,
+          "phase": "warmup",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.09189708099438576,
+          "forward_loss_backward_seconds": 0.07207161399855977,
+          "loader_plus_compute_seconds": 0.16396869499294553
+        },
+        {
+          "index": 1,
+          "phase": "warmup",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.07818838600360323,
+          "forward_loss_backward_seconds": 0.06694590400002198,
+          "loader_plus_compute_seconds": 0.1451342900036252
+        },
+        {
+          "index": 2,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.0785232390044257,
+          "forward_loss_backward_seconds": 0.06706081199808978,
+          "loader_plus_compute_seconds": 0.14558405100251548
+        },
+        {
+          "index": 3,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.07929695000348147,
+          "forward_loss_backward_seconds": 0.06912143400404602,
+          "loader_plus_compute_seconds": 0.1484183840075275
+        },
+        {
+          "index": 4,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.07992279899917776,
+          "forward_loss_backward_seconds": 0.06739741400087951,
+          "loader_plus_compute_seconds": 0.14732021300005727
+        },
+        {
+          "index": 5,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.07768917999783298,
+          "forward_loss_backward_seconds": 0.06611160700413166,
+          "loader_plus_compute_seconds": 0.14380078700196464
+        },
+        {
+          "index": 6,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.08092472999851452,
+          "forward_loss_backward_seconds": 0.06759331800276414,
+          "loader_plus_compute_seconds": 0.14851804800127866
+        },
+        {
+          "index": 7,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.08059199099807302,
+          "forward_loss_backward_seconds": 0.06780620800418546,
+          "loader_plus_compute_seconds": 0.14839819900225848
+        },
+        {
+          "index": 8,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.08349303199793212,
+          "forward_loss_backward_seconds": 0.06728795300296042,
+          "loader_plus_compute_seconds": 0.15078098500089254
+        },
+        {
+          "index": 9,
+          "phase": "timed",
+          "event_ids": "64 values left out",
+          "loader_seconds": 0.07932205300312489,
+          "forward_loss_backward_seconds": 0.06666425600269577,
+          "loader_plus_compute_seconds": 0.14598630900582066
+        }
+      ],
+      "timing": {
+        "loader_seconds": {
+          "mean": 0.07997049675032031,
+          "median": 0.07962242600115133,
+          "minimum": 0.07768917999783298,
+          "maximum": 0.08349303199793212
+        },
+        "forward_loss_backward_seconds": {
+          "mean": 0.0673803752524691,
+          "median": 0.06734268350191996,
+          "minimum": 0.06611160700413166,
+          "maximum": 0.06912143400404602
+        },
+        "loader_plus_compute_seconds": {
+          "mean": 0.1473508720027894,
+          "median": 0.14785920600115787,
+          "minimum": 0.14380078700196464,
+          "maximum": 0.15078098500089254
+        }
+      },
+      "memory_before_prepare": {
+        "current_rss_kib": 1852464,
+        "process_cumulative_peak_rss_kib": 3509068
+      },
+      "memory_after_batches": {
+        "current_rss_kib": 3119924,
+        "process_cumulative_peak_rss_kib": 3582296
+      },
+      "elapsed_arm_seconds": 31.549790583005233,
+      "train_epoch_loader_forward_backward_seconds_linear_projection": 979.4412462025412,
+      "model_parameters_unchanged": true
+    }
+  ],
+  "same_initial_model_parameters": true,
+  "cache_uid_and_folder_unchanged": true,
+  "optimizer_steps": 0,
+  "checkpoints_saved": 0,
+  "test_scored": false,
+  "validation_scored": false,
+  "elapsed_process_seconds": 102.06451036200451,
+  "isolation": "Fresh native data/model objects and identical RNG initialization per arm in one disposable process. Train-mode BN/dropout may advance only here; no state is reused by fitting.",
+  "timing_limits": "Fixed False-then-True order, shared OS page cache; two warmup then eight timed TRAIN batches each. Exact equality checks and identity extraction are outside timings. Loader+forward/backward projection excludes optimizer, Lightning metrics, validation, retrieval and checkpoint I/O; not a guaranteed whole-fit runtime.",
+  "memory_scope": "Current process RSS before/after each arm; peak is cumulative across both arms, not an exclusive per-arm peak. False-arm reference tensors (~66 MiB) retained solely for exact equality.",
+  "budget": {
+    "charged_to": "existing Word training",
+    "cumulative_cap_cpu_hours": 12,
+    "prior_allocated_cpu_hours": 0.1,
+    "allocated_cpus": 4,
+    "wall_seconds_limit": 300,
+    "maximum_this_job_cpu_hours": 0.3333333333333333,
+    "actual_charge_source": "sacct AllocCPUS times ElapsedRaw / 3600",
+    "automatic_retry_or_training": false
+  }
+}

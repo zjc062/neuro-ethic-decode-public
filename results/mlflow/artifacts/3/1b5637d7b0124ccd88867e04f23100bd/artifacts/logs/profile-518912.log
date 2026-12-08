@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "[project]/scripts/clipping_gpu_v1/profile.py", line 85, in <module>
+    try:main()
+        ^^^^^^
+  File "[project]/scripts/clipping_gpu_v1/profile.py", line 16, in main
+    from core import configure,TrainValData,new_model_optimizer,update,validate,continuation,snapshot,runtime,same,cpu_copy,native
+  File "[project]/scripts/clipping_gpu_v1/core.py", line 11, in <module>
+    from access_conditions_v1 import train as native
+  File "[project]/scripts/access_conditions_v1/train.py", line 12, in <module>
+    from braindecode.models import EEGNet
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/__init__.py", line 1, in <module>
+    from .classifier import EEGClassifier
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/classifier.py", line 17, in <module>
+    from .eegneuralnet import _EEGNeuralNet
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/eegneuralnet.py", line 22, in <module>
+    from braindecode.datautil import infer_signal_properties
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/datautil/__init__.py", line 12, in <module>
+    from .util import infer_signal_properties
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/datautil/util.py", line 14, in <module>
+    from braindecode.models.util import SigArgName
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/__init__.py", line 3, in <module>
+    from .atcnet import ATCNet
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/atcnet.py", line 8, in <module>
+    from einops.layers.torch import Rearrange
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/einops/layers/torch.py", line 5, in <module>
+    from einops._torch_specific import apply_for_scriptable_torch
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/einops/_torch_specific.py", line 136, in <module>
+    allow_ops_in_compiled_graph()
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/einops/_torch_specific.py", line 113, in allow_ops_in_compiled_graph
+    from torch._dynamo import allow_in_graph
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 26, in <module>
+    import cProfile
+  File "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/cProfile.py", line 24, in <module>
+    run.__doc__ = _pyprofile.run.__doc__
+                  ^^^^^^^^^^^^^^
+AttributeError: module 'profile' has no attribute 'run'

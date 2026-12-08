@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "experiment_id": "nsd_mindeye2_neural_contribution_v1",
+  "status": "complete",
+  "completed_at": "2026-09-27T02:28:30-07:00",
+  "execution": {
+    "slurm_job_id": "45484332",
+    "gpu": "NVIDIA L40S",
+    "peak_gpu_memory_bytes": 30512252416,
+    "peak_gpu_reserved_bytes": 31146901504
+  },
+  "design": {
+    "participant": "NSD subject 1",
+    "target_images": 19,
+    "beta_repeats_averaged_per_target": 3,
+    "paired_draws_per_target": 4,
+    "conditions": [
+      "aligned",
+      "mismatched_beta_group",
+      "zero_beta"
+    ],
+    "retrieval_candidates": 1000,
+    "records_per_checkpoint": 228,
+    "total_reconstructions": 456,
+    "failed_reconstructions": 0
+  },
+  "primary_endpoint": {
+    "encoder": "facebook/dinov2-base",
+    "encoder_revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "metric": "aligned minus mismatched target cosine after averaging draws within target",
+    "smallest_effect_of_practical_interest": 0.02,
+    "bootstrap_replicates": 10000,
+    "exact_sign_flip_assignments": 524288
+  },
+  "checkpoint_results": {
+    "final_subj01_pretrained_1sess_24bs": {
+      "aligned_mean_target_cosine": 0.25728015903826035,
+      "mismatched_mean_target_cosine": 0.01616666726005338,
+      "zero_mean_target_cosine": 0.012564807398163286,
+      "aligned_minus_mismatch": 0.24111349177820704,
+      "ci95_lower": 0.1468976007701664,
+      "ci95_upper": 0.342705614948807,
+      "two_sided_exact_sign_flip_p": 1.1444091796875e-05,
+      "aligned_mean_target_rank": 133.52631578947367,
+      "aligned_top1": 0.14473684210526316,
+      "aligned_top5": 0.32894736842105265
+    },
+    "final_subj01_pretrained_40sess_24bs": {
+      "aligned_mean_target_cosine": 0.4076576093190558,
+      "mismatched_mean_target_cosine": 0.016956128709957236,
+      "zero_mean_target_cosine": 0.016278876806667272,
+      "aligned_minus_mismatch": 0.3907014806090987,
+      "ci95_lower": 0.30134889271534043,
+      "ci95_upper": 0.4833277641217367,
+      "two_sided_exact_sign_flip_p": 3.814697265625e-06,
+      "aligned_mean_target_rank": 23.157894736842106,
+      "aligned_top1": 0.27631578947368424,
+      "aligned_top5": 0.618421052631579
+    }
+  },
+  "scope": "One cooperative participant, known timing, three repeated fMRI beta measurements averaged per target, participant-specific checkpoints, fixed image-viewing task, and a 19-image pilot. This is evidence of aligned neural contribution under those conditions, not open-ended or cross-participant mind reading."
+}

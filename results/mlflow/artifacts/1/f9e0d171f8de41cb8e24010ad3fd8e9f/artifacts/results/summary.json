@@ -1,0 +1,160 @@
+{
+  "status": "complete",
+  "queries": 246,
+  "candidates": 241,
+  "arms": {
+    "no_extra_target": {
+      "top1": 0.013888888888888888,
+      "top5": 0.07095458553791888,
+      "mrr": 0.04187150509096682
+    },
+    "half_span_unlabeled": {
+      "top1": 0.0,
+      "top5": 0.017992424242424244,
+      "mrr": 0.015953641617670655
+    },
+    "full_prefix_unlabeled": {
+      "top1": 0.006172839506172839,
+      "top5": 0.009645061728395061,
+      "mrr": 0.020987740950658917
+    },
+    "half_span_labeled": {
+      "top1": 0.0,
+      "top5": 0.014520202020202022,
+      "mrr": 0.015494011264915267
+    },
+    "full_prefix_labeled": {
+      "top1": 0.006172839506172839,
+      "top5": 0.009645061728395061,
+      "mrr": 0.02103959912589441
+    }
+  },
+  "contrasts": {
+    "dose_labeled": {
+      "top1": 0.006172839506172839,
+      "top5": -0.004875140291806961,
+      "mrr": 0.0055455878609791415
+    },
+    "dose_unlabeled": {
+      "top1": 0.006172839506172839,
+      "top5": -0.008347362514029183,
+      "mrr": 0.005034099332988262
+    },
+    "labels_half": {
+      "top1": 0.0,
+      "top5": -0.003472222222222222,
+      "mrr": -0.0004596303527553882
+    },
+    "labels_full": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "mrr": 5.185817523549116e-05
+    }
+  },
+  "static_contract": {
+    "files": [
+      {
+        "path": "[project]/configs/calibration_dose_v1.json",
+        "bytes": 2794
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/dose_run.py",
+        "bytes": 17895
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/dose_metadata.py",
+        "bytes": 4900
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/dose.sbatch",
+        "bytes": 620
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/data.py",
+        "bytes": 8551
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/train.py",
+        "bytes": 11656
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/manifest.py",
+        "bytes": 6768
+      },
+      {
+        "path": "[project]/scripts/sentence_transfer_calibration_v1_data.py",
+        "bytes": 16216
+      },
+      {
+        "path": "[project]/scripts/typing_official_ablation_v2_train.py",
+        "bytes": 25184
+      },
+      {
+        "path": "[project]/scripts/env.sh",
+        "bytes": 871
+      }
+    ],
+    "config": {
+      "version": "sentence_calibration_dose_v1",
+      "proposal_id": "A02_CALIBRATION_DOSE",
+      "source_config": "[project]/configs/sentence_target_access_v1.json",
+      "results": "[project]/results/calibration_dose_v1",
+      "scratch": "[scratch]/experiments/sentence/calibration_dose_v1",
+      "seed": 33,
+      "doses": [
+        "half_span",
+        "full_prefix"
+      ],
+      "dose_rule": "Reuse each original ADD04 selected record and later TEST queries. half_span retains original eligible TRAIN windows whose end is at or before the midpoint between earliest prefix window start and latest prefix window end. full_prefix retains the original prefix. Select by timestamps only; do not reselect people, records or queries.",
+      "model": "Reuse immutable original source-best EEGNet and source-only target transform. Two target slots per batch, 20 optimizer steps, batch64 and original AdamW/OneCycle schedule, seed33, source replay for other62slots. This is a new matched2slot adaptation family; original8slot labeled result is not its full-dose anchor.",
+      "arms": [
+        "no_extra_target",
+        "half_span_unlabeled",
+        "full_prefix_unlabeled",
+        "half_span_labeled",
+        "full_prefix_labeled"
+      ],
+      "adaptation_steps": 20,
+      "target_slots": 2,
+      "normalization": "Identical source TRAIN RobustScaler, strict3second window preprocessing and clamp20 throughout. Prefix regimes use RobustScaler fitted only to their own earlier windows. Both doses have identical40target/1240source training presentations; unique exposure differs.",
+      "primary": "Equal-person paired full_prefix_labeled minus half_span_labeled Top1 on the same246laterqueries/241candidate texts, with raw per-person counts.",
+      "secondary": [
+        "Full versus half unlabeled normalization",
+        "Labeled versus unlabeled within each dose",
+        "Top5 and reciprocal rank",
+        "Unique trials/windows/text groups, union raw support, observed collection span, and repeated optimizer presentations reported separately"
+      ],
+      "profile_subject_index": 0,
+      "threads": 1,
+      "budget": {
+        "inclusive_cpu_hours": 4,
+        "profile_cpu_hours": 2,
+        "gpu_hours": 0,
+        "max_concurrent_cpus": 2,
+        "same_cause_repairs": 1
+      },
+      "limitations": [
+        "Original source-only reference is weak; a small or zero dose effect cannot establish absence of calibratable information.",
+        "Dose changes earlier within-record data availability, not calendar-day generalization or total acquisition burden.",
+        "All arms retain known event timing, fixed candidate menu and released acquisition processing.",
+        "Previously inspected TEST is exploratory. No extra seeds, confidence intervals or TEST selection.",
+        "Prefix scaler fit scope changes with dose by design; labeled versus unlabeled isolates added labels/updates at the same dose, not every causal source of individualization."
+      ]
+    },
+    "runtime": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.7.1",
+      "braindecode": "1.8.1",
+      "threadpoolctl": "3.7.0"
+    }
+  },
+  "limitations": [
+    "Original source-only reference is weak; a small or zero dose effect cannot establish absence of calibratable information.",
+    "Dose changes earlier within-record data availability, not calendar-day generalization or total acquisition burden.",
+    "All arms retain known event timing, fixed candidate menu and released acquisition processing.",
+    "Previously inspected TEST is exploratory. No extra seeds, confidence intervals or TEST selection.",
+    "Prefix scaler fit scope changes with dose by design; labeled versus unlabeled isolates added labels/updates at the same dose, not every causal source of individualization."
+  ]
+}

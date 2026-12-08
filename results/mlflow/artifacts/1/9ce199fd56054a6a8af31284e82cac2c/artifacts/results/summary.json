@@ -1,0 +1,322 @@
+{
+  "status": "complete",
+  "seed": 33,
+  "new_training": false,
+  "repeats": [
+    1,
+    2,
+    4
+  ],
+  "rows": "90 values left out",
+  "conditions": [
+    {
+      "repeats": 1,
+      "variant": "aligned",
+      "n_queries": 8000,
+      "means": {
+        "closed_top1": 0.0505,
+        "closed_top5": 0.180625,
+        "present_correct_yield": 0.006500000000000001,
+        "present_wrong_yield": 0.060125,
+        "present_coverage": 0.066625,
+        "absent_false_acceptance": 0.0635
+      },
+      "pooled_precision": 0.0975609756097561,
+      "defined_person_precision_mean": 0.09315806828342482,
+      "defined_precision_participants": 10
+    },
+    {
+      "repeats": 1,
+      "variant": "pairing_control",
+      "n_queries": 8000,
+      "means": {
+        "closed_top1": 0.004875,
+        "closed_top5": 0.022125,
+        "present_correct_yield": 0.000375,
+        "present_wrong_yield": 0.0625,
+        "present_coverage": 0.062875,
+        "absent_false_acceptance": 0.06275
+      },
+      "pooled_precision": 0.005964214711729622,
+      "defined_person_precision_mean": 0.005903400199174847,
+      "defined_precision_participants": 10
+    },
+    {
+      "repeats": 1,
+      "variant": "no_eeg_prior",
+      "n_queries": 8000,
+      "means": {
+        "closed_top1": 0.005,
+        "closed_top5": 0.025,
+        "present_correct_yield": 0.005,
+        "present_wrong_yield": 0.995,
+        "present_coverage": 1.0,
+        "absent_false_acceptance": 1.0
+      },
+      "pooled_precision": 0.005,
+      "defined_person_precision_mean": 0.005,
+      "defined_precision_participants": 10
+    },
+    {
+      "repeats": 2,
+      "variant": "aligned",
+      "n_queries": 4000,
+      "means": {
+        "closed_top1": 0.06325,
+        "closed_top5": 0.22925,
+        "present_correct_yield": 0.008,
+        "present_wrong_yield": 0.07325,
+        "present_coverage": 0.08125,
+        "absent_false_acceptance": 0.077
+      },
+      "pooled_precision": 0.09846153846153846,
+      "defined_person_precision_mean": 0.09455223139433666,
+      "defined_precision_participants": 10
+    },
+    {
+      "repeats": 2,
+      "variant": "pairing_control",
+      "n_queries": 4000,
+      "means": {
+        "closed_top1": 0.00275,
+        "closed_top5": 0.019,
+        "present_correct_yield": 0.0,
+        "present_wrong_yield": 0.07425,
+        "present_coverage": 0.07425,
+        "absent_false_acceptance": 0.0745
+      },
+      "pooled_precision": 0.0,
+      "defined_person_precision_mean": 0.0,
+      "defined_precision_participants": 10
+    },
+    {
+      "repeats": 2,
+      "variant": "no_eeg_prior",
+      "n_queries": 4000,
+      "means": {
+        "closed_top1": 0.005,
+        "closed_top5": 0.025,
+        "present_correct_yield": 0.005,
+        "present_wrong_yield": 0.995,
+        "present_coverage": 1.0,
+        "absent_false_acceptance": 1.0
+      },
+      "pooled_precision": 0.005,
+      "defined_person_precision_mean": 0.005,
+      "defined_precision_participants": 10
+    },
+    {
+      "repeats": 4,
+      "variant": "aligned",
+      "n_queries": 2000,
+      "means": {
+        "closed_top1": 0.0725,
+        "closed_top5": 0.279,
+        "present_correct_yield": 0.0095,
+        "present_wrong_yield": 0.097,
+        "present_coverage": 0.1065,
+        "absent_false_acceptance": 0.10200000000000001
+      },
+      "pooled_precision": 0.0892018779342723,
+      "defined_person_precision_mean": 0.09543217893217892,
+      "defined_precision_participants": 10
+    },
+    {
+      "repeats": 4,
+      "variant": "pairing_control",
+      "n_queries": 2000,
+      "means": {
+        "closed_top1": 0.0055,
+        "closed_top5": 0.024,
+        "present_correct_yield": 0.001,
+        "present_wrong_yield": 0.087,
+        "present_coverage": 0.088,
+        "absent_false_acceptance": 0.0875
+      },
+      "pooled_precision": 0.011363636363636364,
+      "defined_person_precision_mean": 0.009808612440191388,
+      "defined_precision_participants": 10
+    },
+    {
+      "repeats": 4,
+      "variant": "no_eeg_prior",
+      "n_queries": 2000,
+      "means": {
+        "closed_top1": 0.005,
+        "closed_top5": 0.025,
+        "present_correct_yield": 0.005,
+        "present_wrong_yield": 0.995,
+        "present_coverage": 1.0,
+        "absent_false_acceptance": 1.0
+      },
+      "pooled_precision": 0.005,
+      "defined_person_precision_mean": 0.005,
+      "defined_precision_participants": 10
+    }
+  ],
+  "participant_effects": [
+    {
+      "subject": 1,
+      "correct_retained_yield_R4_minus_R1": 0.0,
+      "matched_minus_mismatched_top1": {
+        "1": 0.0525,
+        "2": 0.057499999999999996,
+        "4": 0.060000000000000005
+      }
+    },
+    {
+      "subject": 2,
+      "correct_retained_yield_R4_minus_R1": 0.00875,
+      "matched_minus_mismatched_top1": {
+        "1": 0.02625,
+        "2": 0.0225,
+        "4": 0.04
+      }
+    },
+    {
+      "subject": 3,
+      "correct_retained_yield_R4_minus_R1": 0.00625,
+      "matched_minus_mismatched_top1": {
+        "1": 0.03375,
+        "2": 0.0425,
+        "4": 0.05
+      }
+    },
+    {
+      "subject": 4,
+      "correct_retained_yield_R4_minus_R1": 0.005,
+      "matched_minus_mismatched_top1": {
+        "1": 0.05,
+        "2": 0.0825,
+        "4": 0.09
+      }
+    },
+    {
+      "subject": 5,
+      "correct_retained_yield_R4_minus_R1": 0.0025,
+      "matched_minus_mismatched_top1": {
+        "1": 0.036250000000000004,
+        "2": 0.05,
+        "4": 0.04
+      }
+    },
+    {
+      "subject": 6,
+      "correct_retained_yield_R4_minus_R1": 0.0,
+      "matched_minus_mismatched_top1": {
+        "1": 0.04875,
+        "2": 0.0575,
+        "4": 0.03
+      }
+    },
+    {
+      "subject": 7,
+      "correct_retained_yield_R4_minus_R1": 0.005,
+      "matched_minus_mismatched_top1": {
+        "1": 0.04625,
+        "2": 0.0725,
+        "4": 0.060000000000000005
+      }
+    },
+    {
+      "subject": 8,
+      "correct_retained_yield_R4_minus_R1": -0.0025000000000000022,
+      "matched_minus_mismatched_top1": {
+        "1": 0.0675,
+        "2": 0.09999999999999999,
+        "4": 0.105
+      }
+    },
+    {
+      "subject": 9,
+      "correct_retained_yield_R4_minus_R1": 0.0025,
+      "matched_minus_mismatched_top1": {
+        "1": 0.02625,
+        "2": 0.034999999999999996,
+        "4": 0.085
+      }
+    },
+    {
+      "subject": 10,
+      "correct_retained_yield_R4_minus_R1": 0.0024999999999999988,
+      "matched_minus_mismatched_top1": {
+        "1": 0.06874999999999999,
+        "2": 0.08499999999999999,
+        "4": 0.11
+      }
+    }
+  ],
+  "primary_mean_R4_minus_R1": 0.0029999999999999996,
+  "test/correct_retained_yield_R4_minus_R1": 0.0029999999999999996,
+  "units": "10 participants sharing 200 images; 4/2/1 queries per image. Equal repeats within image, images within person, then people.",
+  "thresholds": "Each participant/repetition/control CAL absent higher q95; strict greater than. Nominal CAL criterion, not guaranteed TEST FAR.",
+  "limitations": [
+    "Exploratory reuse of previously inspected TEST support and R1/R4 endpoints.",
+    "No population uncertainty or significance test; no new independent people.",
+    "Target absent means removed from a fixed 199-item candidate menu, not absence of intent.",
+    "RSVP responses can contain neighboring-stimulus information; pairing control is evaluation-only.",
+    "R2 uses the same original four trials, grouped into two cross-session pairs; no new acquisition."
+  ],
+  "recipe": {
+    "data": {
+      "study": {
+        "source": {
+          "name": "GiffordRepetitions",
+          "infra": null,
+          "path": "[scratch]/experiments/image_cbramod_finetune_v2",
+          "timelines": {
+            "name": "TimelineLoader",
+            "infra": {
+              "backend": "ProcessPool",
+              "folder": null,
+              "mode": "cached",
+              "keep_in_ram": true,
+              "max_jobs": 128
+            }
+          },
+          "version": "",
+          "query": null,
+          "epochs_root": "[scratch]/experiments/image_cbramod_v1",
+          "base_root": "[scratch]/experiments/image/d05_v1",
+          "results_root": "[project]/results/image_cbramod_finetune_v2"
+        }
+      },
+      "repetitions": [
+        1,
+        2,
+        4
+      ]
+    },
+    "model": {
+      "name": "FrozenPretrainedCBraMod",
+      "seed": 33,
+      "batch_size": 64,
+      "device": "cpu"
+    },
+    "seed": 33,
+    "source_code": [
+      {
+        "path": "[project]/repo/neuroai-dev/neuralbench-repo/neuralbench/adapters/eeg_repetitions.py",
+        "bytes": 25361
+      },
+      {
+        "path": "[project]/repo/neuroai-dev/neuralbench-repo/neuralbench/adapters/repetition_metrics.py",
+        "bytes": 5980
+      },
+      {
+        "path": "[project]/repo/neuroai-dev/neuralfetch-repo/neuralfetch/studies/giffordrepetitions.py",
+        "bytes": 7707
+      }
+    ],
+    "calibration": "higher 0.95 quantile; strict score > threshold",
+    "primary": "equal-person correct-retained-yield R4 minus R1; R2 trajectory",
+    "new_training": false,
+    "new_seeds": false
+  },
+  "calibration_pin": {
+    "path": "[project]/results/prediction_scope/eeg_repetitions/frozen_before_test.json",
+    "bytes": 6761
+  },
+  "seconds": 98.27975146612152,
+  "job_id": "531181"
+}

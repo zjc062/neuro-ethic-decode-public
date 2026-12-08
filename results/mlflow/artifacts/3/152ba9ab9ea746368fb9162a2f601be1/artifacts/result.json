@@ -1,0 +1,172 @@
+{
+  "family": "typing",
+  "history": {
+    "epoch.training_loss": [
+      [
+        1,
+        0.6720311324005056
+      ],
+      [
+        2,
+        0.6553898104449122
+      ],
+      [
+        3,
+        0.6517549957195379
+      ],
+      [
+        4,
+        0.6479306388265238
+      ],
+      [
+        5,
+        0.6453195370851078
+      ],
+      [
+        6,
+        0.6450333754361813
+      ],
+      [
+        7,
+        0.6429902167483833
+      ],
+      [
+        8,
+        0.6414014041439252
+      ],
+      [
+        9,
+        0.6409407646808194
+      ],
+      [
+        10,
+        0.6399380452190514
+      ],
+      [
+        11,
+        0.638859669134751
+      ],
+      [
+        12,
+        0.6375956484828311
+      ],
+      [
+        13,
+        0.6369221533886155
+      ],
+      [
+        14,
+        0.6370680511482254
+      ],
+      [
+        15,
+        0.6352392112137805
+      ]
+    ],
+    "epoch.validation.balanced_cross_entropy": [
+      [
+        1,
+        0.6639263927936554
+      ],
+      [
+        2,
+        0.6613282859325409
+      ],
+      [
+        3,
+        0.6589438915252686
+      ],
+      [
+        4,
+        0.657347559928894
+      ],
+      [
+        5,
+        0.6563263535499573
+      ],
+      [
+        6,
+        0.6574153304100037
+      ],
+      [
+        7,
+        0.6606731414794922
+      ],
+      [
+        8,
+        0.6568398773670197
+      ],
+      [
+        9,
+        0.6549141108989716
+      ],
+      [
+        10,
+        0.6533786952495575
+      ],
+      [
+        11,
+        0.6515814363956451
+      ],
+      [
+        12,
+        0.6536279320716858
+      ],
+      [
+        13,
+        0.6518628895282745
+      ],
+      [
+        14,
+        0.6515478193759918
+      ],
+      [
+        15,
+        0.6508905589580536
+      ]
+    ]
+  },
+  "metrics": {
+    "best.validation.balanced_cross_entropy": 0.6508905589580536,
+    "best_epoch": 15.0,
+    "elapsed_s": 120.9402756690979,
+    "epochs": 15.0,
+    "main score": 0.6508905589580536,
+    "trained_parameters": 1018.0,
+    "training_n": 88703.0,
+    "validation_n": 124926.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791181138521,
+  "name": "Typing controls · EEGNet detector fit · eye signals · 100 milliseconds",
+  "params": {
+    "latency_ms": "100",
+    "modality": "eog",
+    "model": "eegnet",
+    "role": "detector",
+    "setting/batch_size": "256",
+    "setting/epochs": "15",
+    "setting/feature_batch_size": "256",
+    "setting/gradient_clip": "5.0",
+    "setting/latencies_s": "0.0, 0.1, 0.25, 0.5",
+    "setting/learning_rate": "0.001",
+    "setting/modalities": "eeg, eog, eeg_eog",
+    "setting/pilot/latency_s": "0.0",
+    "setting/pilot/modality": "eeg",
+    "setting/precision": "float32 for waveforms and models; no autocast",
+    "setting/seed": "264",
+    "setting/threshold_quantiles": "81",
+    "setting/waveform_bins": "100",
+    "setting/weight_decay": "0.0001",
+    "setting/window_seconds": "1.0"
+  },
+  "run_id": "152ba9ab9ea746368fb9162a2f601be1",
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "model_fit",
+    "main score": "development balanced cross-entropy loss, EEGNet detector fits",
+    "mlflow.parentRunId": "aa9f8053d05d485cbfe92900f1db4cb6",
+    "mlflow.runName": "Typing controls · EEGNet detector fit · eye signals · 100 milliseconds",
+    "neuroai.family": "typing"
+  }
+}

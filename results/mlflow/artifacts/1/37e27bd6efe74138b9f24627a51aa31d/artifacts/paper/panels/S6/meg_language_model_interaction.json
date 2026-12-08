@@ -1,0 +1,37 @@
+{
+  "cer_means_percent": {
+    "aligned": [
+      31.80717302784742,
+      28.870452149815364
+    ],
+    "permuted": [
+      74.2874986514912,
+      74.47664802766258
+    ]
+  },
+  "contrast_means_and_intervals_pp": {
+    "interaction": {
+      "ci95_pp": [
+        1.4623341833774095,
+        4.829647629672329
+      ],
+      "mean_pp": 3.125870254203431
+    },
+    "lm_gain_aligned": {
+      "ci95_pp": [
+        1.403772146287909,
+        4.415041654479845
+      ],
+      "mean_pp": 2.93672087803206
+    },
+    "lm_gain_permuted": {
+      "ci95_pp": [
+        -0.9028918863737203,
+        0.5885608339549753
+      ],
+      "mean_pp": -0.18914937617137081
+    }
+  },
+  "uncertainty": "Dots: saved person effects. Thick lines: existing marginal paired-participant bootstrap 95% intervals, conditional on fixed model and donor map.",
+  "unit": "19 paired people, 190 common sentences"
+}

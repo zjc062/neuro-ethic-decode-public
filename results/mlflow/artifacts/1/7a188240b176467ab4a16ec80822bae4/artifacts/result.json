@@ -1,0 +1,24 @@
+{
+  "family": "images",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1791212343000,
+  "mlflow_start_time_ms": 1791212274000,
+  "name": "CBraMod participant training · paired pilot comparison · seed 33 · sub-01",
+  "params": {
+    "dataset": "THINGS-EEG2",
+    "seed": "33"
+  },
+  "run_id": "7a188240b176467ab4a16ec80822bae4",
+  "source_end_time_ms": 1791212343000,
+  "source_start_time_ms": 1791212274000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "6bd8ee85e66444479173c630bc9224ae",
+    "mlflow.runName": "CBraMod participant training · paired pilot comparison · seed 33 · sub-01",
+    "neuroai.family": "images",
+    "neuroai.source_end_time_ms": "1791212343000",
+    "neuroai.source_start_time_ms": "1791212274000",
+    "stage": "paired_evaluation"
+  }
+}

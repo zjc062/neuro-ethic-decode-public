@@ -1,0 +1,114 @@
+{
+  "status": "profile_complete_no_test_scores",
+  "fits": 8,
+  "test_features_extracted": 0,
+  "profile_fits": [
+    {
+      "participant": "T12",
+      "training_behavior": 0,
+      "features_shape": [
+        126,
+        128
+      ],
+      "fit_audit": {
+        "scaler_mean": "128 values left out",
+        "scaler_scale": "128 values left out",
+        "removed_zero_training_variance_features": 0
+      }
+    },
+    {
+      "participant": "T12",
+      "training_behavior": 1,
+      "features_shape": [
+        126,
+        128
+      ],
+      "fit_audit": {
+        "scaler_mean": "128 values left out",
+        "scaler_scale": "128 values left out",
+        "removed_zero_training_variance_features": 0
+      }
+    },
+    {
+      "participant": "T15",
+      "training_behavior": 0,
+      "features_shape": [
+        140,
+        256
+      ],
+      "fit_audit": {
+        "scaler_mean": "256 values left out",
+        "scaler_scale": "256 values left out",
+        "removed_zero_training_variance_features": 0
+      }
+    },
+    {
+      "participant": "T15",
+      "training_behavior": 1,
+      "features_shape": [
+        140,
+        256
+      ],
+      "fit_audit": {
+        "scaler_mean": "256 values left out",
+        "scaler_scale": "256 values left out",
+        "removed_zero_training_variance_features": 0
+      }
+    },
+    {
+      "participant": "T16",
+      "training_behavior": 0,
+      "features_shape": [
+        126,
+        128
+      ],
+      "fit_audit": {
+        "scaler_mean": "128 values left out",
+        "scaler_scale": "128 values left out",
+        "removed_zero_training_variance_features": 0
+      }
+    },
+    {
+      "participant": "T16",
+      "training_behavior": 1,
+      "features_shape": [
+        126,
+        128
+      ],
+      "fit_audit": {
+        "scaler_mean": "128 values left out",
+        "scaler_scale": "128 values left out",
+        "removed_zero_training_variance_features": 0
+      }
+    },
+    {
+      "participant": "T17",
+      "training_behavior": 0,
+      "features_shape": [
+        105,
+        256
+      ],
+      "fit_audit": {
+        "scaler_mean": "256 values left out",
+        "scaler_scale": "256 values left out",
+        "removed_zero_training_variance_features": 0
+      }
+    },
+    {
+      "participant": "T17",
+      "training_behavior": 1,
+      "features_shape": [
+        105,
+        256
+      ],
+      "fit_audit": {
+        "scaler_mean": "256 values left out",
+        "scaler_scale": "256 values left out",
+        "removed_zero_training_variance_features": 0
+      }
+    }
+  ],
+  "elapsed_seconds": 19.375626384746283,
+  "planned_word_fits": 58,
+  "planned_behavior_fits": 28
+}

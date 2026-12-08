@@ -1,0 +1,672 @@
+{
+  "status": "training_complete_not_tested",
+  "recipe": {
+    "infra": {
+      "folder": "[scratch]/experiments/sentence/official_reference_v1/native_cache",
+      "cluster": null,
+      "logs": "{folder}/logs/{user}/%j",
+      "job_name": "selected-seven",
+      "timeout_min": 1440,
+      "nodes": 1,
+      "tasks_per_node": 1,
+      "cpus_per_task": 4,
+      "gpus_per_node": 1,
+      "mem_gb": 64.0,
+      "max_pickle_size_gb": null,
+      "slurm_constraint": "",
+      "slurm_partition": "preempt",
+      "slurm_qos": null,
+      "slurm_use_srun": false,
+      "slurm_additional_parameters": null,
+      "slurm_setup": null,
+      "conda_env": null,
+      "workdir": null,
+      "permissions": 511,
+      "version": "1",
+      "mode": "cached",
+      "keep_in_ram": false
+    },
+    "task_name": "sentence",
+    "data": {
+      "study": {
+        "name": "Chain",
+        "infra": null,
+        "steps": {
+          "source": {
+            "name": "Hollenstein2018Zuco",
+            "infra": {
+              "backend": "Cached",
+              "folder": "[scratch]/cache/neuralbench",
+              "mode": "cached",
+              "keep_in_ram": false,
+              "capture_logs": false
+            },
+            "path": "[datasets]/neuralbench/Hollenstein2018Zuco",
+            "timelines": {
+              "name": "TimelineLoader",
+              "infra": {
+                "backend": "ProcessPool",
+                "folder": "[scratch]/cache/neuralbench",
+                "mode": "cached",
+                "keep_in_ram": true,
+                "max_jobs": 1
+              }
+            },
+            "version": "",
+            "query": null
+          },
+          "split": {
+            "name": "SklearnSplit",
+            "infra": null,
+            "split_by": "text",
+            "valid_split_ratio": 0.1,
+            "test_split_ratio": 0.2,
+            "valid_random_state": 33,
+            "test_random_state": 33,
+            "stratify_by": null
+          }
+        }
+      },
+      "neuro": {
+        "name": "EegExtractor",
+        "event_types": "Eeg",
+        "aggregation": "single",
+        "allow_missing": false,
+        "frequency": 120.0,
+        "offset": 0.0,
+        "baseline": null,
+        "picks": [
+          "eeg"
+        ],
+        "apply_proj": false,
+        "filter": [
+          0.1,
+          75.0
+        ],
+        "apply_hilbert": false,
+        "notch_filter": [
+          50.0,
+          60.0
+        ],
+        "drop_bads": false,
+        "mne_cpus": 1,
+        "infra": {
+          "folder": "[scratch]/cache/neuralbench",
+          "cluster": null,
+          "logs": "{folder}/logs/{user}/%j",
+          "job_name": null,
+          "timeout_min": 180,
+          "nodes": 1,
+          "tasks_per_node": 1,
+          "cpus_per_task": 10,
+          "gpus_per_node": 1,
+          "mem_gb": null,
+          "max_pickle_size_gb": null,
+          "slurm_constraint": null,
+          "slurm_partition": "preempt",
+          "slurm_qos": null,
+          "slurm_use_srun": false,
+          "slurm_additional_parameters": null,
+          "slurm_setup": null,
+          "conda_env": null,
+          "workdir": null,
+          "permissions": 511,
+          "version": "1",
+          "keep_in_ram": false,
+          "max_jobs": 1,
+          "min_samples_per_job": 8,
+          "forbid_single_item_computation": false,
+          "mode": "cached"
+        },
+        "scaler": "RobustScaler",
+        "scale_factor": null,
+        "clamp": 20.0,
+        "fill_non_finite": null,
+        "bipolar_ref": null,
+        "channel_order": "unique",
+        "allow_maxshield": false
+      },
+      "target": {
+        "name": "HuggingFaceText",
+        "model_name": "openai-community/gpt2",
+        "hf_config": {
+          "model_cls_name": "AutoModel",
+          "processor_cls_name": "AutoTokenizer",
+          "model_kwargs": null,
+          "processor_kwargs": {
+            "truncation_side": "left",
+            "padding_side": "right"
+          }
+        },
+        "device": "cpu",
+        "dtype": null,
+        "pretrained": true,
+        "layers": 0.6667,
+        "cache_n_layers": null,
+        "layer_aggregation": "mean",
+        "token_aggregation": "mean",
+        "event_types": "Sentence",
+        "aggregation": "trigger",
+        "allow_missing": false,
+        "frequency": 0.0,
+        "infra": {
+          "folder": "[scratch]/cache/neuralbench",
+          "cluster": null,
+          "logs": "{folder}/logs/{user}/%j",
+          "job_name": null,
+          "timeout_min": 25,
+          "nodes": 1,
+          "tasks_per_node": 1,
+          "cpus_per_task": 4,
+          "gpus_per_node": 1,
+          "mem_gb": null,
+          "max_pickle_size_gb": null,
+          "slurm_constraint": null,
+          "slurm_partition": "preempt",
+          "slurm_qos": null,
+          "slurm_use_srun": false,
+          "slurm_additional_parameters": null,
+          "slurm_setup": null,
+          "conda_env": null,
+          "workdir": null,
+          "permissions": 511,
+          "version": "v7",
+          "keep_in_ram": true,
+          "max_jobs": 1,
+          "min_samples_per_job": 4096,
+          "forbid_single_item_computation": false,
+          "mode": "cached"
+        },
+        "batch_size": 32,
+        "contextualized": false
+      },
+      "channel_positions": {
+        "name": "ChannelPositions",
+        "event_types": "MneRaw",
+        "aggregation": "single",
+        "allow_missing": false,
+        "frequency": 0.0,
+        "neuro": null,
+        "n_spatial_dims": 3,
+        "layout_or_montage_name": "GSN-HydroCel-128",
+        "include_ref_eeg": false,
+        "normalize": true,
+        "factor": 1.0,
+        "infra": {
+          "folder": null,
+          "cluster": null,
+          "logs": "{folder}/logs/{user}/%j",
+          "job_name": null,
+          "timeout_min": null,
+          "nodes": 1,
+          "tasks_per_node": 1,
+          "cpus_per_task": null,
+          "gpus_per_node": null,
+          "mem_gb": null,
+          "max_pickle_size_gb": null,
+          "slurm_constraint": null,
+          "slurm_partition": null,
+          "slurm_qos": null,
+          "slurm_use_srun": false,
+          "slurm_additional_parameters": null,
+          "slurm_setup": null,
+          "conda_env": null,
+          "workdir": null,
+          "permissions": 511,
+          "version": "0",
+          "keep_in_ram": true,
+          "max_jobs": 128,
+          "min_samples_per_job": 1,
+          "forbid_single_item_computation": false,
+          "mode": "cached"
+        }
+      },
+      "trigger_event_type": "Sentence",
+      "start": 0.0,
+      "duration": 3.0,
+      "stride": 3.0,
+      "stride_drop_incomplete": false,
+      "min_finite_target_fraction": null,
+      "sampler": null,
+      "batch_size": 64,
+      "val_batch_size": null,
+      "test_batch_size": null,
+      "train_shuffle": true,
+      "val_shuffle": false,
+      "test_shuffle": false,
+      "num_workers": 0,
+      "drop_last": false,
+      "pin_memory": true,
+      "persistent_workers": true,
+      "prefetch_factor": null,
+      "seed": 33,
+      "summary_columns": [
+        "task",
+        "text",
+        "sentence"
+      ]
+    },
+    "target_scaler": {
+      "dim": 1
+    },
+    "compute_class_weights": false,
+    "brain_model_config": {
+      "name": "EEGNet",
+      "kwargs": {},
+      "from_pretrained_name": null
+    },
+    "brain_model_output_size": 768,
+    "pretrained_weights_fname": null,
+    "downstream_model_wrapper": null,
+    "trainer_config": {
+      "n_epochs": 40,
+      "enable_progress_bar": false,
+      "log_every_n_steps": 20,
+      "fast_dev_run": false,
+      "gradient_clip_val": 1.0,
+      "limit_train_batches": null,
+      "limit_val_batches": null,
+      "num_sanity_val_steps": 0,
+      "accumulate_grad_batches": 1,
+      "strategy": "auto",
+      "precision": "32-true",
+      "accelerator": "auto",
+      "devices": 1,
+      "num_nodes": 1,
+      "patience": 5,
+      "monitor": "val/batch_top5_acc",
+      "mode": "max"
+    },
+    "loss": {
+      "name": "ClipLoss",
+      "norm_kind": "y",
+      "temperature": false,
+      "symmetric": false,
+      "reduction": "mean"
+    },
+    "lightning_optimizer_config": {
+      "name": "LightningOptimizer",
+      "optimizer": {
+        "name": "AdamW",
+        "lr": 0.0001,
+        "kwargs": {
+          "weight_decay": 0.05
+        }
+      },
+      "scheduler": {
+        "name": "OneCycleLR",
+        "kwargs": {
+          "max_lr": 0.0001,
+          "pct_start": 0.1,
+          "anneal_strategy": "cos"
+        }
+      },
+      "interval": "step"
+    },
+    "augmentation": null,
+    "eval_only": false,
+    "metrics": [
+      {
+        "name": "Rank",
+        "log_name": "batch_median_rank",
+        "reduction": "median",
+        "relative": false,
+        "torchmetrics_kwargs": null
+      },
+      {
+        "name": "Rank",
+        "log_name": "batch_mean_rank",
+        "reduction": "mean",
+        "relative": false,
+        "torchmetrics_kwargs": null
+      },
+      {
+        "name": "Rank",
+        "log_name": "batch_std_rank",
+        "reduction": "std",
+        "relative": false,
+        "torchmetrics_kwargs": null
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "batch_top1_acc",
+        "topk": 1
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "batch_top5_acc",
+        "topk": 5
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "batch_top10_acc",
+        "topk": 10
+      },
+      {
+        "name": "OnlinePearsonCorr",
+        "log_name": "batch_pearson_corr",
+        "dim": 0,
+        "reduction": "mean",
+        "torchmetrics_kwargs": null
+      }
+    ],
+    "validate_before_training": true,
+    "test_full_metrics": [],
+    "test_full_retrieval_metrics": [
+      {
+        "name": "Rank",
+        "log_name": "median_retrieval_rank",
+        "reduction": "median",
+        "relative": false,
+        "torchmetrics_kwargs": null
+      },
+      {
+        "name": "Rank",
+        "log_name": "median_retrieval_rank_subject-ind",
+        "reduction": "median",
+        "relative": false,
+        "torchmetrics_kwargs": null
+      },
+      {
+        "name": "Rank",
+        "log_name": "mean_retrieval_rank",
+        "reduction": "mean",
+        "relative": false,
+        "torchmetrics_kwargs": null
+      },
+      {
+        "name": "Rank",
+        "log_name": "std_retrieval_rank",
+        "reduction": "std",
+        "relative": false,
+        "torchmetrics_kwargs": null
+      },
+      {
+        "name": "Rank",
+        "log_name": "median_retrieval_rank_instance-agg",
+        "reduction": "median",
+        "relative": false,
+        "torchmetrics_kwargs": null
+      },
+      {
+        "name": "Rank",
+        "log_name": "median_retrieval_rank_subject-agg",
+        "reduction": "median",
+        "relative": false,
+        "torchmetrics_kwargs": null
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "top1_acc",
+        "topk": 1
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "top1_acc_instance-agg",
+        "topk": 1
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "top1_acc_subject-agg",
+        "topk": 1
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "top5_acc",
+        "topk": 5
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "top5_acc_instance-agg",
+        "topk": 5
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "top5_acc_subject-agg",
+        "topk": 5
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "top10_acc",
+        "topk": 10
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "top10_acc_instance-agg",
+        "topk": 10
+      },
+      {
+        "name": "TopkAcc",
+        "log_name": "top10_acc_subject-agg",
+        "topk": 10
+      }
+    ],
+    "reset_per_timeline": false,
+    "csv_config": null,
+    "wandb_config": null,
+    "seed": 33,
+    "delete_checkpoints_on_exit": false,
+    "dummy": {
+      "protocol": "official_reference_v1",
+      "upstream_commit": "cde475910dc3b55e0e89286d71c9e1f56bbd3285"
+    },
+    "brain_model_name": "EEGNet"
+  },
+  "completed_epochs": 11,
+  "global_step": 2959,
+  "early_stopped": true,
+  "best_checkpoint": "[scratch]/experiments/sentence/official_reference_v1/native_cache/neuralbench.main.Experiment.run,1/seed=33,target_scaler={},task_name=sentence,save_test_predictions=True,brain_model_output_size=768,brain_model_config.name=EEGNe...934-f63d962e/best.ckpt",
+  "resume_checkpoint": "[scratch]/experiments/sentence/official_reference_v1/native_cache/neuralbench.main.Experiment.run,1/seed=33,target_scaler={},task_name=sentence,save_test_predictions=True,brain_model_output_size=768,brain_model_config.name=EEGNe...934-f63d962e/last.ckpt",
+  "history": [
+    {
+      "epoch": 1,
+      "global_step": 269,
+      "epoch_seconds": 100.10608276399944,
+      "metrics": {
+        "train/loss": 4.224786281585693,
+        "train/loss_step": 3.461116075515747,
+        "lr-AdamW": 1.7105679944506846e-05,
+        "val/loss": 4.175076961517334,
+        "val/batch_median_rank": 32.0,
+        "val/batch_mean_rank": 31.597352981567383,
+        "val/batch_std_rank": 18.67049789428711,
+        "val/batch_top1_acc": 0.01219087466597557,
+        "val/batch_top5_acc": 0.0891675353050232,
+        "val/batch_top10_acc": 0.16753745079040527,
+        "val/batch_pearson_corr": -0.001112822094000876,
+        "train/loss_epoch": 4.224786281585693
+      }
+    },
+    {
+      "epoch": 2,
+      "global_step": 538,
+      "epoch_seconds": 101.44410359500034,
+      "metrics": {
+        "train/loss": 4.205918788909912,
+        "train/loss_step": 3.556321144104004,
+        "lr-AdamW": 4.9406164180254564e-05,
+        "val/loss": 4.185570240020752,
+        "val/batch_median_rank": 31.5,
+        "val/batch_mean_rank": 31.45977020263672,
+        "val/batch_std_rank": 18.76741600036621,
+        "val/batch_top1_acc": 0.013584117405116558,
+        "val/batch_top5_acc": 0.08986415714025497,
+        "val/batch_top10_acc": 0.1738070398569107,
+        "val/batch_pearson_corr": -0.00029912448371760547,
+        "train/loss_epoch": 4.205918788909912
+      }
+    },
+    {
+      "epoch": 3,
+      "global_step": 807,
+      "epoch_seconds": 99.77597024399802,
+      "metrics": {
+        "train/loss": 4.180335998535156,
+        "train/loss_step": 3.3562517166137695,
+        "lr-AdamW": 8.5214436694514e-05,
+        "val/loss": 4.174008846282959,
+        "val/batch_median_rank": 31.5,
+        "val/batch_mean_rank": 31.36711883544922,
+        "val/batch_std_rank": 18.706233978271484,
+        "val/batch_top1_acc": 0.01184256374835968,
+        "val/batch_top5_acc": 0.09543713182210922,
+        "val/batch_top10_acc": 0.17206548154354095,
+        "val/batch_pearson_corr": 0.0009898807620629668,
+        "train/loss_epoch": 4.180335998535156
+      }
+    },
+    {
+      "epoch": 4,
+      "global_step": 1076,
+      "epoch_seconds": 97.25266598400049,
+      "metrics": {
+        "train/loss": 4.1603875160217285,
+        "train/loss_step": 3.3077917098999023,
+        "lr-AdamW": 9.994753781938925e-05,
+        "val/loss": 4.16718864440918,
+        "val/batch_median_rank": 30.0,
+        "val/batch_mean_rank": 30.592824935913086,
+        "val/batch_std_rank": 18.595216751098633,
+        "val/batch_top1_acc": 0.015673981979489326,
+        "val/batch_top5_acc": 0.09474050998687744,
+        "val/batch_top10_acc": 0.177290141582489,
+        "val/batch_pearson_corr": 0.003050086321309209,
+        "train/loss_epoch": 4.1603875160217285
+      }
+    },
+    {
+      "epoch": 5,
+      "global_step": 1345,
+      "epoch_seconds": 94.67274019099932,
+      "metrics": {
+        "train/loss": 4.141839981079102,
+        "train/loss_step": 3.3620307445526123,
+        "lr-AdamW": 9.981673792935908e-05,
+        "val/loss": 4.166070461273193,
+        "val/batch_median_rank": 30.0,
+        "val/batch_mean_rank": 30.501567840576172,
+        "val/batch_std_rank": 18.55183219909668,
+        "val/batch_top1_acc": 0.0184604674577713,
+        "val/batch_top5_acc": 0.09857192635536194,
+        "val/batch_top10_acc": 0.1779867708683014,
+        "val/batch_pearson_corr": 0.004276945721358061,
+        "train/loss_epoch": 4.141839981079102
+      }
+    },
+    {
+      "epoch": 6,
+      "global_step": 1614,
+      "epoch_seconds": 90.63538459299889,
+      "metrics": {
+        "train/loss": 4.123541831970215,
+        "train/loss_step": 3.3620927333831787,
+        "lr-AdamW": 9.927931387210265e-05,
+        "val/loss": 4.167161464691162,
+        "val/batch_median_rank": 29.5,
+        "val/batch_mean_rank": 30.040056228637695,
+        "val/batch_std_rank": 18.328201293945312,
+        "val/batch_top1_acc": 0.01741553470492363,
+        "val/batch_top5_acc": 0.10170672088861465,
+        "val/batch_top10_acc": 0.1818181872367859,
+        "val/batch_pearson_corr": 0.0067808195017278194,
+        "train/loss_epoch": 4.123541831970215
+      }
+    },
+    {
+      "epoch": 7,
+      "global_step": 1883,
+      "epoch_seconds": 92.85933501099862,
+      "metrics": {
+        "train/loss": 4.101138591766357,
+        "train/loss_step": 3.327457904815674,
+        "lr-AdamW": 9.83088684733957e-05,
+        "val/loss": 4.168265342712402,
+        "val/batch_median_rank": 29.5,
+        "val/batch_mean_rank": 29.771507263183594,
+        "val/batch_std_rank": 18.315608978271484,
+        "val/batch_top1_acc": 0.0184604674577713,
+        "val/batch_top5_acc": 0.10101009905338287,
+        "val/batch_top10_acc": 0.1887843906879425,
+        "val/batch_pearson_corr": 0.010104513727128506,
+        "train/loss_epoch": 4.101138591766357
+      }
+    },
+    {
+      "epoch": 8,
+      "global_step": 2152,
+      "epoch_seconds": 92.81510822100245,
+      "metrics": {
+        "train/loss": 4.077339172363281,
+        "train/loss_step": 3.4294540882110596,
+        "lr-AdamW": 9.7050862677861e-05,
+        "val/loss": 4.164731025695801,
+        "val/batch_median_rank": 29.5,
+        "val/batch_mean_rank": 29.845001220703125,
+        "val/batch_std_rank": 18.37028694152832,
+        "val/batch_top1_acc": 0.019505398347973824,
+        "val/batch_top5_acc": 0.10066179186105728,
+        "val/batch_top10_acc": 0.18564960360527039,
+        "val/batch_pearson_corr": 0.015290108509361744,
+        "train/loss_epoch": 4.077339172363281
+      }
+    },
+    {
+      "epoch": 9,
+      "global_step": 2421,
+      "epoch_seconds": 90.53388598200036,
+      "metrics": {
+        "train/loss": 4.050179958343506,
+        "train/loss_step": 3.114661931991577,
+        "lr-AdamW": 9.532226249575615e-05,
+        "val/loss": 4.169824600219727,
+        "val/batch_median_rank": 29.0,
+        "val/batch_mean_rank": 29.748170852661133,
+        "val/batch_std_rank": 18.352846145629883,
+        "val/batch_top1_acc": 0.01776384562253952,
+        "val/batch_top5_acc": 0.09926854819059372,
+        "val/batch_top10_acc": 0.18948101997375488,
+        "val/batch_pearson_corr": 0.020737195387482643,
+        "train/loss_epoch": 4.050179958343506
+      }
+    },
+    {
+      "epoch": 10,
+      "global_step": 2690,
+      "epoch_seconds": 92.2868841999989,
+      "metrics": {
+        "train/loss": 4.02885627746582,
+        "train/loss_step": 3.300053834915161,
+        "lr-AdamW": 9.338217205367982e-05,
+        "val/loss": 4.167505264282227,
+        "val/batch_median_rank": 29.0,
+        "val/batch_mean_rank": 29.540578842163086,
+        "val/batch_std_rank": 18.4305419921875,
+        "val/batch_top1_acc": 0.01776384562253952,
+        "val/batch_top5_acc": 0.09926854819059372,
+        "val/batch_top10_acc": 0.19017763435840607,
+        "val/batch_pearson_corr": 0.026570208370685577,
+        "train/loss_epoch": 4.02885627746582
+      }
+    },
+    {
+      "epoch": 11,
+      "global_step": 2959,
+      "epoch_seconds": 91.72845770099957,
+      "metrics": {
+        "train/loss": 4.002030372619629,
+        "train/loss_step": 3.203295946121216,
+        "lr-AdamW": 9.113363194046542e-05,
+        "val/loss": 4.168196678161621,
+        "val/batch_median_rank": 29.0,
+        "val/batch_mean_rank": 29.476837158203125,
+        "val/batch_std_rank": 18.37418556213379,
+        "val/batch_top1_acc": 0.01741553470492363,
+        "val/batch_top5_acc": 0.09578543901443481,
+        "val/batch_top10_acc": 0.18669453263282776,
+        "val/batch_pearson_corr": 0.032304082065820694,
+        "train/loss_epoch": 4.002030372619629
+      }
+    }
+  ],
+  "job_id": "515255"
+}

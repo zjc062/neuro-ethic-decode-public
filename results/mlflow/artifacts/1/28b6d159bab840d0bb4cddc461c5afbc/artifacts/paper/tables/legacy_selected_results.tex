@@ -1,0 +1,58 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\caption{Selected results using each task's original metric. Contrast definitions and interpretation limits appear in Supplementary Table~\ref{tab:claim-controls}.}\label{tab:selected-results}\\
+\toprule
+\textbf{Contrast} & \textbf{Comparison} & \textbf{Result} & \textbf{Sample and interpretation} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Contrast} & \textbf{Comparison} & \textbf{Result} & \textbf{Sample and interpretation} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Prior & MEG released predictions & Character error rate: language-model-only baseline without neural predictions 81.280\%; mismatched predictions 74.477\%; matched predictions 28.870\%. Gain over the language-model-only baseline 52.409 percentage points [95\% interval 49.204, 55.160]; difference from mismatched predictions 45.606 [42.207, 48.430], which tests dependence on correct alignment rather than gain over the prior. & 19 people, 190 matched sentences. Marginal participant-bootstrap intervals from the earlier analysis; fixed assignment of mismatched sentences; output length and sentence grouping supplied in every condition; neural predictions use known keystroke times; error measured against the cued sentences. \\
+\addlinespace[3pt]
+Prior & Tang fMRI; matched versus language-model-only and time-shifted (20-second windows) & BERTScore recall, training-rate / fMRI-derived timing: language-model-only 0.77944 / 0.78180; time-shifted 0.79127 / 0.79261; matched 0.80763 / 0.81011. Matched minus language-model-only +0.028182 / +0.028310; matched minus time-shifted +0.016355 / +0.017499, which tests dependence on correct alignment rather than gain over the prior. & 3 people, one shared story; descriptive. The brain-timing prior uses word times estimated from the recording; the training-rate prior uses the mean word rate in the training set and the run duration. \\
+\addlinespace[3pt]
+Prior & Motor EEG; records that permit a mismatched comparison & Balanced accuracy: training-frequency prior 25.000\%; mismatched predictions from a different class 14.702\%; matched 56.815\%. & 13 people; descriptive. A mismatched control chosen using the labels is not a chance or noise baseline. \\
+\addlinespace[3pt]
+Context & Word EEG; ground-truth word history & Top-1: context 28.969\%; context + current EEG-derived score 31.020\%; paired gain +2.051 percentage points. & 222 participants; descriptive, with fixed fusion and supplied history and candidates. \\
+\addlinespace[3pt]
+Context & Speech EEG; ground-truth word history & Top-1: context 15.814\%; context + current EEG-derived score 15.169\%; paired gain $-0.645$ percentage points. & 31 participants; descriptive, with fixed fusion and supplied history and candidates. \\
+\addlinespace[3pt]
+Context & Depth electrodes; part-of-speech context & Gain from recordings in area under the receiver operating characteristic curve: task-only context +0.102417; ground-truth last-five-word context +0.006272. & 6 people. The alignment effect with exactly matched ground-truth word history cannot be estimated for this six-person cohort. \\
+\addlinespace[3pt]
+Alignment & fMRI matched versus mismatched, by refinement & Matched-minus-mismatched CLIP cosine: refinement off 0.266220; on 0.260599; difference $-0.005622$. & 4 people, 64 shared images; descriptive; 2 of 4 differences positive. Dependence on correct alignment only: refinement off still uses the generative model and no condition using only the generative image prior was run, so the gain beyond the generative prior is not estimated. \\
+\addlinespace[3pt]
+Output model & MEG matched versus mismatched, by language-model score & Character error rate improvement with the language-model score: matched +2.937 percentage points; mismatched $-0.189$; difference +3.126 [95\% interval 1.462, 4.830]. & Participant-bootstrap interval from the earlier analysis; the neural model's learned priors and the known output length remain. \\
+\addlinespace[3pt]
+History & Word EEG; history source & Top-1 with the current EEG-derived score: ground-truth word history 31.020\%; model-generated word history 2.804\%; shared decoded word history 3.311\%. & Comparison using the original calibration on true histories in 222 people and 66,060 test words. Recalibration on decoded histories selects the same settings; transfer to the held-out laboratory is reported separately (Supplementary Table~\ref{tab:history-calibration-transfer}). \\
+\addlinespace[3pt]
+Timing & Intracortical observation window after the go cue & Word accuracy using the first 100 / 200 / 500 ms of released binned features after the go cue: 32.586 / 38.418 / 58.965\%. & 4 people, 1,421 matched trials; go cue, event count and seven-word vocabulary supplied. This is not a causal streaming decoder and does not measure end-to-end online latency. \\
+\addlinespace[3pt]
+Training & Image EEG; training composition & Top-1 with four-trial averages: repeated-image training 2.850\%; different-image training 2.850\%. & 10 participants, each also in the training data; matched trials; equal observed means do not establish equivalence. \\
+\addlinespace[3pt]
+Processing & fMRI beta processing comparison & Projection onto 64 principal components minus standardized input: Top-1 $-4.650$ percentage points; target-feature cosine $-0.039054$. & 4 people, 1,000 shared images each. A new matched linear predictor; the decrease is specific to this learner and rank and does not estimate information lost in processing. \\
+\addlinespace[3pt]
+Benchmark & Image retrieval; public EEG table & Top-5 group mean: foundation 71.081\%; classic 31.658\%. & Published results aggregated across subjects. Headline accuracy only: architecture and training are unmatched, and calibration requirements and transfer are not tested; no participant interval is available. \\
+\addlinespace[3pt]
+Benchmark & Word retrieval; public EEG table & Top-5 group mean: foundation 13.044\%; classic 4.853\%. & As above. \\
+\addlinespace[3pt]
+Benchmark & Sentence retrieval; public EEG table & Top-5 group mean: foundation 7.668\%; classic 4.236\%. & As above. \\
+\addlinespace[3pt]
+Benchmark & Speech retrieval; public EEG table & Top-5 group mean: foundation 3.224\%; classic 3.464\%. & As above. \\
+\addlinespace[3pt]
+\end{longtable}
+\noindent\parbox{\linewidth}{%
+\begin{tablenote}
+Lower character error rate is better; a positive improvement denotes reduced error. Other displayed gains follow their stated metric direction. Only the MEG rows show 95\% paired-participant bootstrap intervals, computed in the earlier analysis; the remaining contrasts are descriptive. Public benchmark rows summarize published results; they are neither independent reruns nor matched experiments isolating pretraining. No raw metric is pooled across modalities or tasks.
+\end{tablenote}}
+\par\endgroup

@@ -1,0 +1,191 @@
+{
+  "status": "complete",
+  "static_contract": {
+    "files": [
+      {
+        "path": "[project]/configs/m04_prefix_access_v1.json",
+        "bytes": 4490
+      },
+      {
+        "path": "[project]/scripts/meg_intracranial_v1/m04_prefix_access.py",
+        "bytes": 18135
+      },
+      {
+        "path": "[project]/scripts/meg_intracranial_v1/m04_prefix_access.sbatch",
+        "bytes": 589
+      },
+      {
+        "path": "[project]/configs/meg_intracranial_v1/m04_paired_native.json",
+        "bytes": 2649
+      },
+      {
+        "path": "[project]/scripts/meg_intracranial_v1/m04_paired_native.py",
+        "bytes": 10741
+      },
+      {
+        "path": "[project]/scripts/meg_intracranial_v1/m04_projection_access.py",
+        "bytes": 10417
+      },
+      {
+        "path": "[project]/scripts/env.sh",
+        "bytes": 871
+      },
+      {
+        "path": "[project]/results/m04_prefix_access_v1/input_manifest.json",
+        "bytes": 2033
+      }
+    ],
+    "config": {
+      "proposal_id": "T04_RELEASED_BIN_PREFIX",
+      "scope": "M04 known-go released-bin prefix availability with no added smoother or whole-record/block normalization",
+      "source_config": "[project]/configs/meg_intracranial_v1/m04_paired_native.json",
+      "ends_ms": {
+        "prefix100": 100,
+        "prefix200": 200,
+        "prefix500": 500
+      },
+      "smoothing": "None, frozen before any fit. There is no filter state to carry across recording gaps.",
+      "index_convention": "go0=go_mat−1=native_classifier_start−2. Use Python half-open [go0:go0+end_ms/bin_ms); nominal bin-start support [0,end_ms). Physical within-bin timestamps and upstream latency are unspecified.",
+      "preprocessing": "Released binnedTX/spikePow as supplied. No all-record/block mean subtraction, native symmetric smoothing, or whole-record normalization. For each fold and prefix, StandardScaler fits only the corresponding TRAIN trial feature means.",
+      "model": "Same source-native equal-prior14-class diagonal LDA per prefix and fold; predictions checked against unscaled prefix features. No projection, tuning, seeds or other architecture changes.",
+      "support": "All1421 original IDs, cue labels and10stratified folds. All3prefix intervals must be in-array, inside one recorded block and inside the released go epoch; otherwise hard non-estimability without replacement or silent exclusion.",
+      "go_end_convention": "Treat MATLAB goTrialEpochs end as an inclusive last go-period time-step; included last MATLAB index equals Python stop and must not exceed this bound. This metadata bound is not a physical acquisition-timestamp guarantee.",
+      "primary": "Two prespecified equal-person word-accuracy contrasts, prefix100-minus-prefix500 and prefix200-minus-prefix500, each on the same trials.",
+      "secondary": [
+        "Behavior accuracy",
+        "Joint14-class accuracy",
+        "All per-person absolute values and paired effects"
+      ],
+      "profile": "All4people metadata/support feasibility,3prefix×4people=12 nativeTRAIN-fold0 fits, TRAIN-only classifier predictions, future-bin and preceding-block perturbation fixtures. No TEST features extracted for the profile readout or predictions. Each scientific fit has one additional unscaled-feature LDA fit solely to verify affine/native-classifier parity.",
+      "planned_full": {
+        "folds_each": 10,
+        "arms": 3,
+        "cells": 12,
+        "new_full_LDA_fits": 120,
+        "profile_LDA_fits": 12,
+        "total_LDA_fits_inclusive_profile": 132,
+        "verification_LDA_fits_full": 120,
+        "verification_LDA_fits_profile": 12,
+        "total_LDA_calls_inclusive_profile_and_parity": 384,
+        "verification_LDA_fits_final_validation": 120
+      },
+      "budget": {
+        "profile_inclusive_cpu_hours": 2,
+        "profile_wall_seconds": 1800,
+        "gpu_hours": 0,
+        "cpus": 1,
+        "memory_gib": 8,
+        "full_cpu_hours_cap": null,
+        "full_release": "Root approval after exact source review and measured profile2xprojection; no automatic full authorization",
+        "max_job_seconds": 1800,
+        "same_cause_repairs": 1,
+        "full_projection": "2x(15x whole12-fit profile elapsed +120seconds), plus actual completed allocatedCPU cost;15=360full LDA calls/24profile calls, conservatively also charges IO15x"
+      },
+      "limits": [
+        "Known cue/go timing, event existence/count, selected contacts and closed7-word/2-behavior support remain given.",
+        "Released features already underwent LRR denoising, RMS-based threshold choice and high-pass filtering; source does not establish causal fitting support or latency for these operations.",
+        "Prefix availability at supplied bins is not raw-acquisition causality, real-time end-to-end latency, private intention or willingness.",
+        "Offline labeled TRAIN trials may occur later than an individual TEST event under the retained native stratified split; the readout input prefix is restricted, not the whole training/calibration chronology.",
+        "No added filter avoids an extra bandwidth/phase intervention; longer prefix averages more bins of the same fixed-dimensional feature vector.",
+        "Source-native exact-window preprocessing is deliberately different; native diagonal-classifier and affine-prediction parity are the anchors, not equality to original full offline performance.",
+        "Previously examined TEST, descriptive equal-person4participant effects; no new seeds or confidence intervals."
+      ]
+    },
+    "runtime": {
+      "python": "3.12.15",
+      "executable": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+      "packages": {
+        "numpy": "2.3.5",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "threadpoolctl": "3.7.0"
+      },
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "version": "0.3.30",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+          "version": "0.3.31.dev",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        }
+      ],
+      "library_files": [
+        {
+          "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "bytes": 25034001,
+          "mtime_ns": 1791052845000000000
+        },
+        {
+          "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "bytes": 253289,
+          "mtime_ns": 1791052809000000000
+        },
+        {
+          "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+          "bytes": 25094609,
+          "mtime_ns": 1791052805000000000
+        }
+      ]
+    }
+  },
+  "equal_person": {
+    "prefix100": {
+      "word_accuracy": 0.3258586807928913,
+      "behavior_accuracy": 0.7712562656641604,
+      "joint14_accuracy": 0.241566985645933
+    },
+    "prefix200": {
+      "word_accuracy": 0.3841806220095694,
+      "behavior_accuracy": 0.8038035429482798,
+      "joint14_accuracy": 0.30367538163590796
+    },
+    "prefix500": {
+      "word_accuracy": 0.5896459899749373,
+      "behavior_accuracy": 0.880119332421964,
+      "joint14_accuracy": 0.532897584871269
+    }
+  },
+  "paired_differences": {
+    "prefix100": {
+      "word_accuracy": -0.263787309182046,
+      "behavior_accuracy": -0.10886306675780366,
+      "joint14_accuracy": -0.291330599225336
+    },
+    "prefix200": {
+      "word_accuracy": -0.20546536796536796,
+      "behavior_accuracy": -0.07631578947368423,
+      "joint14_accuracy": -0.22922220323536108
+    }
+  },
+  "limits": [
+    "Known cue/go timing, event existence/count, selected contacts and closed7-word/2-behavior support remain given.",
+    "Released features already underwent LRR denoising, RMS-based threshold choice and high-pass filtering; source does not establish causal fitting support or latency for these operations.",
+    "Prefix availability at supplied bins is not raw-acquisition causality, real-time end-to-end latency, private intention or willingness.",
+    "Offline labeled TRAIN trials may occur later than an individual TEST event under the retained native stratified split; the readout input prefix is restricted, not the whole training/calibration chronology.",
+    "No added filter avoids an extra bandwidth/phase intervention; longer prefix averages more bins of the same fixed-dimensional feature vector.",
+    "Source-native exact-window preprocessing is deliberately different; native diagonal-classifier and affine-prediction parity are the anchors, not equality to original full offline performance.",
+    "Previously examined TEST, descriptive equal-person4participant effects; no new seeds or confidence intervals."
+  ],
+  "scope": "M04 known-go released-bin prefix availability with no added smoother or whole-record/block normalization"
+}

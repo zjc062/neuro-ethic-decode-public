@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "completed_at": "2026-09-27T01:32:36-07:00",
+  "slurm": {
+    "job_id": "45484332",
+    "node": "sh04-01n11.int",
+    "allocation_type": "sh_dev",
+    "requested_cpus": 4,
+    "requested_memory_gb": 88
+  },
+  "runtime": {
+    "gpu_name": "NVIDIA L40S",
+    "gpu_total_memory_mib": 46068,
+    "torch_version": "2.1.0+cu121",
+    "cuda_runtime_version": "12.1",
+    "peak_gpu_memory_bytes": 30512252416,
+    "peak_gpu_reserved_bytes": 31146901504,
+    "unit_tests_passed": 61
+  },
+  "provenance": {
+    "mindeye2_code_revision": "c1847188200e075b960ad6b87333e51ea17be1b1",
+    "mindeye2_data_revision": "26421f100e4c6012a35ecadb272a0ec1d999202d",
+    "openclip_revision": "743c27bd53dfe508a0ade0f50698f99b39d03bec"
+  },
+  "selection": {
+    "target_group_id": "mindeye2_test_0039",
+    "target_image_index": 4930,
+    "target_tensor_row": 39,
+    "target_beta_rows": [
+      5,
+      255,
+      1317
+    ],
+    "target_png": "experiments/nsd_neural_contribution/results/gpu_smoke_1sess/mindeye2_test_0039_target.png",
+    "draw": 0,
+    "generator_seed": 1336634004,
+    "conditions": [
+      "aligned",
+      "mismatched_beta_group",
+      "zero_beta"
+    ],
+    "paired_noise_id": "146189a6b9ba8f24ec736b8ca695fd389a3db1634dede69eec5a7632e79f3cf3"
+  },
+  "checkpoints": {
+    "1sess": {
+      "records": "experiments/nsd_neural_contribution/results/gpu_smoke_1sess/final_subj01_pretrained_1sess_24bs/generation_records.jsonl",
+      "validation": "experiments/nsd_neural_contribution/results/gpu_smoke_1sess/validation.json"
+    },
+    "40sess": {
+      "records": "experiments/nsd_neural_contribution/results/gpu_smoke_40sess/final_subj01_pretrained_40sess_24bs/generation_records.jsonl",
+      "validation": "experiments/nsd_neural_contribution/results/gpu_smoke_40sess/validation.json"
+    }
+  },
+  "validation": {
+    "all_records_complete": true,
+    "files_verified": true,
+    "paired_randomness_valid": true,
+    "valid_plan_subset": true,
+    "observed_records_per_checkpoint": 3,
+    "matched_declared_plan_records_per_checkpoint": 2,
+    "synthesized_zero_plan_records_per_checkpoint": 1,
+    "interpretation": "Integration smoke only; not an estimate of reconstruction accuracy or aligned-signal effect."
+  }
+}

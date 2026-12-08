@@ -1,0 +1,8 @@
+{
+  "gain_over_context_by_model": [
+    0.10241671647641193,
+    0.006271533143928708
+  ],
+  "uncertainty": "No intervals; exact-context alignment control nonestimable (98/14811 donors).",
+  "unit": "Six people, two folds averaged within person"
+}

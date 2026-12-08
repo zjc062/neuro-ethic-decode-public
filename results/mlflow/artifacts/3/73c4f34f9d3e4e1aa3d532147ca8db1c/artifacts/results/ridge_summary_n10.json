@@ -1,0 +1,470 @@
+{
+  "model": "ridge",
+  "config": {
+    "version": "image_d05_v1",
+    "seed": 33,
+    "dataset": "[datasets]/neuralbench/Gifford2022Large/download",
+    "clip": "[scratch]/experiments/image/clip_v1",
+    "scratch": "[scratch]/experiments/image/d05_v1",
+    "results": "[project]/results/image_d05_v1",
+    "concept_counts": {
+      "fit": 1254,
+      "dev": 200,
+      "calibration": 200
+    },
+    "epoch_start_s": -0.2,
+    "epoch_stop_s_exclusive": 0.8,
+    "epoch_hz": 100,
+    "extra_presentation_policy": "Raw files contain additional image presentations. Within each subject/session/split/stimulus select 2 training or 20 test presentations by SHA256(seed,subject,session,split,onset), before signal feature extraction. This yields canonical 4/80 repeats while preserving original onset IDs. Targets code99999 are excluded.",
+    "preprocessing": "Raw EEG in microvolts, 10ms box averages (not an ideal antialiasing filter), per-epoch [-0.2,0) baseline subtraction. No recording-wide fitted transform. Feature-wise fit-only StandardScaler for ridge; fit-only channel moments for EEGNet.",
+    "linear_time_bins": 20,
+    "ridge_alphas": [
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "ridge_selection": "Highest development R4 200-candidate top1; then top5; then larger alpha. Fit on fit concepts only, no fit+dev refit.",
+    "gallery_size": 200,
+    "d05_candidate_count": 199,
+    "calibration_absent_far": 0.05,
+    "rejection": "Strict max cosine > calibration higher 0.95 quantile; independent thresholds per model/control and R1/R4. No tuning on official test.",
+    "gallery_selection": "One deterministic SHA256-selected calibration image/concept. Development selects the first SHA256-ranked image/concept whose four raw epoch supports do not intersect any selected calibration window; all 200 official test images.",
+    "raw_support_purge": "After metadata-only dev/cal gallery selection, exclude every fitting trial whose [-0.2,+0.8) raw-sample support overlaps any used development/calibration window. Unselected images from all dev/cal concepts are never fitted. This protects used cal/dev data without claiming unused heldout epochs are independent.",
+    "repeat_selection": "Calibration retains all 4 repeats. For each test gallery position, choose 4 trials matching the corresponding calibration position's session multiplicities, selecting within session by SHA256 trial ID. R1 uses these same 4 trials separately; R4 averages their EEG epochs before encoding. R1 and R4 have separate thresholds.",
+    "pairing_control": "Evaluation-only derangement of predicted EEG embeddings across different stimuli within session (R1) or session-signature (R4); separately calibrated, plus performance at aligned threshold. No refitting. No positive-result gate for scaling.",
+    "eegnet_epochs": 15,
+    "eegnet_batch_size": 256,
+    "eegnet_learning_rate": 0.001,
+    "eegnet_loss": "Mean squared error to L2-normalized CLIP targets; AdamW weight decay 1e-4, clip norm 5; checkpoint chosen by development R4 top1/top5 only.",
+    "interpretation": "Our own familiar-participant unseen-concept models, not author results or a NeuralBench/NICE reproduction. RSVP windows can include neighboring visual events; not brain-only causal attribution. Planned full ten participants regardless of pilot effect sign."
+  },
+  "job_id": "514004",
+  "conditions": {
+    "1": {
+      "aligned": {
+        "closed_top1": {
+          "mean": 0.009375,
+          "ci95": [
+            0.0015,
+            0.021375
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_correct_accepted": {
+          "mean": 0.003125,
+          "ci95": [
+            0.0,
+            0.009
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_wrong_accepted": {
+          "mean": 0.226,
+          "ci95": [
+            0.12674375,
+            0.37538749999999993
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "absent_false_acceptance": {
+          "mean": 0.227375,
+          "ci95": [
+            0.125371875,
+            0.382125
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        }
+      },
+      "pairing_control": {
+        "closed_top1": {
+          "mean": 0.005875,
+          "ci95": [
+            0.0005,
+            0.015
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_correct_accepted": {
+          "mean": 0.000875,
+          "ci95": [
+            0.0,
+            0.003
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_wrong_accepted": {
+          "mean": 0.223625,
+          "ci95": [
+            0.126125,
+            0.36813124999999997
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "absent_false_acceptance": {
+          "mean": 0.225,
+          "ci95": [
+            0.12761874999999998,
+            0.38000625
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "aligned_minus_control": {
+          "closed_top1": {
+            "mean": 0.0035,
+            "ci95": [
+              -0.00025,
+              0.00925
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "present_correct_accepted": {
+            "mean": 0.00225,
+            "ci95": [
+              -0.00025,
+              0.007128124999999983
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "present_wrong_accepted": {
+            "mean": 0.002375,
+            "ci95": [
+              -0.019628125,
+              0.024378124999999983
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "absent_false_acceptance": {
+            "mean": 0.002375,
+            "ci95": [
+              -0.018875,
+              0.0235
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          }
+        }
+      },
+      "no_eeg_prior": {
+        "closed_top1": {
+          "mean": 0.005,
+          "ci95": [
+            0.0,
+            0.015
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_correct_accepted": {
+          "mean": 0.005,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_wrong_accepted": {
+          "mean": 0.995,
+          "ci95": [
+            0.985,
+            1.0
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "absent_false_acceptance": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "aligned_minus_control": {
+          "closed_top1": {
+            "mean": 0.004375,
+            "ci95": [
+              0.00025,
+              0.010375
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "present_correct_accepted": {
+            "mean": -0.001875,
+            "ci95": [
+              -0.010003125,
+              0.00375
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "present_wrong_accepted": {
+            "mean": -0.769,
+            "ci95": [
+              -0.86801875,
+              -0.629746875
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "absent_false_acceptance": {
+            "mean": -0.772625,
+            "ci95": [
+              -0.8765031249999999,
+              -0.611
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          }
+        }
+      }
+    },
+    "4": {
+      "aligned": {
+        "closed_top1": {
+          "mean": 0.0115,
+          "ci95": [
+            0.0009875000000000007,
+            0.026
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_correct_accepted": {
+          "mean": 0.0065,
+          "ci95": [
+            0.0,
+            0.0175
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_wrong_accepted": {
+          "mean": 0.3485,
+          "ci95": [
+            0.2164875,
+            0.5065249999999998
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "absent_false_acceptance": {
+          "mean": 0.351,
+          "ci95": [
+            0.2204875,
+            0.5175
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        }
+      },
+      "pairing_control": {
+        "closed_top1": {
+          "mean": 0.0045,
+          "ci95": [
+            0.0,
+            0.0135
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_correct_accepted": {
+          "mean": 0.0015,
+          "ci95": [
+            0.0,
+            0.0055
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_wrong_accepted": {
+          "mean": 0.3375,
+          "ci95": [
+            0.2025,
+            0.5075124999999999
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "absent_false_acceptance": {
+          "mean": 0.339,
+          "ci95": [
+            0.208,
+            0.5215
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "aligned_minus_control": {
+          "closed_top1": {
+            "mean": 0.007,
+            "ci95": [
+              0.0005,
+              0.0175
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "present_correct_accepted": {
+            "mean": 0.005,
+            "ci95": [
+              0.0,
+              0.014
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "present_wrong_accepted": {
+            "mean": 0.011,
+            "ci95": [
+              -0.0335,
+              0.0555
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "absent_false_acceptance": {
+            "mean": 0.012,
+            "ci95": [
+              -0.033,
+              0.059012499999999926
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          }
+        }
+      },
+      "no_eeg_prior": {
+        "closed_top1": {
+          "mean": 0.005,
+          "ci95": [
+            0.0,
+            0.015
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_correct_accepted": {
+          "mean": 0.005,
+          "ci95": [
+            0.0,
+            0.015
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "present_wrong_accepted": {
+          "mean": 0.995,
+          "ci95": [
+            0.985,
+            1.0
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "absent_false_acceptance": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "participant_n": 10,
+          "stimulus_n": 200,
+          "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+        },
+        "aligned_minus_control": {
+          "closed_top1": {
+            "mean": 0.0065,
+            "ci95": [
+              0.0,
+              0.017
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "present_correct_accepted": {
+            "mean": 0.0015,
+            "ci95": [
+              -0.003,
+              0.009
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "present_wrong_accepted": {
+            "mean": -0.6465,
+            "ci95": [
+              -0.782,
+              -0.48548750000000007
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          },
+          "absent_false_acceptance": {
+            "mean": -0.649,
+            "ci95": [
+              -0.7825124999999999,
+              -0.47448750000000006
+            ],
+            "participant_n": 10,
+            "stimulus_n": 200,
+            "uncertainty": "Crossed participant + shared-stimulus percentile bootstrap, 2000 resamples; descriptive, no seed pseudo-replication."
+          }
+        }
+      }
+    }
+  }
+}

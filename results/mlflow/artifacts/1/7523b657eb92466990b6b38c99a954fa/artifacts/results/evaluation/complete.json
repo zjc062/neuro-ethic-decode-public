@@ -1,0 +1,273 @@
+{
+  "status": "complete_all4persons_8spatialmodels_matched_to_frozen_baseline",
+  "freeze": {
+    "path": "[project]/results/fmri_processing_spatial_cpu_v1/evaluation/model_freeze.json",
+    "bytes": 423988
+  },
+  "baseline_evaluation": {
+    "path": "[project]/results/fmri_processing_full_cpu_v1/evaluation/complete.json",
+    "bytes": 37543
+  },
+  "target_features": {
+    "artifact": {
+      "path": "[scratch]/experiments/fmri_processing_full_cpu_v1/evaluation/TEST_targets.pt",
+      "bytes": 2053301
+    },
+    "seal": {
+      "path": "[scratch]/experiments/fmri_processing_full_cpu_v1/evaluation/TEST_targets.pt.json",
+      "bytes": 807
+    }
+  },
+  "paired_effects": [
+    {
+      "comparison": "train_standardized_spatial_gaussian__aligned minus train_standardized__aligned",
+      "equal_person_mean": {
+        "mean_image_cosine": 0.0009938010653818552,
+        "mean_image_mse": -3.142731301590849e-06,
+        "top1": 0.003499999999999998,
+        "top5": 0.007749999999999993
+      }
+    },
+    {
+      "comparison": "train_standardized_spatial_gaussian__group_misaligned minus train_standardized__group_misaligned",
+      "equal_person_mean": {
+        "mean_image_cosine": 0.0008102484602899862,
+        "mean_image_mse": -2.067627700372114e-06,
+        "top1": -0.0005,
+        "top5": 0.001
+      }
+    },
+    {
+      "comparison": "train_standardized_spatial_gaussian__aligned minus train_standardized_spatial_gaussian__group_misaligned",
+      "equal_person_mean": {
+        "mean_image_cosine": 0.09470402751027326,
+        "mean_image_mse": -0.000264438772651601,
+        "top1": 0.061,
+        "top5": 0.18025
+      }
+    },
+    {
+      "comparison": "train_standardized_spatial_gaussian__aligned minus TRAIN_mean_prior",
+      "equal_person_mean": {
+        "mean_image_cosine": 0.09438170441860541,
+        "mean_image_mse": -0.0002635816040657293,
+        "top1": 0.061,
+        "top5": 0.18075
+      }
+    }
+  ],
+  "conditions": {
+    "1": {
+      "train_standardized_spatial_gaussian__aligned": {
+        "mean_image_mse": 0.0008151922938199255,
+        "mean_image_cosine": 0.7632907749899761,
+        "top1": 0.079,
+        "top5": 0.209,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed",
+        "arm": "train_standardized_spatial_gaussian",
+        "alignment": "aligned",
+        "alpha": 0.1,
+        "model_prediction_replay": "passed"
+      },
+      "train_standardized_spatial_gaussian__group_misaligned": {
+        "mean_image_mse": 0.001090273628666245,
+        "mean_image_cosine": 0.664737207956847,
+        "top1": 0.001,
+        "top5": 0.005,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed",
+        "arm": "train_standardized_spatial_gaussian",
+        "alignment": "group_misaligned",
+        "alpha": 10.0,
+        "model_prediction_replay": "passed"
+      },
+      "train_standardized__aligned": {
+        "mean_image_mse": 0.0008210718576569211,
+        "mean_image_cosine": 0.7613570578850644,
+        "top1": 0.07,
+        "top5": 0.193,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      },
+      "train_standardized__group_misaligned": {
+        "mean_image_mse": 0.001092699812852698,
+        "mean_image_cosine": 0.6637763127161752,
+        "top1": 0.002,
+        "top5": 0.004,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      },
+      "TRAIN_mean_prior": {
+        "mean_image_mse": 0.0010873940400075298,
+        "mean_image_cosine": 0.6658700403898401,
+        "top1": 0.001,
+        "top5": 0.005,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      }
+    },
+    "2": {
+      "train_standardized_spatial_gaussian__aligned": {
+        "mean_image_mse": 0.0008332395303266936,
+        "mean_image_cosine": 0.7569307976803269,
+        "top1": 0.056,
+        "top5": 0.173,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed",
+        "arm": "train_standardized_spatial_gaussian",
+        "alignment": "aligned",
+        "alpha": 0.1,
+        "model_prediction_replay": "passed"
+      },
+      "train_standardized_spatial_gaussian__group_misaligned": {
+        "mean_image_mse": 0.0010866698112316812,
+        "mean_image_cosine": 0.6661338025697199,
+        "top1": 0.001,
+        "top5": 0.007,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed",
+        "arm": "train_standardized_spatial_gaussian",
+        "alignment": "group_misaligned",
+        "alpha": 10.0,
+        "model_prediction_replay": "passed"
+      },
+      "train_standardized__aligned": {
+        "mean_image_mse": 0.0008346569659763196,
+        "mean_image_cosine": 0.7565272261434559,
+        "top1": 0.057,
+        "top5": 0.177,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      },
+      "train_standardized__group_misaligned": {
+        "mean_image_mse": 0.0010894713194390237,
+        "mean_image_cosine": 0.6650317720641837,
+        "top1": 0.001,
+        "top5": 0.004,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      },
+      "TRAIN_mean_prior": {
+        "mean_image_mse": 0.0010870306118082476,
+        "mean_image_cosine": 0.6659744912797675,
+        "top1": 0.001,
+        "top5": 0.005,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      }
+    },
+    "5": {
+      "train_standardized_spatial_gaussian__aligned": {
+        "mean_image_mse": 0.0007988205638151504,
+        "mean_image_cosine": 0.7684455418388625,
+        "top1": 0.069,
+        "top5": 0.217,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed",
+        "arm": "train_standardized_spatial_gaussian",
+        "alignment": "aligned",
+        "alpha": 0.1,
+        "model_prediction_replay": "passed"
+      },
+      "train_standardized_spatial_gaussian__group_misaligned": {
+        "mean_image_mse": 0.0010878563842018968,
+        "mean_image_cosine": 0.665680419152494,
+        "top1": 0.001,
+        "top5": 0.006,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed",
+        "arm": "train_standardized_spatial_gaussian",
+        "alignment": "group_misaligned",
+        "alpha": 10.0,
+        "model_prediction_replay": "passed"
+      },
+      "train_standardized__aligned": {
+        "mean_image_mse": 0.0008006437376669072,
+        "mean_image_cosine": 0.7679048244797959,
+        "top1": 0.067,
+        "top5": 0.208,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      },
+      "train_standardized__group_misaligned": {
+        "mean_image_mse": 0.00109001589410025,
+        "mean_image_cosine": 0.664847992929663,
+        "top1": 0.001,
+        "top5": 0.005,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      },
+      "TRAIN_mean_prior": {
+        "mean_image_mse": 0.0010870220483497495,
+        "mean_image_cosine": 0.6659619605661017,
+        "top1": 0.001,
+        "top5": 0.005,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      }
+    },
+    "7": {
+      "train_standardized_spatial_gaussian__aligned": {
+        "mean_image_mse": 0.0008465324001129643,
+        "mean_image_cosine": 0.7528006067983234,
+        "top1": 0.044,
+        "top5": 0.144,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed",
+        "arm": "train_standardized_spatial_gaussian",
+        "alignment": "aligned",
+        "alpha": 0.1,
+        "model_prediction_replay": "passed"
+      },
+      "train_standardized_spatial_gaussian__group_misaligned": {
+        "mean_image_mse": 0.0010867400545813148,
+        "mean_image_cosine": 0.666100181587335,
+        "top1": 0.001,
+        "top5": 0.004,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed",
+        "arm": "train_standardized_spatial_gaussian",
+        "alignment": "group_misaligned",
+        "alpha": 10.0,
+        "model_prediction_replay": "passed"
+      },
+      "train_standardized__aligned": {
+        "mean_image_mse": 0.0008499831519809493,
+        "mean_image_cosine": 0.7517034085376453,
+        "top1": 0.04,
+        "top5": 0.134,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      },
+      "train_standardized__group_misaligned": {
+        "mean_image_mse": 0.0010876233630906546,
+        "mean_image_cosine": 0.6657545397152139,
+        "top1": 0.002,
+        "top5": 0.005,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      },
+      "TRAIN_mean_prior": {
+        "mean_image_mse": 0.001086664504172124,
+        "mean_image_cosine": 0.666134411397358,
+        "top1": 0.001,
+        "top5": 0.005,
+        "gallery_images": 1000,
+        "independent_numpy_primary_replay": "passed"
+      }
+    }
+  },
+  "independent_unit": "participant n=4; descriptive equal-person effects, no significance tests",
+  "interpretation": "Effect of fixed additional spatial mixing under matched readout; not total upstream preprocessing loss or additive neural/prior/noise fractions.",
+  "limitations": [
+    "New B32 linear feature readout is not a native MindEye generator refit.",
+    "Released beta upstream normalization predates the new DEV split and actual fit scope is not proven by row identity; new transformations alone are TRAIN-only.",
+    "Shared TEST set was examined in earlier work; this is exploratory reuse, not a new untouched preregistered test.",
+    "Invertible scaling changes conditioning/regularization geometry; PCA64 loss is decoder/rank/task specific.",
+    "No additive physiological signal/prior/noise proportions or all-modality preprocessing-loss claim.",
+    "Spatial geometry/order must be tied to actual current beta release before any spatial operation."
+  ],
+  "process_seconds": 76.06382629508153,
+  "job_id": "520155"
+}

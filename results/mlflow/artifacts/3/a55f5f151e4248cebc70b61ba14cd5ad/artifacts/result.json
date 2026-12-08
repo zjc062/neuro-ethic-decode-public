@@ -1,0 +1,35 @@
+{
+  "family": "images",
+  "history": {},
+  "key": "native/image/6fff889d806a5c94add9dc49e819137d",
+  "metrics": {
+    "main score": 0.005177514627575874,
+    "test/full_retrieval/top10_acc": 0.04947403073310852,
+    "test/full_retrieval/top1_acc": 0.005177514627575874,
+    "test/full_retrieval/top5_acc": 0.02481919713318348,
+    "test/loss": 2.0794870853424072
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1790723256000,
+  "name": "Decoder benchmark checks · EEGNet · pipeline check · seed 33",
+  "params": {
+    "model": "EEGNet",
+    "seed": "33",
+    "task": "image"
+  },
+  "run_id": "a55f5f151e4248cebc70b61ba14cd5ad",
+  "status": "FINISHED",
+  "tags": {
+    "framework": "neuralbench",
+    "main score": "test top-1 image retrieval accuracy",
+    "mlflow.parentRunId": "cdf8ab3b5924455db4d71c1f65c88d4f",
+    "mlflow.runName": "Decoder benchmark checks · EEGNet · pipeline check · seed 33",
+    "native.completion_scope": "aggregate_test_evaluation",
+    "native.phase": "test",
+    "neuroai.family": "images",
+    "protocol": "protocols/history/neuralbench_early/manifests/NEURALBENCH_IMAGE_P01_2026-09-29.md",
+    "provenance_scope": "earlier_reference",
+    "record_kind": "experiment",
+    "stage": "debug"
+  }
+}

@@ -1,0 +1,914 @@
+{
+  "status": "complete",
+  "config": {
+    "version": "zuco_eye_groups_v1",
+    "question": "How do recorded gaze-position versus pupil/validity/eye-event features change the same fixed-window EEG decoder increment?",
+    "source_config": "[project]/configs/zuco_fixed_window_v1.json",
+    "source_results": {
+      "within_cohort": "[project]/results/zuco/fixed_window_v1/within_cohort/metrics.json",
+      "leave_person_out": "[project]/results/zuco/fixed_window_v1/leave_person_out/metrics.json"
+    },
+    "scratch": "[scratch]/experiments/nuisance_controls_v1/zuco_eye_groups/native_4threads",
+    "results": "[project]/results/nuisance_controls_v1/zuco_eye_groups",
+    "seed": 733,
+    "alphas": [
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "pca_components": 64,
+    "feature_groups": {
+      "gaze": "36 values left out",
+      "other_eyes": "28 values left out"
+    },
+    "feature_group_provenance": {
+      "source": "[project]/scripts/zuco_science_n01.py:75 eye_features",
+      "feature0": "Global valid-sample fraction",
+      "features1to54": "Nine blocks: full-window then8 temporal bins; each[Xmean,Xstd,Ymean,Ystd,pupilMean,pupilStd]",
+      "features55to63": "Three completed-event blocks: fixation,saccade,blink; each[count,totalDuration,meanDuration]",
+      "gaze_definition": "36 columns containing only recorded left gazeX/Y distribution summaries",
+      "other_eyes_definition": "28 columns: pupil18,validity1,fixation/saccade/blink9; not assumed independent of gaze or purely noise"
+    },
+    "arms": [
+      "context",
+      "context_eyes",
+      "context_eeg",
+      "context_eyes_eeg",
+      "context_gaze",
+      "context_gaze_eeg",
+      "context_other_eyes",
+      "context_other_eyes_eeg"
+    ],
+    "folds": "One within-cohort plus10 leave-person-out folds, same original support and content split; source TRAIN/VAL excludes held person.",
+    "fixed_support": "2420 same3s windows,1700TRAIN/249VAL/471TEST; original30VAL/60TEST candidate sentences retained; known participant only as context.",
+    "primary": "Paired participant mean retrieval-percentile EEG increment conditional on gaze,other-eyes,all-eyes and participant-only context; report10 participant values and equal-person mean per regime.",
+    "secondary": [
+      "Top1",
+      "Top5",
+      "MRR"
+    ],
+    "fit_rule": "Original TRAIN-only StandardScaler/clamp[-10,10],TRAIN-fit PCA64(randomized seed733),ridge alpha grid selected by VAL percentile then larger alpha; no TRAIN+VAL refit.",
+    "profile_contract": "Within-cohort TRAIN/VAL fitting only. Mixed-split compressed caches may be decoded, but TEST rows are discarded by the loader before any fitting/validation routine. No new TEST outputs or metrics. Six synthetic boundary, original-fit parity, actual-extractor mapping and budget tests run inside this allocation before loading project signals.",
+    "test_boundary": "Every model and alpha for all11folds persisted before any new TEST scores. Original TEST rank files opened afterward only for anchor parity; no selection/repair based on effect sign.",
+    "parity_tolerance": 1e-07,
+    "parity_rule": "Existing4anchor alpha choices and all VAL grid scores must match. At final score, paired TEST sample rank and headline metrics must match original references; failures stop without interpreting new arms.",
+    "resources": {
+      "partition": "preempt",
+      "cpus": 4,
+      "memory_gib": 8,
+      "gpus": 0,
+      "profile_wall_minutes": 5,
+      "full_wall_minutes_requires_profile": "Dedicated monitor chooses after measured throughput, at most180minutes and remaining inclusive budget."
+    },
+    "limits": {
+      "profile_cpu_hours": 1,
+      "inclusive_cpu_hours": 4,
+      "inclusive_gpu_hours": 0,
+      "maximum_verified_cause_specific_repairs": 1,
+      "automatic_requeue": false
+    },
+    "recovery": "Fold-boundary completed TRAIN/VAL models and TEST outputs reused only with exact config digest. One writer lock. Account all original/retry allocations; no automatic resubmission.",
+    "uncertainty": "Descriptive participant values; no new seeds,shuffle seeds,bootstrap,CI or significance tests.",
+    "interpretation": [
+      "Exploratory because previous TEST results were inspected. Feature groups frozen by signal semantics,not outcome selection.",
+      "Measures decoder dependence on specified available recorded features; does not estimate additive noise fractions or causal physiological sources.",
+      "Gaze,pupil,missingness and event statistics are correlated and can reflect behavior,stimulus and recording quality.",
+      "EEG channels can retain unmeasured ocular,muscle or other nuisance. These arms do not prove cortical origin.",
+      "Fixed3s inclusion still conditions on display duration>=3s and known onset; full sentence duration/text/order are excluded predictors.",
+      "Within-cohort and held-person evaluations share fixed query identities and are not independent replications."
+    ],
+    "completion": "11folds×8arms; both evaluation modes cover471samequeries across10people; all4oldanchors parity passed,pairedparticipant summaries and no missing condition.",
+    "budget_ledger": "[project]/results/nuisance_controls_v1/zuco_eye_groups/execution_budget.json",
+    "expected_fit_count": {
+      "profile": {
+        "ridge": 40,
+        "PCA": 1
+      },
+      "inclusive_full_reusing_profile": {
+        "ridge": 440,
+        "PCA": 11
+      }
+    },
+    "budget_record_protocol": "Coordinator reserves token/mode/cpus/wall_seconds before sbatch, optionally adds returned job. Live entries are charged their full reservations until sacct reconciliation; completed/failed/cancelled entries require actual charged_cpu_seconds. Runner checks spent+all reservations<=4CPUh and spent+measuredprojection<=4CPUh. No automatic launch or restart.",
+    "sequence_gate": {
+      "run_record": "[project]/results/context_increment_v1/M03/run_record.json",
+      "validation": "[project]/results/context_increment_v1/M03/validation.json",
+      "requires": "run_record.status=complete and validation.status=passed with identical config_sha256"
+    },
+    "numerical_execution": {
+      "OPENBLAS_NUM_THREADS": 4,
+      "OMP_NUM_THREADS": 4,
+      "MKL_NUM_THREADS": 4,
+      "source": "scripts/zuco_fixed_window.sbatch requests4CPUs and OPENBLAS_NUM_THREADS=4",
+      "repair_lineage": "results/nuisance_controls_v1/zuco_eye_groups/pre_repair_1thread; diagnostic518547 restores exact4anchor×11fold VAL grid and alpha parity. Keep compact TRAINVAL loader; geometry diagnostic518539 ruled out row-count cause."
+    }
+  },
+  "reports": {
+    "within_cohort": {
+      "queries": 471,
+      "conditions": 8,
+      "metrics": {
+        "context": {
+          "equal_participant_mean": {
+            "top1": 0.013584091279876009,
+            "top5": 0.07027751962600849,
+            "mrr": 0.07519185168097357,
+            "percentile_rank": 0.5288850430653277
+          }
+        },
+        "context_eyes": {
+          "equal_participant_mean": {
+            "top1": 0.029495105636675102,
+            "top5": 0.1076959226263309,
+            "mrr": 0.09868941251198107,
+            "percentile_rank": 0.5631564208957579
+          }
+        },
+        "context_eeg": {
+          "equal_participant_mean": {
+            "top1": 0.022028907333387714,
+            "top5": 0.12004963700138674,
+            "mrr": 0.09467600076512338,
+            "percentile_rank": 0.5561890825001098
+          }
+        },
+        "context_eyes_eeg": {
+          "equal_participant_mean": {
+            "top1": 0.0323901725263072,
+            "top5": 0.12095965889006714,
+            "mrr": 0.1063719495117729,
+            "percentile_rank": 0.5874369585725787
+          }
+        },
+        "context_gaze": {
+          "equal_participant_mean": {
+            "top1": 0.03176684476710988,
+            "top5": 0.12166096628715928,
+            "mrr": 0.10276790124579956,
+            "percentile_rank": 0.5685085017178004
+          }
+        },
+        "context_gaze_eeg": {
+          "equal_participant_mean": {
+            "top1": 0.02855866923814962,
+            "top5": 0.13781777722101157,
+            "mrr": 0.10005717323595187,
+            "percentile_rank": 0.5816674869695971
+          }
+        },
+        "context_other_eyes": {
+          "equal_participant_mean": {
+            "top1": 0.025685502196636872,
+            "top5": 0.09208688563115923,
+            "mrr": 0.09349602848384482,
+            "percentile_rank": 0.5497270492858568
+          }
+        },
+        "context_other_eyes_eeg": {
+          "equal_participant_mean": {
+            "top1": 0.026939621619102,
+            "top5": 0.1043065036765991,
+            "mrr": 0.09660184824154958,
+            "percentile_rank": 0.5548398005556822
+          }
+        }
+      },
+      "paired_contrasts": {
+        "EEG_beyond_gaze": {
+          "participant_values": [
+            {
+              "subject": "ZAB",
+              "top1": 0.019999999999999997,
+              "top5": 0.07999999999999999,
+              "mrr": 0.027613310150273462,
+              "percentile_rank": 0.044406779661016915
+            },
+            {
+              "subject": "ZDM",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": -0.0014892119102324075,
+              "percentile_rank": -0.02509778357235981
+            },
+            {
+              "subject": "ZDN",
+              "top1": -0.024390243902439025,
+              "top5": -0.02439024390243902,
+              "mrr": -0.031013802828363662,
+              "percentile_rank": 0.009508061182306737
+            },
+            {
+              "subject": "ZGW",
+              "top1": 0.0,
+              "top5": 0.043478260869565216,
+              "mrr": 0.01493663517090539,
+              "percentile_rank": 0.03831982313927795
+            },
+            {
+              "subject": "ZJM",
+              "top1": 0.03571428571428571,
+              "top5": 0.10714285714285715,
+              "mrr": 0.04884616107783543,
+              "percentile_rank": 0.05901937046004857
+            },
+            {
+              "subject": "ZJN",
+              "top1": -0.041666666666666664,
+              "top5": -0.04166666666666667,
+              "mrr": -0.03470168727954556,
+              "percentile_rank": 0.03248587570621464
+            },
+            {
+              "subject": "ZKB",
+              "top1": 0.0,
+              "top5": 0.05769230769230768,
+              "mrr": 0.018623683912405944,
+              "percentile_rank": 0.056388526727509825
+            },
+            {
+              "subject": "ZKH",
+              "top1": 0.0,
+              "top5": -0.0625,
+              "mrr": -0.0404388381176266,
+              "percentile_rank": -0.06885593220338981
+            },
+            {
+              "subject": "ZKW",
+              "top1": 0.0,
+              "top5": -0.04166666666666667,
+              "mrr": -0.012163941572947548,
+              "percentile_rank": -0.012005649717514166
+            },
+            {
+              "subject": "ZMG",
+              "top1": -0.021739130434782608,
+              "top5": 0.04347826086956523,
+              "mrr": -0.01731958870118115,
+              "percentile_rank": -0.002579218865143784
+            }
+          ],
+          "equal_participant_mean": {
+            "top1": -0.003208175528960259,
+            "top5": 0.016156810933852288,
+            "mrr": -0.0027107280098476703,
+            "percentile_rank": 0.013158985251796707
+          }
+        },
+        "EEG_beyond_other_eyes": {
+          "participant_values": [
+            {
+              "subject": "ZAB",
+              "top1": 0.02,
+              "top5": 0.0,
+              "mrr": 0.010353471855220758,
+              "percentile_rank": -0.05355932203389824
+            },
+            {
+              "subject": "ZDM",
+              "top1": 0.019230769230769232,
+              "top5": 0.07692307692307691,
+              "mrr": 0.03550762251131602,
+              "percentile_rank": 0.04139504563233387
+            },
+            {
+              "subject": "ZDN",
+              "top1": -0.024390243902439025,
+              "top5": -0.04878048780487804,
+              "mrr": -0.028576242161459264,
+              "percentile_rank": -0.013642000826787903
+            },
+            {
+              "subject": "ZGW",
+              "top1": 0.043478260869565216,
+              "top5": 0.08695652173913043,
+              "mrr": 0.05080900524621977,
+              "percentile_rank": 0.049005158437730234
+            },
+            {
+              "subject": "ZJM",
+              "top1": 0.0,
+              "top5": 0.05357142857142857,
+              "mrr": 0.01065685590207803,
+              "percentile_rank": 0.040859564164648976
+            },
+            {
+              "subject": "ZJN",
+              "top1": -0.020833333333333332,
+              "top5": -0.02083333333333333,
+              "mrr": -0.01602574374282803,
+              "percentile_rank": 0.024364406779661063
+            },
+            {
+              "subject": "ZKB",
+              "top1": 0.038461538461538464,
+              "top5": 0.05769230769230768,
+              "mrr": 0.038639258260027946,
+              "percentile_rank": 0.07235984354628416
+            },
+            {
+              "subject": "ZKH",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": 0.00022498128213484236,
+              "percentile_rank": -0.04713983050847459
+            },
+            {
+              "subject": "ZKW",
+              "top1": -0.041666666666666664,
+              "top5": -0.08333333333333334,
+              "mrr": -0.0625150536154605,
+              "percentile_rank": -0.053672316384180796
+            },
+            {
+              "subject": "ZMG",
+              "top1": -0.021739130434782608,
+              "top5": 0.0,
+              "mrr": -0.00801595796020195,
+              "percentile_rank": -0.008843036109064117
+            }
+          ],
+          "equal_participant_mean": {
+            "top1": 0.0012541194224651281,
+            "top5": 0.012219618045439886,
+            "mrr": 0.0031058197577047628,
+            "percentile_rank": 0.005112751269825267
+          }
+        },
+        "EEG_beyond_all_eyes": {
+          "participant_values": [
+            {
+              "subject": "ZAB",
+              "top1": 0.0,
+              "top5": 0.01999999999999999,
+              "mrr": 0.011821568786359551,
+              "percentile_rank": 0.03762711864406787
+            },
+            {
+              "subject": "ZDM",
+              "top1": 0.019230769230769232,
+              "top5": 0.038461538461538464,
+              "mrr": 0.022228698563652435,
+              "percentile_rank": 0.00423728813559332
+            },
+            {
+              "subject": "ZDN",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": -0.0055382735394494675,
+              "percentile_rank": -0.016122364613476714
+            },
+            {
+              "subject": "ZGW",
+              "top1": 0.021739130434782608,
+              "top5": 0.0,
+              "mrr": 0.017400049158344852,
+              "percentile_rank": 0.05158437730287402
+            },
+            {
+              "subject": "ZJM",
+              "top1": 0.0,
+              "top5": 0.03571428571428571,
+              "mrr": 0.014637800155199193,
+              "percentile_rank": 0.05962469733656173
+            },
+            {
+              "subject": "ZJN",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": 0.004844861928512273,
+              "percentile_rank": 0.05190677966101703
+            },
+            {
+              "subject": "ZKB",
+              "top1": 0.019230769230769232,
+              "top5": 0.03846153846153845,
+              "mrr": 0.030654305899093404,
+              "percentile_rank": 0.060625814863103034
+            },
+            {
+              "subject": "ZKH",
+              "top1": -0.03125,
+              "top5": 0.0625,
+              "mrr": -0.010361814798552527,
+              "percentile_rank": -0.005296610169491567
+            },
+            {
+              "subject": "ZKW",
+              "top1": 0.0,
+              "top5": -0.0625,
+              "mrr": -0.014860585150374,
+              "percentile_rank": 0.014830508474576232
+            },
+            {
+              "subject": "ZMG",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": 0.005998758995132331,
+              "percentile_rank": -0.016212232866617438
+            }
+          ],
+          "equal_participant_mean": {
+            "top1": 0.002895066889632107,
+            "top5": 0.013263736263736262,
+            "mrr": 0.007682536999791804,
+            "percentile_rank": 0.02428053767682075
+          }
+        },
+        "EEG_beyond_participant_context": {
+          "participant_values": [
+            {
+              "subject": "ZAB",
+              "top1": 0.0,
+              "top5": 0.04000000000000001,
+              "mrr": 0.001716186977383835,
+              "percentile_rank": -0.03898305084745768
+            },
+            {
+              "subject": "ZDM",
+              "top1": 0.019230769230769232,
+              "top5": 0.07692307692307691,
+              "mrr": 0.03490478693355352,
+              "percentile_rank": 0.045306388526727304
+            },
+            {
+              "subject": "ZDN",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": 0.0003607256602046055,
+              "percentile_rank": 0.0057875155022737435
+            },
+            {
+              "subject": "ZGW",
+              "top1": 0.021739130434782608,
+              "top5": 0.10869565217391304,
+              "mrr": 0.04113950214356929,
+              "percentile_rank": 0.08916728076639646
+            },
+            {
+              "subject": "ZJM",
+              "top1": 0.0,
+              "top5": 0.10714285714285715,
+              "mrr": 0.03642042081692839,
+              "percentile_rank": 0.09776029055690072
+            },
+            {
+              "subject": "ZJN",
+              "top1": 0.0,
+              "top5": 0.02083333333333333,
+              "mrr": 0.007468363166927824,
+              "percentile_rank": 0.03742937853107342
+            },
+            {
+              "subject": "ZKB",
+              "top1": 0.0,
+              "top5": 0.1346153846153846,
+              "mrr": 0.04966438343961113,
+              "percentile_rank": 0.12385919165580184
+            },
+            {
+              "subject": "ZKH",
+              "top1": 0.0,
+              "top5": 0.03125,
+              "mrr": -0.012445882343355433,
+              "percentile_rank": -0.0969279661016949
+            },
+            {
+              "subject": "ZKW",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": 0.004848784090299062,
+              "percentile_rank": 0.015536723163841859
+            },
+            {
+              "subject": "ZMG",
+              "top1": 0.043478260869565216,
+              "top5": -0.021739130434782608,
+              "mrr": 0.030764219956375655,
+              "percentile_rank": -0.005895357406042745
+            }
+          ],
+          "equal_participant_mean": {
+            "top1": 0.008444816053511706,
+            "top5": 0.04977211737537825,
+            "mrr": 0.019484149084149787,
+            "percentile_rank": 0.027304039434782
+          }
+        }
+      }
+    },
+    "leave_person_out": {
+      "queries": 471,
+      "conditions": 8,
+      "metrics": {
+        "context": {
+          "equal_participant_mean": {
+            "top1": 0.019627051942401892,
+            "top5": 0.09596134666853119,
+            "mrr": 0.08699190821876959,
+            "percentile_rank": 0.5550459089913747
+          }
+        },
+        "context_eyes": {
+          "equal_participant_mean": {
+            "top1": 0.0165488348696196,
+            "top5": 0.09405574864336795,
+            "mrr": 0.08705934496771163,
+            "percentile_rank": 0.5507263740806527
+          }
+        },
+        "context_eeg": {
+          "equal_participant_mean": {
+            "top1": 0.016160636111855625,
+            "top5": 0.08103324865307898,
+            "mrr": 0.0778791518446639,
+            "percentile_rank": 0.5041177784850925
+          }
+        },
+        "context_eyes_eeg": {
+          "equal_participant_mean": {
+            "top1": 0.012186733556298773,
+            "top5": 0.08328018724824134,
+            "mrr": 0.07716271308049001,
+            "percentile_rank": 0.5439256491467026
+          }
+        },
+        "context_gaze": {
+          "equal_participant_mean": {
+            "top1": 0.025321410120455724,
+            "top5": 0.11278375362707282,
+            "mrr": 0.09297763468507811,
+            "percentile_rank": 0.5516378208420083
+          }
+        },
+        "context_gaze_eeg": {
+          "equal_participant_mean": {
+            "top1": 0.018367056856187287,
+            "top5": 0.09158023648320573,
+            "mrr": 0.08378314685032098,
+            "percentile_rank": 0.5312211849297063
+          }
+        },
+        "context_other_eyes": {
+          "equal_participant_mean": {
+            "top1": 0.016466873706004144,
+            "top5": 0.06985688551462677,
+            "mrr": 0.07429630244106944,
+            "percentile_rank": 0.5244905002672675
+          }
+        },
+        "context_other_eyes_eeg": {
+          "equal_participant_mean": {
+            "top1": 0.019537466157031374,
+            "top5": 0.0935700991302794,
+            "mrr": 0.07962492736583052,
+            "percentile_rank": 0.5206792547976314
+          }
+        }
+      },
+      "paired_contrasts": {
+        "EEG_beyond_gaze": {
+          "participant_values": [
+            {
+              "subject": "ZAB",
+              "top1": -0.02,
+              "top5": -0.039999999999999994,
+              "mrr": -0.03157498480181785,
+              "percentile_rank": -0.02779661016949153
+            },
+            {
+              "subject": "ZDM",
+              "top1": 0.0,
+              "top5": -0.019230769230769232,
+              "mrr": -0.012915894725646485,
+              "percentile_rank": -0.022164276401564598
+            },
+            {
+              "subject": "ZDN",
+              "top1": -0.024390243902439025,
+              "top5": -0.024390243902439046,
+              "mrr": -0.032244841287389026,
+              "percentile_rank": -0.08391897478296795
+            },
+            {
+              "subject": "ZGW",
+              "top1": 0.021739130434782608,
+              "top5": 0.0,
+              "mrr": 0.02263639721127861,
+              "percentile_rank": 0.029108327192336025
+            },
+            {
+              "subject": "ZJM",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": 0.001669413163483173,
+              "percentile_rank": 0.0033292978208232515
+            },
+            {
+              "subject": "ZJN",
+              "top1": 0.0,
+              "top5": 0.0625,
+              "mrr": 0.03243071732462173,
+              "percentile_rank": 0.03742937853107353
+            },
+            {
+              "subject": "ZKB",
+              "top1": 0.019230769230769232,
+              "top5": 0.019230769230769232,
+              "mrr": 0.020388489123175146,
+              "percentile_rank": 0.06844850065189051
+            },
+            {
+              "subject": "ZKH",
+              "top1": 0.0,
+              "top5": -0.125,
+              "mrr": -0.034152026260422144,
+              "percentile_rank": -0.11069915254237284
+            },
+            {
+              "subject": "ZKW",
+              "top1": 0.020833333333333332,
+              "top5": -0.04166666666666667,
+              "mrr": 0.007192663407897176,
+              "percentile_rank": -0.03637005649717523
+            },
+            {
+              "subject": "ZMG",
+              "top1": -0.08695652173913043,
+              "top5": -0.04347826086956523,
+              "mrr": -0.06537481150275164,
+              "percentile_rank": -0.061532792925571234
+            }
+          ],
+          "equal_participant_mean": {
+            "top1": -0.006954353264268428,
+            "top5": -0.021203517143867097,
+            "mrr": -0.009194487834757131,
+            "percentile_rank": -0.020416635912302007
+          }
+        },
+        "EEG_beyond_other_eyes": {
+          "participant_values": [
+            {
+              "subject": "ZAB",
+              "top1": 0.06,
+              "top5": 0.04000000000000001,
+              "mrr": 0.037078835318404474,
+              "percentile_rank": 0.0054237288135592365
+            },
+            {
+              "subject": "ZDM",
+              "top1": 0.0,
+              "top5": 0.09615384615384615,
+              "mrr": 0.017740242903526895,
+              "percentile_rank": 0.0009778357235984414
+            },
+            {
+              "subject": "ZDN",
+              "top1": 0.0,
+              "top5": 0.048780487804878044,
+              "mrr": -0.003778114852623582,
+              "percentile_rank": -0.05911533691608101
+            },
+            {
+              "subject": "ZGW",
+              "top1": 0.0,
+              "top5": -0.021739130434782608,
+              "mrr": -0.005844304841544801,
+              "percentile_rank": -0.011790714812085379
+            },
+            {
+              "subject": "ZJM",
+              "top1": 0.03571428571428571,
+              "top5": 0.07142857142857142,
+              "mrr": 0.04244190428556259,
+              "percentile_rank": 0.03964891041162216
+            },
+            {
+              "subject": "ZJN",
+              "top1": 0.0,
+              "top5": 0.02083333333333333,
+              "mrr": 0.01666504764689347,
+              "percentile_rank": 0.07909604519774
+            },
+            {
+              "subject": "ZKB",
+              "top1": 0.019230769230769232,
+              "top5": -0.019230769230769232,
+              "mrr": 0.015518275497202187,
+              "percentile_rank": 0.004237288135593209
+            },
+            {
+              "subject": "ZKH",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": -0.009553912414530588,
+              "percentile_rank": -0.09480932203389825
+            },
+            {
+              "subject": "ZKW",
+              "top1": -0.0625,
+              "top5": -0.020833333333333343,
+              "mrr": -0.050106838510251994,
+              "percentile_rank": -0.0014124293785310327
+            },
+            {
+              "subject": "ZMG",
+              "top1": -0.021739130434782608,
+              "top5": 0.021739130434782608,
+              "mrr": -0.006874885785027984,
+              "percentile_rank": -0.0003684598378776993
+            }
+          ],
+          "equal_participant_mean": {
+            "top1": 0.0030705924510272334,
+            "top5": 0.02371321361565264,
+            "mrr": 0.005328624924761068,
+            "percentile_rank": -0.003811245469636032
+          }
+        },
+        "EEG_beyond_all_eyes": {
+          "participant_values": [
+            {
+              "subject": "ZAB",
+              "top1": 0.0,
+              "top5": -0.04000000000000001,
+              "mrr": -0.0015822378122831715,
+              "percentile_rank": 0.0006779661016949046
+            },
+            {
+              "subject": "ZDM",
+              "top1": -0.019230769230769232,
+              "top5": -0.019230769230769232,
+              "mrr": -0.024476645320248333,
+              "percentile_rank": -0.05573663624511083
+            },
+            {
+              "subject": "ZDN",
+              "top1": -0.024390243902439025,
+              "top5": 0.0,
+              "mrr": -0.03668378348862772,
+              "percentile_rank": -0.03885903265812318
+            },
+            {
+              "subject": "ZGW",
+              "top1": 0.021739130434782608,
+              "top5": 0.0,
+              "mrr": 0.0066436313533559666,
+              "percentile_rank": -0.013633014001473764
+            },
+            {
+              "subject": "ZJM",
+              "top1": 0.0,
+              "top5": 0.03571428571428572,
+              "mrr": 0.012013114403663615,
+              "percentile_rank": 0.03087167070217922
+            },
+            {
+              "subject": "ZJN",
+              "top1": 0.020833333333333332,
+              "top5": 0.0625,
+              "mrr": 0.03215419991864455,
+              "percentile_rank": 0.02930790960451979
+            },
+            {
+              "subject": "ZKB",
+              "top1": 0.0,
+              "top5": 0.0,
+              "mrr": -0.0036187681736592897,
+              "percentile_rank": 0.028031290743155135
+            },
+            {
+              "subject": "ZKH",
+              "top1": 0.0,
+              "top5": -0.0625,
+              "mrr": -0.029865378983561466,
+              "percentile_rank": -0.0625
+            },
+            {
+              "subject": "ZKW",
+              "top1": -0.020833333333333332,
+              "top5": -0.0625,
+              "mrr": -0.029162873707830966,
+              "percentile_rank": 0.029307909604519733
+            },
+            {
+              "subject": "ZMG",
+              "top1": -0.021739130434782608,
+              "top5": -0.021739130434782608,
+              "mrr": -0.024387577061669316,
+              "percentile_rank": -0.01547531319086215
+            }
+          ],
+          "equal_participant_mean": {
+            "top1": -0.004362101313320826,
+            "top5": -0.010775561395126611,
+            "mrr": -0.009896631887221613,
+            "percentile_rank": -0.0068007249339501145
+          }
+        },
+        "EEG_beyond_participant_context": {
+          "participant_values": [
+            {
+              "subject": "ZAB",
+              "top1": 0.0,
+              "top5": -0.060000000000000005,
+              "mrr": -0.025903272797931073,
+              "percentile_rank": -0.12406779661016959
+            },
+            {
+              "subject": "ZDM",
+              "top1": 0.0,
+              "top5": -0.019230769230769232,
+              "mrr": 0.0015412066864906454,
+              "percentile_rank": -0.02249022164276393
+            },
+            {
+              "subject": "ZDN",
+              "top1": 0.0,
+              "top5": -0.07317073170731707,
+              "mrr": -0.02689015085621077,
+              "percentile_rank": -0.10872261264985539
+            },
+            {
+              "subject": "ZGW",
+              "top1": -0.021739130434782608,
+              "top5": -0.021739130434782608,
+              "mrr": -0.024311301738180968,
+              "percentile_rank": -0.029845246868091313
+            },
+            {
+              "subject": "ZJM",
+              "top1": 0.0,
+              "top5": 0.01785714285714285,
+              "mrr": 0.006895023082055474,
+              "percentile_rank": -0.035108958837772375
+            },
+            {
+              "subject": "ZJN",
+              "top1": 0.0,
+              "top5": 0.020833333333333343,
+              "mrr": 0.010183427113590118,
+              "percentile_rank": 0.05155367231638419
+            },
+            {
+              "subject": "ZKB",
+              "top1": 0.019230769230769232,
+              "top5": 0.019230769230769232,
+              "mrr": 0.023957811040006965,
+              "percentile_rank": -0.01727509778357239
+            },
+            {
+              "subject": "ZKH",
+              "top1": -0.03125,
+              "top5": -0.03125,
+              "mrr": -0.04535239718471148,
+              "percentile_rank": -0.15307203389830504
+            },
+            {
+              "subject": "ZKW",
+              "top1": 0.020833333333333332,
+              "top5": 0.04166666666666667,
+              "mrr": 0.01966621891574842,
+              "percentile_rank": -0.0028248587570621764
+            },
+            {
+              "subject": "ZMG",
+              "top1": -0.021739130434782608,
+              "top5": -0.043478260869565216,
+              "mrr": -0.030914128001914093,
+              "percentile_rank": -0.06742815033161387
+            }
+          ],
+          "equal_participant_mean": {
+            "top1": -0.0034664158305462655,
+            "top5": -0.014928098015452206,
+            "mrr": -0.009112756374105675,
+            "percentile_rank": -0.050928130506282185
+          }
+        }
+      }
+    }
+  },
+  "folds_complete": 11,
+  "all_old_anchor_parity_passed": true,
+  "missing_conditions": [],
+  "coverage_validation": {
+    "matched_test_identities": 471,
+    "participants_per_mode": 10,
+    "arms_per_mode": 8,
+    "fold_arm_cells": 88,
+    "all_prediction_fields_finite": true,
+    "TRAIN_VAL_ridge_fits_including_reused_profile": 440,
+    "PCA_fits": 11
+  },
+  "uncertainty": "Participant values and equal-person means only; no new CI, bootstrap, significance test or seeds.",
+  "interpretation": [
+    "Exploratory because previous TEST results were inspected. Feature groups frozen by signal semantics,not outcome selection.",
+    "Measures decoder dependence on specified available recorded features; does not estimate additive noise fractions or causal physiological sources.",
+    "Gaze,pupil,missingness and event statistics are correlated and can reflect behavior,stimulus and recording quality.",
+    "EEG channels can retain unmeasured ocular,muscle or other nuisance. These arms do not prove cortical origin.",
+    "Fixed3s inclusion still conditions on display duration>=3s and known onset; full sentence duration/text/order are excluded predictors.",
+    "Within-cohort and held-person evaluations share fixed query identities and are not independent replications."
+  ]
+}

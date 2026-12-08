@@ -1,0 +1,141 @@
+{
+  "status": "complete",
+  "config": {
+    "version": "typing_time_shift_v1",
+    "seed": 33,
+    "source_config": "[project]/configs/typing_official_ablation_v2.json",
+    "native_root": "[scratch]/experiments/typing/official_ablation_v2/A_official_reference",
+    "native_complete": "[project]/results/typing/official_ablation_v2/A_official_reference/checkpoint_fix/complete.json",
+    "native_plan": "[project]/results/typing/official_ablation_v2/A_official_reference/checkpoint_fix/plan.json",
+    "cache_root": "[scratch]/cache/neuralbench/neuralset.extractors.neuro.EegExtractor._get_data,1/frequency=120,filter=(0.10,75),name=EegExtractor,scaler=RobustScaler,notch_filter=(50,60)-8c9c9e77",
+    "cache_index": "node-517256-info.jsonl",
+    "scratch": "[scratch]/experiments/typing/typing_time_shift_v1",
+    "results": "[project]/results/typing/typing_time_shift_v1",
+    "models": [
+      "native_official",
+      "A_matched_offline"
+    ],
+    "conditions": [
+      "aligned",
+      "half_recording_shift"
+    ],
+    "window": {
+      "start_s": -0.2,
+      "duration_s": 1.0,
+      "sfreq": 120,
+      "channels": 61
+    },
+    "shift": "Exactly floor(N120/2) samples per continuous recording, fixed from metadata only; shifted start=(original relative start+offset/120) modulo (N120/120). This is extraction from a circularly shifted continuous recording, not an event permutation or within-epoch roll. Exclude source windows crossing the recording seam; no concatenated/wrapped epoch.",
+    "support": "Original official TEST identities intersect shared matched offline support. Both original and shifted requested windows AND rounded120Hz sample supports must be fully within independently presentation-defined TEST blocks of the same recording, and source/original windows must be disjoint. No offset search, wrong-key constraint or label-driven source selection. Freeze all IDs/offsets/exclusions before predictions.",
+    "preprocessing": "Read existing actual official continuous61EEG120Hz cache read-only, with its original offline notch/bandpass/resampling/record-wide RobustScaler unchanged. Invoke upstream EegExtractor._get_timed_array for exact original per-window baseline/clamp/channel mapping on aligned and shifted windows. Do not refit preprocessing, model or normalization.",
+    "primary": "Native official seed33 known-onset29-way accuracy on identical aligned/shifted eligible IDs, raw participant outcomes and equal-participant means. Also report pooled accuracy and class-balanced accuracy with explicit denominators.",
+    "secondary": "Separately labeled support-matched offline EEGNet checkpoint on exactly the same eligible IDs, only after strict checkpoint and saved-prediction equivalence verification. No EOG/joint causal-pipeline substitution.",
+    "no_new_analyses": [
+      "no new training or model seeds",
+      "no participant-difference analyses",
+      "no confidence intervals or significance testing",
+      "no threshold tuning or outcome-driven offsets"
+    ],
+    "limitations": [
+      "Recordings are familiar-person mixed sentence-level splits, not held-out participants or fully held-out recordings. Test-source-only exclusions are part of the prespecified paired support and may sharply reduce eligible coverage.",
+      "Cached native preprocessing is noncausal and includes the original record-wide RobustScaler; this preserves the offline reference and is not a causal deployment control.",
+      "Shifts can land on another actual key or background; no label-dependent rejection forces a wrong answer.",
+      "The native and matched offline models have very weak existing known-onset performance. Lack of further deterioration is uninformative about timing dependence or EEG absence.",
+      "Actual continuous waveform is shifted relative to unchanged target identities, but recording-seam windows and non-test source spans are excluded. Results apply only to the reported eligible support."
+    ],
+    "batch_size": 64,
+    "resource_cap": {
+      "cpus": 2,
+      "memory_gib": 16,
+      "cumulative_minutes": 30,
+      "soft_seconds": 1680,
+      "no_requeue": true
+    }
+  },
+  "coverage": {
+    "requested_native_test": 25992,
+    "original_common_test": 25567,
+    "eligible": 3816,
+    "participants_requested": 20,
+    "participants_with_eligible": 20,
+    "exclusions": {
+      "shifted_not_full_test_block": 21721,
+      "outside_original_common_support": 425,
+      "shifted_window_crosses_recording_seam": 30
+    }
+  },
+  "verification": {
+    "input_max_absolute": 0.0,
+    "input_all_exact": true,
+    "native_logit_max_absolute": 2.384185791015625e-07,
+    "matched_probability_max_absolute": 4.470348358154297e-08
+  },
+  "models": {
+    "native_official": {
+      "aligned": {
+        "pooled": {
+          "n": 3816,
+          "accuracy": 0.0002620545073375262,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.03571428571428571,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "equal_participant_mean_accuracy": 0.00016129032258064516,
+        "equal_participant_mean_balanced_accuracy_29": 0.0017241379310344827
+      },
+      "half_recording_shift": {
+        "pooled": {
+          "n": 3816,
+          "accuracy": 0.0002620545073375262,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.03571428571428571,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "equal_participant_mean_accuracy": 0.00016129032258064516,
+        "equal_participant_mean_balanced_accuracy_29": 0.0017241379310344827
+      }
+    },
+    "A_matched_offline": {
+      "aligned": {
+        "pooled": {
+          "n": 3816,
+          "accuracy": 0.0002620545073375262,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.03571428571428571,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "equal_participant_mean_accuracy": 0.00016129032258064516,
+        "equal_participant_mean_balanced_accuracy_29": 0.0017241379310344827
+      },
+      "half_recording_shift": {
+        "pooled": {
+          "n": 3816,
+          "accuracy": 0.0,
+          "official_bal_acc": 0.0,
+          "balanced_accuracy_29": 0.0,
+          "supported_class_balanced_accuracy": 0.0,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "equal_participant_mean_accuracy": 0.0,
+        "equal_participant_mean_balanced_accuracy_29": 0.0
+      }
+    }
+  },
+  "checkpoints": {
+    "native_official": "[scratch]/experiments/typing/official_ablation_v2/A_official_reference/official_cache_checkpoint_fix/neuralbench.main.Experiment.run,1/seed=33,task_name=typing,brain_model_output_size=29,compute_class_weights=True,save_test_predictions=True,brain_model_config.nam...791-c181e269/best.ckpt",
+    "A_matched_offline": "[scratch]/experiments/typing/official_ablation_v2/seed-33/A_matched_offline/best.pt"
+  },
+  "elapsed_s": 13.037386173000414,
+  "job_id": "515241"
+}

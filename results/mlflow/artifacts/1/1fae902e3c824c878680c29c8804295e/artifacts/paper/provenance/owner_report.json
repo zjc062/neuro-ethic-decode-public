@@ -1,0 +1,9 @@
+{
+  "jobs": [
+    "515423",
+    "515424"
+  ],
+  "record": "results/sentence_controls_v1/run_record.json",
+  "result": "MacroTop1 aligned0.638976percent, mismatched0.570980, zero0.295544, trainmean0.506171, Gaussian0.215934. Profile medianms B1/B8/B32=1.152088/6.930468/32.038376. Weakbaseline/OODlimits retained.",
+  "status": "completed"
+}

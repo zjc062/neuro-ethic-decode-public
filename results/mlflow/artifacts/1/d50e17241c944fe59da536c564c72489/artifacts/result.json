@@ -1,0 +1,41 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "added_insertion_errors": 2.0,
+    "after_errors": 506.0,
+    "after_insertions": 16.0,
+    "after_wer": 0.1374253123302553,
+    "ambiguous_alignment_utterances": 33.0,
+    "before_errors": 603.0,
+    "before_insertions": 19.0,
+    "before_wer": 0.16376969038565997,
+    "delta_wer_after_minus_before": -0.026344378055404672,
+    "main score": 0.1374253123302553,
+    "missing_trials": 0.0,
+    "n_participants": 1.0,
+    "n_sessions": 15.0,
+    "n_utterances": 600.0,
+    "originally_correct_words": 3098.0,
+    "reference_words": 3682.0,
+    "removed_insertion_errors": 5.0,
+    "right_to_wrong_words": 27.0,
+    "trials_complete": 600.0,
+    "trials_expected": 600.0,
+    "trials_per_session": 40.0,
+    "wrong_to_right_words": 121.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791774759304,
+  "name": "Decoder controls · SpeechBCI · OPT rescoring",
+  "params": {},
+  "run_id": "d50e17241c944fe59da536c564c72489",
+  "status": "FINISHED",
+  "tags": {
+    "comparison_scope": "same_candidate_list_rescoring",
+    "main score": "word error rate after language processing",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · SpeechBCI · OPT rescoring",
+    "neuroai.family": "multimodal"
+  }
+}

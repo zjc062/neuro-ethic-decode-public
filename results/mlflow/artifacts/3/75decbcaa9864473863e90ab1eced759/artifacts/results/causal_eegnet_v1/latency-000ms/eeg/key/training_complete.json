@@ -1,0 +1,70 @@
+{
+  "config": {
+    "version": "typing_causal_eegnet_v1",
+    "source_config": "[project]/configs/typing_causal_latency_v1.json",
+    "scratch": "[scratch]/experiments/typing/causal_eegnet_v1",
+    "results": "[project]/results/typing/causal_eegnet_v1",
+    "latencies_s": [
+      0.0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "modalities": [
+      "eeg",
+      "eog",
+      "eeg_eog"
+    ],
+    "pilot": {
+      "latency_s": 0.0,
+      "modality": "eeg",
+      "gate": "Runtime, memory and valid execution only; never an effect-sign or accuracy gate"
+    },
+    "seed": 264,
+    "epochs": 15,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "precision": "float32 for waveforms and models; no autocast",
+    "waveform_bins": 100,
+    "window_seconds": 1.0,
+    "feature_batch_size": 256,
+    "threshold_quantiles": 81,
+    "soft_time_limit_seconds": 1080,
+    "prep_resources": "One4CPU16GB10minute allocation per latency; four total, at most two concurrent; independent resumable record shards",
+    "train_resources": "One8CPU32GB20minute allocation per latency/modality; twelve total including pilot, at most two concurrent; no GPU and no automatic requeue",
+    "retry_boundary": "At most one verified engineering repair/retry per diagnosed cause; stop and report before any budget extension or scientific change",
+    "input": "Fresh100-bin means from raw trailing[t+L-1,t+L) windows in microvolts; floor sample endpoint and within-window-only DC. Reuse exact causal_latency_v1 key/candidate identities, interval boundaries, labels and sentence/background splits; never upsample10-bin ridge summaries or crop old future-DC waveforms",
+    "architecture": "Reuse typing_science_gpu.EEGNet unchanged: temporal Conv8, depthwise spatial16, separable temporal16, average pools4x4, ELU/dropout0.25, linear96->classes. Independent key and binary event networks per modality. No subject/session/context IDs enter neural networks",
+    "normalization": "Channel mean/scale fitted only on each role's training windows, shared across modalities by channel subset; validation and test use fixed train moments",
+    "key_loss_selection": "Unweighted multiclass cross-entropy;15epochs; checkpoint maximum validation key accuracy, earliest tie",
+    "detector_loss_selection": "Training-count-balanced binary cross-entropy via two-class CE;15epochs; checkpoint minimum validation balanced CE (mean per-class CE then mean over classes), earliest tie. Event thresholds selected only afterward",
+    "training_order": "Independent key/detector seeds264/10264; deterministic epoch permutations; per-epoch model/optimizer/CPU RNG checkpoints; all latencies use the same optimizer settings and epoch budgets",
+    "evaluation": "Reuse causal_latency_v1 online upward crossing, first-score no-emission,100ms refractory, chronological one-to-one matching±100ms, exact exposure accounting and observed decision delays. Freeze81 validation-score quantiles plus above-validation-max cutoff before test; evaluate all thresholds without monotonic false-alarm assumption",
+    "references": "Explicitly reuse original causal linear context-only/no-event reference and recompute identical global training-frequency key baseline; references are not retrained neural models",
+    "limitations": [
+      "Exploratory follow-up after inspection of earlier participants and sentences; no test-driven choice within this frozen version",
+      "Fresh100-bin waveforms and nonlinear architecture both differ from the10-bin ridge, so this is a richer decoder reference rather than an architecture-only contrast",
+      "Same-person held-out sentence evaluation, not new-participant transfer or a published NeuralBench reproduction",
+      "Partial-continuous annotated spans only; screened background is not certified rest and unknown recording prefixes/suffixes are not negatives",
+      "EEG can contain muscle, movement and ocular contamination; EOG controls do not establish cortical causation",
+      "One-second window shifts with latency, changing included past samples; observed emission delays also reflect±100ms event matching and exclude software runtime",
+      "Low-false-alarm cutoff selection is limited to the fixed81quantile candidate grid; no post-test grid refinement",
+      "Report all four latencies and three modalities regardless of effect direction; pilot only sizes engineering resources"
+    ]
+  },
+  "modality": "eeg",
+  "role": "key",
+  "latency_s": 0.0,
+  "epochs": 15,
+  "training_n": 51121,
+  "validation_n": 20784,
+  "training_counts": "28 values left out",
+  "best_epoch": 8,
+  "best_metric": 0.15521555042340263,
+  "trained_parameters": 4468,
+  "test_scored": false,
+  "job_id": "514303",
+  "elapsed_s": 245.52098274230957
+}

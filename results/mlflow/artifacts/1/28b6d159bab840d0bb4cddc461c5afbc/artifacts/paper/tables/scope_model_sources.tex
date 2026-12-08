@@ -1,0 +1,22 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}@{}}
+\caption{Model and analysis provenance for the added comparisons.}\label{tab:scope-model-sources}\\
+\toprule Analysis & New computation & Source reuse and evidence scope\\ \midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Analysis & New computation & Source reuse and evidence scope\\ \midrule
+\endhead
+\midrule\multicolumn{3}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Response encoding & 24 new ridge fits: 3 participants $\times$ 4 budgets $\times$ 2 feature sets & Fixed released language-model features; training stories from \texttt{ds003020}; the same inspected test story and participants as the Tang decoding analysis. Full-budget paired $R^2$ difference is primary.\\
+Instruction transfer & 58 new seven-word classifiers; 28 separate binary condition classifiers & Released 500-ms features; primary whole-block folds and matched training counts; secondary held-word split does not hold out blocks. Same four people as the earlier timing analysis.\\
+EEG repetition & Existing pretrained CBraMod weights; new inference for two-repetition averages & Original one- and four-repetition endpoints reused. All three use the same four recordings per image and calibration rule. No new training or seeds.\\
+Target-presence scenarios & Calculation from the one- and four-repetition conditional rates & 22 assumed target-presence fractions; no new model calls or independent observations.\\
+Resource and fee scenarios & Recorded-duration metadata, task allocation receipts and published facility rates & Hypothetical reacquisition under explicit appointment/overhead assumptions; original acquisition and support costs unknown.\\
+\end{longtable}
+\begin{tablenote}
+These analyses extend existing recording resources rather than add participants or independent cohorts. The manuscript was not preregistered, and previously inspected outcomes remain exploratory. All other analysis sources are listed in Supplementary Table~\ref{tab:evidence-scope}. Engineering validation checks source identity and arithmetic; it does not add scientific replication or population precision.
+\end{tablenote}
+\par\endgroup

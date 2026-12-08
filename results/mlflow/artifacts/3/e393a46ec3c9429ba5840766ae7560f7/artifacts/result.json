@@ -1,0 +1,24 @@
+{
+  "family": "engineering_profiles",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 75.92085431399755,
+    "max_LM_call_seconds": 0.1603199071250856,
+    "max_group_seconds_per_query": 0.3483903039153665
+  },
+  "mlflow_end_time_ms": 1791937667000,
+  "mlflow_start_time_ms": 1791937587000,
+  "name": "History timing estimates · processor agreement and coarse forecast",
+  "params": {},
+  "run_id": "e393a46ec3c9429ba5840766ae7560f7",
+  "source_end_time_ms": 1791937667000,
+  "source_start_time_ms": 1791937587000,
+  "status": "FINISHED",
+  "tags": {
+    "kind": "profile",
+    "mlflow.runName": "History timing estimates · processor agreement and coarse forecast",
+    "neuroai.family": "engineering_profiles",
+    "neuroai.source_end_time_ms": "1791937667000",
+    "neuroai.source_start_time_ms": "1791937587000"
+  }
+}

@@ -1,0 +1,25 @@
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedleft\arraybackslash}p{0.13\linewidth}>{\raggedleft\arraybackslash}p{0.17\linewidth}>{\raggedleft\arraybackslash}p{0.20\linewidth}@{}}
+\caption{Word EEG Top-1 accuracy (\%) after removing test words whose recording windows overlapped data assigned to other splits, averaged equally across participants. All three samples retain 222 participants.}\label{tab:word-sensitivity}\\
+\toprule
+Condition & Original & Direct overlap removed & Direct + history flags removed\\
+\midrule\endfirsthead
+\multicolumn{4}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Condition & Original & Direct overlap removed & Direct + history flags removed\\\midrule\endhead
+\bottomrule\endlastfoot
+Language-model-only, no word history & 2.645 & 2.673 & 2.723 \\
+Current EEG-derived score only & 2.045 & 2.041 & 2.166 \\
+No word history + current EEG-derived score & 3.639 & 3.640 & 3.762 \\
+Ground-truth word history & 28.969 & 29.929 & 29.304 \\
+Ground-truth word history + current EEG-derived score & 31.020 & 32.020 & 31.247 \\
+Shared decoded word history & 2.634 & 2.683 & 2.708 \\
+Shared decoded word history + current EEG-derived score & 3.311 & 3.298 & 3.279 \\
+Model-generated word history, language model only & 3.020 & 3.243 & 3.356 \\
+Model-generated word history + current EEG-derived score & 2.804 & 2.802 & 2.909 \\
+\midrule
+Test words & 66,060 & 60,542 & 40,148 \\
+Gain from the current score, ground-truth history (percentage points) & 2.051 & 2.091 & 1.943 \\
+Gain from the current score, shared decoded history (percentage points) & 0.677 & 0.615 & 0.571 \\
+\end{longtable}
+\begin{tablenote}
+Recordings: word-by-word reading experiment \citep{nieuwland2018}; language model: GPT-2 \citep{gpt2}. Direct overlap flags exactly 5,518 of 66,060 test words (218 affected participants). Removing them leaves 60,542 test words; 20,394 of these still have an eligible earlier word flagged for direct overlap. The final column excludes those too, leaving 40,148 test words. History flags cover eligible earlier words, including those that may be dropped when the language model's input is shortened. Removing test words does not regenerate histories or remove every indirect influence through model-generated predictions. All nine conditions retain the same test words. The means over all original test words and the 3,494 prediction sequences match the earlier summary, which was computed partly on graphics processors and partly on central processors. These descriptive checks were added after the original analysis; they neither remove overlap from training, provide an independent test nor correct leakage.
+\end{tablenote}

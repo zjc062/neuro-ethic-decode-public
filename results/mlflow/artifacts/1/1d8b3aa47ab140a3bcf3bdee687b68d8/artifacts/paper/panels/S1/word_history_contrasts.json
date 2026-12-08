@@ -1,0 +1,12 @@
+{
+  "no_history_cohort": "C02",
+  "no_history_history": "no_history",
+  "no_history_id": "nohistory_CN-minus-P",
+  "no_history_log_loss_difference_nats": -0.1090487615409351,
+  "no_history_mean_top1_difference_fraction": 0.009932610824014193,
+  "true_cohort": "C02",
+  "true_history": "true",
+  "true_id": "oracle_CN-minus-oracle_C",
+  "true_log_loss_difference_nats": -0.050664492315943783,
+  "true_mean_top1_difference_fraction": 0.020505417213790064
+}

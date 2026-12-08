@@ -1,0 +1,113 @@
+{
+  "status": "completed",
+  "model": "native_typing_eegnet",
+  "batch_size": 8,
+  "input_shape": [
+    8,
+    61,
+    120
+  ],
+  "output_shape": [
+    8,
+    29
+  ],
+  "dtype": "torch.float32",
+  "checkpoint": "[scratch]/experiments/typing/official_ablation_v2/A_official_reference/official_cache_checkpoint_fix/neuralbench.main.Experiment.run,1/seed=33,task_name=typing,brain_model_output_size=29,compute_class_weights=True,save_test_predictions=True,brain_model_config.nam...791-c181e269/best.ckpt",
+  "source_split": "train",
+  "source_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "event_ids": [
+    "Levy2026NoninvasiveEeg:session=1,subject=002,task=task1:26",
+    "Levy2026NoninvasiveEeg:session=1,subject=002,task=task1:27",
+    "Levy2026NoninvasiveEeg:session=1,subject=002,task=task1:28",
+    "Levy2026NoninvasiveEeg:session=1,subject=002,task=task1:30",
+    "Levy2026NoninvasiveEeg:session=1,subject=002,task=task1:31",
+    "Levy2026NoninvasiveEeg:session=1,subject=002,task=task1:32",
+    "Levy2026NoninvasiveEeg:session=1,subject=002,task=task1:33",
+    "Levy2026NoninvasiveEeg:session=1,subject=002,task=task1:34"
+  ],
+  "measured_forwards": 20,
+  "warmup_forwards": 5,
+  "batch_latency_ms": {
+    "mean": 1.59048575,
+    "median": 1.589503,
+    "p95": 1.6669076,
+    "raw": [
+      1.643981,
+      1.72732,
+      1.494585,
+      1.627328,
+      1.590232,
+      1.57353,
+      1.650343,
+      1.545069,
+      1.591814,
+      1.616993,
+      1.567054,
+      1.522878,
+      1.588774,
+      1.663728,
+      1.551224,
+      1.577808,
+      1.567657,
+      1.488243,
+      1.623325,
+      1.597829
+    ]
+  },
+  "windows_per_second": 5029.9098875925165,
+  "median_amortized_ms_per_window": 0.198687875,
+  "import_s": 1.5733023470966145,
+  "checkpoint_and_input_load_s": 5.519456583890133,
+  "warmup_s": 0.01282358996104449,
+  "timed_forward_sum_s": 0.031809715,
+  "child_elapsed_s": 7.159505537012592,
+  "memory": {
+    "peak_process_rss_mib": 684.65625,
+    "loaded_rss_mib": 677.1875,
+    "warmed_rss_mib": 684.44140625,
+    "final_rss_mib": 684.65625,
+    "scope": "Whole child-process Linux ru_maxrss includes imports, model construction/loading, inputs, warmup and inference. Not isolated activation memory. Current RSS after load/warmup/timing also recorded. GPU memory is N/A/null, not zero.",
+    "gpu_allocated_peak_bytes": null,
+    "gpu_reserved_peak_bytes": null
+  },
+  "parameters": 3501,
+  "execution": {
+    "device": "cpu",
+    "architecture": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8480C",
+    "cpu_affinity": [
+      104,
+      105,
+      106,
+      107
+    ],
+    "threads": 4,
+    "interop_threads": 1,
+    "torch_version": "2.7.1+cu126",
+    "numpy_version": "2.3.5",
+    "braindecode_version": "1.8.1",
+    "python": "3.12.15",
+    "mkldnn_enabled": true,
+    "torch_build": "PyTorch built with:\n  - GCC 11.2\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=e2d141dbde55c2a4370fac5165b0561b6af4798b, CUDA_VERSION=12.6, CUDNN_VERSION=9.5.1, CXX_COMPILER=/opt/rh/gcc-toolset-11/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=1 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.7.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, \n",
+    "job_id": "515267"
+  },
+  "timing_scope": "Forward to29 class logits only; excludes imports, checkpoint loading, cached-input reading, preprocessing, softmax and decision logic. Fresh sequential process per batch-size cell with identical inherited CPU affinity and thread policy; report loading/warmup separately.",
+  "limitations": [
+    "CPU-only cached-input profile of one saved native Typing checkpoint; not other tasks or GPU performance.",
+    "Repeated forwards on fixed training windows measure warm-cache inference, not acquisition, preprocessing, network or end-to-end decision latency.",
+    "P95 from20 timings is descriptive, not a confidence interval; timing depends on hardware, backend, affinity and system load.",
+    "Whole-process memory includes framework imports and checkpoint loading; it is not model activation memory alone.",
+    "Runtime does not establish decoding accuracy or scientific validity. No accuracy evaluation, refit, test access, new seeds or participant comparisons."
+  ],
+  "accuracy_evaluated": false,
+  "test_accessed": false
+}

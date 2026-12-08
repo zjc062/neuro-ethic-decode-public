@@ -1,0 +1,493 @@
+{
+  "status": "passed",
+  "selection": {
+    "path": "[project]/results/history_calibration_v1/profile_selection.json",
+    "bytes": 177228
+  },
+  "runtime": {
+    "executable": {
+      "path": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+      "bytes": 30975640
+    },
+    "python": "3.12.15",
+    "packages": {
+      "numpy": "2.3.5",
+      "torch": "2.7.1",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "threadpoolctl": "3.7.0"
+    },
+    "cuda": "12.6",
+    "visible_gpus": 1,
+    "gpu_names": [
+      "NVIDIA H100 80GB HBM3"
+    ],
+    "threads": 2,
+    "interop_threads": 1,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "version": null
+      }
+    ],
+    "libraries": [
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "bytes": 25034001
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "bytes": 253289
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "bytes": 25094609
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "bytes": 254273
+      }
+    ],
+    "torch_module": {
+      "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/__init__.py",
+      "bytes": 100862
+    }
+  },
+  "model": [
+    {
+      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/config.json",
+      "bytes": 665
+    },
+    {
+      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/generation_config.json",
+      "bytes": 124
+    },
+    {
+      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/tokenizer.json",
+      "bytes": 1355256
+    },
+    {
+      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/tokenizer_config.json",
+      "bytes": 26
+    },
+    {
+      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/vocab.json",
+      "bytes": 1042301
+    },
+    {
+      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/merges.txt",
+      "bytes": 456318
+    },
+    {
+      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safetensors",
+      "bytes": 548105171
+    },
+    {
+      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/pytorch_model.bin",
+      "bytes": 548118077
+    }
+  ],
+  "parity": {
+    "cached_full_max_errors": [
+      9.012222290039062e-05,
+      0.00012230873107910156
+    ],
+    "atol": 0.0002,
+    "rtol": 2e-05,
+    "prefixes_tokens": [
+      0,
+      64
+    ]
+  },
+  "new_groups": [
+    {
+      "queries": 7,
+      "seconds": 0.22043629502877593
+    },
+    {
+      "queries": 30,
+      "seconds": 0.8623240909073502
+    },
+    {
+      "queries": 7,
+      "seconds": 0.15765466098673642
+    },
+    {
+      "queries": 30,
+      "seconds": 0.8786327000707388
+    },
+    {
+      "queries": 8,
+      "seconds": 0.18683901196345687
+    },
+    {
+      "queries": 30,
+      "seconds": 0.8522532558999956
+    },
+    {
+      "queries": 7,
+      "seconds": 0.15500828810036182
+    },
+    {
+      "queries": 30,
+      "seconds": 0.8680183249525726
+    },
+    {
+      "queries": 7,
+      "seconds": 0.18445316585712135
+    },
+    {
+      "queries": 30,
+      "seconds": 0.8810823899693787
+    },
+    {
+      "queries": 7,
+      "seconds": 0.18678020779043436
+    },
+    {
+      "queries": 30,
+      "seconds": 0.859740471933037
+    },
+    {
+      "queries": 30,
+      "seconds": 0.852665068814531
+    },
+    {
+      "queries": 7,
+      "seconds": 0.1538628968410194
+    },
+    {
+      "queries": 30,
+      "seconds": 0.8572970749810338
+    },
+    {
+      "queries": 7,
+      "seconds": 0.1864596870727837
+    },
+    {
+      "queries": 30,
+      "seconds": 0.8481382729951292
+    }
+  ],
+  "selected_groups": 17,
+  "selected_queries": 327,
+  "selected_participants": 9,
+  "cache_misses": 301,
+  "cache_hits": 353,
+  "max_LM_seconds": 0.03017404698766768,
+  "mean_LM_seconds": 0.021579382762442843,
+  "elapsed_seconds": 34.953780078096315,
+  "cache": "[scratch]/experiments/word/history_calibration_v1/val/scores_5ab1779ccd4195071acca0fb5d3fce6f7e6a91dbd90a20c51f8022e0b58ef7a1.sqlite",
+  "replay_exact": true,
+  "artifacts": [
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_22",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=22,subject=BIRM_22,task=None",
+        "None",
+        "136.0",
+        "",
+        ""
+      ],
+      "queries": 7,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/4563ecbd763ba9a7796258f8b41fda2ff1d962384d73eed97a29ce69ee1d4fbe.json",
+        "bytes": 14740
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_22",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=22,subject=BIRM_22,task=None",
+        "None",
+        "63.0",
+        "",
+        ""
+      ],
+      "queries": 30,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/ae8e1275ac1894c7ed7fec7a2f2b0d37d464a50b15c77e8517d31d3190a26063.json",
+        "bytes": 111499
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_28",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=28,subject=BIRM_28,task=None",
+        "None",
+        "110.0",
+        "",
+        ""
+      ],
+      "queries": 7,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/53a6d2aaa710366d4c91a4b26356da0301c1383501c8ef63050cdfa9cb7bc89f.json",
+        "bytes": 14732
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_28",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=28,subject=BIRM_28,task=None",
+        "None",
+        "51.0",
+        "",
+        ""
+      ],
+      "queries": 30,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/561803ba344e322414cfe5cb88f43535d54a9dba56d3886b6cd08e855dd90914.json",
+        "bytes": 111671
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BRIS_27",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=27,subject=BRIS_27,task=control",
+        "control",
+        "30.0",
+        "",
+        ""
+      ],
+      "queries": 8,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/a9283d7f7d820bacc2ba6247436be45bf18a778f8290f2e58a63a60818275e73.json",
+        "bytes": 16734
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BRIS_27",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=27,subject=BRIS_27,task=main",
+        "main",
+        "30.0",
+        "",
+        ""
+      ],
+      "queries": 30,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/3c1d928f74abbaddebe9d79926b40f471e6ad22a7bc4fd8953f7393b3c2f1e00.json",
+        "bytes": 111278
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BRIS_35",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=35,subject=BRIS_35,task=control",
+        "control",
+        "15.0",
+        "",
+        ""
+      ],
+      "queries": 7,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/888750375c30fdbe662aa72de035264213d80f79d028038eadd0af95fb80e798.json",
+        "bytes": 14784
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BRIS_35",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=BRIS,site_subject=35,subject=BRIS_35,task=main",
+        "main",
+        "46.0",
+        "",
+        ""
+      ],
+      "queries": 30,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/4159526a0ebb5e5523c2a42aaa1954e92a9a97b53f23b0cfad13094d4bb7a6c5.json",
+        "bytes": 111518
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/EDIN_19",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=19,subject=EDIN_19,task=None",
+        "None",
+        "141.0",
+        "",
+        ""
+      ],
+      "queries": 7,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/df65dd26be9a96ac1b06c6f52ee61e2ae92156a7fcd0add7d47d1dc8f1eeaff2.json",
+        "bytes": 14729
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/EDIN_19",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=EDIN,site_subject=19,subject=EDIN_19,task=None",
+        "None",
+        "50.0",
+        "",
+        ""
+      ],
+      "queries": 30,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/c898c1df63da8a5ec46109ea8ed4aa4679ea0ea11a2d2e8cbab0995f7f255b44.json",
+        "bytes": 111478
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/KENT_5",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=5,subject=KENT_5,task=None",
+        "None",
+        "113.0",
+        "",
+        ""
+      ],
+      "queries": 7,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/155295fb45c46e74df4af95563a75c880dd70ffe820fac768f7ae29db2b9a312.json",
+        "bytes": 14653
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/KENT_5",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=KENT,site_subject=5,subject=KENT_5,task=None",
+        "None",
+        "29.0",
+        "",
+        ""
+      ],
+      "queries": 30,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/b45f3ec03dfa068f31a37be9e5105a0bb5de4e4eaf645317721a5a8822e008d5.json",
+        "bytes": 110545
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/OXFO_36",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=36,subject=OXFO_36,task=None",
+        "None",
+        "53.0",
+        "",
+        ""
+      ],
+      "queries": 30,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/c1ac6290d62373fb5579cdb0b05d645400ed850fd7e74023c416d1349f7d346f.json",
+        "bytes": 111987
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/OXFO_36",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=OXFO,site_subject=36,subject=OXFO_36,task=None",
+        "None",
+        "86.0",
+        "",
+        ""
+      ],
+      "queries": 7,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/5ef5a5c8c37a32d084e3a711fd70d7be5b63ced147adebecd5cc64f76c5371f5.json",
+        "bytes": 14761
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/YORK_11",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=11,subject=YORK_11,task=None",
+        "None",
+        "42.0",
+        "",
+        ""
+      ],
+      "queries": 30,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/7bbf8425f58275a03b333836fe1039eed28172da659ad58c725a3cec9a9b2e4c.json",
+        "bytes": 111797
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/YORK_11",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=11,subject=YORK_11,task=None",
+        "None",
+        "91.0",
+        "",
+        ""
+      ],
+      "queries": 7,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/029c5076934d46338e6c0fd66aa426d32fb676cdfb4bc7dad7ef6e3f938a879a.json",
+        "bytes": 14751
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/YORK_14",
+        "Nieuwland2018Large:fix_log=None,path=[datasets]/neuralbench/Nieuwland2018Large,site=YORK,site_subject=14,subject=YORK_14,task=None",
+        "None",
+        "37.0",
+        "",
+        ""
+      ],
+      "queries": 30,
+      "metadata": {
+        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/9eeb6e3a2cc7dc18ac3a6292832c189700213e0e3fc1ce9a25cf3f4ddf525a4d.json",
+        "bytes": 111622
+      }
+    }
+  ],
+  "projected_VAL_LM_seconds_2x_no_cache": 3475.567428227514,
+  "projection_limit": "Empirical LM-only bound; not a worst-case guarantee. Add startup, I/O and calibration costs.",
+  "profile_completed_groups_reused_by_full": true,
+  "TEST_inference": false,
+  "labels_read": false
+}

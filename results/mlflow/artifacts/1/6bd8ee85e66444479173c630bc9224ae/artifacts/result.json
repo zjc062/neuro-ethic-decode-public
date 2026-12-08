@@ -1,0 +1,27 @@
+{
+  "family": "images",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.07375,
+    "child runs/main score lowest": 0.02,
+    "child runs/main score mean": 0.040999999999999995,
+    "child runs/with a main score": 20.0
+  },
+  "mlflow_end_time_ms": 1791325669000,
+  "mlflow_start_time_ms": 1791212274000,
+  "name": "CBraMod training from pretrained and random initializations",
+  "params": {},
+  "run_id": "6bd8ee85e66444479173c630bc9224ae",
+  "source_end_time_ms": 1791325669000,
+  "source_start_time_ms": 1791212274000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test top-1 accuracy, single recording",
+    "mlflow.runName": "CBraMod training from pretrained and random initializations",
+    "neuroai.family": "images",
+    "neuroai.source_end_time_ms": "1791325669000",
+    "neuroai.source_start_time_ms": "1791212274000",
+    "paper_figures": "Figure 4; Figure S8",
+    "record_kind": "study"
+  }
+}

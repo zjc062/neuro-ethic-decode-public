@@ -1,0 +1,20 @@
+{
+  "family": "images",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1791180831000,
+  "mlflow_start_time_ms": 1791178204000,
+  "name": "Image retrieval with different amounts of personal training data",
+  "params": {},
+  "run_id": "9197d3c6f6204b3a85667b719cefb124",
+  "source_end_time_ms": 1791180831000,
+  "source_start_time_ms": 1791178204000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Image retrieval with different amounts of personal training data",
+    "neuroai.family": "images",
+    "neuroai.source_end_time_ms": "1791180831000",
+    "neuroai.source_start_time_ms": "1791178204000",
+    "record_kind": "study"
+  }
+}

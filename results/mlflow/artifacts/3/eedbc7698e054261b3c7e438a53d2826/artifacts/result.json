@@ -1,0 +1,26 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "peak_GPU_allocated_bytes": 10203840512.0,
+    "timing.guards_fixtures_import_seconds": 18.17558923806064,
+    "timing.native_checkpoint_model_load_seconds": 13.58240091893822,
+    "timing.native_loader_and_full_ID_join_seconds": 86.2659165719524,
+    "timing.native_sentence_tensor_load_and_parity_seconds": 0.12086892104707658,
+    "timing.whole_profile_seconds": 129.52633936400525
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1792015051043,
+  "name": "MEG readout profiling · variable-length checkpoint and loader checks",
+  "params": {
+    "dataset": "Pinet2024Meg",
+    "modality": "MEG"
+  },
+  "run_id": "eedbc7698e054261b3c7e438a53d2826",
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "model_profile",
+    "mlflow.runName": "MEG readout profiling · variable-length checkpoint and loader checks",
+    "neuroai.family": "typing"
+  }
+}

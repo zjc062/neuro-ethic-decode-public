@@ -1,0 +1,27 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.00011374980552818544,
+    "child runs/main score lowest": 0.00011374980552818544,
+    "child runs/main score mean": 0.00011374980552818544,
+    "child runs/with a main score": 4.0
+  },
+  "mlflow_end_time_ms": 1791253768000,
+  "mlflow_start_time_ms": 1791251911000,
+  "name": "Typing controls · Recording replacement and time shifts",
+  "params": {},
+  "run_id": "ce3b49042446476fa41912e55f5a262d",
+  "source_end_time_ms": 1791253768000,
+  "source_start_time_ms": 1791251911000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "participant-averaged key accuracy, replacement inputs",
+    "mlflow.parentRunId": "d3f7156844874fe28ca5dfb415364f56",
+    "mlflow.runName": "Typing controls · Recording replacement and time shifts",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791253768000",
+    "neuroai.source_start_time_ms": "1791251911000",
+    "record_kind": "study group"
+  }
+}

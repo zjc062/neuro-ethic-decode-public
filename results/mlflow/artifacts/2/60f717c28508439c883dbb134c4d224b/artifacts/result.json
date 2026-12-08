@@ -1,0 +1,22 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267670153,
+  "mlflow_start_time_ms": 1796267670130,
+  "name": "session_transfer repair_submission",
+  "params": {
+    "dataset": "THINGS-EEG2",
+    "setup": "session_transfer"
+  },
+  "run_id": "60f717c28508439c883dbb134c4d224b",
+  "status": "KILLED",
+  "tags": {
+    "mlflow.runName": "session_transfer repair_submission",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "repair_submission",
+    "slurm_state": "CANCELLED",
+    "stage": "repair_submission"
+  }
+}

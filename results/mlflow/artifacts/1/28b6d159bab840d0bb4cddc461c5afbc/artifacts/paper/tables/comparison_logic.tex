@@ -1,0 +1,32 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\caption{The main comparisons, what each holds fixed and the question it answers directly. Their effects are not additive and do not decompose a prediction into parts from the recording, the test-time context and learned priors.}\label{tab:comparisons}\\
+\toprule
+Comparison & Held fixed & Question answered directly\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Comparison & Held fixed & Question answered directly\\ \midrule
+\endhead
+\midrule\multicolumn{3}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Ground-truth versus model-generated word history & The recording input, candidate words, decoder and score-combination settings & How does performance depend on whether the preceding words are available and correct?\\
+\addlinespace[3pt]
+With versus without the current EEG-derived score, given the same word history & Both versions receive exactly the same word history & What does the current score add beyond the supplied history?\\
+\addlinespace[3pt]
+Matched recording versus a language-model-only or mean-embedding baseline & The task information and eligible test cases, kept comparable by design & What does the recording-derived input add relative to that baseline?\\
+\addlinespace[3pt]
+Matched versus mismatched or time-shifted recording & The same test targets and the specified decoding settings & Does prediction depend on correct correspondence between recording and target?\\
+\addlinespace[3pt]
+Contextual features added to an acoustic/timing encoding baseline & The training budget, test responses, response columns and train-only fitting rules & Do these features add predictive value for the recorded brain responses?\\
+\addlinespace[3pt]
+Word models trained within versus across instructed conditions & Per-word training counts and identical destination test trials in held-out blocks & How does prediction depend on the training condition?\\
+\addlinespace[3pt]
+One, two or four recordings averaged per image query & The original four trials, fixed model weights and calibration procedure & Which retrieval and filtering measures change with repetition?\\
+\addlinespace[3pt]
+Language-model rescoring on versus off & The same sample, with the corresponding predictions and candidate sentences & Which errors does this processing step correct, and which does it introduce?\\
+\addlinespace[3pt]
+Target present versus absent in the candidate list, with a fixed score cutoff & Each model's filtering rule, set in advance on calibration data & How do the fraction correct and the fraction retained change after filtering?\\
+\end{longtable}
+\endgroup

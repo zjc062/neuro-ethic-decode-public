@@ -1,0 +1,19 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/523910",
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267882180,
+  "mlflow_start_time_ms": 1796267882156,
+  "name": "slurm/marlowe/523910",
+  "params": {},
+  "run_id": "92a52ce07ecf4ec6ba3e59b7157e4e5f",
+  "status": "KILLED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/523910",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "history_calibration_and_transfer",
+    "slurm_state": "CANCELLED"
+  }
+}

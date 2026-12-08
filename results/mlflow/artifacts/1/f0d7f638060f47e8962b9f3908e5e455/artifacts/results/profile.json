@@ -1,0 +1,194 @@
+{
+  "status": "passed",
+  "signature": {},
+  "native_parity": {
+    "status": "passed",
+    "split": "val",
+    "all_query_native_ranks_equal": true,
+    "rows": 57592,
+    "native_gallery": 168,
+    "native_score_max_abs_error": 0.0,
+    "static_row_target_max_abs_error": 0.0,
+    "canonical_static_vs_native_mean_max_score_difference": 1.71661376953125e-05,
+    "native_aggregation_is_reference_only": true
+  },
+  "validation_summary": {
+    "train_only__neural": {
+      "equal_person": {
+        "coverage": {
+          "mean": 0.575768713984663,
+          "eligible_people": 222
+        },
+        "acceptance": {
+          "mean": 0.07538253735412496,
+          "eligible_people": 222
+        },
+        "correct_accepted": {
+          "mean": 0.004355620766203594,
+          "eligible_people": 222
+        },
+        "wrong_accepted": {
+          "mean": 0.07102691658792137,
+          "eligible_people": 222
+        },
+        "absent_far": {
+          "mean": 0.04997585147525414,
+          "eligible_people": 222
+        },
+        "present_forced_accuracy": {
+          "mean": 0.03176742865955643,
+          "eligible_people": 222
+        },
+        "common_present_forced_accuracy": {
+          "mean": 0.03176742865955643,
+          "eligible_people": 222
+        },
+        "common_present_native_midrank_top1": {
+          "mean": 0.03176742865955643,
+          "eligible_people": 222
+        }
+      },
+      "counts": {
+        "queries": 57592,
+        "present": 33158,
+        "absent": 24434,
+        "accepted": 4381,
+        "correct_accepted": 254
+      }
+    },
+    "evaluation_supplied__neural": {
+      "equal_person": {
+        "coverage": {
+          "mean": 0.8481547570407586,
+          "eligible_people": 222
+        },
+        "acceptance": {
+          "mean": 0.06470680360854811,
+          "eligible_people": 222
+        },
+        "correct_accepted": {
+          "mean": 0.0037574121225874436,
+          "eligible_people": 222
+        },
+        "wrong_accepted": {
+          "mean": 0.06094939148596066,
+          "eligible_people": 222
+        },
+        "absent_far": {
+          "mean": 0.04997629815819717,
+          "eligible_people": 222
+        },
+        "present_forced_accuracy": {
+          "mean": 0.02833569039165845,
+          "eligible_people": 222
+        },
+        "common_present_forced_accuracy": {
+          "mean": 0.030829306542490872,
+          "eligible_people": 222
+        },
+        "common_present_native_midrank_top1": {
+          "mean": 0.030829306542490872,
+          "eligible_people": 222
+        }
+      },
+      "counts": {
+        "queries": 57592,
+        "present": 48853,
+        "absent": 8739,
+        "accepted": 3758,
+        "correct_accepted": 219
+      }
+    },
+    "train_only__train_frequency_prior": {
+      "equal_person": {
+        "coverage": {
+          "mean": 0.575768713984663,
+          "eligible_people": 222
+        },
+        "acceptance": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "correct_accepted": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "wrong_accepted": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "absent_far": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "present_forced_accuracy": {
+          "mean": 0.17644945657091848,
+          "eligible_people": 222
+        },
+        "common_present_forced_accuracy": {
+          "mean": 0.17644945657091848,
+          "eligible_people": 222
+        },
+        "common_present_native_midrank_top1": {
+          "mean": 0.17644945657091848,
+          "eligible_people": 222
+        }
+      },
+      "counts": {
+        "queries": 57592,
+        "present": 33158,
+        "absent": 24434,
+        "accepted": 0,
+        "correct_accepted": 0
+      }
+    },
+    "evaluation_supplied__train_frequency_prior": {
+      "equal_person": {
+        "coverage": {
+          "mean": 0.8481547570407586,
+          "eligible_people": 222
+        },
+        "acceptance": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "correct_accepted": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "wrong_accepted": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "absent_far": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "present_forced_accuracy": {
+          "mean": 0.11976798973152639,
+          "eligible_people": 222
+        },
+        "common_present_forced_accuracy": {
+          "mean": 0.17644945657091848,
+          "eligible_people": 222
+        },
+        "common_present_native_midrank_top1": {
+          "mean": 0.17644945657091848,
+          "eligible_people": 222
+        }
+      },
+      "counts": {
+        "queries": 57592,
+        "present": 48853,
+        "absent": 8739,
+        "accepted": 0,
+        "correct_accepted": 0
+      }
+    }
+  },
+  "profile_seconds": 9.220040354179218,
+  "projected_full_seconds": 141.15140525757323,
+  "projection_within_cap": true,
+  "new_test_scores_computed": false,
+  "completed_utc": "2026-10-13T22:56:55.206890+00:00"
+}

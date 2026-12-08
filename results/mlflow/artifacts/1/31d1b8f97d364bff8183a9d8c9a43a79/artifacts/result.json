@@ -1,0 +1,51 @@
+{
+  "family": "movie",
+  "history": {},
+  "metrics": {
+    "main score": 0.6121552326587101,
+    "speech.complex.accuracy": 0.5607421707421708,
+    "speech.complex.auroc": 0.5854811130512753,
+    "speech.complex.cross_entropy": 1.706006536881129,
+    "speech.complex_minus_magnitude.accuracy": -0.23785285285285282,
+    "speech.complex_minus_magnitude.auroc": -0.32210816956614646,
+    "speech.complex_minus_magnitude.cross_entropy": 0.9205170484880606,
+    "speech.joint.accuracy": 0.7666477906477907,
+    "speech.joint.auroc": 0.8853796029763906,
+    "speech.joint.cross_entropy": 1.0164979497591655,
+    "speech.joint_minus_magnitude.accuracy": -0.031947232947232874,
+    "speech.joint_minus_magnitude.auroc": -0.022209679641031006,
+    "speech.joint_minus_magnitude.cross_entropy": 0.23100846136609712,
+    "speech.magnitude.accuracy": 0.7985950235950235,
+    "speech.magnitude.auroc": 0.9075892826174217,
+    "speech.magnitude.cross_entropy": 0.7854894883930683,
+    "word_part_speech.complex.accuracy": 0.5219659162722403,
+    "word_part_speech.complex.auroc": 0.5355075024785804,
+    "word_part_speech.complex.cross_entropy": 1.502451499303182,
+    "word_part_speech.complex_minus_magnitude.accuracy": -0.05245346156597056,
+    "word_part_speech.complex_minus_magnitude.auroc": -0.07664773018012973,
+    "word_part_speech.complex_minus_magnitude.cross_entropy": 0.2528628557920456,
+    "word_part_speech.joint.accuracy": 0.5607647038335334,
+    "word_part_speech.joint.auroc": 0.5903954498536185,
+    "word_part_speech.joint.cross_entropy": 1.6814700762430828,
+    "word_part_speech.joint_minus_magnitude.accuracy": -0.013654674004677477,
+    "word_part_speech.joint_minus_magnitude.auroc": -0.02175978280509161,
+    "word_part_speech.joint_minus_magnitude.cross_entropy": 0.4318814327319463,
+    "word_part_speech.magnitude.accuracy": 0.5744193778382108,
+    "word_part_speech.magnitude.auroc": 0.6121552326587101,
+    "word_part_speech.magnitude.cross_entropy": 1.2495886435111363
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791935505813,
+  "name": "Movie preprocessing · magnitude and phase",
+  "params": {
+    "dataset": "Brain Treebank"
+  },
+  "run_id": "31d1b8f97d364bff8183a9d8c9a43a79",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "word-class discrimination from magnitude features, area under the curve",
+    "mlflow.parentRunId": "e6b1bd35cdca4498aaa8085a34e36f03",
+    "mlflow.runName": "Movie preprocessing · magnitude and phase",
+    "neuroai.family": "movie"
+  }
+}

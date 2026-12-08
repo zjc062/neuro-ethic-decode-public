@@ -1,0 +1,277 @@
+{
+  "status": "complete",
+  "bundle": {
+    "full_static": [
+      {
+        "path": "[project]/configs/clipping_gpu_full_v2.json",
+        "bytes": 2295
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_full_v2/full_control.py",
+        "bytes": 8766
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_full_v2/launch.py",
+        "bytes": 12942
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_full_v2/run.py",
+        "bytes": 2732
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_full_v2/job.sbatch",
+        "bytes": 897
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_full_v2/test_contract.py",
+        "bytes": 6272
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_full_v2/README.md",
+        "bytes": 3224
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_v1/full_train.py",
+        "bytes": 6417
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_v1/full_evaluate.py",
+        "bytes": 9732
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_v1/full_launch.py",
+        "bytes": 5847
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_v1/full.sbatch",
+        "bytes": 872
+      }
+    ],
+    "historical_static": "25 values left out",
+    "profile_static": [
+      {
+        "path": "[project]/configs/clipping_gpu_v1.json",
+        "bytes": 2742
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_v1/common.py",
+        "bytes": 4276
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_v1/core.py",
+        "bytes": 9079
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_v1/gpu_profile.py",
+        "bytes": 6893
+      },
+      {
+        "path": "[project]/scripts/clipping_gpu_v1/profile.sbatch",
+        "bytes": 723
+      },
+      {
+        "path": "[project]/configs/sentence_clipping_v1.json",
+        "bytes": 2038
+      },
+      {
+        "path": "[project]/results/sentence_clipping_v1/operator_identity/summary.json",
+        "bytes": 77977
+      },
+      {
+        "path": "[project]/results/sentence_clipping_v1/operator_identity/validation.json",
+        "bytes": 435
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/clipping_core.py",
+        "bytes": 2664
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/data.py",
+        "bytes": 8551
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/train.py",
+        "bytes": 11656
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/manifest.py",
+        "bytes": 6768
+      },
+      {
+        "path": "[project]/scripts/sentence_transfer_calibration_v1_data.py",
+        "bytes": 16216
+      },
+      {
+        "path": "[project]/scripts/typing_official_ablation_v2_train.py",
+        "bytes": 25184
+      },
+      {
+        "path": "[project]/scripts/env.sh",
+        "bytes": 871
+      }
+    ],
+    "original_profile": {
+      "path": "[project]/results/clipping_gpu_v1/profile.json",
+      "bytes": 20587
+    },
+    "timing_basis": {
+      "original_profile": {
+        "path": "[project]/results/clipping_gpu_v1/profile.json",
+        "bytes": 20587
+      },
+      "whole_epoch_profile": {
+        "path": "[project]/results/clipping_gpu_throughput_v1/profile.json",
+        "bytes": 27305
+      },
+      "historical_evidence": {
+        "path": "[project]/results/clipping_gpu_full_v2/historical_evidence.json",
+        "bytes": 11174
+      },
+      "original_max_step_forecast": {
+        "GPU_seconds": 707883.7584309111,
+        "CPU_seconds": 1415767.5168618222
+      },
+      "remaining_empirical_forecast_2x": {
+        "CPU": 154284.75586335137,
+        "GPU": 77142.37793167568
+      },
+      "maximum_allocations": 32,
+      "interpretation": "Empirical conservative forecast, not a formal worst-time guarantee; actual inclusive caps remain hard limits"
+    }
+  },
+  "unique_fits": 32,
+  "scientific_cells": 36,
+  "equal_person": {
+    "retained": {
+      "top1": 0.013888888888888888,
+      "top5": 0.04688051146384479,
+      "mrr": 0.04457831510808319
+    },
+    "full": {
+      "top1": 0.013888888888888888,
+      "top5": 0.03762125220458554,
+      "mrr": 0.04152007098309696
+    },
+    "residual": {
+      "top1": 0.03939393939393939,
+      "top5": 0.059455667789001125,
+      "mrr": 0.06436277673734973
+    }
+  },
+  "participant_effects_vs_full": {
+    "retained": {
+      "top1": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1111111111111111
+      ],
+      "mrr": [
+        2.1243467926979065e-06,
+        -4.112720489501953e-05,
+        5.323067307472229e-05,
+        0.0,
+        0.0,
+        -0.00235946848988533,
+        -2.316245809197426e-05,
+        0.0,
+        0.0,
+        0.0,
+        -3.8154423236846924e-05,
+        0.03910548705607653
+      ]
+    },
+    "residual": {
+      "top1": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.16666666666666666,
+        0.0,
+        0.0,
+        0.0,
+        0.2727272727272727,
+        0.2,
+        0.0,
+        0.0
+      ],
+      "top5": [
+        0.0,
+        0.04166666666666666,
+        0.0,
+        0.0,
+        -0.16666666666666666,
+        -0.08571428571428572,
+        0.0,
+        0.0,
+        0.2727272727272727,
+        0.2,
+        -0.07407407407407407,
+        0.07407407407407407
+      ],
+      "mrr": [
+        0.015354067087173462,
+        -0.002671472728252411,
+        -0.012981187552213669,
+        0.01001608557999134,
+        -0.19213675567880273,
+        -0.017107611522078514,
+        0.011563416104763746,
+        -0.029018815606832504,
+        0.2900132820941508,
+        0.21739153191447258,
+        -0.04504949040710926,
+        0.028739419765770435
+      ]
+    }
+  },
+  "equal_person_effects_vs_full": {
+    "retained": {
+      "top1": 0.0,
+      "top5": 0.009259259259259259,
+      "mrr": 0.0030582441249862313
+    },
+    "residual": {
+      "top1": 0.025505050505050503,
+      "top5": 0.021834415584415585,
+      "mrr": 0.022842705754252773
+    }
+  },
+  "raw_correct": {
+    "retained": 2,
+    "full": 2,
+    "residual": 10
+  },
+  "limits": [
+    "All32unique primary fits must use the same GPU backend; existing CPU retained weights are a reference only.",
+    "Four full/retained aliases follow sealed exact TRAIN/VAL/TEST input equality, not performance selection.",
+    "All246fixedTESTresiduals are exactlyzero. A residual-only readout must give constant output within each person and is a training-derived prior, not query-specific neural content.",
+    "Full and retained TEST inputs coincide; any separately fitted score difference concerns TRAIN/VAL transformation and resulting learned weights/selection.",
+    "SourceTRAINscalers and raw preprocessing are fixed; this does not test alternative training normalizers.",
+    "Profile fits and all continuation branches are disposable; no TEST labels, prediction or parameter selection from heldout outcomes."
+  ],
+  "uncertainty": "Descriptive twelve-person effects; no extra seeds or CI"
+}

@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "metric": "CLIP_cosine",
+    "direction": "higher_is_better",
+    "independent_unit": "participant",
+    "participants": 4,
+    "shared_images": 1000,
+    "uncertainty": "No population confidence interval or p-value: only four people, with the same 1000 images repeated across people and conditions.",
+    "interpretation": [
+      "Both arms are refined released packages pretrained on other participants.",
+      "Package differences extend beyond personal-data quantity; this does not isolate a causal session-count effect.",
+      "CLIP similarity is not factual accuracy or perceptual realism.",
+      "Ordered target IDs are shared; original COCO pixel matching was not independently verified."
+    ],
+    "equal_person_mean_difference": 0.10470370991528034,
+    "aggregation": "Saved group summaries; mean and intervals copied without recomputation.",
+    "value_scale": "All probabilities, error rates, accuracies and their differences are fractions unless a field explicitly says percent or percentage_points. Multiply by 100 for percent display. CLIP cosine, BERTScore and log-loss retain native units."
+  },
+  "rows": [
+    {
+      "id": "one_session_refined",
+      "label": "1 session package",
+      "mean": 0.5958236100748181,
+      "mean_status": "Deterministic equal-participant mean of the four saved absolute participant means; no uncertainty estimated."
+    },
+    {
+      "id": "forty_sessions_refined",
+      "label": "40 session package",
+      "mean": 0.7005273199900985,
+      "mean_status": "Deterministic equal-participant mean of the four saved absolute participant means; no uncertainty estimated."
+    }
+  ]
+}

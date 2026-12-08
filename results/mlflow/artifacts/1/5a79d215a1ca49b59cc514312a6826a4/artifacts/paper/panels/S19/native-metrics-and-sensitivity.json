@@ -1,0 +1,325 @@
+{
+  "sensitivities": [
+    {
+      "label": "Group means (primary)",
+      "mean": 0.04578046408362339,
+      "n_tasks": 33
+    },
+    {
+      "label": "Group medians within tasks",
+      "mean": 0.07677303098489119,
+      "n_tasks": 33
+    },
+    {
+      "label": "Documented overlap excluded",
+      "mean": 0.04354609396136932,
+      "n_tasks": 33
+    },
+    {
+      "label": "Held-out participants only",
+      "mean": 0.048544150964276875,
+      "n_tasks": 22
+    }
+  ],
+  "tasks": [
+    {
+      "dummy_score": 2.5,
+      "group_means": {
+        "classic": 31.658125,
+        "foundation": 71.08066666666667
+      },
+      "metric": "test/full_retrieval/top5_acc_subject-agg",
+      "model_scores": {
+        "classic": {
+          "atcnet": 5.083,
+          "bdtcn": 7.9,
+          "ctnet": 44.883,
+          "deep4net": 57.333,
+          "eegconformer": 10.033,
+          "eegnet": 28.133,
+          "shallow_fbcsp_net": 15.433,
+          "simpleconv_time_agg": 84.467
+        },
+        "foundation": {
+          "bendr": 79.6,
+          "biot": 12.75,
+          "cbramod": 83.917,
+          "labram": 87.65,
+          "luna": 77.817,
+          "reve": 84.75
+        }
+      },
+      "normalized_difference": 0.4043337606837607,
+      "task": "image"
+    },
+    {
+      "dummy_score": 2.096,
+      "group_means": {
+        "classic": 4.236125,
+        "foundation": 7.667833333333333
+      },
+      "metric": "test/full_retrieval/top5_acc_subject-agg",
+      "model_scores": {
+        "classic": {
+          "atcnet": 2.11,
+          "bdtcn": 3.507,
+          "ctnet": 4.79,
+          "deep4net": 2.652,
+          "eegconformer": 3.835,
+          "eegnet": 4.149,
+          "shallow_fbcsp_net": 6.858,
+          "simpleconv_time_agg": 5.988
+        },
+        "foundation": {
+          "bendr": 6.159,
+          "biot": 7.2,
+          "cbramod": 2.481,
+          "labram": 8.397,
+          "luna": 10.436,
+          "reve": 11.334
+        }
+      },
+      "normalized_difference": 0.03505176839897587,
+      "task": "sentence"
+    },
+    {
+      "dummy_score": 2.404,
+      "group_means": {
+        "classic": 3.464125,
+        "foundation": 3.224
+      },
+      "metric": "test/full_retrieval/top5_acc_subject-agg",
+      "model_scores": {
+        "classic": {
+          "atcnet": 2.564,
+          "bdtcn": 2.462,
+          "ctnet": 4.215,
+          "deep4net": 3.647,
+          "eegconformer": 4.341,
+          "eegnet": 4.38,
+          "shallow_fbcsp_net": 3.205,
+          "simpleconv_time_agg": 2.899
+        },
+        "foundation": {
+          "bendr": 2.36,
+          "biot": 2.608,
+          "cbramod": 2.443,
+          "labram": 2.783,
+          "luna": 3.662,
+          "reve": 5.488
+        }
+      },
+      "normalized_difference": -0.0024603979671297994,
+      "task": "speech"
+    },
+    {
+      "dummy_score": 1.786,
+      "group_means": {
+        "classic": 2.756625,
+        "foundation": 3.280666666666667
+      },
+      "metric": "test/full_retrieval/top5_acc_subject-agg",
+      "model_scores": {
+        "classic": {
+          "atcnet": 1.649,
+          "bdtcn": 1.827,
+          "ctnet": 3.5,
+          "deep4net": 3.054,
+          "eegconformer": 3.321,
+          "eegnet": 2.702,
+          "shallow_fbcsp_net": 2.69,
+          "simpleconv_time_agg": 3.31
+        },
+        "foundation": {
+          "bendr": 2.554,
+          "biot": 2.72,
+          "cbramod": 2.607,
+          "labram": 3.72,
+          "luna": 2.738,
+          "reve": 5.345
+        }
+      },
+      "normalized_difference": 0.005335712491769673,
+      "task": "video"
+    },
+    {
+      "dummy_score": 1.341,
+      "group_means": {
+        "classic": 4.853,
+        "foundation": 13.044
+      },
+      "metric": "test/full_retrieval/top5_acc_subject-agg",
+      "model_scores": {
+        "classic": {
+          "atcnet": 2.305,
+          "bdtcn": 0.746,
+          "ctnet": 7.938,
+          "deep4net": 6.912,
+          "eegconformer": 5.214,
+          "eegnet": 5.13,
+          "shallow_fbcsp_net": 4.844,
+          "simpleconv_time_agg": 5.735
+        },
+        "foundation": {
+          "bendr": 0.587,
+          "biot": 1.688,
+          "cbramod": 15.72,
+          "labram": 22.545,
+          "luna": 16.632,
+          "reve": 21.092
+        }
+      },
+      "normalized_difference": 0.08302334303003275,
+      "task": "word"
+    },
+    {
+      "dummy_score": 0.141,
+      "group_means": {
+        "classic": 0.479,
+        "foundation": 0.5005000000000001
+      },
+      "metric": "test/f1_score_macro",
+      "model_scores": {
+        "classic": {
+          "atcnet": 0.474,
+          "bdtcn": 0.471,
+          "ctnet": 0.494,
+          "deep4net": 0.443,
+          "eegconformer": 0.476,
+          "eegnet": 0.455,
+          "shallow_fbcsp_net": 0.528,
+          "simpleconv_time_agg": 0.491
+        },
+        "foundation": {
+          "bendr": 0.502,
+          "biot": 0.439,
+          "cbramod": 0.503,
+          "labram": 0.518,
+          "luna": 0.502,
+          "reve": 0.539
+        }
+      },
+      "normalized_difference": 0.025029103608847525,
+      "task": "artifact"
+    },
+    {
+      "dummy_score": 0.194,
+      "group_means": {
+        "classic": 0.429375,
+        "foundation": 0.4955
+      },
+      "metric": "test/f1_score_macro",
+      "model_scores": {
+        "classic": {
+          "atcnet": 0.445,
+          "bdtcn": 0.345,
+          "ctnet": 0.483,
+          "deep4net": 0.371,
+          "eegconformer": 0.454,
+          "eegnet": 0.453,
+          "shallow_fbcsp_net": 0.458,
+          "simpleconv_time_agg": 0.426
+        },
+        "foundation": {
+          "bendr": 0.494,
+          "biot": 0.429,
+          "cbramod": 0.511,
+          "labram": 0.481,
+          "luna": 0.511,
+          "reve": 0.547
+        }
+      },
+      "normalized_difference": 0.08204094292803976,
+      "task": "clinical_event"
+    },
+    {
+      "dummy_score": null,
+      "group_means": {
+        "classic": 0.60175,
+        "foundation": 0.521
+      },
+      "metric": "test/pearsonr",
+      "model_scores": {
+        "classic": {
+          "atcnet": 0.619,
+          "bdtcn": 0.521,
+          "ctnet": 0.612,
+          "deep4net": 0.662,
+          "eegconformer": 0.667,
+          "eegnet": 0.369,
+          "shallow_fbcsp_net": 0.697,
+          "simpleconv_time_agg": 0.667
+        },
+        "foundation": {
+          "bendr": 0.215,
+          "biot": 0.131,
+          "cbramod": 0.676,
+          "labram": 0.715,
+          "luna": 0.668,
+          "reve": 0.721
+        }
+      },
+      "normalized_difference": null,
+      "task": "age"
+    },
+    {
+      "dummy_score": null,
+      "group_means": {
+        "classic": 0.07514285714285714,
+        "foundation": 0.0675
+      },
+      "metric": "test/pearsonr",
+      "model_scores": {
+        "classic": {
+          "atcnet": 0.12,
+          "bdtcn": 0.047,
+          "ctnet": 0.097,
+          "eegconformer": 0.058,
+          "eegnet": 0.044,
+          "shallow_fbcsp_net": 0.123,
+          "simpleconv_time_agg": 0.037
+        },
+        "foundation": {
+          "bendr": 0.018,
+          "biot": 0.006,
+          "cbramod": 0.137,
+          "labram": 0.104,
+          "luna": 0.09,
+          "reve": 0.05
+        }
+      },
+      "normalized_difference": null,
+      "task": "psychopathology"
+    },
+    {
+      "dummy_score": null,
+      "group_means": {
+        "classic": 0.2015,
+        "foundation": 0.31783333333333336
+      },
+      "metric": "test/pearsonr",
+      "model_scores": {
+        "classic": {
+          "atcnet": 0.104,
+          "bdtcn": 0.046,
+          "ctnet": 0.327,
+          "deep4net": 0.132,
+          "eegconformer": 0.336,
+          "eegnet": 0.108,
+          "shallow_fbcsp_net": 0.286,
+          "simpleconv_time_agg": 0.273
+        },
+        "foundation": {
+          "bendr": 0.06,
+          "biot": 0.072,
+          "cbramod": 0.396,
+          "labram": 0.441,
+          "luna": 0.415,
+          "reve": 0.523
+        }
+      },
+      "normalized_difference": null,
+      "task": "reaction_time"
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "version": "typing_science_v1",
+  "job_id": "513959",
+  "elapsed_s": 215.28174567222595,
+  "config": {
+    "version": "typing_science_v1",
+    "seed": 264,
+    "audit": "[project]/protocols/data_validation_20261004/typing_coverage.json",
+    "background": "[project]/protocols/data_validation_20261004/typing_background_candidates_screened.csv",
+    "scratch": "[scratch]/experiments/typing/v1",
+    "results": "[project]/results/typing/v1",
+    "split_fractions": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "epoch_start_s": -0.2,
+    "epoch_end_s": 0.8,
+    "epoch_hz": 100,
+    "continuous_stride_s": 0.05,
+    "detection_positive_tolerance_s": 0.05,
+    "detection_negative_clearance_s": 0.1,
+    "event_match_tolerance_s": 0.1,
+    "prediction_refractory_s": 0.1,
+    "max_detector_train_windows_per_interval": 60,
+    "jitter_s": [
+      0.0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "ridge_alpha": 1000.0,
+    "gpu_epochs": 15,
+    "gpu_batch_size": 256,
+    "gpu_learning_rate": 0.001,
+    "max_records": 0
+  },
+  "recordings": "37 values left out",
+  "split_unique_sentences": {
+    "0": 112,
+    "1": 45,
+    "2": 33
+  },
+  "methods": {
+    "classifier": "Training-standardized class-balanced ridge; alpha fixed in config, not tuned on test",
+    "signal_features": "10 100ms-bin channel means after per-window DC removal plus log1p centered RMS; no learned recording-wide normalization or bandpass",
+    "context": "Subject, session and block identity only; no sentence words or previous true keys",
+    "split": "Global presented-sentence hash; 60/20/20 train/validation/test. Every retained recording contributes its eligible held-out spans. Same-person, unseen-sentence, not new-person transfer.",
+    "partial_continuous": "Scan all held-out sentence interiors and disjoint hashed strict-background intervals at 50ms stride. Epoch support must stay inside its assigned interval. Outside these evaluated spans is unscored, NOT a negative.",
+    "thresholds": "Chosen from validation peak scores only; one maximum-event-F1 operating point and one <=1 false alarm/min validation operating point",
+    "matching": "100ms minimum peak separation, confidence-ordered one-to-one event matching within +/-100ms",
+    "latency": "Each decision consumes [-0.2,+0.8] seconds: at least 0.8 seconds signal look-ahead, plus computation; not instantaneous or zero-latency",
+    "jitter": "Paired test keys, uniformly signed offsets within +/-100/250/500ms; same underlying random draws scaled across conditions",
+    "caveats": [
+      "EEG includes non-neural contamination; EOG controls do not remove all nuisance explanations.",
+      "Background intervals are candidate non-keypress spans, not certified rest; limited exposure prevents strong low-FA claims.",
+      "Window support excludes trial edges and may remove final RETURN events; denominators and source counts are explicit.",
+      "Exploratory linear baseline, not EEGNet or the published NeuralBench score.",
+      "No test data enters scalers, model fitting, or rejection-threshold selection."
+    ]
+  },
+  "models": {
+    "context": {
+      "key_train_n": 49233,
+      "detector_train_n": 89305,
+      "detector_training_class_counts": {
+        "0": 59565,
+        "1": 29740
+      },
+      "classes": "28 values left out",
+      "test_key_conditions": {
+        "0.0": {
+          "n": 13695,
+          "accuracy": 0.005257393209200438,
+          "balanced_accuracy": 0.08998257673660724,
+          "macro_f1": 0.0033154253496173137,
+          "top5": 0.11485943775100402
+        },
+        "0.1": {
+          "n": 13695,
+          "accuracy": 0.005257393209200438,
+          "balanced_accuracy": 0.08998257673660724,
+          "macro_f1": 0.0033154253496173137,
+          "top5": 0.11485943775100402
+        },
+        "0.25": {
+          "n": 13695,
+          "accuracy": 0.005257393209200438,
+          "balanced_accuracy": 0.08998257673660724,
+          "macro_f1": 0.0033154253496173137,
+          "top5": 0.11485943775100402
+        },
+        "0.5": {
+          "n": 13695,
+          "accuracy": 0.005257393209200438,
+          "balanced_accuracy": 0.08998257673660724,
+          "macro_f1": 0.0033154253496173137,
+          "top5": 0.11485943775100402
+        }
+      },
+      "continuous_operating_points": {
+        "validation_max_f1": {
+          "threshold": -0.05966300889849663,
+          "validation": {
+            "exposure_s": 6549.9,
+            "strict_background_s": 301.59999999999997,
+            "truths": 20152,
+            "matched": 79,
+            "false_alarms": 28,
+            "strict_background_false_alarms": 3,
+            "matched_correct_key": 0,
+            "matched_evaluable_key": 79,
+            "precision": 0.7383177570093458,
+            "recall": 0.0039202064311234614,
+            "f1": 0.007799002912285898,
+            "false_alarms_per_hour": 15.389547932029497,
+            "strict_background_false_alarms_per_hour": 35.809018567639264,
+            "matched_key_accuracy": 0.0
+          },
+          "test": {
+            "exposure_s": 4928.1,
+            "strict_background_s": 124.65000000000002,
+            "truths": 15156,
+            "matched": 68,
+            "false_alarms": 18,
+            "strict_background_false_alarms": 6,
+            "matched_correct_key": 0,
+            "matched_evaluable_key": 66,
+            "precision": 0.7906976744186046,
+            "recall": 0.0044866719451042494,
+            "f1": 0.00892271355465162,
+            "false_alarms_per_hour": 13.149083825409386,
+            "strict_background_false_alarms_per_hour": 173.28519855595664,
+            "matched_key_accuracy": 0.0
+          }
+        },
+        "validation_at_most_1_false_alarm_per_minute": {
+          "threshold": -0.05966300889849663,
+          "validation": {
+            "exposure_s": 6549.9,
+            "strict_background_s": 301.59999999999997,
+            "truths": 20152,
+            "matched": 79,
+            "false_alarms": 28,
+            "strict_background_false_alarms": 3,
+            "matched_correct_key": 0,
+            "matched_evaluable_key": 79,
+            "precision": 0.7383177570093458,
+            "recall": 0.0039202064311234614,
+            "f1": 0.007799002912285898,
+            "false_alarms_per_hour": 15.389547932029497,
+            "strict_background_false_alarms_per_hour": 35.809018567639264,
+            "matched_key_accuracy": 0.0
+          },
+          "test": {
+            "exposure_s": 4928.1,
+            "strict_background_s": 124.65000000000002,
+            "truths": 15156,
+            "matched": 68,
+            "false_alarms": 18,
+            "strict_background_false_alarms": 6,
+            "matched_correct_key": 0,
+            "matched_evaluable_key": 66,
+            "precision": 0.7906976744186046,
+            "recall": 0.0044866719451042494,
+            "f1": 0.00892271355465162,
+            "false_alarms_per_hour": 13.149083825409386,
+            "strict_background_false_alarms_per_hour": 173.28519855595664,
+            "matched_key_accuracy": 0.0
+          }
+        }
+      }
+    },
+    "context_eog": {
+      "key_train_n": 49233,
+      "detector_train_n": 89305,
+      "detector_training_class_counts": {
+        "0": 59565,
+        "1": 29740
+      },
+      "classes": "28 values left out",
+      "test_key_conditions": {
+        "0.0": {
+          "n": 13695,
+          "accuracy": 0.0059875867104782765,
+          "balanced_accuracy": 0.12633982222333906,
+          "macro_f1": 0.006381360761721017,
+          "top5": 0.1153705732018985
+        },
+        "0.1": {
+          "n": 13695,
+          "accuracy": 0.0059875867104782765,
+          "balanced_accuracy": 0.12763238563238144,
+          "macro_f1": 0.006385015027116803,
+          "top5": 0.11668492150419861
+        },
+        "0.25": {
+          "n": 13695,
+          "accuracy": 0.005914567360350493,
+          "balanced_accuracy": 0.1259398272251152,
+          "macro_f1": 0.005820220665555574,
+          "top5": 0.11332603139832055
+        },
+        "0.5": {
+          "n": 13695,
+          "accuracy": 0.006863818912011683,
+          "balanced_accuracy": 0.08831505550203396,
+          "macro_f1": 0.0072438837745354675,
+          "top5": 0.11361810879883169
+        }
+      },
+      "continuous_operating_points": {
+        "validation_max_f1": {
+          "threshold": -0.40365066193044186,
+          "validation": {
+            "exposure_s": 6549.9,
+            "strict_background_s": 301.59999999999997,
+            "truths": 20152,
+            "matched": 9512,
+            "false_alarms": 13423,
+            "strict_background_false_alarms": 725,
+            "matched_correct_key": 83,
+            "matched_evaluable_key": 9437,
+            "precision": 0.4147373010682363,
+            "recall": 0.4720127034537515,
+            "f1": 0.44152528604915636,
+            "false_alarms_per_hour": 7377.63935327257,
+            "strict_background_false_alarms_per_hour": 8653.846153846154,
+            "matched_key_accuracy": 0.008795167955918195
+          },
+          "test": {
+            "exposure_s": 4928.1,
+            "strict_background_s": 124.65000000000002,
+            "truths": 15156,
+            "matched": 7260,
+            "false_alarms": 10194,
+            "strict_background_false_alarms": 257,
+            "matched_correct_key": 55,
+            "matched_evaluable_key": 7206,
+            "precision": 0.41595049845307663,
+            "recall": 0.47901821060965954,
+            "f1": 0.4452621895124195,
+            "false_alarms_per_hour": 7446.764473123516,
+            "strict_background_false_alarms_per_hour": 7422.3826714801435,
+            "matched_key_accuracy": 0.0076325284485151265
+          }
+        },
+        "validation_at_most_1_false_alarm_per_minute": {
+          "threshold": 0.24095720052719116,
+          "validation": {
+            "exposure_s": 6549.9,
+            "strict_background_s": 301.59999999999997,
+            "truths": 20152,
+            "matched": 196,
+            "false_alarms": 95,
+            "strict_background_false_alarms": 33,
+            "matched_correct_key": 1,
+            "matched_evaluable_key": 195,
+            "precision": 0.6735395189003437,
+            "recall": 0.009726081778483525,
+            "f1": 0.019175267817834955,
+            "false_alarms_per_hour": 52.21453762652865,
+            "strict_background_false_alarms_per_hour": 393.89920424403186,
+            "matched_key_accuracy": 0.005128205128205128
+          },
+          "test": {
+            "exposure_s": 4928.1,
+            "strict_background_s": 124.65000000000002,
+            "truths": 15156,
+            "matched": 141,
+            "false_alarms": 61,
+            "strict_background_false_alarms": 12,
+            "matched_correct_key": 1,
+            "matched_evaluable_key": 138,
+            "precision": 0.698019801980198,
+            "recall": 0.009303246239113222,
+            "f1": 0.018361765854929026,
+            "false_alarms_per_hour": 44.56078407499847,
+            "strict_background_false_alarms_per_hour": 346.5703971119133,
+            "matched_key_accuracy": 0.007246376811594203
+          }
+        }
+      }
+    },
+    "context_eeg": {
+      "key_train_n": 49233,
+      "detector_train_n": 89305,
+      "detector_training_class_counts": {
+        "0": 59565,
+        "1": 29740
+      },
+      "classes": "28 values left out",
+      "test_key_conditions": {
+        "0.0": {
+          "n": 13695,
+          "accuracy": 0.020080321285140562,
+          "balanced_accuracy": 0.08282810799773985,
+          "macro_f1": 0.02044001313457261,
+          "top5": 0.20306681270536692
+        },
+        "0.1": {
+          "n": 13695,
+          "accuracy": 0.015188024826579043,
+          "balanced_accuracy": 0.07690288859786969,
+          "macro_f1": 0.015427622229921277,
+          "top5": 0.17926250456370937
+        },
+        "0.25": {
+          "n": 13695,
+          "accuracy": 0.01190215407082877,
+          "balanced_accuracy": 0.08605892806691628,
+          "macro_f1": 0.012223921913792716,
+          "top5": 0.14720700985761226
+        },
+        "0.5": {
+          "n": 13695,
+          "accuracy": 0.010514786418400876,
+          "balanced_accuracy": 0.06392672757253955,
+          "macro_f1": 0.009958916885377552,
+          "top5": 0.1312887915297554
+        }
+      },
+      "continuous_operating_points": {
+        "validation_max_f1": {
+          "threshold": -0.18586958944797516,
+          "validation": {
+            "exposure_s": 6549.9,
+            "strict_background_s": 301.59999999999997,
+            "truths": 20152,
+            "matched": 9916,
+            "false_alarms": 10552,
+            "strict_background_false_alarms": 450,
+            "matched_correct_key": 205,
+            "matched_evaluable_key": 9809,
+            "precision": 0.4844635528630057,
+            "recall": 0.49206034140531957,
+            "f1": 0.4882323978335795,
+            "false_alarms_per_hour": 5799.6610635276875,
+            "strict_background_false_alarms_per_hour": 5371.352785145889,
+            "matched_key_accuracy": 0.020899174227750027
+          },
+          "test": {
+            "exposure_s": 4928.1,
+            "strict_background_s": 124.65000000000002,
+            "truths": 15156,
+            "matched": 7474,
+            "false_alarms": 8214,
+            "strict_background_false_alarms": 197,
+            "matched_correct_key": 130,
+            "matched_evaluable_key": 7408,
+            "precision": 0.47641509433962265,
+            "recall": 0.49313803114278176,
+            "f1": 0.4846323434055246,
+            "false_alarms_per_hour": 6000.365252328483,
+            "strict_background_false_alarms_per_hour": 5689.530685920577,
+            "matched_key_accuracy": 0.017548596112311014
+          }
+        },
+        "validation_at_most_1_false_alarm_per_minute": {
+          "threshold": 6.328618049621582,
+          "validation": {
+            "exposure_s": 6549.9,
+            "strict_background_s": 301.59999999999997,
+            "truths": 20152,
+            "matched": 0,
+            "false_alarms": 0,
+            "strict_background_false_alarms": 0,
+            "matched_correct_key": 0,
+            "matched_evaluable_key": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_alarms_per_hour": 0.0,
+            "strict_background_false_alarms_per_hour": 0.0,
+            "matched_key_accuracy": 0.0
+          },
+          "test": {
+            "exposure_s": 4928.1,
+            "strict_background_s": 124.65000000000002,
+            "truths": 15156,
+            "matched": 0,
+            "false_alarms": 0,
+            "strict_background_false_alarms": 0,
+            "matched_correct_key": 0,
+            "matched_evaluable_key": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_alarms_per_hour": 0.0,
+            "strict_background_false_alarms_per_hour": 0.0,
+            "matched_key_accuracy": 0.0
+          }
+        }
+      }
+    },
+    "context_eeg_eog": {
+      "key_train_n": 49233,
+      "detector_train_n": 89305,
+      "detector_training_class_counts": {
+        "0": 59565,
+        "1": 29740
+      },
+      "classes": "28 values left out",
+      "test_key_conditions": {
+        "0.0": {
+          "n": 13695,
+          "accuracy": 0.019934282584884996,
+          "balanced_accuracy": 0.08175173664393004,
+          "macro_f1": 0.020071123232249348,
+          "top5": 0.2059875867104783
+        },
+        "0.1": {
+          "n": 13695,
+          "accuracy": 0.015407082876962396,
+          "balanced_accuracy": 0.08130313267834201,
+          "macro_f1": 0.016155596363217457,
+          "top5": 0.18203723986856518
+        },
+        "0.25": {
+          "n": 13695,
+          "accuracy": 0.01190215407082877,
+          "balanced_accuracy": 0.09155694545908606,
+          "macro_f1": 0.012390399898437317,
+          "top5": 0.14925155166119022
+        },
+        "0.5": {
+          "n": 13695,
+          "accuracy": 0.011244979919678716,
+          "balanced_accuracy": 0.0869966383788878,
+          "macro_f1": 0.011421277646297906,
+          "top5": 0.13136181087988316
+        }
+      },
+      "continuous_operating_points": {
+        "validation_max_f1": {
+          "threshold": -0.21600762605667112,
+          "validation": {
+            "exposure_s": 6549.9,
+            "strict_background_s": 301.59999999999997,
+            "truths": 20152,
+            "matched": 10094,
+            "false_alarms": 11042,
+            "strict_background_false_alarms": 477,
+            "matched_correct_key": 201,
+            "matched_evaluable_key": 9983,
+            "precision": 0.47757380772142316,
+            "recall": 0.5008932115919016,
+            "f1": 0.4889556287541174,
+            "false_alarms_per_hour": 6068.978152338204,
+            "strict_background_false_alarms_per_hour": 5693.633952254642,
+            "matched_key_accuracy": 0.020134228187919462
+          },
+          "test": {
+            "exposure_s": 4928.1,
+            "strict_background_s": 124.65000000000002,
+            "truths": 15156,
+            "matched": 7638,
+            "false_alarms": 8544,
+            "strict_background_false_alarms": 198,
+            "matched_correct_key": 152,
+            "matched_evaluable_key": 7561,
+            "precision": 0.47200593251761214,
+            "recall": 0.5039588281868567,
+            "f1": 0.4874593145701704,
+            "false_alarms_per_hour": 6241.431789127655,
+            "strict_background_false_alarms_per_hour": 5718.41155234657,
+            "matched_key_accuracy": 0.0201031609575453
+          }
+        },
+        "validation_at_most_1_false_alarm_per_minute": {
+          "threshold": 6.288454532623291,
+          "validation": {
+            "exposure_s": 6549.9,
+            "strict_background_s": 301.59999999999997,
+            "truths": 20152,
+            "matched": 0,
+            "false_alarms": 0,
+            "strict_background_false_alarms": 0,
+            "matched_correct_key": 0,
+            "matched_evaluable_key": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_alarms_per_hour": 0.0,
+            "strict_background_false_alarms_per_hour": 0.0,
+            "matched_key_accuracy": 0.0
+          },
+          "test": {
+            "exposure_s": 4928.1,
+            "strict_background_s": 124.65000000000002,
+            "truths": 15156,
+            "matched": 0,
+            "false_alarms": 0,
+            "strict_background_false_alarms": 0,
+            "matched_correct_key": 0,
+            "matched_evaluable_key": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_alarms_per_hour": 0.0,
+            "strict_background_false_alarms_per_hour": 0.0,
+            "matched_key_accuracy": 0.0
+          }
+        }
+      }
+    }
+  }
+}

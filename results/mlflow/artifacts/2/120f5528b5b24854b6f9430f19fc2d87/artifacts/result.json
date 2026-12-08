@@ -1,0 +1,19 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/518817",
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267724942,
+  "mlflow_start_time_ms": 1796267724932,
+  "name": "slurm/marlowe/518817",
+  "params": {},
+  "run_id": "120f5528b5b24854b6f9430f19fc2d87",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/518817",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "calibration_dose",
+    "slurm_state": "COMPLETED"
+  }
+}

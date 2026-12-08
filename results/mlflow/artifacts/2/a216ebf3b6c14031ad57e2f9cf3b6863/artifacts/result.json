@@ -1,0 +1,25 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796268191967,
+  "mlflow_start_time_ms": 1796268191944,
+  "name": "Delta / sentence / Prepare EEG and GPT-2 caches / 22552522",
+  "params": {
+    "task": "sentence"
+  },
+  "run_id": "a216ebf3b6c14031ad57e2f9cf3b6863",
+  "status": "KILLED",
+  "tags": {
+    "completion_source_scope": "workspace",
+    "framework": "neuralbench",
+    "mlflow.runName": "Delta / sentence / Prepare EEG and GPT-2 caches / 22552522",
+    "neuroai.family": "scheduler",
+    "phase": "prepare",
+    "protocol": "protocols/history/neuralbench_early/manifests/NEURALBENCH_SENTENCE_P01_2026-09-29.md",
+    "provenance_scope": "earlier_reference",
+    "record_kind": "slurm_attempt",
+    "role": "prepare",
+    "slurm_state": "CANCELLED"
+  }
+}

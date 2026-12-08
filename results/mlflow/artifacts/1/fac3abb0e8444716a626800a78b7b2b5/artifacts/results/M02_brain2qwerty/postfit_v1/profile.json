@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "utc": "2026-10-14T04:29:06.742314+00:00",
+  "static_contract": {
+    "native_revision": "5f9889621d0df391c5aab37c996683d308e6e926"
+  },
+  "source_inputs": {
+    "frozen_training_config": {
+      "path": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/frozen_config.json",
+      "bytes": 3622,
+      "mtime_ns": 1791709263012399492
+    },
+    "source_cache_record": {
+      "path": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/full_cohort_signal_cache.json",
+      "bytes": 804,
+      "mtime_ns": 1791580468591686314
+    }
+  },
+  "selected": {
+    "completion": {
+      "path": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/training_complete.json",
+      "bytes": 2242,
+      "mtime_ns": 1791951908994413282
+    },
+    "checkpoint": {
+      "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/best.ckpt",
+      "bytes": 7482852808,
+      "mtime_ns": 1791926735000000000
+    },
+    "best_validation_CER": 0.4101671576499939
+  },
+  "lm_complete": {
+    "path": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/postfit_v1/lm_complete.json",
+    "bytes": 6098,
+    "mtime_ns": 1791929877288158552
+  },
+  "runtime": {
+    "python": "3.12.15 (main, Oct  3 2026, 01:03:07) [Clang 22.1.3 ]",
+    "executable": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+    "packages": {
+      "kenlm": "0.2.0",
+      "torch": "2.6.0",
+      "numpy": "2.2.6",
+      "lightning": "2.5.2",
+      "neuralset": "0.2.2",
+      "neuraltrain": "0.2.2",
+      "Levenshtein": "0.27.1"
+    },
+    "kenlm_extension": {
+      "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/postfit_v1/kenlm_setup/job_518709/runtime_overlay/kenlm.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 7976616,
+      "mtime_ns": 1791928425000000000
+    },
+    "torch_cuda": "12.4",
+    "torch_config": "PyTorch built with:\n  - GCC 9.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - CUDA Runtime 12.4\n  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90\n  - CuDNN 90.1\n  - Magma 2.6.1\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=2236df1770800ffea5697b11b0bb0d910b2e59e1, CUDA_VERSION=12.4, CUDNN_VERSION=9.1.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.6.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, \n",
+    "threads": {
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4"
+    },
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-56d6093b.so",
+        "version": "0.3.29",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 4,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-c128ec02.so",
+        "version": "0.3.27.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SapphireRapids"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 4,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/torch/lib/libgomp-a34b3233.so.1",
+        "version": null
+      }
+    ],
+    "numpy_version": "2.2.6"
+  },
+  "cache": {
+    "cache": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/full_cohort_cache",
+    "files": "91 values left out"
+  },
+  "synthetic_tests": {
+    "status": "passed",
+    "checks": [
+      "native29class mapping",
+      "merged-record session isolation",
+      "label-blind paired derangement/exclusions",
+      "duplicate identity refusal",
+      "CER/repair/damage identities",
+      "KenLM BOS/noEOS score parity",
+      "strong-emission native-anchor parity",
+      "full29 special/number support",
+      "deterministic prior",
+      "equal-person aggregation and explicit unsupported contrast"
+    ]
+  },
+  "native_forward_and_callback_parity": "passed",
+  "profile_split": "val",
+  "profile_key_count": 2048,
+  "setup_and_parity_seconds": 90.67166352109052,
+  "native_inference_seconds": 5.195817060070112,
+  "decoder_train_key_count": 33,
+  "native_decode_seconds": 0.056332650827243924,
+  "full_decode_seconds": 0.5065629628952593,
+  "prior_decode_seconds": 0.49559211707673967,
+  "threefold_projection": {
+    "inference_gpu_seconds": 427.88950236537494,
+    "inference_cpu_seconds": 1711.5580094614998,
+    "scoring_cpu_seconds": 11361.698926878924
+  },
+  "projection_caveat": "Conditional measured throughput, excludes future queue delay; owner must add setup/validation and actual allocation reservations within original cap.",
+  "allocation": {
+    "job_id": "519091",
+    "phase": "profile",
+    "ticket": {
+      "path": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/postfit_v1/budget_tickets/profile_attempt1.json",
+      "bytes": 747,
+      "mtime_ns": 1791952027029367292
+    },
+    "charged_cpu_seconds_inclusive": 150969.0,
+    "charged_gpu_seconds_inclusive": 32634.0,
+    "deadline_unix": 1791952527,
+    "reservation": {
+      "job_id": "519091",
+      "cpus": 4,
+      "gpus": 1,
+      "wall_seconds": 600
+    }
+  },
+  "test_access": false
+}

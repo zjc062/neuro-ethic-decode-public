@@ -1,0 +1,52 @@
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+{"stage": "cache_profile_started", "job_id": "515600", "keep_in_ram_order": [false, true], "optimizer_steps": 0}
+[rank: 0] Seed set to 33
+2026-10-06 01:24:17 - INFO - neuralset.dataloader:232 - Preparing extractor: EegExtractor
+2026-10-06 01:24:17 - INFO - neuralset.dataloader:232 - Preparing extractor: SpacyEmbedding
+[project]/repo/neuroai/neuralset-repo/neuralset/extractors/text.py:59: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  latent = torch.from_numpy(next(self._get_data([event])))
+2026-10-06 01:24:18 - INFO - neuralset.dataloader:232 - Preparing extractor: LabelEncoder
+2026-10-06 01:24:18 - INFO - neuralset.dataloader:232 - Preparing extractor: ChannelPositions
+  0%|          | 0/260 [00:00<?, ?it/s] 16%|█▌        | 42/260 [00:00<00:00, 411.01it/s] 32%|███▏      | 84/260 [00:00<00:00, 384.01it/s] 47%|████▋     | 123/260 [00:00<00:00, 334.49it/s] 61%|██████    | 158/260 [00:00<00:00, 339.61it/s] 74%|███████▍  | 193/260 [00:00<00:00, 324.83it/s] 89%|████████▉ | 231/260 [00:00<00:00, 341.66it/s]100%|██████████| 260/260 [00:00<00:00, 352.04it/s]
+Preparing segments:   0%|          | 0/3 [00:00<?, ?it/s]Preparing segments:  33%|███▎      | 1/3 [00:02<00:05,  2.88s/it]Preparing segments:  67%|██████▋   | 2/3 [00:05<00:02,  2.45s/it]Preparing segments: 100%|██████████| 3/3 [00:07<00:00,  2.31s/it]Preparing segments: 100%|██████████| 3/3 [00:07<00:00,  2.39s/it]
+[rank: 0] Seed set to 33
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/utils/data/dataloader.py:665: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+[rank: 0] Seed set to 33
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 0, "phase": "warmup", "loader_seconds": 0.1724864370044088, "forward_loss_backward_seconds": 0.0900543280004058, "loader_plus_compute_seconds": 0.2625407650048146}
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 1, "phase": "warmup", "loader_seconds": 0.147260739999183, "forward_loss_backward_seconds": 0.07367622700257925, "loader_plus_compute_seconds": 0.22093696700176224}
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 2, "phase": "timed", "loader_seconds": 0.16752887800248573, "forward_loss_backward_seconds": 0.07255887900100788, "loader_plus_compute_seconds": 0.2400877570034936}
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 3, "phase": "timed", "loader_seconds": 0.15679851499589859, "forward_loss_backward_seconds": 0.06711159700353164, "loader_plus_compute_seconds": 0.22391011199943023}
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 4, "phase": "timed", "loader_seconds": 0.17156840600364376, "forward_loss_backward_seconds": 0.06800552600179799, "loader_plus_compute_seconds": 0.23957393200544175}
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 5, "phase": "timed", "loader_seconds": 0.16013964699959615, "forward_loss_backward_seconds": 0.0727609579989803, "loader_plus_compute_seconds": 0.23290060499857645}
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 6, "phase": "timed", "loader_seconds": 0.15149672500410816, "forward_loss_backward_seconds": 0.06864822500210721, "loader_plus_compute_seconds": 0.22014495000621537}
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 7, "phase": "timed", "loader_seconds": 0.15169743499427568, "forward_loss_backward_seconds": 0.0726159070036374, "loader_plus_compute_seconds": 0.22431334199791308}
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 8, "phase": "timed", "loader_seconds": 0.15633201099990401, "forward_loss_backward_seconds": 0.07336917599604931, "loader_plus_compute_seconds": 0.22970118699595332}
+{"stage": "cache_profile_batch", "keep_in_ram": false, "index": 9, "phase": "timed", "loader_seconds": 0.14782702600496123, "forward_loss_backward_seconds": 0.0707637750019785, "loader_plus_compute_seconds": 0.21859080100693973}
+{"stage": "cache_profile_arm_complete", "keep_in_ram": false, "timing": {"loader_seconds": {"mean": 0.15792358037560916, "median": 0.1565652629979013, "minimum": 0.14782702600496123, "maximum": 0.17156840600364376}, "forward_loss_backward_seconds": {"mean": 0.07072925537613628, "median": 0.07166132700149319, "minimum": 0.06711159700353164, "maximum": 0.07336917599604931}, "loader_plus_compute_seconds": {"mean": 0.22865283575174544, "median": 0.2270072644969332, "minimum": 0.21859080100693973, "maximum": 0.2400877570034936}}, "memory": {"current_rss_kib": 3024904, "process_cumulative_peak_rss_kib": 3509068}}
+[rank: 0] Seed set to 33
+2026-10-06 01:24:50 - INFO - neuralset.dataloader:232 - Preparing extractor: EegExtractor
+2026-10-06 01:24:50 - INFO - neuralset.dataloader:232 - Preparing extractor: SpacyEmbedding
+2026-10-06 01:24:51 - INFO - neuralset.dataloader:232 - Preparing extractor: LabelEncoder
+2026-10-06 01:24:51 - INFO - neuralset.dataloader:232 - Preparing extractor: ChannelPositions
+  0%|          | 0/260 [00:00<?, ?it/s] 21%|██        | 54/260 [00:00<00:00, 535.21it/s] 44%|████▍     | 115/260 [00:00<00:00, 577.37it/s] 69%|██████▉   | 179/260 [00:00<00:00, 604.66it/s] 93%|█████████▎| 242/260 [00:00<00:00, 613.75it/s]100%|██████████| 260/260 [00:00<00:00, 605.74it/s]
+Preparing segments:   0%|          | 0/3 [00:00<?, ?it/s]Preparing segments:  33%|███▎      | 1/3 [00:02<00:05,  2.74s/it]Preparing segments:  67%|██████▋   | 2/3 [00:04<00:02,  2.36s/it]Preparing segments: 100%|██████████| 3/3 [00:06<00:00,  2.27s/it]Preparing segments: 100%|██████████| 3/3 [00:06<00:00,  2.33s/it]
+[rank: 0] Seed set to 33
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/utils/data/dataloader.py:665: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+[rank: 0] Seed set to 33
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 0, "phase": "warmup", "loader_seconds": 0.09189708099438576, "forward_loss_backward_seconds": 0.07207161399855977, "loader_plus_compute_seconds": 0.16396869499294553}
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 1, "phase": "warmup", "loader_seconds": 0.07818838600360323, "forward_loss_backward_seconds": 0.06694590400002198, "loader_plus_compute_seconds": 0.1451342900036252}
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 2, "phase": "timed", "loader_seconds": 0.0785232390044257, "forward_loss_backward_seconds": 0.06706081199808978, "loader_plus_compute_seconds": 0.14558405100251548}
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 3, "phase": "timed", "loader_seconds": 0.07929695000348147, "forward_loss_backward_seconds": 0.06912143400404602, "loader_plus_compute_seconds": 0.1484183840075275}
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 4, "phase": "timed", "loader_seconds": 0.07992279899917776, "forward_loss_backward_seconds": 0.06739741400087951, "loader_plus_compute_seconds": 0.14732021300005727}
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 5, "phase": "timed", "loader_seconds": 0.07768917999783298, "forward_loss_backward_seconds": 0.06611160700413166, "loader_plus_compute_seconds": 0.14380078700196464}
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 6, "phase": "timed", "loader_seconds": 0.08092472999851452, "forward_loss_backward_seconds": 0.06759331800276414, "loader_plus_compute_seconds": 0.14851804800127866}
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 7, "phase": "timed", "loader_seconds": 0.08059199099807302, "forward_loss_backward_seconds": 0.06780620800418546, "loader_plus_compute_seconds": 0.14839819900225848}
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 8, "phase": "timed", "loader_seconds": 0.08349303199793212, "forward_loss_backward_seconds": 0.06728795300296042, "loader_plus_compute_seconds": 0.15078098500089254}
+{"stage": "cache_profile_batch", "keep_in_ram": true, "index": 9, "phase": "timed", "loader_seconds": 0.07932205300312489, "forward_loss_backward_seconds": 0.06666425600269577, "loader_plus_compute_seconds": 0.14598630900582066}
+{"stage": "cache_profile_arm_complete", "keep_in_ram": true, "timing": {"loader_seconds": {"mean": 0.07997049675032031, "median": 0.07962242600115133, "minimum": 0.07768917999783298, "maximum": 0.08349303199793212}, "forward_loss_backward_seconds": {"mean": 0.0673803752524691, "median": 0.06734268350191996, "minimum": 0.06611160700413166, "maximum": 0.06912143400404602}, "loader_plus_compute_seconds": {"mean": 0.1473508720027894, "median": 0.14785920600115787, "minimum": 0.14380078700196464, "maximum": 0.15078098500089254}}, "memory": {"current_rss_kib": 3119924, "process_cumulative_peak_rss_kib": 3582296}}
+{"stage": "cache_profile_finished", "status": "complete", "output": "[project]/results/word_reference_v1/runtime_cache_profile.json"}

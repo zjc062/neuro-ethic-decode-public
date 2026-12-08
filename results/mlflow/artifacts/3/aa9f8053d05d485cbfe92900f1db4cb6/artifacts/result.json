@@ -1,0 +1,23 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.1788846917216211,
+    "child runs/main score lowest": 0.13086625264101415,
+    "child runs/main score mean": 0.1563373668822161,
+    "child runs/with a main score": 12.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791178947482,
+  "name": "Typing controls · EEGNet by post-keypress access",
+  "params": {},
+  "run_id": "aa9f8053d05d485cbfe92900f1db4cb6",
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test key accuracy with supplied onset times",
+    "mlflow.parentRunId": "d3f7156844874fe28ca5dfb415364f56",
+    "mlflow.runName": "Typing controls · EEGNet by post-keypress access",
+    "neuroai.family": "typing",
+    "record_kind": "study group"
+  }
+}

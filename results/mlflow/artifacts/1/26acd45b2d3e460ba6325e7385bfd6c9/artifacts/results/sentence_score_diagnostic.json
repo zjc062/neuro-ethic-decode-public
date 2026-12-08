@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "utc": "2026-10-13T06:39:41.027226+00:00",
+  "job_id": "518413",
+  "scope": "Post-evaluation descriptive scoring diagnostic, query-weighted; no model inference, retuning, replacement scores or new experimental arm",
+  "cause_limit": "Observed preference for short candidates is consistent with summed token log probabilities; this is not an isolated causal effect of sentence length.",
+  "reports": {
+    "task_only": {
+      "rows": 5767,
+      "candidate_count": 241,
+      "unique_predicted_top1_candidates": 1,
+      "candidate_token_lengths": {
+        "minimum": 7,
+        "median": 23.0,
+        "maximum": 69
+      },
+      "mean_predicted_token_length": 9.0,
+      "mean_true_token_length": 28.809432980752558,
+      "fraction_predictions_among_shortest10_candidates": 0.0,
+      "average_max_candidate_probability": 0.5893601534387408,
+      "top1_tied_queries": 0
+    }
+  }
+}

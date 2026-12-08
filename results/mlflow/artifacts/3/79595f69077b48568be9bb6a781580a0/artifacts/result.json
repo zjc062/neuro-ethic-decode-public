@@ -1,0 +1,22 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.3907014806090987,
+    "child runs/main score lowest": 0.24111349177820704,
+    "child runs/main score mean": 0.3159074861936529,
+    "child runs/with a main score": 2.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1790498026000,
+  "name": "Matched-recording contribution to MindEye2 reconstruction",
+  "params": {},
+  "run_id": "79595f69077b48568be9bb6a781580a0",
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "DINOv2 image-feature cosine gain from matched recordings",
+    "mlflow.runName": "Matched-recording contribution to MindEye2 reconstruction",
+    "neuroai.family": "reconstruction",
+    "record_kind": "study"
+  }
+}

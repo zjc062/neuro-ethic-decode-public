@@ -1,0 +1,5 @@
+personal_training_sessions,source_reported_approximate_hours,assumed_billable_hours,rate_category,usd_per_hour,hypothetical_scanner_fee_usd,scope
+1,1,1,CMRR internal,650,650,Prospective scanner-only scenario; additional acquisition/support components separate
+1,1,1,CMRR external,1075,1075,Prospective scanner-only scenario; additional acquisition/support components separate
+40,40,40,CMRR internal,650,26000,Prospective scanner-only scenario; additional acquisition/support components separate
+40,40,40,CMRR external,1075,43000,Prospective scanner-only scenario; additional acquisition/support components separate

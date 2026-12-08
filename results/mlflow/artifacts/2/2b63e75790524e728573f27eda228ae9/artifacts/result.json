@@ -1,0 +1,18 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267723895,
+  "mlflow_start_time_ms": 1796267723871,
+  "name": "Brain Treebank frequency bands job 518793",
+  "params": {},
+  "run_id": "2b63e75790524e728573f27eda228ae9",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Brain Treebank frequency bands job 518793",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "subject_array",
+    "slurm_state": "COMPLETED"
+  }
+}

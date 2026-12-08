@@ -1,0 +1,114 @@
+{
+  "complete": true,
+  "source_metrics": [
+    {
+      "path": "[project]/results/zuco/n01_nr_baseline_v1/metrics.json",
+      "slurm_job_id": "513961"
+    },
+    {
+      "path": "[project]/results/zuco/n01_nr_no_duration_v1/metrics.json",
+      "slurm_job_id": "513962"
+    }
+  ],
+  "same_split_and_test_rows_verified": true,
+  "data": {
+    "recordings": 55,
+    "unique_sentences": 300,
+    "split_sentences": {
+      "valid": 30,
+      "train": 210,
+      "test": 60
+    },
+    "split_trials": {
+      "test": 550,
+      "train": 1914,
+      "valid": 280
+    },
+    "candidate_gallery_size": 60,
+    "eeg_features": 768,
+    "eye_features": 64,
+    "pca_variance_retained": 0.9766824245452881
+  },
+  "percentile_rank_by_context": {
+    "participant_plus_duration": {
+      "context": 0.7220338983050847,
+      "context_eyes": 0.7408936825885979,
+      "context_eeg": 0.7294915254237289,
+      "context_eyes_eeg": 0.7478274268104776
+    },
+    "participant_only": {
+      "context": 0.5088751926040062,
+      "context_eyes": 0.7377503852080124,
+      "context_eeg": 0.6283821263482281,
+      "context_eyes_eeg": 0.7452388289676426
+    }
+  },
+  "context_only_duration_increment": {
+    "trial_weighted_delta": 0.2131587057010786,
+    "sentence_weighted_delta": 0.20932909604519775,
+    "sentence_cluster_bootstrap_95ci": [
+      0.14607623195229122,
+      0.2763382964532328
+    ],
+    "uncertainty_scope": "Paired sentence resampling conditional on the same ten participants, not population inference"
+  },
+  "eeg_increment_beyond_eyes": [
+    {
+      "contrast": "context_eyes_eeg minus context_eyes",
+      "trial_weighted_delta": 0.006933744221879817,
+      "sentence_weighted_delta": 0.006821249215317013,
+      "sentence_cluster_bootstrap_95ci": [
+        0.0003613661330822384,
+        0.01321043236032643
+      ],
+      "uncertainty_scope": "Descriptive held-out sentence resampling within these participants, not new-participant population inference"
+    },
+    {
+      "contrast": "context_eyes_eeg minus context_eyes",
+      "trial_weighted_delta": 0.007488443759630203,
+      "sentence_weighted_delta": 0.007803672316384183,
+      "sentence_cluster_bootstrap_95ci": [
+        0.00018053593848085627,
+        0.016081312774639044
+      ],
+      "uncertainty_scope": "Descriptive held-out sentence resampling within these participants, not new-participant population inference"
+    }
+  ],
+  "aligned_vs_shuffled_eeg": [
+    {
+      "contrast": "context_eyes_eeg minus mean of five matched-shuffled EEG arms",
+      "trial_weighted_delta": 0.004560862865947611,
+      "sentence_weighted_delta": 0.004197583176396735,
+      "sentence_cluster_bootstrap_95ci": [
+        -0.002668585216572505,
+        0.01078935577526677
+      ],
+      "shuffle_percentile_rank_range": [
+        0.7380585516178737,
+        0.7474884437596302
+      ],
+      "matching": "Derangement within participant/run/train-valid-test partition and adjacent-duration groups; no fixed points or same-target swaps"
+    },
+    {
+      "contrast": "context_eyes_eeg minus mean of five matched-shuffled EEG arms",
+      "trial_weighted_delta": 0.008671802773497687,
+      "sentence_weighted_delta": 0.009054613935969869,
+      "sentence_cluster_bootstrap_95ci": [
+        0.0020696798493408646,
+        0.016700047080979285
+      ],
+      "shuffle_percentile_rank_range": [
+        0.7355007704160246,
+        0.7377812018489984
+      ],
+      "uncertainty_scope": "Descriptive paired sentence resampling conditional on these same ten participants; not participant-population inference",
+      "matching": "Derangement within participant/run/train-valid-test partition and adjacent-duration groups; no fixed points or same-target swaps"
+    }
+  ],
+  "interpretation_limits": [
+    "Duration ablation was requested after seeing the initial comparison; it is explicitly exploratory.",
+    "Removing explicit duration from context does not remove known onset/offset access, variable EEG windows, or duration information in eye summaries.",
+    "This is frozen GPT-2-target retrieval with ridge on fixed features, not text generation, EEGNet, or neural-origin identification.",
+    "Candidate gallery has 60 known sentences; same participants contribute training and testing but exact normalized test sentences never occur in training."
+  ]
+}

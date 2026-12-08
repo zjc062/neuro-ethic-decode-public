@@ -1,0 +1,131 @@
+{
+  "status": "complete",
+  "rows": 66060,
+  "candidates": 197,
+  "arms": {
+    "self_C": {
+      "top1": 0.030202351470316018,
+      "top5": 0.0965497382283249,
+      "mrr": 0.07829185136102584,
+      "expected_tie_top1": 0.030202351470316018,
+      "log_loss": 6.228943293814702,
+      "emitted_top1": 0.030202351470316018
+    },
+    "self_CN": {
+      "top1": 0.02804466722464234,
+      "top5": 0.11313138220124422,
+      "mrr": 0.08583177309111034,
+      "expected_tie_top1": 0.02804466722464234,
+      "log_loss": 5.823458814881049,
+      "emitted_top1": 0.02804466722464234
+    },
+    "shared_C": {
+      "top1": 0.026336034277187715,
+      "top5": 0.10350550368664516,
+      "mrr": 0.0823989133473219,
+      "expected_tie_top1": 0.026336034277187715,
+      "log_loss": 5.436716837469636,
+      "emitted_top1": 0.026336034277187715
+    },
+    "shared_CN": {
+      "top1": 0.03310518556650407,
+      "top5": 0.12942175716668558,
+      "mrr": 0.09517393644546461,
+      "expected_tie_top1": 0.03310518556650407,
+      "log_loss": 5.38725059872903,
+      "emitted_top1": 0.03310518556650407
+    },
+    "oracle_C": {
+      "top1": 0.28969081281251835,
+      "top5": 0.6447453713907059,
+      "mrr": 0.4455163544254133,
+      "expected_tie_top1": 0.28969081281251835,
+      "log_loss": 3.223667779588035,
+      "emitted_top1": 0.28969081281251835
+    },
+    "oracle_CN": {
+      "top1": 0.3101962300263085,
+      "top5": 0.6371533805917609,
+      "mrr": 0.4584628986737396,
+      "expected_tie_top1": 0.3101962300263085,
+      "log_loss": 3.1730032872720915,
+      "emitted_top1": 0.3101962300263085
+    },
+    "N": {
+      "top1": 0.020446264023364753,
+      "top5": 0.08357127725320909,
+      "mrr": 0.06758241917515082,
+      "expected_tie_top1": 0.020446264023364753,
+      "log_loss": 5.189917067734182,
+      "emitted_top1": 0.020446264023364753
+    },
+    "P": {
+      "top1": 0.026454256043029437,
+      "top5": 0.09318157967994546,
+      "mrr": 0.08715016607513865,
+      "expected_tie_top1": 0.026454256043029437,
+      "log_loss": 5.470322024445137,
+      "emitted_top1": 0.026454256043029437
+    },
+    "nohistory_CN": {
+      "top1": 0.036386866867043614,
+      "top5": 0.15292360260094282,
+      "mrr": 0.104657871928745,
+      "expected_tie_top1": 0.036386866867043614,
+      "log_loss": 5.361273262904204,
+      "emitted_top1": 0.036386866867043614
+    }
+  },
+  "effects": {
+    "self_CN-minus-oracle_CN": {
+      "top1": -0.2821515628016661,
+      "top5": -0.5240219983905167,
+      "mrr": -0.3726311255826293,
+      "expected_tie_top1": -0.2821515628016661,
+      "log_loss": 2.6504555276089588,
+      "emitted_top1": -0.2821515628016661
+    },
+    "shared_CN-minus-shared_C": {
+      "top1": 0.006769151289316344,
+      "top5": 0.025916253480040414,
+      "mrr": 0.012775023098142704,
+      "expected_tie_top1": 0.006769151289316344,
+      "log_loss": -0.04946623874060751,
+      "emitted_top1": 0.006769151289316344
+    },
+    "self_CN-minus-self_C": {
+      "top1": -0.0021576842456736923,
+      "top5": 0.01658164397291933,
+      "mrr": 0.0075399217300845004,
+      "expected_tie_top1": -0.0021576842456736923,
+      "log_loss": -0.4054844789336526,
+      "emitted_top1": -0.0021576842456736923
+    },
+    "nohistory_CN-minus-P": {
+      "top1": 0.009932610824014193,
+      "top5": 0.05974202292099733,
+      "mrr": 0.017507705853606344,
+      "expected_tie_top1": 0.009932610824014193,
+      "log_loss": -0.1090487615409351,
+      "emitted_top1": 0.009932610824014193
+    }
+  },
+  "history_nonempty": 62566,
+  "history_empty": 3494,
+  "ongoing_predecessors_excluded": 0,
+  "exclusions": 0,
+  "backend_group_counts": {
+    "original_GPU": 1395,
+    "CPU_v2": 2099
+  },
+  "limits": [
+    "Existing offline EEG signal and preprocessing include post-onset support; annotation-completed past eligibility is not online output availability.",
+    "Original split and native197candidate TEST menu, known onsets/count/sequence retained; no free-form generation or current-truth insertion.",
+    "Only same-split completed events enter history; missing other-split events omitted, no ground-truth correction.",
+    "Fusion remains oracle-VAL calibrated; history substitution combines history errors, distribution shift and recurrent feedback, not uniquely error propagation or best-achievable self-history decoding.",
+    "Shared history itself uses past brain-derived predictions; shared_C is not a pure non-neural prior.",
+    "Original raw-support overlap not repaired; no stronger temporal-disjointness claim.",
+    "Previously inspected TEST exploratory; no new seeds/CI/significance campaigns.",
+    "Mixed computational backends acrossgroups: original1395GPUgroups andtheiroriginaloracle/prioranchors preserved; remaining2099groups use CPUFP32 forbothrecursivehistoryandmatchedoracle/prioranchors. FixedVAL trajectories matched exactly; CPUoracle scores meetunchangedtolerance onall355contexts andargmaxdifferencesreportedwithoutselection. All ninearmformulas unchanged; neuralcache common. Everygroup LMcontrast usesonebackend andallresults replay exactly withinrecordedbackend."
+  ]
+}

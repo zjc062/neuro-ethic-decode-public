@@ -1,0 +1,33 @@
+{
+  "family": "movie",
+  "history": {},
+  "metrics": {
+    "main score": 0.006271533143928708,
+    "oracle_past5.full_gain_joint_minus_context.accuracy.six_person_mean": 0.006841897405194364,
+    "oracle_past5.full_gain_joint_minus_context.auroc.six_person_mean": 0.006271533143928708,
+    "oracle_past5.full_gain_joint_minus_context.log_loss.six_person_mean": -0.008837600661771625,
+    "task_only.common_alignment_aligned_minus_mismatch.accuracy.six_person_mean": 0.07130132810604611,
+    "task_only.common_alignment_aligned_minus_mismatch.auroc.six_person_mean": 0.1035908150019114,
+    "task_only.common_alignment_aligned_minus_mismatch.log_loss.six_person_mean": -0.03861435275208658,
+    "task_only.common_gain_joint_minus_context.accuracy.six_person_mean": 0.06927953446418501,
+    "task_only.common_gain_joint_minus_context.auroc.six_person_mean": 0.10241671647641193,
+    "task_only.common_gain_joint_minus_context.log_loss.six_person_mean": -0.02039278108570125,
+    "task_only.full_gain_joint_minus_context.accuracy.six_person_mean": 0.06927953446418501,
+    "task_only.full_gain_joint_minus_context.auroc.six_person_mean": 0.10241671647641193,
+    "task_only.full_gain_joint_minus_context.log_loss.six_person_mean": -0.02039278108570125
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791924572471,
+  "name": "Movie context contribution · word class · supplied history and task-only context",
+  "params": {
+    "dataset": "Brain Treebank"
+  },
+  "run_id": "4efa6d29ab4b48599b5d78f364298b89",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "word-class discrimination gain beyond supplied word history, area under the curve",
+    "mlflow.runName": "Movie context contribution · word class · supplied history and task-only context",
+    "neuroai.family": "movie",
+    "paper_figures": "Figure S2"
+  }
+}

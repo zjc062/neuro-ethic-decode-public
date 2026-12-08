@@ -1,0 +1,20 @@
+{
+  "family": "paper_evidence",
+  "history": {},
+  "metrics": {
+    "checks": 7.0,
+    "checks_passed": 7.0,
+    "study_families": 7.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1792444936000,
+  "name": "Manuscript evidence consistency · cross-study checks",
+  "params": {},
+  "run_id": "28b6d159bab840d0bb4cddc461c5afbc",
+  "status": "FINISHED",
+  "tags": {
+    "kind": "analysis",
+    "mlflow.runName": "Manuscript evidence consistency · cross-study checks",
+    "neuroai.family": "paper_evidence"
+  }
+}

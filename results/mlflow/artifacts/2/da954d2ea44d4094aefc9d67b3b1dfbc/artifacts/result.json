@@ -1,0 +1,20 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796268191777,
+  "mlflow_start_time_ms": 1796268191754,
+  "name": "Delta / sentence-download / 22563047",
+  "params": {},
+  "run_id": "da954d2ea44d4094aefc9d67b3b1dfbc",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Delta / sentence-download / 22563047",
+    "neuroai.family": "scheduler",
+    "phase": "download",
+    "protocol": "protocols/history/neuralbench_early/manifests/BIOB_MIGRATION_2026-09-30.md",
+    "record_kind": "slurm_attempt",
+    "role": "download",
+    "slurm_state": "COMPLETED"
+  }
+}

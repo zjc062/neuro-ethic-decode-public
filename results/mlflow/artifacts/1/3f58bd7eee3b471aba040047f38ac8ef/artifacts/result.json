@@ -1,0 +1,29 @@
+{
+  "family": "motor",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 1275.0406661401503,
+    "full_native_train_batches": 1141.0,
+    "full_native_val_batches": 453.0
+  },
+  "mlflow_end_time_ms": 1792197312000,
+  "mlflow_start_time_ms": 1792196031000,
+  "name": "Motor imagery training · EEGNet restart runtime profile",
+  "params": {
+    "dataset": "Stieger 2021",
+    "model": "EEGNet"
+  },
+  "run_id": "3f58bd7eee3b471aba040047f38ac8ef",
+  "source_end_time_ms": 1792197312000,
+  "source_start_time_ms": 1792196031000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "3380cee28ea149129eafa0d5cc8112b7",
+    "mlflow.runName": "Motor imagery training · EEGNet restart runtime profile",
+    "neuroai.family": "motor",
+    "neuroai.source_end_time_ms": "1792197312000",
+    "neuroai.source_start_time_ms": "1792196031000",
+    "outcome": "passed",
+    "stage": "profile"
+  }
+}

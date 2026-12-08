@@ -1,0 +1,93 @@
+{
+  "status": "complete",
+  "overall": {
+    "n_trials": 591,
+    "reference_words": 3605,
+    "word_errors": {
+      "aligned_5gram": 595,
+      "aligned_5gram_opt": 499,
+      "donor_5gram": 3899,
+      "donor_5gram_opt": 3898
+    },
+    "wer": {
+      "aligned_5gram": 0.1650485436893204,
+      "aligned_5gram_opt": 0.13841886269070736,
+      "donor_5gram": 1.0815533980582523,
+      "donor_5gram_opt": 1.0812760055478503
+    },
+    "contrast_error_counts": {
+      "alignment_benefit_5gram": 3304,
+      "alignment_benefit_5gram_opt": 3399,
+      "opt_benefit_aligned": 96,
+      "opt_benefit_donor": 1,
+      "interaction_alignment_benefit_opt_minus_baseline": 95
+    },
+    "contrasts_wer_fraction": {
+      "alignment_benefit_5gram": 0.916504854368932,
+      "alignment_benefit_5gram_opt": 0.9428571428571428,
+      "opt_benefit_aligned": 0.02662968099861304,
+      "opt_benefit_donor": 0.00027739251040221914,
+      "interaction_alignment_benefit_opt_minus_baseline": 0.026352288488210817
+    },
+    "opt_error_transitions": {
+      "aligned": {
+        "reference_words": 3605,
+        "before_errors": 595,
+        "after_errors": 499,
+        "before_insertions": 19,
+        "after_insertions": 15,
+        "originally_correct_words": 3029,
+        "wrong_to_right_words": 118,
+        "right_to_wrong_words": 26,
+        "added_insertion_errors": 1,
+        "removed_insertion_errors": 5,
+        "n_utterances": 591,
+        "n_participants": 1,
+        "before_wer": 0.1650485436893204,
+        "after_wer": 0.13841886269070736,
+        "delta_wer_after_minus_before": -0.02662968099861304,
+        "new_reference_word_errors_per_reference_word": 0.007212205270457697,
+        "induced_errors_including_new_insertions_per_reference_word": 0.007489597780859916,
+        "new_reference_word_errors_per_originally_correct_word": 0.008583690987124463,
+        "ambiguous_alignment_utterances": 33,
+        "insertion_accounting": "Insertions counted separately per arm; not assigned as an error in a reference word",
+        "uncertainty": "One-participant case study; no trial-resampling population confidence interval",
+        "additive_wer_delta_terms": {
+          "Reference words repaired": -0.03273231622746186,
+          "Reference words damaged": 0.007212205270457697,
+          "Insertions removed": -0.0013869625520110957,
+          "Insertions added": 0.00027739251040221914
+        }
+      },
+      "donor": {
+        "reference_words": 3605,
+        "before_errors": 3899,
+        "after_errors": 3898,
+        "before_insertions": 367,
+        "after_insertions": 368,
+        "originally_correct_words": 73,
+        "wrong_to_right_words": 5,
+        "right_to_wrong_words": 3,
+        "added_insertion_errors": 30,
+        "removed_insertion_errors": 29,
+        "n_utterances": 591,
+        "n_participants": 1,
+        "before_wer": 1.0815533980582523,
+        "after_wer": 1.0812760055478503,
+        "delta_wer_after_minus_before": -0.00027739251040221914,
+        "new_reference_word_errors_per_reference_word": 0.0008321775312066575,
+        "induced_errors_including_new_insertions_per_reference_word": 0.009153952843273232,
+        "new_reference_word_errors_per_originally_correct_word": 0.0410958904109589,
+        "ambiguous_alignment_utterances": 455,
+        "insertion_accounting": "Insertions counted separately per arm; not assigned as an error in a reference word",
+        "uncertainty": "One-participant case study; no trial-resampling population confidence interval",
+        "additive_wer_delta_terms": {
+          "Reference words repaired": -0.0013869625520110957,
+          "Reference words damaged": 0.0008321775312066575,
+          "Insertions removed": -0.008044382801664356,
+          "Insertions added": 0.008321775312066574
+        }
+      }
+    }
+  }
+}

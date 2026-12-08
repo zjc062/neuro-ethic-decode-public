@@ -1,0 +1,18 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267724457,
+  "mlflow_start_time_ms": 1796267724444,
+  "name": "Brain Treebank temporal structure job 518801",
+  "params": {},
+  "run_id": "f756955aa7304cdf8946f784c59c3638",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Brain Treebank temporal structure job 518801",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "numeric_repair_full_array",
+    "slurm_state": "COMPLETED"
+  }
+}

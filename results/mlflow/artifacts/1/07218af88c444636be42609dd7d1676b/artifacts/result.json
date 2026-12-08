@@ -1,0 +1,36 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "threads_16/candidates": 107.0,
+    "threads_16/contexts": 4.0,
+    "threads_16/max_error": 0.00014522485435009003,
+    "threads_16/parity": 1.0,
+    "threads_16/seconds": 8.457412443123758,
+    "threads_4/candidates": 107.0,
+    "threads_4/contexts": 4.0,
+    "threads_4/max_error": 0.0,
+    "threads_4/parity": 1.0,
+    "threads_4/seconds": 21.48083439609036,
+    "threads_8/candidates": 107.0,
+    "threads_8/contexts": 4.0,
+    "threads_8/max_error": 0.00012476742267608643,
+    "threads_8/parity": 1.0,
+    "threads_8/seconds": 12.463215949945152
+  },
+  "mlflow_end_time_ms": 1791872822000,
+  "mlflow_start_time_ms": 1791872694000,
+  "name": "Context and EEG · ZuCo sentences · processor thread runtime profile",
+  "params": {},
+  "run_id": "07218af88c444636be42609dd7d1676b",
+  "source_end_time_ms": 1791872822000,
+  "source_start_time_ms": 1791872694000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "647b1127ca2f49ada9b42132d990e46b",
+    "mlflow.runName": "Context and EEG · ZuCo sentences · processor thread runtime profile",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791872822000",
+    "neuroai.source_start_time_ms": "1791872694000"
+  }
+}

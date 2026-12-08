@@ -1,0 +1,39 @@
+{
+  "family": "motor_imagery",
+  "history": {},
+  "metrics": {
+    "aligned_neural/equal_participant_balanced_accuracy": 0.5681462805231277,
+    "main score": 0.5681462805231277,
+    "train_class_frequency_prior/equal_participant_balanced_accuracy": 0.25,
+    "train_class_frequency_prior/equal_participant_gain": 0.3181462805231276,
+    "within_record_different_class_derangement/equal_participant_balanced_accuracy": 0.14702381201657092,
+    "within_record_different_class_derangement/equal_participant_gain": 0.4211224685065567
+  },
+  "mlflow_end_time_ms": 1792371216000,
+  "mlflow_start_time_ms": 1792371211000,
+  "name": "Motor imagery alignment · cohort summary",
+  "params": {
+    "setting/contract/arms": "aligned_neural, within_record_different_class_derangement, train_class_frequency_prior",
+    "setting/contract/excluded_queries": "162",
+    "setting/contract/excluded_timelines": "2",
+    "setting/contract/primary": "equal-participant mean four-class balanced accuracy",
+    "setting/contract/schema": "motor-feasible-v1",
+    "setting/contract/secondary": "accuracy, macro_f1, four-class confusion matrices",
+    "setting/contract/selected_queries": "25178",
+    "setting/contract/selected_timelines": "121",
+    "setting/contract/selection_keys": "subject, timeline, target_class, event_id"
+  },
+  "run_id": "c36dfcb8996944c0a3f1ba38a620bf4a",
+  "source_end_time_ms": 1792371216000,
+  "source_start_time_ms": 1792371211000,
+  "status": "FINISHED",
+  "tags": {
+    "kind": "analysis",
+    "main score": "balanced accuracy with matched EEG, averaged across participants",
+    "mlflow.runName": "Motor imagery alignment · cohort summary",
+    "neuroai.family": "motor_imagery",
+    "neuroai.source_end_time_ms": "1792371216000",
+    "neuroai.source_start_time_ms": "1792371211000",
+    "paper_figures": "Figure S5"
+  }
+}

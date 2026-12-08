@@ -1,0 +1,48 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\caption{Definitions of the recording, output-component, access, processing and pretraining comparisons. Each contrast retains its stated controls and interpretation limits; their effects do not form an additive decomposition.}\label{tab:claim-controls}\\
+\toprule
+\textbf{Contrast} & \textbf{What is held fixed and what changes} & \textbf{What the comparison measures and its limits} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Contrast} & \textbf{What is held fixed and what changes} & \textbf{What the comparison measures and its limits} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Gain over context and prior & Hold targets, eligible test cases, candidate rules and the specified output model fixed; compare the matched recording with a valid condition that uses only the context and prior. & Improvement over that specified context or prior model on the same evaluation cases. Learned priors inside the decoder remain, and timing or history estimated from recordings make the contrast conditional rather than free of brain information. Where no valid condition using only the context and prior exists, this gain is not estimated. Matched recordings may retain task-correlated nuisance signals. \\
+\addlinespace[3pt]
+Dependence on correct alignment & Keep targets, evaluation cases and the fixed pipeline; replace the matched recording with the specified mismatched or time-shifted recording. & Whether the fixed system depends on correct alignment of recording and target. This does not measure the gain beyond the prior or a universal fraction of neural information. \\
+\addlinespace[3pt]
+Output components & Vary recording alignment and turn generative refinement or the external language-model score on or off, keeping evaluation cases and other decoder settings fixed. & Whether the incremental benefit of that output component depends on recording alignment. Turning off one component does not remove all learned or generative priors, so this is not a comparison with and without a prior. \\
+\addlinespace[3pt]
+Recording increment given context & Use the same fusion rule and candidates; compare context alone with context plus the current recording, where the context is task-only, the ground-truth word history or a shared decoded word history identical in both conditions. & What the current recording adds given that context. Ground-truth word history comes from the annotations and supplies privileged information that may be unavailable in use; shared decoded history already contains earlier neural predictions, so the condition without the current recording is not free of brain information. Where no matched cases exist, the comparison cannot be estimated and must not be reported as zero. \\
+\addlinespace[3pt]
+History source & Keep calibration and candidates fixed while replacing the ground-truth word history with each system's model-generated word history. & Whether performance obtained with privileged history persists when the system must decode its own history. History errors, the distribution of histories and the feedback of each system's own predictions change together, so this compares whole systems rather than isolating the recording's increment. \\
+\addlinespace[3pt]
+Timing, count and candidates & Vary supplied or inferred event positions and output counts, the observation window after a cue, or independently fixed candidate sets. Include test cases with absent targets in the stated denominators. & Dependence on the information supplied to the system. Timing may itself come from brain signals; detecting when to output differs from decoding content. Validation on development data does not demonstrate performance in held-out use. \\
+\addlinespace[3pt]
+Personal data and repeats & Match training trials or updates, or later evaluation trials, while varying labels for earlier recordings, repetitions, unique images, training participants or adaptation procedures. & Effects of the specified training data or adaptation procedure. Trial count, participant count and recording time are different resource requirements; null gains do not establish equivalence. \\
+\addlinespace[3pt]
+Source shift & Match the number of training examples across recording sources. & Effects of jointly changing recording sources; effects of movie, session, site and device require separate comparisons. \\
+\addlinespace[3pt]
+Processing of the recording & Keep source data, access conditions and model family fixed where possible while changing a specified processing step. & Effect of an analysis choice on the fitted model, not an access requirement or a measure of information lost. Invertible scaling need not discard information. \\
+\addlinespace[3pt]
+Matched encoder initialization & Keep the CBraMod architecture, target features, each participant's own training data, the 50-epoch training budget (an epoch is one pass through the training data), the checkpoint selection rule and one shared training seed fixed in ten participants; compare pretrained with random initialization of the encoder. & Effect of initialization under this fixed training procedure, only for participants whose own data were used for fine-tuning (continued training on new data). With one training seed and no confidence interval across participants, robustness across seeds is not shown. It does not test whether pretraining reduces the personal data required or improves transfer to new people. \\
+\addlinespace[3pt]
+Pretrained model comparison & Compare published model groups within each task using its original metric. State the normalization baseline and examine documented overlap with pretraining data. & Descriptive benchmark differences among models with different architectures, training and data access. These comparisons do not isolate a causal pretraining benefit, show reduced calibration requirements or show improved transfer to new people. \\
+\addlinespace[3pt]
+\end{longtable}
+\noindent\parbox{\linewidth}{%
+\begin{tablenote}
+No comparison in this table yields percentages of output attributable to brain signal, prior and noise that sum to a total. Participants, protocol, acquisition and environment may vary together; they are not interchangeable error terms. Conclusions apply to the evaluated sample, available information, fitted model and outcome metric.
+\end{tablenote}}
+\par\endgroup

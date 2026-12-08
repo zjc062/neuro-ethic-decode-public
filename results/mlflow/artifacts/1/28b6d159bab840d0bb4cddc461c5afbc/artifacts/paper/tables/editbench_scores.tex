@@ -1,0 +1,59 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lllrrrr}
+\caption{EEG-EditBench original-image selection rate, by type of image change and comparison.}\label{tab:edit-scores}\\
+\toprule
+Trials averaged & Image change & Comparison & Concepts & Edits & Selection rate (\%) & 95\% interval \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Trials averaged & Image change & Comparison & Concepts & Edits & Selection rate (\%) & 95\% interval \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Single trial & Overall & Matched EEG & 200 & 2137 & 58.17 & [55.72, 60.80] \\
+Single trial & Overall & Mismatched EEG & 200 & 2137 & 45.98 & [44.38, 47.61] \\
+Single trial & Overall & Mean-embedding baseline & 200 & 2137 & 43.73 & [40.25, 47.38] \\
+Single trial & Overall & True category supplied & 200 & 2137 & 70.45 & [67.44, 73.43] \\
+Single trial & Attribute & Matched EEG & 200 & 979 & 52.73 & [49.75, 55.73] \\
+Single trial & Attribute & Mismatched EEG & 200 & 979 & 45.48 & [43.51, 47.48] \\
+Single trial & Attribute & Mean-embedding baseline & 200 & 979 & 42.11 & [37.37, 46.61] \\
+Single trial & Attribute & True category supplied & 200 & 979 & 50.47 & [45.27, 55.48] \\
+Single trial & Background & Matched EEG & 199 & 199 & 54.52 & [50.44, 58.44] \\
+Single trial & Background & Mismatched EEG & 199 & 199 & 45.52 & [42.93, 48.25] \\
+Single trial & Background & Mean-embedding baseline & 199 & 199 & 73.87 & [67.84, 79.90] \\
+Single trial & Background & True category supplied & 199 & 199 & 52.76 & [45.73, 59.80] \\
+Single trial & Removal & Matched EEG & 179 & 179 & 69.50 & [65.73, 73.09] \\
+Single trial & Removal & Mismatched EEG & 179 & 179 & 51.97 & [49.48, 54.36] \\
+Single trial & Removal & Mean-embedding baseline & 179 & 179 & 11.73 & [7.26, 16.76] \\
+Single trial & Removal & True category supplied & 179 & 179 & 96.09 & [93.30, 98.88] \\
+Single trial & Replacement & Matched EEG & 198 & 780 & 63.14 & [60.10, 66.12] \\
+Single trial & Replacement & Mismatched EEG & 198 & 780 & 45.35 & [43.50, 47.15] \\
+Single trial & Replacement & Mean-embedding baseline & 198 & 780 & 45.66 & [40.72, 50.66] \\
+Single trial & Replacement & True category supplied & 198 & 780 & 93.86 & [91.68, 95.88] \\
+Four-trial average & Overall & Matched EEG & 200 & 2137 & 57.90 & [54.20, 61.64] \\
+Four-trial average & Overall & Mismatched EEG & 200 & 2137 & 43.62 & [40.30, 46.94] \\
+Four-trial average & Overall & Mean-embedding baseline & 200 & 2137 & 43.73 & [40.25, 47.38] \\
+Four-trial average & Overall & True category supplied & 200 & 2137 & 70.45 & [67.44, 73.43] \\
+Four-trial average & Attribute & Matched EEG & 200 & 979 & 49.84 & [45.13, 54.55] \\
+Four-trial average & Attribute & Mismatched EEG & 200 & 979 & 41.97 & [37.47, 46.38] \\
+Four-trial average & Attribute & Mean-embedding baseline & 200 & 979 & 42.11 & [37.37, 46.61] \\
+Four-trial average & Attribute & True category supplied & 200 & 979 & 50.47 & [45.27, 55.48] \\
+Four-trial average & Background & Matched EEG & 199 & 199 & 53.67 & [47.64, 59.60] \\
+Four-trial average & Background & Mismatched EEG & 199 & 199 & 40.65 & [36.18, 45.33] \\
+Four-trial average & Background & Mean-embedding baseline & 199 & 199 & 73.87 & [67.84, 79.90] \\
+Four-trial average & Background & True category supplied & 199 & 199 & 52.76 & [45.73, 59.80] \\
+Four-trial average & Removal & Matched EEG & 179 & 179 & 74.13 & [69.38, 78.66] \\
+Four-trial average & Removal & Mismatched EEG & 179 & 179 & 53.97 & [50.17, 57.60] \\
+Four-trial average & Removal & Mean-embedding baseline & 179 & 179 & 11.73 & [7.26, 16.76] \\
+Four-trial average & Removal & True category supplied & 179 & 179 & 96.09 & [93.30, 98.88] \\
+Four-trial average & Replacement & Matched EEG & 198 & 780 & 65.19 & [60.85, 69.34] \\
+Four-trial average & Replacement & Mismatched EEG & 198 & 780 & 43.86 & [40.58, 47.07] \\
+Four-trial average & Replacement & Mean-embedding baseline & 198 & 780 & 45.66 & [40.72, 50.66] \\
+Four-trial average & Replacement & True category supplied & 198 & 780 & 93.86 & [91.68, 95.88] \\
+\end{longtable}
+\begin{tablenote}
+Recordings: THINGS-EEG2 \citep{gifford2022}; edited images: EEG-EditBench \citep{eegeditbench}. Every row includes ten participants. Image-change labels denote altered attributes, changed backgrounds, object removal and object replacement. Scores first average repetitions and edits within each participant and concept, then give equal weight to concepts and participants. Single-trial rows score each of the four repeated trials separately, giving four comparisons per edit per participant; four-trial-average rows score the average of the four trials, giving one. Matched EEG was recorded while the participant viewed the original image and mismatched EEG while the participant viewed a different image. The mean-embedding baseline uses the same fixed feature vector for every test pair, the average of the CLIP features \citep{clip2021} of that participant's training images; it uses no EEG and does not change with the recording. The true-category-supplied comparison is given the true image category, privileged information that is neither derived from EEG nor available during use; it is not an assumed upper bound on performance. Intervals come from a crossed participant/shared-concept percentile bootstrap computed in the earlier analysis (2,000 draws, seed 2033), and condition on the fitted decoders and fixed edits. Scores measure choices between supplied image pairs, not the factual accuracy of generated images.
+\end{tablenote}
+\endgroup

@@ -1,0 +1,249 @@
+{
+  "job_id": "513965",
+  "model": "EEGNet-style small convolutional classifier",
+  "device": "CPU",
+  "training_n": 49233,
+  "validation_n": 20055,
+  "test_n": 13695,
+  "eeg_channels": "61 values left out",
+  "classes": "28 values left out",
+  "config": {
+    "version": "typing_science_v1",
+    "seed": 264,
+    "audit": "[project]/protocols/data_validation_20261004/typing_coverage.json",
+    "background": "[project]/protocols/data_validation_20261004/typing_background_candidates_screened.csv",
+    "scratch": "[scratch]/experiments/typing/v1",
+    "results": "[project]/results/typing/v1",
+    "split_fractions": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "epoch_start_s": -0.2,
+    "epoch_end_s": 0.8,
+    "epoch_hz": 100,
+    "continuous_stride_s": 0.05,
+    "detection_positive_tolerance_s": 0.05,
+    "detection_negative_clearance_s": 0.1,
+    "event_match_tolerance_s": 0.1,
+    "prediction_refractory_s": 0.1,
+    "max_detector_train_windows_per_interval": 60,
+    "jitter_s": [
+      0.0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "ridge_alpha": 1000.0,
+    "gpu_epochs": 15,
+    "gpu_batch_size": 256,
+    "gpu_learning_rate": 0.001,
+    "max_records": 0
+  },
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "loss": 3.3465255208583695,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.04293193717277487,
+        "balanced_accuracy": 0.04722401119309235,
+        "macro_f1": 0.028832227620457833,
+        "top5": 0.22767389678384442
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 3.2944476727994614,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.05011219147344802,
+        "balanced_accuracy": 0.04979654525068975,
+        "macro_f1": 0.03336188772616269,
+        "top5": 0.2598853153826976
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 3.253291573549182,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.046771378708551484,
+        "balanced_accuracy": 0.04816627512840221,
+        "macro_f1": 0.02959159335000085,
+        "top5": 0.2663176265270506
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 3.224203288863978,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.035951134380453754,
+        "balanced_accuracy": 0.052733320185284774,
+        "macro_f1": 0.02690722443958545,
+        "top5": 0.24846671652954375
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 3.202570984400616,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.04203440538519072,
+        "balanced_accuracy": 0.05595236823120459,
+        "macro_f1": 0.02862581223440942,
+        "top5": 0.2693093991523311
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": 3.175075527299871,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.04278234854151085,
+        "balanced_accuracy": 0.06756108917289526,
+        "macro_f1": 0.029262035082446698,
+        "top5": 0.2740962353527799
+      }
+    },
+    {
+      "epoch": 7,
+      "loss": 3.1393305415316566,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.03909249563699826,
+        "balanced_accuracy": 0.06761819411402163,
+        "macro_f1": 0.02837612950725239,
+        "top5": 0.25724258289703317
+      }
+    },
+    {
+      "epoch": 8,
+      "loss": 3.128343543858108,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.029119920219396658,
+        "balanced_accuracy": 0.08419120237459839,
+        "macro_f1": 0.02453361823735384,
+        "top5": 0.25524806781351284
+      }
+    },
+    {
+      "epoch": 9,
+      "loss": 3.1108908535902984,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.041236599351782595,
+        "balanced_accuracy": 0.08239294889608095,
+        "macro_f1": 0.029906384320171626,
+        "top5": 0.28825729244577414
+      }
+    },
+    {
+      "epoch": 10,
+      "loss": 3.0832135918226884,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.0356020942408377,
+        "balanced_accuracy": 0.07812382600451558,
+        "macro_f1": 0.02785852332212115,
+        "top5": 0.27160309149837947
+      }
+    },
+    {
+      "epoch": 11,
+      "loss": 3.086804638254828,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.03794564946397407,
+        "balanced_accuracy": 0.08899655909683993,
+        "macro_f1": 0.02966538034645062,
+        "top5": 0.28735976065818997
+      }
+    },
+    {
+      "epoch": 12,
+      "loss": 3.064335427753666,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.03764647220144603,
+        "balanced_accuracy": 0.07924550903795306,
+        "macro_f1": 0.030438281200613277,
+        "top5": 0.2743455497382199
+      }
+    },
+    {
+      "epoch": 13,
+      "loss": 3.0424507729747754,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.03136374968835702,
+        "balanced_accuracy": 0.09090043813995362,
+        "macro_f1": 0.02631742931093437,
+        "top5": 0.26596858638743454
+      }
+    },
+    {
+      "epoch": 14,
+      "loss": 3.0455067957621162,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.035352779855397656,
+        "balanced_accuracy": 0.0888063146721187,
+        "macro_f1": 0.028360566488841412,
+        "top5": 0.27828471702817253
+      }
+    },
+    {
+      "epoch": 15,
+      "loss": 3.002529174861513,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.033707304911493395,
+        "balanced_accuracy": 0.08337384338705818,
+        "macro_f1": 0.029152805050599927,
+        "top5": 0.2700573423086512
+      }
+    }
+  ],
+  "best_validation_balanced_accuracy": 0.09090043813995362,
+  "test_key_conditions": {
+    "0.0": {
+      "n": 13695,
+      "accuracy": 0.03271266885724717,
+      "balanced_accuracy": 0.06651733798860693,
+      "macro_f1": 0.026562453116412282,
+      "top5": 0.2736765242789339
+    },
+    "0.1": {
+      "n": 13695,
+      "accuracy": 0.02928075940124133,
+      "balanced_accuracy": 0.057285770761138693,
+      "macro_f1": 0.022785568714869888,
+      "top5": 0.2484118291347207
+    },
+    "0.25": {
+      "n": 13695,
+      "accuracy": 0.023147133990507485,
+      "balanced_accuracy": 0.043655056081914216,
+      "macro_f1": 0.018081946540897894,
+      "top5": 0.20379700620664476
+    },
+    "0.5": {
+      "n": 13695,
+      "accuracy": 0.019788243884629426,
+      "balanced_accuracy": 0.041032616323222935,
+      "macro_f1": 0.016066429641601168,
+      "top5": 0.18342460752099307
+    }
+  },
+  "elapsed_s": 227.73422694206238,
+  "limitations": [
+    "Same-person, held-out sentence groups; no new-person claim.",
+    "100Hz box-averaged DC-centered raw epochs, not official benchmark preprocessing.",
+    "All decisions use +0.8 seconds of future signal.",
+    "This stage tests key identity at exact/jittered timing; partial-continuous detection is separately evaluated by CPU linear models.",
+    "Checkpoint selected only by validation balanced accuracy; test evaluated once afterward."
+  ]
+}

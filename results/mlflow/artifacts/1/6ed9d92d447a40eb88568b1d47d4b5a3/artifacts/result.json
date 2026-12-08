@@ -1,0 +1,26 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "current_target_equals_history_queries": 0.0,
+    "nonempty_history_queries": 5267.0,
+    "queries": 5767.0,
+    "top1_equals_history_fraction_among_nonempty": 0.9887981773305486,
+    "top1_equals_history_queries": 5208.0
+  },
+  "mlflow_end_time_ms": 1791873720000,
+  "mlflow_start_time_ms": 1791873717000,
+  "name": "Context and EEG · ZuCo sentences · repetition of supplied history",
+  "params": {},
+  "run_id": "6ed9d92d447a40eb88568b1d47d4b5a3",
+  "source_end_time_ms": 1791873720000,
+  "source_start_time_ms": 1791873717000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "647b1127ca2f49ada9b42132d990e46b",
+    "mlflow.runName": "Context and EEG · ZuCo sentences · repetition of supplied history",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791873720000",
+    "neuroai.source_start_time_ms": "1791873717000"
+  }
+}

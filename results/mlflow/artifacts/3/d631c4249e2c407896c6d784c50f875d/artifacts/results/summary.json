@@ -1,0 +1,56 @@
+{
+  "status": "metadata_support_audited",
+  "excluded_fewer_than_three_dates": {
+    "S11": 2,
+    "S12": 1,
+    "S15": 2,
+    "S16": 1,
+    "S17": 2,
+    "S19": 2,
+    "S2": 2,
+    "S20": 2,
+    "S22": 2,
+    "S24": 2,
+    "S25": 2,
+    "S3": 2,
+    "S6": 2,
+    "S7": 2,
+    "S8": 2,
+    "S9": 2
+  },
+  "rows": 58999,
+  "split_rule": "Per person latest actual date TEST, penultimate VAL, all earlier TRAIN; all29classes retained regardless of support; no label-selected dates or participants.",
+  "classes": 29,
+  "class_support_does_not_filter_evaluation": true,
+  "exact_cue_overlap_is_descriptive_not_a_split_selection_rule": true,
+  "no_signal_extraction_or_predictions_or_fits": true,
+  "all_label_metadata_loaded": true,
+  "exported_label_scope": "Only predeclared three-person chronological TRAIN/VAL/TEST; exploratory metadata audit, no claims of unseen TEST labels.",
+  "training_ready": false,
+  "remaining": [
+    "New from-scratch native-family model implementation and measured budget; existing random-split checkpoint cannot be reused for chronological claim.",
+    "TRAIN-fitted preprocessing route or explicitly offline same-record unlabeled-normalization access must be specified; native whole-record filters/scalers are not prospective streaming.",
+    "Known cue-assisted aligned key onsets/count persist; not event/count-free decoding.",
+    "Repeated cue/character support described without filtering query outcomes; not necessarily novel-content generalization.",
+    "Tensor/filter-support and source-only fitted-state verification before training; metadata raw-file separation is not full pipeline causal proof."
+  ],
+  "allocation": {
+    "status": "authorized",
+    "job_id": "518920",
+    "comment": "future-day-metadata-v1",
+    "prior_cpu_seconds": 0,
+    "reserved_cpu_seconds": 600
+  },
+  "runtime": {
+    "python": "3.12.15 (main, Oct  3 2026, 01:03:07) [Clang 22.1.3 ]",
+    "executable": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+    "packages": {
+      "neuralset": "0.2.2",
+      "exca": "0.5.22",
+      "pandas": "2.2.3",
+      "numpy": "2.2.6",
+      "torch": "2.6.0"
+    }
+  },
+  "completed_utc": "2026-10-14T00:04:28.084923+00:00"
+}

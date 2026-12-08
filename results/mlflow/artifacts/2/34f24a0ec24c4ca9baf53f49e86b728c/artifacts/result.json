@@ -1,0 +1,18 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267878729,
+  "mlflow_start_time_ms": 1796267878705,
+  "name": "Farmako prior and pairing · aligned_full_support · 522955",
+  "params": {},
+  "run_id": "34f24a0ec24c4ca9baf53f49e86b728c",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Farmako prior and pairing · aligned_full_support · 522955",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "aligned_full_support",
+    "slurm_state": "COMPLETED"
+  }
+}

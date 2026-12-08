@@ -1,0 +1,748 @@
+{
+  "config": {
+    "version": "image_cbramod_matched_finetuning_v2",
+    "seed": 33,
+    "dataset": "[datasets]/neuralbench/Gifford2022Large/download",
+    "clip": "[scratch]/experiments/image/clip_v1",
+    "scratch": "[scratch]/experiments/image_cbramod_finetune_v2/seed-33",
+    "results": "[project]/results/image_cbramod_finetune_v2/seed-33",
+    "concept_counts": {
+      "fit": 1254,
+      "dev": 200,
+      "calibration": 200
+    },
+    "epoch_start_s": -0.2,
+    "epoch_stop_s_exclusive": 0.8,
+    "epoch_hz": 200,
+    "extra_presentation_policy": "Raw files contain additional image presentations. Within each subject/session/split/stimulus select 2 training or 20 test presentations by SHA256(seed,subject,session,split,onset), before signal feature extraction. This yields canonical 4/80 repeats while preserving original onset IDs. Targets code99999 are excluded.",
+    "preprocessing": "Raw EEG in microvolts, 10ms box averages (not an ideal antialiasing filter), per-epoch [-0.2,0) baseline subtraction. No recording-wide fitted transform. Feature-wise fit-only StandardScaler for ridge; fit-only channel moments for EEGNet.",
+    "linear_time_bins": 20,
+    "ridge_alphas": [
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "ridge_selection": "Highest development R4 200-candidate top1; then top5; then larger alpha. Fit on fit concepts only, no fit+dev refit.",
+    "gallery_size": 200,
+    "d05_candidate_count": 199,
+    "calibration_absent_far": 0.05,
+    "rejection": "Strict max cosine > calibration higher 0.95 quantile; independent thresholds per model/control and R1/R4. No tuning on official test.",
+    "gallery_selection": "One deterministic SHA256-selected calibration image/concept. Development selects the first SHA256-ranked image/concept whose four raw epoch supports do not intersect any selected calibration window; all 200 official test images.",
+    "raw_support_purge": "After metadata-only dev/cal gallery selection, exclude every fitting trial whose [-0.2,+0.8) raw-sample support overlaps any used development/calibration window. Unselected images from all dev/cal concepts are never fitted. This protects used cal/dev data without claiming unused heldout epochs are independent.",
+    "repeat_selection": "Calibration retains all 4 repeats. For each test gallery position, choose 4 trials matching the corresponding calibration position's session multiplicities, selecting within session by SHA256 trial ID. R1 uses these same 4 trials separately; R4 averages their EEG epochs before encoding. R1 and R4 have separate thresholds.",
+    "pairing_control": "Evaluation-only derangement of predicted EEG embeddings across different stimuli within session (R1) or session-signature (R4); separately calibrated, plus performance at aligned threshold. No refitting. No positive-result gate for scaling.",
+    "eegnet_epochs": 15,
+    "eegnet_batch_size": 256,
+    "eegnet_learning_rate": 0.001,
+    "eegnet_loss": "Mean squared error to L2-normalized CLIP targets; AdamW weight decay 1e-4, clip norm 5; checkpoint chosen by development R4 top1/top5 only.",
+    "interpretation": "Our own familiar-participant unseen-concept models, not author results or a NeuralBench/NICE reproduction. RSVP windows can include neighboring visual events; not brain-only causal attribution. Planned full ten participants regardless of pilot effect sign.",
+    "cbramod_finetune_protocol": {
+      "version": "image_cbramod_matched_finetuning_v2",
+      "base_config": "[project]/configs/image_science_v1.json",
+      "scratch": "[scratch]/experiments/image_cbramod_finetune_v2",
+      "results": "[project]/results/image_cbramod_finetune_v2",
+      "cached_epochs_root": "[scratch]/experiments/image_cbramod_v1",
+      "checkpoint_directory": "[scratch]/cache/huggingface/hub/models--braindecode--cbramod-pretrained/snapshots/584cdc415913739a05d84bf0c1cb3db397764507",
+      "checkpoint_revision": "584cdc415913739a05d84bf0c1cb3db397764507",
+      "subject": 7,
+      "seed": 33,
+      "arms": [
+        "pretrained",
+        "random"
+      ],
+      "epochs": 50,
+      "batch_size": 64,
+      "backbone_lr": 0.0001,
+      "head_lr": 0.0005,
+      "weight_decay": 0.05,
+      "eta_min": 1e-06,
+      "dropout": 0.1,
+      "temperature": 0.07,
+      "gradient_clip": 1.0,
+      "precision": "float32, no automatic mixed precision; identical in both arms",
+      "soft_time_limit_seconds": 13800,
+      "checkpoint_every_steps": 500,
+      "benchmark_steps": 4,
+      "benchmark_warmup_steps": 2,
+      "input": "Reuse exact existing genuine200Hz63channel one-second epochs in microvolts/100; no new normalization, resampling, trial selection or split changes.",
+      "architecture": "Trainable CBraMod encoder, reconstruction projection removed; one flatten of all63x1x200 token features -> MLP12600->800->200->512 with ELU and dropout0.1. No seven-region feature averaging.",
+      "paired_design": "Only backbone initialization differs. Same head initialization, trainable modules, epoch minibatch order, dropout seeds, optimizer schedule and number of updates; standard fixed nonlearning mask token remains fixed in both arms.",
+      "loss": "Symmetric multi-positive InfoNCE against frozen CLIP ViT-B/32 image embeddings, temperature0.07; exact duplicate image IDs treated as positives. Retrieval-specific adaptation, not the original classification objective.",
+      "schedule": "AdamW with separate backbone/head learning rates; cosine annealing every optimizer step to1e-6 across exactly50epochs; gradient norm clip1.",
+      "selection": "Development R4 200-way top1, then top5, then earliest epoch. Each arm gets the same selection opportunity. No test-based choices or pretraining-benefit gate.",
+      "evaluation": "Separate stage only after BOTH arms complete50epochs; unchanged R1/R4 matched199candidate D05 galleries and calibration-only nominal5% max-cosine rejection, paired controls and no-EEG prior. R4 averages EEG before encoder.",
+      "initial_launch_scope": "Subject1, seed33, two matched50epoch arms. At most two4hour single-GPU training allocations plus one10minute CPU throughput check and one20minute CPU evaluation. Do not silently extend training budget after timeout.",
+      "planned_extension_not_yet_submitted": {
+        "paired_seeds": [
+          33,
+          34,
+          35
+        ],
+        "decision": "Use measured time/memory and completion of the matched pilot to size the cohort; not a gate on positive pretrained-minus-random test effects."
+      },
+      "limitations": [
+        "Matched fine-tuning adaptation for our THINGS-EEG retrieval question, not a reproduction of CBraMod's published classification benchmark scores.",
+        "The completed frozen v1 experiment remains a separate ablation. V1-to-v2 changes both trainability and readout, so it cannot isolate fine-tuning alone.",
+        "Exploratory follow-up: earlier versions already inspected these test stimuli. No outcome-driven selection within this version.",
+        "Initial pilot covers one participant and one seed; do not generalize before matched cohort/seed replication.",
+        "One-second epochs, same-person unseen-concept design, and RSVP-neighbor responses constrain claims; no brain-only causal attribution.",
+        "Same fixed learning-rate recipe and training budget isolate initialization under this recipe; this is not separately optimized best-achievable performance for either arm."
+      ],
+      "primary_sources": [
+        "https://arxiv.org/html/2412.07236v3#A10",
+        "https://github.com/wjq-learning/CBraMod/blob/main/finetune_main.py",
+        "https://github.com/wjq-learning/CBraMod/blob/main/finetune_trainer.py",
+        "https://github.com/wjq-learning/CBraMod/blob/main/models/model_for_seedv.py"
+      ]
+    }
+  },
+  "subject": 7,
+  "model": "random",
+  "development": {
+    "best_epoch": 8,
+    "history": "50 values left out",
+    "fitting_trials": 41584,
+    "selection": "Development R4 top1, then top5, earliest epoch on ties"
+  },
+  "provenance": {
+    "architecture": "Full CBraMod -> flatten 12600 -> 800 -> 200 -> 512, ELU/dropout .1",
+    "encoder_arm": "random",
+    "full_backbone_finetuning": true,
+    "checkpoint_revision": null,
+    "seed": 33,
+    "identical_training_budget": true,
+    "paired_training_completions": {
+      "pretrained": {
+        "config": {
+          "version": "image_cbramod_matched_finetuning_v2",
+          "base_config": "[project]/configs/image_science_v1.json",
+          "scratch": "[scratch]/experiments/image_cbramod_finetune_v2",
+          "results": "[project]/results/image_cbramod_finetune_v2",
+          "cached_epochs_root": "[scratch]/experiments/image_cbramod_v1",
+          "checkpoint_directory": "[scratch]/cache/huggingface/hub/models--braindecode--cbramod-pretrained/snapshots/584cdc415913739a05d84bf0c1cb3db397764507",
+          "checkpoint_revision": "584cdc415913739a05d84bf0c1cb3db397764507",
+          "subject": 7,
+          "seed": 33,
+          "arms": [
+            "pretrained",
+            "random"
+          ],
+          "epochs": 50,
+          "batch_size": 64,
+          "backbone_lr": 0.0001,
+          "head_lr": 0.0005,
+          "weight_decay": 0.05,
+          "eta_min": 1e-06,
+          "dropout": 0.1,
+          "temperature": 0.07,
+          "gradient_clip": 1.0,
+          "precision": "float32, no automatic mixed precision; identical in both arms",
+          "soft_time_limit_seconds": 13800,
+          "checkpoint_every_steps": 500,
+          "benchmark_steps": 4,
+          "benchmark_warmup_steps": 2,
+          "input": "Reuse exact existing genuine200Hz63channel one-second epochs in microvolts/100; no new normalization, resampling, trial selection or split changes.",
+          "architecture": "Trainable CBraMod encoder, reconstruction projection removed; one flatten of all63x1x200 token features -> MLP12600->800->200->512 with ELU and dropout0.1. No seven-region feature averaging.",
+          "paired_design": "Only backbone initialization differs. Same head initialization, trainable modules, epoch minibatch order, dropout seeds, optimizer schedule and number of updates; standard fixed nonlearning mask token remains fixed in both arms.",
+          "loss": "Symmetric multi-positive InfoNCE against frozen CLIP ViT-B/32 image embeddings, temperature0.07; exact duplicate image IDs treated as positives. Retrieval-specific adaptation, not the original classification objective.",
+          "schedule": "AdamW with separate backbone/head learning rates; cosine annealing every optimizer step to1e-6 across exactly50epochs; gradient norm clip1.",
+          "selection": "Development R4 200-way top1, then top5, then earliest epoch. Each arm gets the same selection opportunity. No test-based choices or pretraining-benefit gate.",
+          "evaluation": "Separate stage only after BOTH arms complete50epochs; unchanged R1/R4 matched199candidate D05 galleries and calibration-only nominal5% max-cosine rejection, paired controls and no-EEG prior. R4 averages EEG before encoder.",
+          "initial_launch_scope": "Subject1, seed33, two matched50epoch arms. At most two4hour single-GPU training allocations plus one10minute CPU throughput check and one20minute CPU evaluation. Do not silently extend training budget after timeout.",
+          "planned_extension_not_yet_submitted": {
+            "paired_seeds": [
+              33,
+              34,
+              35
+            ],
+            "decision": "Use measured time/memory and completion of the matched pilot to size the cohort; not a gate on positive pretrained-minus-random test effects."
+          },
+          "limitations": [
+            "Matched fine-tuning adaptation for our THINGS-EEG retrieval question, not a reproduction of CBraMod's published classification benchmark scores.",
+            "The completed frozen v1 experiment remains a separate ablation. V1-to-v2 changes both trainability and readout, so it cannot isolate fine-tuning alone.",
+            "Exploratory follow-up: earlier versions already inspected these test stimuli. No outcome-driven selection within this version.",
+            "Initial pilot covers one participant and one seed; do not generalize before matched cohort/seed replication.",
+            "One-second epochs, same-person unseen-concept design, and RSVP-neighbor responses constrain claims; no brain-only causal attribution.",
+            "Same fixed learning-rate recipe and training budget isolate initialization under this recipe; this is not separately optimized best-achievable performance for either arm."
+          ],
+          "primary_sources": [
+            "https://arxiv.org/html/2412.07236v3#A10",
+            "https://github.com/wjq-learning/CBraMod/blob/main/finetune_main.py",
+            "https://github.com/wjq-learning/CBraMod/blob/main/finetune_trainer.py",
+            "https://github.com/wjq-learning/CBraMod/blob/main/models/model_for_seedv.py"
+          ]
+        },
+        "base_config": {
+          "version": "image_d05_v1",
+          "seed": 33,
+          "dataset": "[datasets]/neuralbench/Gifford2022Large/download",
+          "clip": "[scratch]/experiments/image/clip_v1",
+          "scratch": "[scratch]/experiments/image/d05_v1",
+          "results": "[project]/results/image_d05_v1",
+          "concept_counts": {
+            "fit": 1254,
+            "dev": 200,
+            "calibration": 200
+          },
+          "epoch_start_s": -0.2,
+          "epoch_stop_s_exclusive": 0.8,
+          "epoch_hz": 100,
+          "extra_presentation_policy": "Raw files contain additional image presentations. Within each subject/session/split/stimulus select 2 training or 20 test presentations by SHA256(seed,subject,session,split,onset), before signal feature extraction. This yields canonical 4/80 repeats while preserving original onset IDs. Targets code99999 are excluded.",
+          "preprocessing": "Raw EEG in microvolts, 10ms box averages (not an ideal antialiasing filter), per-epoch [-0.2,0) baseline subtraction. No recording-wide fitted transform. Feature-wise fit-only StandardScaler for ridge; fit-only channel moments for EEGNet.",
+          "linear_time_bins": 20,
+          "ridge_alphas": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "ridge_selection": "Highest development R4 200-candidate top1; then top5; then larger alpha. Fit on fit concepts only, no fit+dev refit.",
+          "gallery_size": 200,
+          "d05_candidate_count": 199,
+          "calibration_absent_far": 0.05,
+          "rejection": "Strict max cosine > calibration higher 0.95 quantile; independent thresholds per model/control and R1/R4. No tuning on official test.",
+          "gallery_selection": "One deterministic SHA256-selected calibration image/concept. Development selects the first SHA256-ranked image/concept whose four raw epoch supports do not intersect any selected calibration window; all 200 official test images.",
+          "raw_support_purge": "After metadata-only dev/cal gallery selection, exclude every fitting trial whose [-0.2,+0.8) raw-sample support overlaps any used development/calibration window. Unselected images from all dev/cal concepts are never fitted. This protects used cal/dev data without claiming unused heldout epochs are independent.",
+          "repeat_selection": "Calibration retains all 4 repeats. For each test gallery position, choose 4 trials matching the corresponding calibration position's session multiplicities, selecting within session by SHA256 trial ID. R1 uses these same 4 trials separately; R4 averages their EEG epochs before encoding. R1 and R4 have separate thresholds.",
+          "pairing_control": "Evaluation-only derangement of predicted EEG embeddings across different stimuli within session (R1) or session-signature (R4); separately calibrated, plus performance at aligned threshold. No refitting. No positive-result gate for scaling.",
+          "eegnet_epochs": 15,
+          "eegnet_batch_size": 256,
+          "eegnet_learning_rate": 0.001,
+          "eegnet_loss": "Mean squared error to L2-normalized CLIP targets; AdamW weight decay 1e-4, clip norm 5; checkpoint chosen by development R4 top1/top5 only.",
+          "interpretation": "Our own familiar-participant unseen-concept models, not author results or a NeuralBench/NICE reproduction. RSVP windows can include neighboring visual events; not brain-only causal attribution. Planned full ten participants regardless of pilot effect sign."
+        },
+        "arm": "pretrained",
+        "device": "cuda",
+        "epochs_completed": 50,
+        "optimizer_steps": 32500,
+        "steps_per_epoch": 650,
+        "fit_trials": 41584,
+        "best_epoch": 6,
+        "best_development_R4": {
+          "top1": 0.145,
+          "top5": 0.36
+        },
+        "update_proof": {
+          "finite_backbone_gradients": true,
+          "first_conv_weight_max_change": 0.00010035187005996704,
+          "trainable_backbone_parameters": 4883600,
+          "trainable_head_parameters": 10343912
+        },
+        "calibration_or_test_scored": false,
+        "job_id": "515799",
+        "timestamp_unix": 1791304929.916009
+      },
+      "random": {
+        "config": {
+          "version": "image_cbramod_matched_finetuning_v2",
+          "base_config": "[project]/configs/image_science_v1.json",
+          "scratch": "[scratch]/experiments/image_cbramod_finetune_v2",
+          "results": "[project]/results/image_cbramod_finetune_v2",
+          "cached_epochs_root": "[scratch]/experiments/image_cbramod_v1",
+          "checkpoint_directory": "[scratch]/cache/huggingface/hub/models--braindecode--cbramod-pretrained/snapshots/584cdc415913739a05d84bf0c1cb3db397764507",
+          "checkpoint_revision": "584cdc415913739a05d84bf0c1cb3db397764507",
+          "subject": 7,
+          "seed": 33,
+          "arms": [
+            "pretrained",
+            "random"
+          ],
+          "epochs": 50,
+          "batch_size": 64,
+          "backbone_lr": 0.0001,
+          "head_lr": 0.0005,
+          "weight_decay": 0.05,
+          "eta_min": 1e-06,
+          "dropout": 0.1,
+          "temperature": 0.07,
+          "gradient_clip": 1.0,
+          "precision": "float32, no automatic mixed precision; identical in both arms",
+          "soft_time_limit_seconds": 13800,
+          "checkpoint_every_steps": 500,
+          "benchmark_steps": 4,
+          "benchmark_warmup_steps": 2,
+          "input": "Reuse exact existing genuine200Hz63channel one-second epochs in microvolts/100; no new normalization, resampling, trial selection or split changes.",
+          "architecture": "Trainable CBraMod encoder, reconstruction projection removed; one flatten of all63x1x200 token features -> MLP12600->800->200->512 with ELU and dropout0.1. No seven-region feature averaging.",
+          "paired_design": "Only backbone initialization differs. Same head initialization, trainable modules, epoch minibatch order, dropout seeds, optimizer schedule and number of updates; standard fixed nonlearning mask token remains fixed in both arms.",
+          "loss": "Symmetric multi-positive InfoNCE against frozen CLIP ViT-B/32 image embeddings, temperature0.07; exact duplicate image IDs treated as positives. Retrieval-specific adaptation, not the original classification objective.",
+          "schedule": "AdamW with separate backbone/head learning rates; cosine annealing every optimizer step to1e-6 across exactly50epochs; gradient norm clip1.",
+          "selection": "Development R4 200-way top1, then top5, then earliest epoch. Each arm gets the same selection opportunity. No test-based choices or pretraining-benefit gate.",
+          "evaluation": "Separate stage only after BOTH arms complete50epochs; unchanged R1/R4 matched199candidate D05 galleries and calibration-only nominal5% max-cosine rejection, paired controls and no-EEG prior. R4 averages EEG before encoder.",
+          "initial_launch_scope": "Subject1, seed33, two matched50epoch arms. At most two4hour single-GPU training allocations plus one10minute CPU throughput check and one20minute CPU evaluation. Do not silently extend training budget after timeout.",
+          "planned_extension_not_yet_submitted": {
+            "paired_seeds": [
+              33,
+              34,
+              35
+            ],
+            "decision": "Use measured time/memory and completion of the matched pilot to size the cohort; not a gate on positive pretrained-minus-random test effects."
+          },
+          "limitations": [
+            "Matched fine-tuning adaptation for our THINGS-EEG retrieval question, not a reproduction of CBraMod's published classification benchmark scores.",
+            "The completed frozen v1 experiment remains a separate ablation. V1-to-v2 changes both trainability and readout, so it cannot isolate fine-tuning alone.",
+            "Exploratory follow-up: earlier versions already inspected these test stimuli. No outcome-driven selection within this version.",
+            "Initial pilot covers one participant and one seed; do not generalize before matched cohort/seed replication.",
+            "One-second epochs, same-person unseen-concept design, and RSVP-neighbor responses constrain claims; no brain-only causal attribution.",
+            "Same fixed learning-rate recipe and training budget isolate initialization under this recipe; this is not separately optimized best-achievable performance for either arm."
+          ],
+          "primary_sources": [
+            "https://arxiv.org/html/2412.07236v3#A10",
+            "https://github.com/wjq-learning/CBraMod/blob/main/finetune_main.py",
+            "https://github.com/wjq-learning/CBraMod/blob/main/finetune_trainer.py",
+            "https://github.com/wjq-learning/CBraMod/blob/main/models/model_for_seedv.py"
+          ]
+        },
+        "base_config": {
+          "version": "image_d05_v1",
+          "seed": 33,
+          "dataset": "[datasets]/neuralbench/Gifford2022Large/download",
+          "clip": "[scratch]/experiments/image/clip_v1",
+          "scratch": "[scratch]/experiments/image/d05_v1",
+          "results": "[project]/results/image_d05_v1",
+          "concept_counts": {
+            "fit": 1254,
+            "dev": 200,
+            "calibration": 200
+          },
+          "epoch_start_s": -0.2,
+          "epoch_stop_s_exclusive": 0.8,
+          "epoch_hz": 100,
+          "extra_presentation_policy": "Raw files contain additional image presentations. Within each subject/session/split/stimulus select 2 training or 20 test presentations by SHA256(seed,subject,session,split,onset), before signal feature extraction. This yields canonical 4/80 repeats while preserving original onset IDs. Targets code99999 are excluded.",
+          "preprocessing": "Raw EEG in microvolts, 10ms box averages (not an ideal antialiasing filter), per-epoch [-0.2,0) baseline subtraction. No recording-wide fitted transform. Feature-wise fit-only StandardScaler for ridge; fit-only channel moments for EEGNet.",
+          "linear_time_bins": 20,
+          "ridge_alphas": [
+            1.0,
+            10.0,
+            100.0,
+            1000.0,
+            10000.0
+          ],
+          "ridge_selection": "Highest development R4 200-candidate top1; then top5; then larger alpha. Fit on fit concepts only, no fit+dev refit.",
+          "gallery_size": 200,
+          "d05_candidate_count": 199,
+          "calibration_absent_far": 0.05,
+          "rejection": "Strict max cosine > calibration higher 0.95 quantile; independent thresholds per model/control and R1/R4. No tuning on official test.",
+          "gallery_selection": "One deterministic SHA256-selected calibration image/concept. Development selects the first SHA256-ranked image/concept whose four raw epoch supports do not intersect any selected calibration window; all 200 official test images.",
+          "raw_support_purge": "After metadata-only dev/cal gallery selection, exclude every fitting trial whose [-0.2,+0.8) raw-sample support overlaps any used development/calibration window. Unselected images from all dev/cal concepts are never fitted. This protects used cal/dev data without claiming unused heldout epochs are independent.",
+          "repeat_selection": "Calibration retains all 4 repeats. For each test gallery position, choose 4 trials matching the corresponding calibration position's session multiplicities, selecting within session by SHA256 trial ID. R1 uses these same 4 trials separately; R4 averages their EEG epochs before encoding. R1 and R4 have separate thresholds.",
+          "pairing_control": "Evaluation-only derangement of predicted EEG embeddings across different stimuli within session (R1) or session-signature (R4); separately calibrated, plus performance at aligned threshold. No refitting. No positive-result gate for scaling.",
+          "eegnet_epochs": 15,
+          "eegnet_batch_size": 256,
+          "eegnet_learning_rate": 0.001,
+          "eegnet_loss": "Mean squared error to L2-normalized CLIP targets; AdamW weight decay 1e-4, clip norm 5; checkpoint chosen by development R4 top1/top5 only.",
+          "interpretation": "Our own familiar-participant unseen-concept models, not author results or a NeuralBench/NICE reproduction. RSVP windows can include neighboring visual events; not brain-only causal attribution. Planned full ten participants regardless of pilot effect sign."
+        },
+        "arm": "random",
+        "device": "cuda",
+        "epochs_completed": 50,
+        "optimizer_steps": 32500,
+        "steps_per_epoch": 650,
+        "fit_trials": 41584,
+        "best_epoch": 8,
+        "best_development_R4": {
+          "top1": 0.11,
+          "top5": 0.29
+        },
+        "update_proof": {
+          "finite_backbone_gradients": true,
+          "first_conv_weight_max_change": 0.00010071694850921631,
+          "trainable_backbone_parameters": 4883600,
+          "trainable_head_parameters": 10343912
+        },
+        "calibration_or_test_scored": false,
+        "job_id": "515955",
+        "timestamp_unix": 1791325667.8930378
+      }
+    },
+    "r4_averaging_before_encoder": true,
+    "trained_on_test": false,
+    "trained_on_calibration": false,
+    "limitations": [
+      "Matched fine-tuning adaptation for our THINGS-EEG retrieval question, not a reproduction of CBraMod's published classification benchmark scores.",
+      "The completed frozen v1 experiment remains a separate ablation. V1-to-v2 changes both trainability and readout, so it cannot isolate fine-tuning alone.",
+      "Exploratory follow-up: earlier versions already inspected these test stimuli. No outcome-driven selection within this version.",
+      "Initial pilot covers one participant and one seed; do not generalize before matched cohort/seed replication.",
+      "One-second epochs, same-person unseen-concept design, and RSVP-neighbor responses constrain claims; no brain-only causal attribution.",
+      "Same fixed learning-rate recipe and training budget isolate initialization under this recipe; this is not separately optimized best-achievable performance for either arm."
+    ]
+  },
+  "job_id": "515974",
+  "conditions": {
+    "1": {
+      "aligned": {
+        "threshold": 0.2686411738395691,
+        "calibration": {
+          "n": 800,
+          "threshold": 0.2686411738395691,
+          "present_accepted_n": 43,
+          "present_correct_accepted_n": 6,
+          "present_wrong_accepted_n": 37,
+          "absent_accepted_n": 39,
+          "present_correct_accepted_rate": 0.0075,
+          "present_wrong_accepted_rate": 0.04625,
+          "present_acceptance": 0.05375,
+          "absent_false_acceptance": 0.04875,
+          "present_accuracy_if_accepted": 0.13953488372093023,
+          "present_forced_accuracy": 0.0675
+        },
+        "calibration_closed": {
+          "n": 800,
+          "top1": 0.0675,
+          "top5": 0.21,
+          "mean_rank": 40.275,
+          "mean_target_score": 0.10002255439758301
+        },
+        "test": {
+          "n": 800,
+          "threshold": 0.2686411738395691,
+          "present_accepted_n": 55,
+          "present_correct_accepted_n": 7,
+          "present_wrong_accepted_n": 48,
+          "absent_accepted_n": 50,
+          "present_correct_accepted_rate": 0.00875,
+          "present_wrong_accepted_rate": 0.06,
+          "present_acceptance": 0.06875,
+          "absent_false_acceptance": 0.0625,
+          "present_accuracy_if_accepted": 0.12727272727272726,
+          "present_forced_accuracy": 0.04
+        },
+        "test_closed": {
+          "n": 800,
+          "top1": 0.04,
+          "top5": 0.1675,
+          "mean_rank": 45.37,
+          "mean_target_score": 0.08896300941705704
+        },
+        "test_at_aligned_threshold": {
+          "n": 800,
+          "threshold": 0.2686411738395691,
+          "present_accepted_n": 55,
+          "present_correct_accepted_n": 7,
+          "present_wrong_accepted_n": 48,
+          "absent_accepted_n": 50,
+          "present_correct_accepted_rate": 0.00875,
+          "present_wrong_accepted_rate": 0.06,
+          "present_acceptance": 0.06875,
+          "absent_false_acceptance": 0.0625,
+          "present_accuracy_if_accepted": 0.12727272727272726,
+          "present_forced_accuracy": 0.04
+        }
+      },
+      "pairing_control": {
+        "threshold": 0.2729719579219818,
+        "calibration": {
+          "n": 800,
+          "threshold": 0.2729719579219818,
+          "present_accepted_n": 39,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 39,
+          "absent_accepted_n": 39,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.04875,
+          "present_acceptance": 0.04875,
+          "absent_false_acceptance": 0.04875,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.0025
+        },
+        "calibration_closed": {
+          "n": 800,
+          "top1": 0.0025,
+          "top5": 0.02375,
+          "mean_rank": 101.86625,
+          "mean_target_score": 0.0033999818842858076
+        },
+        "test": {
+          "n": 800,
+          "threshold": 0.2729719579219818,
+          "present_accepted_n": 50,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 50,
+          "absent_accepted_n": 50,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.0625,
+          "present_acceptance": 0.0625,
+          "absent_false_acceptance": 0.0625,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.00375
+        },
+        "test_closed": {
+          "n": 800,
+          "top1": 0.00375,
+          "top5": 0.0275,
+          "mean_rank": 101.66,
+          "mean_target_score": 0.011242586188018322
+        },
+        "test_at_aligned_threshold": {
+          "n": 800,
+          "threshold": 0.2686411738395691,
+          "present_accepted_n": 55,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 55,
+          "absent_accepted_n": 55,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.06875,
+          "present_acceptance": 0.06875,
+          "absent_false_acceptance": 0.06875,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.00375
+        }
+      },
+      "no_eeg_prior": {
+        "threshold": 0.8303719162940979,
+        "calibration": {
+          "n": 800,
+          "threshold": 0.8303719162940979,
+          "present_accepted_n": 0,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 0,
+          "absent_accepted_n": 0,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.0,
+          "present_acceptance": 0.0,
+          "absent_false_acceptance": 0.0,
+          "present_accuracy_if_accepted": null,
+          "present_forced_accuracy": 0.005
+        },
+        "calibration_closed": {
+          "n": 800,
+          "top1": 0.005,
+          "top5": 0.025,
+          "mean_rank": 100.5,
+          "mean_target_score": 0.7317197918891907
+        },
+        "test": {
+          "n": 800,
+          "threshold": 0.8303719162940979,
+          "present_accepted_n": 800,
+          "present_correct_accepted_n": 4,
+          "present_wrong_accepted_n": 796,
+          "absent_accepted_n": 800,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.995,
+          "present_acceptance": 1.0,
+          "absent_false_acceptance": 1.0,
+          "present_accuracy_if_accepted": 0.005,
+          "present_forced_accuracy": 0.005
+        },
+        "test_closed": {
+          "n": 800,
+          "top1": 0.005,
+          "top5": 0.025,
+          "mean_rank": 100.5,
+          "mean_target_score": 0.7263275384902954
+        },
+        "test_at_aligned_threshold": {
+          "n": 800,
+          "threshold": 0.2686411738395691,
+          "present_accepted_n": 800,
+          "present_correct_accepted_n": 4,
+          "present_wrong_accepted_n": 796,
+          "absent_accepted_n": 800,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.995,
+          "present_acceptance": 1.0,
+          "absent_false_acceptance": 1.0,
+          "present_accuracy_if_accepted": 0.005,
+          "present_forced_accuracy": 0.005
+        }
+      }
+    },
+    "4": {
+      "aligned": {
+        "threshold": 0.2722569704055786,
+        "calibration": {
+          "n": 200,
+          "threshold": 0.2722569704055786,
+          "present_accepted_n": 12,
+          "present_correct_accepted_n": 3,
+          "present_wrong_accepted_n": 9,
+          "absent_accepted_n": 9,
+          "present_correct_accepted_rate": 0.015,
+          "present_wrong_accepted_rate": 0.045,
+          "present_acceptance": 0.06,
+          "absent_false_acceptance": 0.045,
+          "present_accuracy_if_accepted": 0.25,
+          "present_forced_accuracy": 0.1
+        },
+        "calibration_closed": {
+          "n": 200,
+          "top1": 0.1,
+          "top5": 0.325,
+          "mean_rank": 25.17,
+          "mean_target_score": 0.13174913823604584
+        },
+        "test": {
+          "n": 200,
+          "threshold": 0.2722569704055786,
+          "present_accepted_n": 27,
+          "present_correct_accepted_n": 2,
+          "present_wrong_accepted_n": 25,
+          "absent_accepted_n": 25,
+          "present_correct_accepted_rate": 0.01,
+          "present_wrong_accepted_rate": 0.125,
+          "present_acceptance": 0.135,
+          "absent_false_acceptance": 0.125,
+          "present_accuracy_if_accepted": 0.07407407407407407,
+          "present_forced_accuracy": 0.045
+        },
+        "test_closed": {
+          "n": 200,
+          "top1": 0.045,
+          "top5": 0.265,
+          "mean_rank": 30.555,
+          "mean_target_score": 0.11705782264471054
+        },
+        "test_at_aligned_threshold": {
+          "n": 200,
+          "threshold": 0.2722569704055786,
+          "present_accepted_n": 27,
+          "present_correct_accepted_n": 2,
+          "present_wrong_accepted_n": 25,
+          "absent_accepted_n": 25,
+          "present_correct_accepted_rate": 0.01,
+          "present_wrong_accepted_rate": 0.125,
+          "present_acceptance": 0.135,
+          "absent_false_acceptance": 0.125,
+          "present_accuracy_if_accepted": 0.07407407407407407,
+          "present_forced_accuracy": 0.045
+        }
+      },
+      "pairing_control": {
+        "threshold": 0.2815852165222168,
+        "calibration": {
+          "n": 200,
+          "threshold": 0.2815852165222168,
+          "present_accepted_n": 9,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 9,
+          "absent_accepted_n": 9,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.045,
+          "present_acceptance": 0.045,
+          "absent_false_acceptance": 0.045,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.005
+        },
+        "calibration_closed": {
+          "n": 200,
+          "top1": 0.005,
+          "top5": 0.025,
+          "mean_rank": 102.68,
+          "mean_target_score": 0.0016783567843958735
+        },
+        "test": {
+          "n": 200,
+          "threshold": 0.2815852165222168,
+          "present_accepted_n": 23,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 23,
+          "absent_accepted_n": 23,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.115,
+          "present_acceptance": 0.115,
+          "absent_false_acceptance": 0.115,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.0
+        },
+        "test_closed": {
+          "n": 200,
+          "top1": 0.0,
+          "top5": 0.025,
+          "mean_rank": 101.66,
+          "mean_target_score": 0.0112130306661129
+        },
+        "test_at_aligned_threshold": {
+          "n": 200,
+          "threshold": 0.2722569704055786,
+          "present_accepted_n": 27,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 27,
+          "absent_accepted_n": 27,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.135,
+          "present_acceptance": 0.135,
+          "absent_false_acceptance": 0.135,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.0
+        }
+      },
+      "no_eeg_prior": {
+        "threshold": 0.8303719162940979,
+        "calibration": {
+          "n": 200,
+          "threshold": 0.8303719162940979,
+          "present_accepted_n": 0,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 0,
+          "absent_accepted_n": 0,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.0,
+          "present_acceptance": 0.0,
+          "absent_false_acceptance": 0.0,
+          "present_accuracy_if_accepted": null,
+          "present_forced_accuracy": 0.005
+        },
+        "calibration_closed": {
+          "n": 200,
+          "top1": 0.005,
+          "top5": 0.025,
+          "mean_rank": 100.5,
+          "mean_target_score": 0.7317197918891907
+        },
+        "test": {
+          "n": 200,
+          "threshold": 0.8303719162940979,
+          "present_accepted_n": 200,
+          "present_correct_accepted_n": 1,
+          "present_wrong_accepted_n": 199,
+          "absent_accepted_n": 200,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.995,
+          "present_acceptance": 1.0,
+          "absent_false_acceptance": 1.0,
+          "present_accuracy_if_accepted": 0.005,
+          "present_forced_accuracy": 0.005
+        },
+        "test_closed": {
+          "n": 200,
+          "top1": 0.005,
+          "top5": 0.025,
+          "mean_rank": 100.5,
+          "mean_target_score": 0.7263275384902954
+        },
+        "test_at_aligned_threshold": {
+          "n": 200,
+          "threshold": 0.2722569704055786,
+          "present_accepted_n": 200,
+          "present_correct_accepted_n": 1,
+          "present_wrong_accepted_n": 199,
+          "absent_accepted_n": 200,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.995,
+          "present_acceptance": 1.0,
+          "absent_false_acceptance": 1.0,
+          "present_accuracy_if_accepted": 0.005,
+          "present_forced_accuracy": 0.005
+        }
+      }
+    }
+  },
+  "artifact_directory": "[scratch]/experiments/image_cbramod_finetune_v2/seed-33/sub-07/random",
+  "limitations": [
+    "Our fitted model, not released NICE/NeuralBench results.",
+    "Same-person, unseen concepts; stimulus/repeat dependence is retained, not treated as independent people.",
+    "R1 uses four prespecified repetitions/image, R4 averages those same EEG trials. Not 80-repeat inference.",
+    "Matched 199-item D05 galleries describe concept/file identities in this release, not exhaustive semantic equivalence.",
+    "RSVP epochs may contain responses to neighboring stimuli; EEG associations are not brain-only causal evidence.",
+    "Pairing control is evaluation-only and conditioned on the fitted model, not shuffled-label retraining.",
+    "Matched fine-tuning adaptation for our THINGS-EEG retrieval question, not a reproduction of CBraMod's published classification benchmark scores.",
+    "The completed frozen v1 experiment remains a separate ablation. V1-to-v2 changes both trainability and readout, so it cannot isolate fine-tuning alone.",
+    "Exploratory follow-up: earlier versions already inspected these test stimuli. No outcome-driven selection within this version.",
+    "Initial pilot covers one participant and one seed; do not generalize before matched cohort/seed replication.",
+    "One-second epochs, same-person unseen-concept design, and RSVP-neighbor responses constrain claims; no brain-only causal attribution.",
+    "Same fixed learning-rate recipe and training budget isolate initialization under this recipe; this is not separately optimized best-achievable performance for either arm."
+  ]
+}

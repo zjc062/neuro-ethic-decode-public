@@ -1,0 +1,31 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lllrrrrrr}
+\caption{CBraMod predictions retained above the score cutoff, summed over ten participants.}\label{tab:cb-counts}\\
+\toprule
+Trials averaged & Initialization & Input & $N_p=N_a$ & Retained & Correct & Wrong & $A_a$ & Precision (\%) \\
+\midrule
+\endfirsthead
+\multicolumn{9}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Trials averaged & Initialization & Input & $N_p=N_a$ & Retained & Correct & Wrong & $A_a$ & Precision (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Single trial & Random & Matched EEG & 8000 & 457 & 39 & 418 & 438 & 8.53 \\
+Single trial & Random & Mismatched EEG & 8000 & 442 & 5 & 437 & 438 & 1.13 \\
+Single trial & Random & No EEG (fixed) & 8000 & 8000 & 40 & 7960 & 8000 & 0.50 \\
+Single trial & Pretrained & Matched EEG & 8000 & 533 & 52 & 481 & 508 & 9.76 \\
+Single trial & Pretrained & Mismatched EEG & 8000 & 503 & 3 & 500 & 502 & 0.60 \\
+Single trial & Pretrained & No EEG (fixed) & 8000 & 8000 & 40 & 7960 & 8000 & 0.50 \\
+Four-trial average & Random & Matched EEG & 2000 & 196 & 16 & 180 & 189 & 8.16 \\
+Four-trial average & Random & Mismatched EEG & 2000 & 170 & 1 & 169 & 171 & 0.59 \\
+Four-trial average & Random & No EEG (fixed) & 2000 & 2000 & 10 & 1990 & 2000 & 0.50 \\
+Four-trial average & Pretrained & Matched EEG & 2000 & 213 & 19 & 194 & 204 & 8.92 \\
+Four-trial average & Pretrained & Mismatched EEG & 2000 & 176 & 2 & 174 & 175 & 1.14 \\
+Four-trial average & Pretrained & No EEG (fixed) & 2000 & 2000 & 10 & 1990 & 2000 & 0.50 \\
+\end{longtable}
+\begin{tablenote}
+Model: CBraMod \citep{cbramod2025}; recordings: THINGS-EEG2 \citep{gifford2022}. Single-trial rows have 800 test predictions per participant; four-trial-average rows average four repeated trials of the same image and have 200. $N_p$ and $N_a$ are the numbers of target-present and target-absent test predictions. Target-present and target-absent candidate sets each contain 199 items and use the same test trials. Matched EEG uses the recording made while the participant viewed the target image; mismatched EEG uses a recording made while the participant viewed a different image; no EEG uses one fixed prediction, identical for every test trial and computed without EEG. Every test prediction exceeded the cutoff for that fixed prediction, so all were retained and its precision equals the 0.5\% chance level. Retained, Correct and Wrong count predictions for target-present lists; $A_a$ counts predictions retained for target-absent lists. Precision pools correct/retained counts across participants, rather than averaging individual ratios. Counts below or equal to the threshold are $N_p-\mathrm{Retained}$ and $N_a-A_a$; all requested predictions are available. Predictions are retained only when the top score strictly exceeds the 0.95 quantile of target-absent calibration scores, computed with the higher-quantile rule. All 120 participant and condition combinations and individual ratios are in the accompanying file \texttt{counts.csv}.
+\end{tablenote}
+\endgroup

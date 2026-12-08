@@ -1,0 +1,22 @@
+{
+  "speech.arms": [
+    "full",
+    "temporal_mean",
+    "temporal_residual"
+  ],
+  "speech.saved_equal_participant_mean_auroc": [
+    0.9075892826174217,
+    0.8489409063691381,
+    0.648919000845302
+  ],
+  "word_part_speech.arms": [
+    "full",
+    "temporal_mean",
+    "temporal_residual"
+  ],
+  "word_part_speech.saved_equal_participant_mean_auroc": [
+    0.6121552326587101,
+    0.5602570740149914,
+    0.5635396531829913
+  ]
+}

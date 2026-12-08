@@ -1,0 +1,14 @@
+{
+  "saved_means": {
+    "prior": [
+      0.03332815117033077,
+      0.03229595643957866
+    ],
+    "shifted": [
+      0.016403727924700864,
+      0.01448705188187537
+    ]
+  },
+  "uncertainty": "Descriptive paired participant effects; no intervals.",
+  "unit": "3 participants; 10 nonoverlapping blocks per output, final 42 s"
+}

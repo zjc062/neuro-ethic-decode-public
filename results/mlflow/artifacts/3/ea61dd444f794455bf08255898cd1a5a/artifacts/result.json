@@ -1,0 +1,27 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.06651733798860693,
+    "child runs/main score lowest": 0.05719495113393066,
+    "child runs/main score mean": 0.0618561445612688,
+    "child runs/with a main score": 2.0
+  },
+  "mlflow_end_time_ms": 1791146497000,
+  "mlflow_start_time_ms": 1791143299000,
+  "name": "Typing controls · Class balance and key-frequency baselines",
+  "params": {},
+  "run_id": "ea61dd444f794455bf08255898cd1a5a",
+  "source_end_time_ms": 1791146497000,
+  "source_start_time_ms": 1791143299000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test balanced key accuracy with exact onset times",
+    "mlflow.parentRunId": "d3f7156844874fe28ca5dfb415364f56",
+    "mlflow.runName": "Typing controls · Class balance and key-frequency baselines",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791146497000",
+    "neuroai.source_start_time_ms": "1791143299000",
+    "record_kind": "study group"
+  }
+}

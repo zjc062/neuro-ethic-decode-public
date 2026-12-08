@@ -1,0 +1,23 @@
+{
+  "family": "movie",
+  "history": {},
+  "metrics": {
+    "auroc.source_B_minus_A.speech": -0.005071243086440007,
+    "auroc.source_B_minus_A.word_part_speech": 0.012025128061543747,
+    "main score": 0.012025128061543747
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791937586510,
+  "name": "Movie training source · same versus other movie and recording",
+  "params": {
+    "dataset": "Brain Treebank"
+  },
+  "run_id": "b0167613ba6d4873ae2c16405a9ddd85",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "word-class discrimination gain from same-movie training, area under the curve",
+    "mlflow.runName": "Movie training source · same versus other movie and recording",
+    "neuroai.family": "movie",
+    "paper_figures": "Figure S12"
+  }
+}

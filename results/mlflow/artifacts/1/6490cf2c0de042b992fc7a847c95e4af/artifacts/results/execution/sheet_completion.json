@@ -1,0 +1,92 @@
+{
+  "observed_at": "2026-10-06T15:02:00-07:00",
+  "tracks": {
+    "T02": {
+      "namespace": "image_cbramod_finetune_cohort_v2",
+      "status": "explicit_user_approved_infrastructure_replacement_515955_submitted",
+      "record": "results/image_cbramod_finetune_cohort_v2/run_record.json"
+    },
+    "T01": {
+      "namespace": "image_training_null_v1",
+      "status": "completed",
+      "record": "results/image_training_null_v1/run_record.json",
+      "result": "10/10people: true/null R1top1 4.00/0.4625percent,R4top1 7.20/0.35percent,nullCA0both. Subject04/09original8100updates,others8150;50epochsall. Total8.21278CPUh."
+    },
+    "A03": {
+      "namespace": "typing_time_shift_v1",
+      "status": "completed_typing_subset",
+      "record": "results/typing/typing_time_shift_v1/run_record.json",
+      "result": "20people,3816/25992eligibleevents. Native aligned andshifted both1/3816correct (0.026205% pooledaccuracy); weak baseline makes timing importance inconclusive. Exact aligned input equality restored."
+    },
+    "motor_acquisition": {
+      "status": "initial_slot_budget_stop_successor_pending_priority"
+    },
+    "sentence_native_preparation": {
+      "status": "native_reference_complete",
+      "results": "results/official_reference_v1/sentence",
+      "prepared_coverage": "12people,221timelines;17181train/2871val/5767test actual3second120Hz128channelwindows;768DGPT2targets.",
+      "result": "Official12people/5767testwindows;nativebatchtop1=1.924744percent,full-windowpooledtop1=0.624241percent; nativeaggregationretained."
+    },
+    "X01_D01_sentence_pilot": {
+      "status": "pilot_source_and_all6_adaptations_completed",
+      "record": "results/sentence_transfer_calibration_v1/run_record.json",
+      "result": "ZABpilot488queries/241texts: sourcebest3correct; D01percent0/1/5/10/25/100 correct4/3/5/3/3/4. Onepersononly,noinference. Original15epochsourceearlystop;167adaptupdatesall."
+    },
+    "X01_D01_sentence_remaining": {
+      "status": "all12_held_person_folds_completed",
+      "record": "results/sentence_transfer_calibration_v1/run_record.json",
+      "result": "All84fits complete12people/5767windows/241texts. Equal-person top1 sourcebest0.4072percent; D01percent0/1/5/10/25/100=0.4236/0.5105/0.6060/0.6045/0.5192/0.6201percent. Total16.3942CPUh; remaining15.2108CPUh. No retries/inference."
+    },
+    "A09_typing": {
+      "status": "completed",
+      "config": "configs/typing_null_input_v1.json",
+      "results": "results/typing/typing_null_input_v1/summary.json",
+      "result": "515261 COMPLETED0:0 in46s. All4conditions4/25992correct=0.015389percent pooled,0.011375percent equalpersonaccuracy; veryweakalignedreference, not evidenceofEEGabsence."
+    },
+    "D03_sentence": {
+      "status": "completed",
+      "record": "results/sentence_gallery_sensitivity_v1/run_record.json",
+      "result": "515263complete16s;12people/5767windows/2482originaltrials/241texts. ParticipantmacroTop1percentK2/10/50/100/241=55.6413/13.2268/3.0519/1.3800/0.6390; chance50/10/2/1/0.4149. Noaccuracygainclaimfromreducingmenus."
+    },
+    "A02_A09_M01_sentence": {
+      "status": "completed",
+      "record": "results/sentence_controls_v1/run_record.json",
+      "result": "MacroTop1 aligned0.638976percent, mismatched0.570980, zero0.295544, trainmean0.506171, Gaussian0.215934. Profile medianms B1/B8/B32=1.152088/6.930468/32.038376. Weakbaseline/OODlimits retained."
+    },
+    "M01_image_CPU": {
+      "status": "completed",
+      "record": "results/inference_profile_v1/run_record.json"
+    },
+    "word_reference": {
+      "status": "baseline_epoch9_complete_epoch10_running_60_cpu_hour_cumulative_cap",
+      "config": "configs/word_reference_v1.json",
+      "results": "results/word_reference_v1"
+    },
+    "A10_context_prior": {
+      "status": "complete_sentence_speech_train_prior_slice_word_waits_baseline",
+      "result": "Sentence12people/5767queries/241gallery: equal-personTop1 EEG.638976percent, tokenunigram.172881percent; exact-textprior all241candidatesunseen =>native-midrank0percent, analyticexpectedrandom-tie.414938percent=1/241 (notbelowchance). Speech31people/13330queries/208gallery: Top1 EEG.870218percent=116correct, bothTRAINpriors3.953488percent=527correct. Top5 EEG3.840960percent, exactprior16.279070percent, tokenprior12.325581percent. All3arms, fullcoverage, identicalalignedranks. TRAINpriors outperformthisSpeechdecoder descriptively; notproof ofnoEEGinformation. Richcontext-only remainsunresolved. Sheetresults44–45/setupQ23updatedwithactualnumbers andreadbackverified.",
+      "config": "configs/a10_context_prior_v1.json",
+      "results": "results/a10_context_prior_v1"
+    },
+    "word_family": {
+      "status": "family_training_and_separate_60_cpu_hour_cap_approved_waiting_baseline_completion",
+      "result": "515598COMPLETED0:0 in26s=.007222CPUh. Exactfamilyjoinpreserves564210sourcerows/all529730Wordwindows;train/val/test406078/57592/66060,128/16/16families,256/32/32sentences,222people/260timelineseach. Zerofamily/sentenceidentityoverlap;wordlabels734/168/197,109train-testsharedlabels. Rawintervaloverlap21905/529730=4.135125percentoverall;test5518/66060=8.353012percent. Reference7127/56311test=12.656497percent;all160families and320sentencestrain-testshared. No rawEEG/filter-supportread/purge/predictions/fit. Notraw-signal-disjointorpairedsame-test/galleryeffect.",
+      "results": "results/word_family_v1"
+    },
+    "speech_controls": {
+      "status": "complete",
+      "result": "515542COMPLETED0:0,45s,0.025CPUh,no repair;all15frozen cells3armsx5galleries,31people/13330uniquequeries,noexclusions. Equalpersonfull208textgalleryTop1 aligned0.8702176percent/wrongpair0.4876219percent/zero0.2325581percent;Top5 3.8409602/2.6256564/1.1627907percent. AlignedTop1K2/10/50/100/208=55.2363/12.9257/3.1058/1.6804/0.8702percent. Descriptive only,weakabsoluteperformance,noCI/differences/inference.",
+      "results": "results/speech_controls_v1"
+    },
+    "speech_nemar31": {
+      "status": "complete",
+      "record": "results/speech_nemar31_v1/run_record.json",
+      "result": "515435COMPLETED0:0,5449s=6.05444allocatedCPUh,norecovery. Nativeearlystop19epochs/13072steps,bestepoch14;31peoplex430testwindows=13330uniquequeries. NativeTESTbatchTop1=2.993248percent,Top5=14.178544percent;full208textgalleryTop1=0.870218percent,Top5=3.840960percent. Train-onlyscaler43989samples preserved;allrequiredoutputsverified. Converted31subset NOToriginal33replication."
+    },
+    "M01_typing_CPU": {
+      "status": "completed",
+      "result": "Completed26s;medianbatchms0.407399/1.589503/6.855882;wholechildpeakRSS677.16/684.66/705.98MiB.",
+      "record": "results/typing/typing_inference_profile_v1/run_record.json"
+    }
+  }
+}

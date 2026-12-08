@@ -1,0 +1,36 @@
+{
+  "family": "controls",
+  "history": {},
+  "metrics": {
+    "CUDA_peak_allocated_bytes": 553456640.0,
+    "CUDA_peak_reserved_bytes": 585105408.0,
+    "disposable_continuation_updates": 12.0,
+    "main score": 0.01523229293525219,
+    "max_measured_step_seconds": 1.472563206218183,
+    "max_measured_validation_seconds": 1.55480478098616,
+    "parity.cpu.top1": 0.015232292003929615,
+    "parity.cpu.top5": 0.09786748141050339,
+    "parity.gpu.top1": 0.01523229293525219,
+    "parity.gpu.top5": 0.09786748141050339,
+    "parity.max_score_abs_error": 3.814697265625e-06,
+    "profile_training_updates": 30.0,
+    "seconds": 43.254200749099255
+  },
+  "mlflow_end_time_ms": 1791941213000,
+  "mlflow_start_time_ms": 1791941114000,
+  "name": "Clipping learner checks · numerical agreement and continuation",
+  "params": {},
+  "run_id": "7304529f336b41118d515ccb57ba9199",
+  "source_end_time_ms": 1791941213000,
+  "source_start_time_ms": 1791941114000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "GPU top-1 in the CPU and GPU parity check",
+    "mlflow.parentRunId": "f49aea8554e54cddac50c217c8afa498",
+    "mlflow.runName": "Clipping learner checks · numerical agreement and continuation",
+    "neuroai.family": "controls",
+    "neuroai.source_end_time_ms": "1791941213000",
+    "neuroai.source_start_time_ms": "1791941114000",
+    "stage": "profile"
+  }
+}

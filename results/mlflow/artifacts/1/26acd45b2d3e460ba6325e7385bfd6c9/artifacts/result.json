@@ -1,0 +1,43 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "oracle_past_transcript/average_max_candidate_probability": 0.9165920616408149,
+    "oracle_past_transcript/candidate_count": 241.0,
+    "oracle_past_transcript/candidate_token_lengths/maximum": 69.0,
+    "oracle_past_transcript/candidate_token_lengths/median": 23.0,
+    "oracle_past_transcript/candidate_token_lengths/minimum": 7.0,
+    "oracle_past_transcript/fraction_predictions_among_shortest10_candidates": 0.042309693081324776,
+    "oracle_past_transcript/mean_predicted_token_length": 23.4090514999133,
+    "oracle_past_transcript/mean_true_token_length": 28.809432980752558,
+    "oracle_past_transcript/rows": 5767.0,
+    "oracle_past_transcript/top1_tied_queries": 0.0,
+    "oracle_past_transcript/unique_predicted_top1_candidates": 219.0,
+    "task_only/average_max_candidate_probability": 0.5893601534387408,
+    "task_only/candidate_count": 241.0,
+    "task_only/candidate_token_lengths/maximum": 69.0,
+    "task_only/candidate_token_lengths/median": 23.0,
+    "task_only/candidate_token_lengths/minimum": 7.0,
+    "task_only/fraction_predictions_among_shortest10_candidates": 0.0,
+    "task_only/mean_predicted_token_length": 9.0,
+    "task_only/mean_true_token_length": 28.809432980752558,
+    "task_only/rows": 5767.0,
+    "task_only/top1_tied_queries": 0.0,
+    "task_only/unique_predicted_top1_candidates": 1.0
+  },
+  "mlflow_end_time_ms": 1791873582000,
+  "mlflow_start_time_ms": 1791873537000,
+  "name": "Context and EEG · ZuCo sentences · candidate scoring diagnostic",
+  "params": {},
+  "run_id": "26acd45b2d3e460ba6325e7385bfd6c9",
+  "source_end_time_ms": 1791873582000,
+  "source_start_time_ms": 1791873537000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "647b1127ca2f49ada9b42132d990e46b",
+    "mlflow.runName": "Context and EEG · ZuCo sentences · candidate scoring diagnostic",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791873582000",
+    "neuroai.source_start_time_ms": "1791873537000"
+  }
+}

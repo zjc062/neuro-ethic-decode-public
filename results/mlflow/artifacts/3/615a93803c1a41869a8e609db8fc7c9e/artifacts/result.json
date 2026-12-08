@@ -1,0 +1,16 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791544010000,
+  "name": "Image reconstruction without fitting a brain decoder",
+  "params": {},
+  "run_id": "615a93803c1a41869a8e609db8fc7c9e",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Image reconstruction without fitting a brain decoder",
+    "neuroai.family": "reconstruction",
+    "record_kind": "study"
+  }
+}

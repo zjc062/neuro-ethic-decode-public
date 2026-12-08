@@ -1,0 +1,116 @@
+{
+  "config": {
+    "version": "typing_science_v1",
+    "seed": 264,
+    "audit": "[project]/protocols/data_validation_20261004/typing_coverage.json",
+    "background": "[project]/protocols/data_validation_20261004/typing_background_candidates_screened.csv",
+    "scratch": "[scratch]/experiments/typing/v1",
+    "results": "[project]/results/typing/v1",
+    "split_fractions": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "epoch_start_s": -0.2,
+    "epoch_end_s": 0.8,
+    "epoch_hz": 100,
+    "continuous_stride_s": 0.05,
+    "detection_positive_tolerance_s": 0.05,
+    "detection_negative_clearance_s": 0.1,
+    "event_match_tolerance_s": 0.1,
+    "prediction_refractory_s": 0.1,
+    "max_detector_train_windows_per_interval": 60,
+    "jitter_s": [
+      0.0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "ridge_alpha": 1000.0,
+    "gpu_epochs": 15,
+    "gpu_batch_size": 256,
+    "gpu_learning_rate": 0.001,
+    "max_records": 0
+  },
+  "frequency_controls": {
+    "global_training_frequency": {
+      "n": 13695,
+      "accuracy": 0.14581964220518437,
+      "balanced_accuracy": 0.037037037037037035,
+      "macro_f1": 0.009426836982279245,
+      "top5": 0.5435560423512231,
+      "note": "Class counts use training sentence groups only; unchanged across timing-jitter conditions"
+    },
+    "subject_training_frequency": {
+      "n": 13695,
+      "accuracy": 0.14581964220518437,
+      "balanced_accuracy": 0.037037037037037035,
+      "macro_f1": 0.009426836982279245,
+      "top5": 0.5480102227090179,
+      "note": "Class counts use training sentence groups only; unchanged across timing-jitter conditions"
+    },
+    "recording_training_frequency": {
+      "n": 13695,
+      "accuracy": 0.14581964220518437,
+      "balanced_accuracy": 0.037037037037037035,
+      "macro_f1": 0.009426836982279245,
+      "top5": 0.5469879518072289,
+      "note": "Class counts use training sentence groups only; unchanged across timing-jitter conditions"
+    }
+  },
+  "paired_contrasts": {
+    "context:exact_minus_jitter500": {
+      "mean_accuracy_difference": 0.0,
+      "percentile_95_interval": [
+        0.0,
+        0.0
+      ],
+      "interpretation": "Exploratory paired participant bootstrap, conditional on this held-out sentence panel; not crossed sentence/population inference"
+    },
+    "context_eog:exact_minus_jitter500": {
+      "mean_accuracy_difference": -0.00020392005480170098,
+      "percentile_95_interval": [
+        -0.0014012156813520734,
+        0.001005133628469909
+      ],
+      "interpretation": "Exploratory paired participant bootstrap, conditional on this held-out sentence panel; not crossed sentence/population inference"
+    },
+    "context_eeg:exact_minus_jitter500": {
+      "mean_accuracy_difference": 0.008557153905487442,
+      "percentile_95_interval": [
+        0.005345896015746576,
+        0.011573895340228202
+      ],
+      "interpretation": "Exploratory paired participant bootstrap, conditional on this held-out sentence panel; not crossed sentence/population inference"
+    },
+    "context_eeg_eog:exact_minus_jitter500": {
+      "mean_accuracy_difference": 0.007949752815224954,
+      "percentile_95_interval": [
+        0.004909757794651371,
+        0.010881719374774692
+      ],
+      "interpretation": "Exploratory paired participant bootstrap, conditional on this held-out sentence panel; not crossed sentence/population inference"
+    },
+    "EEG_plus_EOG_minus_EOG": {
+      "mean_accuracy_difference": 0.014181177627470105,
+      "percentile_95_interval": [
+        0.010195135322514854,
+        0.01884364116782817
+      ],
+      "interpretation": "Exploratory paired participant bootstrap, conditional on this held-out sentence panel; not crossed sentence/population inference"
+    },
+    "EEG_minus_training_frequency": {
+      "mean_accuracy_difference": -0.1282736566838748,
+      "percentile_95_interval": [
+        -0.13400712652764576,
+        -0.12358142913040823
+      ],
+      "interpretation": "Exploratory paired participant bootstrap, conditional on this held-out sentence panel; not crossed sentence/population inference"
+    }
+  },
+  "notes": [
+    "Frequency controls do not use true previous characters or sentence identity.",
+    "Continuous peak extraction is offline; the +0.8s feature look-ahead is not a certified total online latency because peak suppression can inspect later candidates.",
+    "Exactly zero observed false alarms over short background exposure would not establish a zero underlying false-alarm rate."
+  ]
+}

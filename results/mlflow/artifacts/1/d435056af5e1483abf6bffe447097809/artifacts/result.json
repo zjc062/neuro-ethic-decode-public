@@ -1,0 +1,35 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "main score": 0.665680419152494,
+    "mean_image_cosine": 0.665680419152494,
+    "top1": 0.001
+  },
+  "mlflow_end_time_ms": 1792046628000,
+  "mlflow_start_time_ms": 1792046462000,
+  "name": "fMRI spatial smoothing · test · mismatched training · sub-05",
+  "params": {
+    "alignment": "group_misaligned",
+    "alpha": "10.0",
+    "dataset": "NSD",
+    "model": "Ridge",
+    "participant_unit": "unit-C",
+    "split": "test",
+    "transform": "train_standardized_spatial_gaussian"
+  },
+  "run_id": "d435056af5e1483abf6bffe447097809",
+  "source_end_time_ms": 1792046628000,
+  "source_start_time_ms": 1792046462000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "test image-feature cosine, three repetitions averaged",
+    "mlflow.parentRunId": "d6d244aa596a4cb6a644aa2cb2b4da96",
+    "mlflow.runName": "fMRI spatial smoothing · test · mismatched training · sub-05",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792046628000",
+    "neuroai.source_start_time_ms": "1792046462000",
+    "run_kind": "condition_evaluation",
+    "tracking_detail": "published_figure_endpoints"
+  }
+}

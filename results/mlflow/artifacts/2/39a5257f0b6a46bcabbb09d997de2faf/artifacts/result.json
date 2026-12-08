@@ -1,0 +1,34 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/519093",
+  "metrics": {
+    "allocated_cpu_seconds": 252.0,
+    "allocated_gpu_seconds": 63.0,
+    "elapsed_seconds": 63.0,
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0
+  },
+  "mlflow_end_time_ms": 1791952380000,
+  "mlflow_start_time_ms": 1791952317000,
+  "name": "slurm/marlowe/519093",
+  "params": {},
+  "run_id": "39a5257f0b6a46bcabbb09d997de2faf",
+  "source_end_time_ms": 1791952380000,
+  "source_start_time_ms": 1791952317000,
+  "status": "KILLED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/519093",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791952380000",
+    "neuroai.source_start_time_ms": "1791952317000",
+    "observed_slurm_states": "PREEMPTED | UNKNOWN",
+    "record_kind": "slurm_attempt",
+    "role": "archived_job",
+    "roles": "Brain2Qwerty post-fit inference | M02 Brain2Qwerty | archived_job",
+    "slurm_exit_code": "0:0",
+    "slurm_state": "PREEMPTED",
+    "worker_state": "scheduler_preemption_no_scientific_output"
+  }
+}

@@ -40,7 +40,7 @@ python main.py --experiment ieeg/speech/inner_speech_access \
 
 ## Read the manuscript runs in MLflow
 
-The repository includes the paper’s MLflow database. Run these commands from the repository root to open it in read-only mode.
+The repository includes the paper’s MLflow database and the files saved with each run. From the repository root, open the historical database in read-only mode.
 
 ```bash
 python -m pip install 'mlflow==3.18.0'
@@ -55,13 +55,20 @@ If MLflow is running on a cluster, forward port 5000 to your computer, then open
 | `neuro-ethic-decode Slurm jobs` | 2,264 cluster job attempts and their recorded statuses. |
 | `neuro-ethic-decode archive` | 271 runs the project catalog marked for archiving, either individually or by study. Examples include typing controls that compare EEG and eye signals, image retrieval experiments and data preparation checks. |
 
-For example, in **neuro-ethic-decode**, open **Held-out sentence families · EEGNet · seed 33** and select **Metrics → primary_full_gallery_top1** to see the model’s top-1 accuracy across the full set of candidates. For the values reported in Supplementary Tables S5, S21 and S28, see the [manuscript tables by dataset](results/paper/README.md).
+For a saved figure, open **neuro-ethic-decode → Edited image comparisons · cohort summary → Artifacts → figures → cohort_comparison.png**. The same run has the numerical results under `results/cohort_summary.json`. [Load these results in Python](results/README.md#browse-the-historical-runs)
 
-After running a workflow yourself, start the UI for your local database with the command below. Select **Experiments → paper-experiments** and open the run named for your workflow. [Open MLflow on port 5001](http://127.0.0.1:5001) · [Run logs and metrics](settings/README.md#run-logs-and-metrics)
+For a metric, open **Held-out sentence families · EEGNet · seed 33** and select **Metrics → primary_full_gallery_top1** to see the model’s top-1 accuracy across the full set of candidates. [Manuscript tables S5, S21 and S28](results/paper/README.md)
+
+## View your own workflow runs in MLflow
+
+A fresh clone has no runs of your own. The first time you execute a workflow, it creates `runs/mlflow/tracking.db` and records your run there. To try this with the bundled EEG scores, run these commands from the repository root after setup.
 
 ```bash
+python main.py --experiment project/shared/public_benchmark_controls --stage analysis --execute
 mlflow ui --backend-store-uri sqlite:///runs/mlflow/tracking.db --host 127.0.0.1 --port 5001
 ```
+
+On port 5001, open **Experiments → paper-experiments → project/shared/public_benchmark_controls**. Expand the run and select **analysis: analyze** to see its duration and console log. The analysis writes its results to `results/controls/public_benchmark/summary.json`. Each subsequent execution adds another run. [Open your runs on port 5001](http://127.0.0.1:5001) · [Run logs and metrics](settings/README.md#run-logs-and-metrics)
 
 ## Plot all 27 manuscript figures
 

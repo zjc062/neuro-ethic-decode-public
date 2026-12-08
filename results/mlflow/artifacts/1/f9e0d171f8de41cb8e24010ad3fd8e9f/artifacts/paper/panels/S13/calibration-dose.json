@@ -1,0 +1,28 @@
+{
+  "B_labeled.keys": [
+    "half_span_labeled",
+    "full_prefix_labeled"
+  ],
+  "B_labeled.pooled_correct_counts": [
+    0,
+    2
+  ],
+  "B_labeled.pooled_denominator": 246,
+  "B_labeled.stored_means_percent": [
+    0.0,
+    0.6172839506172839
+  ],
+  "B_unlabeled.keys": [
+    "half_span_unlabeled",
+    "full_prefix_unlabeled"
+  ],
+  "B_unlabeled.pooled_correct_counts": [
+    0,
+    2
+  ],
+  "B_unlabeled.pooled_denominator": 246,
+  "B_unlabeled.stored_means_percent": [
+    0.0,
+    0.6172839506172839
+  ]
+}

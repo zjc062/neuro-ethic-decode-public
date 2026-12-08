@@ -1,0 +1,30 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "cache_hits": 353.0,
+    "cache_misses": 301.0,
+    "elapsed_seconds": 34.953780078096315,
+    "max_LM_seconds": 0.03017404698766768,
+    "mean_LM_seconds": 0.021579382762442843,
+    "selected_groups": 17.0,
+    "selected_participants": 9.0,
+    "selected_queries": 327.0
+  },
+  "mlflow_end_time_ms": 1792446756000,
+  "mlflow_start_time_ms": 1792446667000,
+  "name": "Word history calibration · shared decoded history runtime",
+  "params": {},
+  "run_id": "4e60bad6868d4b6abd492ec705877a22",
+  "source_end_time_ms": 1792446756000,
+  "source_start_time_ms": 1792446667000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "291f1b5093754828b4d797959aa853a0",
+    "mlflow.runName": "Word history calibration · shared decoded history runtime",
+    "neuroai.family": "words",
+    "neuroai.source_end_time_ms": "1792446756000",
+    "neuroai.source_start_time_ms": "1792446667000",
+    "run_kind": "profile"
+  }
+}

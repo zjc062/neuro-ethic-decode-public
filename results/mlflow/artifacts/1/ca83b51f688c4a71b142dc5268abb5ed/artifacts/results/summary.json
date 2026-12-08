@@ -1,0 +1,156 @@
+{
+  "status": "complete",
+  "protocol": "C03_FROZEN_TRANSFER",
+  "support": {
+    "records": 40,
+    "queries": 11366,
+    "history_groups": 599,
+    "candidates": 197
+  },
+  "parameter_freeze": {
+    "path": "[project]/results/c03_lond_v1/parameter_freeze.json",
+    "bytes": 36052
+  },
+  "scoring_receipt": {
+    "path": "[project]/results/c03_lond_v1/scoring_receipt.json",
+    "bytes": 2100685
+  },
+  "query_metrics": {
+    "path": "[scratch]/experiments/word/c03_lond_v1/query_metrics.npz",
+    "bytes": 603221
+  },
+  "arms_equal_person": {
+    "selected_recursive_CN": {
+      "top1": 0.025236784856492334,
+      "top5": 0.09505243044826352,
+      "mrr": 0.07667798455201633,
+      "expected_tie_top1": 0.025236784856492334,
+      "log_loss": 5.981985084841017,
+      "emitted_top1": 0.025236784856492334
+    },
+    "old_recursive_CN": {
+      "top1": 0.025236784856492334,
+      "top5": 0.09505243044826352,
+      "mrr": 0.07667798455201633,
+      "expected_tie_top1": 0.025236784856492334,
+      "log_loss": 5.981985084841017,
+      "emitted_top1": 0.025236784856492334
+    },
+    "recursive_C": {
+      "top1": 0.030093744561013006,
+      "top5": 0.09643161452557167,
+      "mrr": 0.07817733282313374,
+      "expected_tie_top1": 0.030093744561013006,
+      "log_loss": 6.231475424171744,
+      "emitted_top1": 0.030093744561013006
+    },
+    "shared_C": {
+      "top1": 0.022254438022148958,
+      "top5": 0.09838104562263411,
+      "mrr": 0.07773703980066127,
+      "expected_tie_top1": 0.022254438022148958,
+      "log_loss": 5.4725583116916034,
+      "emitted_top1": 0.022254438022148958
+    },
+    "shared_CN": {
+      "top1": 0.023321141893616542,
+      "top5": 0.1066711463541277,
+      "mrr": 0.08061164015228815,
+      "expected_tie_top1": 0.023321141893616542,
+      "log_loss": 5.491147185378622,
+      "emitted_top1": 0.023321141893616542
+    }
+  },
+  "arms_pooled_queries": {
+    "selected_recursive_CN": {
+      "top1": 0.025250747844448355,
+      "top5": 0.09510821749076193,
+      "mrr": 0.07669475236644865,
+      "expected_tie_top1": 0.025250747844448355,
+      "log_loss": 5.981853550275872,
+      "emitted_top1": 0.025250747844448355
+    },
+    "old_recursive_CN": {
+      "top1": 0.025250747844448355,
+      "top5": 0.09510821749076193,
+      "mrr": 0.07669475236644865,
+      "expected_tie_top1": 0.025250747844448355,
+      "log_loss": 5.981853550275872,
+      "emitted_top1": 0.025250747844448355
+    },
+    "recursive_C": {
+      "top1": 0.03008974133380257,
+      "top5": 0.09642794298785852,
+      "mrr": 0.07817389650504737,
+      "expected_tie_top1": 0.03008974133380257,
+      "log_loss": 6.23136514875444,
+      "emitted_top1": 0.03008974133380257
+    },
+    "shared_C": {
+      "top1": 0.022259370051029386,
+      "top5": 0.0983635403836002,
+      "mrr": 0.07772780875238751,
+      "expected_tie_top1": 0.022259370051029386,
+      "log_loss": 5.472496010454166,
+      "emitted_top1": 0.022259370051029386
+    },
+    "shared_CN": {
+      "top1": 0.02331515044870667,
+      "top5": 0.1066338201654056,
+      "mrr": 0.08059627900287537,
+      "expected_tie_top1": 0.02331515044870667,
+      "log_loss": 5.4911583124698575,
+      "emitted_top1": 0.02331515044870667
+    }
+  },
+  "paired_effects_equal_person": {
+    "selected_recursive_CN-minus-old_recursive_CN": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "mrr": 0.0,
+      "expected_tie_top1": 0.0,
+      "log_loss": 0.0,
+      "emitted_top1": 0.0
+    },
+    "shared_CN-minus-shared_C": {
+      "top1": 0.0010667038714675865,
+      "top5": 0.008290100731493586,
+      "mrr": 0.002874600351626882,
+      "expected_tie_top1": 0.0010667038714675865,
+      "log_loss": 0.01858887368701754,
+      "emitted_top1": 0.0010667038714675865
+    },
+    "selected_recursive_CN-minus-recursive_C": {
+      "top1": -0.004856959704520673,
+      "top5": -0.0013791840773081474,
+      "mrr": -0.0014993482711174238,
+      "expected_tie_top1": -0.004856959704520673,
+      "log_loss": -0.24949033933072787,
+      "emitted_top1": -0.004856959704520673
+    }
+  },
+  "record_coverage": "40 values left out",
+  "primary_contrast": "selected_recursive_CN-minus-old_recursive_CN",
+  "primary_metric": "top1",
+  "primary_weighting": "Equal person: mean within each of all 38 people, then unweighted mean across people",
+  "native_top1_definition": "Native midrank: greater+(equal-1)/2 < 1; distinct from first-argmax emitted_top1",
+  "primary_policies_identical": true,
+  "neural_scale": 0.6547863427934211,
+  "parameters_selected_on_C03": false,
+  "decoder_training": false,
+  "labels_loaded_after_all_trajectories": true,
+  "uncertainty": "Descriptive; all per-person paired effects. No post-hoc significance or CI.",
+  "access_conditions": [
+    "known word timing and output count",
+    "offline -0.5 to+2.5sec EEG windows",
+    "native record-wise preprocessing and normalization",
+    "120Hz representation and frozen74-channel order,34present40nativezero-fill",
+    "same public target families and fixed vocabulary"
+  ],
+  "interpretation": "New participant/site/acquisition transfer; not independent stimuli, not a same-distribution replication, not separate identification of person/site effects, and not online decoding",
+  "transfer_scope": "New people/site/acquisition under the same fixed families, vocabulary, decoder and known word schedule; not an isolated site effect or new-stimulus replication.",
+  "annotation_audit": {
+    "path": "[project]/results/history_calibration_v1/c03_audit/annotation_coverage_audit.json",
+    "bytes": 57313
+  }
+}

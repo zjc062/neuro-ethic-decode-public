@@ -1,0 +1,26 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.017527658492326736,
+    "child runs/main score lowest": 0.017527658492326736,
+    "child runs/main score mean": 0.017527658492326736,
+    "child runs/with a main score": 1.0
+  },
+  "mlflow_end_time_ms": 1791362106000,
+  "mlflow_start_time_ms": 1791274364000,
+  "name": "Word decoding with the presentation-sequence split",
+  "params": {},
+  "run_id": "f35dce47f3624484813dfa994dfffe0d",
+  "source_end_time_ms": 1791362106000,
+  "source_start_time_ms": 1791274364000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test top-1 accuracy across the full candidate set",
+    "mlflow.runName": "Word decoding with the presentation-sequence split",
+    "neuroai.family": "words",
+    "neuroai.source_end_time_ms": "1791362106000",
+    "neuroai.source_start_time_ms": "1791274364000",
+    "record_kind": "study"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "n_participants": 4,
+  "independent_unit": "participant",
+  "equal_person_mean": {
+    "dimension_intact": {
+      "word_accuracy": 0.6623291182501708,
+      "behavior_accuracy": 0.9092674868990658,
+      "joint14_accuracy": 0.6251466735019366
+    },
+    "dimension_removed_native_offline": {
+      "word_accuracy": 0.679099737981317,
+      "behavior_accuracy": 0.776318637502848,
+      "joint14_accuracy": 0.5569577352472088
+    }
+  },
+  "paired_mean_delta_removed_minus_intact": {
+    "word_accuracy": 0.01677061973114606,
+    "behavior_accuracy": -0.13294884939621782,
+    "joint14_accuracy": -0.06818893825472776
+  },
+  "uncertainty": "No CI or extra-seed campaign. Per-person paired differences retained.",
+  "scope": "Seven-word interleaved native-offline dimension removal; not a decoder gating/privacy experiment.",
+  "job_id": "517095"
+}

@@ -1,0 +1,235 @@
+{
+  "status": "completed",
+  "split": "validation_only",
+  "config": {
+    "version": "typing_threshold_validation_v2",
+    "source": "[project]/results/typing/causal_latency_v1",
+    "source_config": "[project]/configs/typing_causal_latency_v1.json",
+    "results": "[project]/results/typing/threshold_validation_v2",
+    "scratch": "[scratch]/experiments/typing/threshold_validation_v2",
+    "latencies_ms": [
+      0,
+      100,
+      250,
+      500
+    ],
+    "modes": [
+      "context_eeg",
+      "context_eog",
+      "context_eeg_eog"
+    ],
+    "split": "validation_only",
+    "allowed_source_filenames": [
+      "window_predictions_validation.npz",
+      "window_predictions_validation.intervals.json",
+      "frozen_thresholds.json"
+    ],
+    "forbidden": "No training, raw EEG processing, model changes, test prediction reads, test metric reads, new test scoring, or overwrite of any v1 output.",
+    "grid": {
+      "quantile_denominator": 80000,
+      "full_range_numerator_start": 0,
+      "full_range_numerator_end_inclusive": 80000,
+      "full_range_numerator_step": 80,
+      "upper_tail_numerator_start": 79200,
+      "upper_tail_numerator_end_inclusive": 80000,
+      "upper_tail_numerator_step": 1,
+      "original_grid_numerator_step": 1000,
+      "distinct_quantile_positions": 1831,
+      "include_exact_saved_v1_thresholds": true,
+      "include_nextafter_validation_maximum": true,
+      "maximum_unique_numeric_thresholds": 1914,
+      "policy": "Define grid independently of outcomes; evaluate the entire full-range/tail union and all original thresholds. No monotonic false-alarm assumption; actual numeric thresholds and duplicate-collapsed count saved before scoring each cell. Quantile method linear, unchanged from v1."
+    },
+    "selection": {
+      "validation_max_f1": "Maximize (event F1, negative false-alarm count, threshold), exactly v1 tie-breaks.",
+      "validation_at_most_60_false_alarms_per_hour": "Among validation points with <=60 false alarms/hour of evaluated annotated exposure, maximize (recall, precision, negative false-alarm count, threshold), exactly v1 tie-breaks."
+    },
+    "event_contract": "Call unchanged typing_causal_cpu.online_indices and chronological_matches; keep original >= cutoff, initial-high non-emission, 100ms refractory, chronological one-to-one matching, and source-config tolerance. Precompute threshold-independent support/key-free masks and exposure. Delay summaries computed only for selected validation points. Verify optimized counts against original event_metrics on synthetic edge cases, representative full validation thresholds, and every saved v1 threshold.",
+    "reporting": "Validation diagnostic only, exploratory after earlier v1 results were inspected. Larger search may increase validation optimism; no held-out improvement claim and no new test headline. Original v1 test results and threshold files remain unchanged. Compare denser-grid validation best F1 and constrained recall against original saved validation selections.",
+    "resources": {
+      "partition": "preempt",
+      "cpus": 4,
+      "memory_gb": 8,
+      "walltime_minutes": 10,
+      "gpus": 0
+    },
+    "recovery": "At most one verified engineering repair/retry after old writer ends; preserve failed logs and completed cell outputs. No budget expansion, scientific changes, external calls or persistent daemon."
+  },
+  "latency_ms": 100,
+  "mode": "context_eeg_eog",
+  "job": "514288",
+  "completed_at": "2026-10-04T22:32:05.599338-07:00",
+  "elapsed_s": 19.47086294204928,
+  "coverage": {
+    "intervals": 592,
+    "windows": 124926,
+    "exposure_s": 6246.300000000001,
+    "strict_background_s": 280.15000000000003,
+    "within_trial_key_free_s": 3114.9481892671006,
+    "truths": 20971,
+    "supported_key_truths": 20784
+  },
+  "original_candidate_count": 82,
+  "unique_candidate_count": 1853,
+  "verified_original_candidates": 82,
+  "comparisons": {
+    "validation_max_f1": {
+      "original": {
+        "threshold": 0.12087355926632881,
+        "validation": {
+          "exposure_s": 6246.300000000001,
+          "strict_background_s": 280.15000000000003,
+          "within_trial_key_free_s": 3114.9481892671006,
+          "truths": 20971,
+          "supported_key_truths": 20784,
+          "matched": 2533,
+          "false_alarms": 2072,
+          "strict_background_false_alarms": 88,
+          "within_trial_key_free_false_alarms": 1967,
+          "matched_correct_key": 325,
+          "matched_evaluable_key": 2499,
+          "precision": 0.5500542888165038,
+          "recall": 0.12078584712221639,
+          "f1": 0.1980763215514545,
+          "correct_key_recall": 0.015497591912641266,
+          "correct_key_recall_supported": 0.015637028483448806,
+          "matched_key_accuracy": 0.13005202080832334,
+          "supported_key_truth_fraction": 0.9910829240379572,
+          "false_alarms_per_hour": 1194.1789539407328,
+          "strict_background_false_alarms_per_hour": 1130.8227735141886,
+          "within_trial_key_free_false_alarms_per_hour": 2273.2962379275073,
+          "observed_decision_delay_s": {
+            "n": 2533,
+            "mean": 0.12339488500060415,
+            "minimum": 0.0010121987342017746,
+            "p05": 0.027032535573175667,
+            "median": 0.1307788589355141,
+            "p95": 0.19209767635013578,
+            "maximum": 0.19991777379436826,
+            "early_fraction": 0.0
+          }
+        }
+      },
+      "denser_grid": {
+        "threshold": 0.12014372795820234,
+        "validation": {
+          "exposure_s": 6246.300000000001,
+          "strict_background_s": 280.15000000000003,
+          "within_trial_key_free_s": 3114.9481892671006,
+          "truths": 20971,
+          "supported_key_truths": 20784,
+          "matched": 2539,
+          "false_alarms": 2081,
+          "strict_background_false_alarms": 87,
+          "within_trial_key_free_false_alarms": 1975,
+          "matched_correct_key": 331,
+          "matched_evaluable_key": 2506,
+          "precision": 0.5495670995670996,
+          "recall": 0.12107195651137284,
+          "f1": 0.19842913524285882,
+          "correct_key_recall": 0.01578370130179772,
+          "correct_key_recall_supported": 0.015925712086220168,
+          "matched_key_accuracy": 0.1320830007980846,
+          "supported_key_truth_fraction": 0.9910829240379572,
+          "false_alarms_per_hour": 1199.3660246866143,
+          "strict_background_false_alarms_per_hour": 1117.9725147242548,
+          "within_trial_key_free_false_alarms_per_hour": 2282.5419775835417,
+          "observed_decision_delay_s": {
+            "n": 2539,
+            "mean": 0.1234572808765743,
+            "minimum": 0.0010121987342017746,
+            "p05": 0.026962848743704627,
+            "median": 0.13081441294593787,
+            "p95": 0.19244914119435635,
+            "maximum": 0.19991777379436826,
+            "early_fraction": 0.0
+          }
+        }
+      },
+      "validation_delta": {
+        "f1": 0.00035281369140433005,
+        "recall": 0.0002861093891564498,
+        "precision": -0.00048718924940416297,
+        "correct_key_recall": 0.00028610938915645326,
+        "false_alarms_per_hour": 5.187070745881556
+      }
+    },
+    "validation_at_most_60_false_alarms_per_hour": {
+      "original": {
+        "threshold": 4.958703041076661,
+        "validation": {
+          "exposure_s": 6246.300000000001,
+          "strict_background_s": 280.15000000000003,
+          "within_trial_key_free_s": 3114.9481892671006,
+          "truths": 20971,
+          "supported_key_truths": 20784,
+          "matched": 0,
+          "false_alarms": 0,
+          "strict_background_false_alarms": 0,
+          "within_trial_key_free_false_alarms": 0,
+          "matched_correct_key": 0,
+          "matched_evaluable_key": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct_key_recall": 0.0,
+          "correct_key_recall_supported": 0.0,
+          "matched_key_accuracy": 0.0,
+          "supported_key_truth_fraction": 0.9910829240379572,
+          "false_alarms_per_hour": 0.0,
+          "strict_background_false_alarms_per_hour": 0.0,
+          "within_trial_key_free_false_alarms_per_hour": 0.0,
+          "observed_decision_delay_s": {
+            "n": 0
+          }
+        }
+      },
+      "denser_grid": {
+        "threshold": 0.7543932393193241,
+        "validation": {
+          "exposure_s": 6246.300000000001,
+          "strict_background_s": 280.15000000000003,
+          "within_trial_key_free_s": 3114.9481892671006,
+          "truths": 20971,
+          "supported_key_truths": 20784,
+          "matched": 212,
+          "false_alarms": 102,
+          "strict_background_false_alarms": 14,
+          "within_trial_key_free_false_alarms": 88,
+          "matched_correct_key": 25,
+          "matched_evaluable_key": 212,
+          "precision": 0.6751592356687898,
+          "recall": 0.01010919841686138,
+          "f1": 0.019920131548038525,
+          "correct_key_recall": 0.001192122454818559,
+          "correct_key_recall_supported": 0.0012028483448806775,
+          "matched_key_accuracy": 0.1179245283018868,
+          "supported_key_truth_fraction": 0.9910829240379572,
+          "false_alarms_per_hour": 58.78680178665769,
+          "strict_background_false_alarms_per_hour": 179.90362305907547,
+          "within_trial_key_free_false_alarms_per_hour": 101.70313621638059,
+          "observed_decision_delay_s": {
+            "n": 212,
+            "mean": 0.13170226492252338,
+            "minimum": 0.0003865200488917253,
+            "p05": 0.02573784976772089,
+            "median": 0.1453127086232584,
+            "p95": 0.19479082921822052,
+            "maximum": 0.19958814829553262,
+            "early_fraction": 0.0
+          }
+        }
+      },
+      "validation_delta": {
+        "f1": 0.019920131548038525,
+        "recall": 0.01010919841686138,
+        "precision": 0.6751592356687898,
+        "correct_key_recall": 0.001192122454818559,
+        "false_alarms_per_hour": 58.78680178665769
+      }
+    }
+  },
+  "candidate_metrics": "[project]/results/typing/threshold_validation_v2/latency-100ms/context_eeg_eog/candidate_validation_metrics.csv",
+  "test_scored": false,
+  "interpretation": "Validation diagnostic only, exploratory after earlier v1 results were inspected. Larger search may increase validation optimism; no held-out improvement claim and no new test headline. Original v1 test results and threshold files remain unchanged. Compare denser-grid validation best F1 and constrained recall against original saved validation selections."
+}

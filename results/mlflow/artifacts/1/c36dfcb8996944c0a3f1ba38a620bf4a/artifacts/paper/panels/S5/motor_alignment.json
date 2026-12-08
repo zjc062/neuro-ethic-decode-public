@@ -1,0 +1,10 @@
+{
+  "exclusion": "162 queries / 2 records excluded identically",
+  "means_percent": [
+    25.0,
+    14.702381201657092,
+    56.81462805231276
+  ],
+  "uncertainty": "Descriptive; no intervals. Mismatch uses true target class.",
+  "unit": "13 held-out participants; 25178 queries / 121 records"
+}

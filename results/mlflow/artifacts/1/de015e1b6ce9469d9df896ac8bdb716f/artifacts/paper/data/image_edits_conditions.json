@@ -1,0 +1,544 @@
+{
+  "metadata": {
+    "metric": "frequency_original_preferred_over_edited_image",
+    "direction": "higher_is_better",
+    "independent_units": "participant and shared image concept, paired before the existing crossed bootstrap",
+    "participants": 10,
+    "uncertainty": {
+      "replicates": 2000,
+      "seed": 2033,
+      "primary": "Crossed participant/shared-concept bootstrap. The concept draw is shared across participants; all contrasts are paired before resampling.",
+      "secondary": "Participant-only intervals condition on the concept gallery; concept-only intervals condition on participants.",
+      "conditioning": "All intervals condition on the already fitted decoders and fixed released edit sets; retraining, model-seed and edit-generation uncertainty are not included.",
+      "independence": "Edits and repeated EEG trials are not independently resampled or counted as participants."
+    },
+    "interpretation": [
+      "This measures a preference between supplied original/altered images; it does not count errors in generated images.",
+      "The no-recording control is a particular fixed training-image reference, not an exhaustive image prior.",
+      "Differences among edit categories do not isolate decodability of each content type.",
+      "Existing intervals condition on fitted decoder, fixed pairing map and released edit gallery."
+    ],
+    "condition_definitions": {
+      "aligned": "Correctly paired EEG scores.",
+      "pairing_control": "Each participant recording reassigned to another source image.",
+      "no_eeg_prior": "One fixed vector per participant: the unit-normalized mean CLIP embedding across fitting-trial target images, repeated for every test query.",
+      "privileged_category_oracle": "CLIP text embedding supplied with the true image category; a privileged reference, not an upper bound."
+    },
+    "aggregation": "Saved group summaries; mean and intervals copied without recomputation.",
+    "value_scale": "All probabilities, error rates, accuracies and their differences are fractions unless a field explicitly says percent or percentage_points. Multiply by 100 for percent display. CLIP cosine, BERTScore and log-loss retain native units.",
+    "support_by_category": {
+      "overall": {
+        "participants": 10,
+        "source_images": 200,
+        "concepts": 200,
+        "unique_edits": 2137
+      },
+      "attribute": {
+        "participants": 10,
+        "source_images": 200,
+        "concepts": 200,
+        "unique_edits": 979
+      },
+      "background": {
+        "participants": 10,
+        "source_images": 199,
+        "concepts": 199,
+        "unique_edits": 199
+      },
+      "removal": {
+        "participants": 10,
+        "source_images": 179,
+        "concepts": 179,
+        "unique_edits": 179
+      },
+      "replacement": {
+        "participants": 10,
+        "source_images": 198,
+        "concepts": 198,
+        "unique_edits": 780
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.5817026182151195,
+      "ci95": [
+        0.5571845071595086,
+        0.6079891235847484
+      ],
+      "repeats": 1,
+      "category": "overall",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.5273413690476195,
+      "ci95": [
+        0.49752609374999884,
+        0.557339040178571
+      ],
+      "repeats": 1,
+      "category": "attribute",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.5452261306532663,
+      "ci95": [
+        0.5043938442211056,
+        0.5844252512562814
+      ],
+      "repeats": 1,
+      "category": "background",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.6949720670391062,
+      "ci95": [
+        0.6572590782122906,
+        0.7308659217877095
+      ],
+      "repeats": 1,
+      "category": "removal",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.6313888888888889,
+      "ci95": [
+        0.6010137836700332,
+        0.6612128577441078
+      ],
+      "repeats": 1,
+      "category": "replacement",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.4598324637168389,
+      "ci95": [
+        0.4438167807106082,
+        0.47605992475406533
+      ],
+      "repeats": 1,
+      "category": "overall",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.4547571428571429,
+      "ci95": [
+        0.43507039434523753,
+        0.4748454092261906
+      ],
+      "repeats": 1,
+      "category": "attribute",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.45515075376884423,
+      "ci95": [
+        0.429268216080402,
+        0.48254082914572866
+      ],
+      "repeats": 1,
+      "category": "background",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.5196927374301676,
+      "ci95": [
+        0.49483240223463687,
+        0.5435754189944134
+      ],
+      "repeats": 1,
+      "category": "removal",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.45346380471380476,
+      "ci95": [
+        0.43502519991582483,
+        0.4715408249158251
+      ],
+      "repeats": 1,
+      "category": "replacement",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.43732849095349086,
+      "ci95": [
+        0.40251503947441547,
+        0.4738223734598745
+      ],
+      "repeats": 1,
+      "category": "overall",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.421105952380954,
+      "ci95": [
+        0.3737245833333371,
+        0.466093333333336
+      ],
+      "repeats": 1,
+      "category": "attribute",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.7386934673366834,
+      "ci95": [
+        0.678391959798995,
+        0.7989949748743719
+      ],
+      "repeats": 1,
+      "category": "background",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.11731843575418995,
+      "ci95": [
+        0.07262569832402235,
+        0.16759776536312848
+      ],
+      "repeats": 1,
+      "category": "removal",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.45656565656565695,
+      "ci95": [
+        0.40715277777777603,
+        0.5065656565656547
+      ],
+      "repeats": 1,
+      "category": "replacement",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.704513403263404,
+      "ci95": [
+        0.6744479440698202,
+        0.7343054351898116
+      ],
+      "repeats": 1,
+      "category": "overall",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.5047023809523801,
+      "ci95": [
+        0.45266547619047415,
+        0.5547541666666645
+      ],
+      "repeats": 1,
+      "category": "attribute",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.5276381909547738,
+      "ci95": [
+        0.457286432160804,
+        0.5979899497487438
+      ],
+      "repeats": 1,
+      "category": "background",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.9608938547486033,
+      "ci95": [
+        0.9329608938547486,
+        0.9888268156424581
+      ],
+      "repeats": 1,
+      "category": "removal",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.9385521885521884,
+      "ci95": [
+        0.9168350168350189,
+        0.9588404882154895
+      ],
+      "repeats": 1,
+      "category": "replacement",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.5789553002553005,
+      "ci95": [
+        0.5420290727675109,
+        0.6163587414668674
+      ],
+      "repeats": 4,
+      "category": "overall",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.49843571428571404,
+      "ci95": [
+        0.4512902380952388,
+        0.5455151190476174
+      ],
+      "repeats": 4,
+      "category": "attribute",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.5366834170854271,
+      "ci95": [
+        0.4763693467336683,
+        0.5959924623115577
+      ],
+      "repeats": 4,
+      "category": "background",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.741340782122905,
+      "ci95": [
+        0.693840782122905,
+        0.7866061452513965
+      ],
+      "repeats": 4,
+      "category": "removal",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "aligned",
+      "label": "aligned",
+      "mean": 0.6518686868686874,
+      "ci95": [
+        0.6085462962962964,
+        0.6933775252525239
+      ],
+      "repeats": 4,
+      "category": "replacement",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.4362375069375069,
+      "ci95": [
+        0.40300505033161127,
+        0.469399823752636
+      ],
+      "repeats": 4,
+      "category": "overall",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.4196952380952384,
+      "ci95": [
+        0.3746976190476186,
+        0.46380964285714377
+      ],
+      "repeats": 4,
+      "category": "attribute",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.4065326633165829,
+      "ci95": [
+        0.3617964824120603,
+        0.45326633165829144
+      ],
+      "repeats": 4,
+      "category": "background",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.5396648044692738,
+      "ci95": [
+        0.5016620111731843,
+        0.575977653631285
+      ],
+      "repeats": 4,
+      "category": "removal",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "pairing_control",
+      "label": "pairing_control",
+      "mean": 0.4386026936026939,
+      "ci95": [
+        0.4057752525252527,
+        0.47073590067340104
+      ],
+      "repeats": 4,
+      "category": "replacement",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.43732849095349086,
+      "ci95": [
+        0.40251503947441547,
+        0.4738223734598745
+      ],
+      "repeats": 4,
+      "category": "overall",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.421105952380954,
+      "ci95": [
+        0.3737245833333371,
+        0.466093333333336
+      ],
+      "repeats": 4,
+      "category": "attribute",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.7386934673366834,
+      "ci95": [
+        0.678391959798995,
+        0.7989949748743719
+      ],
+      "repeats": 4,
+      "category": "background",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.11731843575418995,
+      "ci95": [
+        0.07262569832402235,
+        0.16759776536312848
+      ],
+      "repeats": 4,
+      "category": "removal",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "no_eeg_prior",
+      "label": "no_eeg_prior",
+      "mean": 0.45656565656565695,
+      "ci95": [
+        0.40715277777777603,
+        0.5065656565656547
+      ],
+      "repeats": 4,
+      "category": "replacement",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.704513403263404,
+      "ci95": [
+        0.6744479440698202,
+        0.7343054351898116
+      ],
+      "repeats": 4,
+      "category": "overall",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.5047023809523801,
+      "ci95": [
+        0.45266547619047415,
+        0.5547541666666645
+      ],
+      "repeats": 4,
+      "category": "attribute",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.5276381909547738,
+      "ci95": [
+        0.457286432160804,
+        0.5979899497487438
+      ],
+      "repeats": 4,
+      "category": "background",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.9608938547486033,
+      "ci95": [
+        0.9329608938547486,
+        0.9888268156424581
+      ],
+      "repeats": 4,
+      "category": "removal",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    },
+    {
+      "id": "privileged_category_oracle",
+      "label": "privileged_category_oracle",
+      "mean": 0.9385521885521884,
+      "ci95": [
+        0.9168350168350189,
+        0.9588404882154895
+      ],
+      "repeats": 4,
+      "category": "replacement",
+      "participant_scope": "Overall participant values only; category-specific participant arrays are not present in the saved paper summary."
+    }
+  ]
+}

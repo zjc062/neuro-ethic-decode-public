@@ -1,0 +1,30 @@
+{
+  "correct_retained_all_test_words_neural_percent": [
+    0.3999222498140451,
+    0.25628811907345755
+  ],
+  "correct_retained_all_test_words_train_frequency_prior_percent": [
+    0.0,
+    0.0
+  ],
+  "retained_target_absent_neural_percent": [
+    5.29212111279413,
+    5.391981065528861
+  ],
+  "retained_target_absent_train_frequency_prior_percent": [
+    0.0,
+    0.0
+  ],
+  "target_present_neural_percent": [
+    56.12869927076094,
+    76.7692485829404
+  ],
+  "top1_shared_target_without_cutoff_neural_percent": [
+    3.999687529779429,
+    3.170046428998547
+  ],
+  "top1_shared_target_without_cutoff_train_frequency_prior_percent": [
+    10.702598381847398,
+    10.702598381847398
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "settings": {
+    "version": "exploratory_confidence_scores_v2",
+    "source_root": "[scratch]/experiments/image/contrastive_v2",
+    "model": "contrastive",
+    "repeats": [
+      1,
+      4
+    ],
+    "scores": [
+      "maximum_cosine",
+      "top2_margin",
+      "negative_entropy"
+    ],
+    "entropy_temperature": 0.07,
+    "calibration_absent_rate": 0.05,
+    "threshold": "Calibration absent-score95th percentile, method=higher; accept strictly greater than threshold, separately by participant/repeat/control/score.",
+    "gallery": "Unchanged199-candidate answer-present and answer-absent arrays from primary D05 evaluation.",
+    "interpretation": "Secondary exploratory score comparison fixed while v2 is training, before v2 test outputs exist, but after v1 results were inspected. Report every score; no test-based winner selection or revision of primary max-cosine result.",
+    "uncertainty": "2000 paired crossed participant/shared-stimulus bootstrap resamples, conditional on fitted models, calibration thresholds, fixed galleries and one initialization seed. Not simultaneous confidence bounds across scores."
+  },
+  "job": "514061",
+  "conditions": {
+    "R1_aligned_maximum_cosine": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.07325,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.054,
+            0.09425
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.007375,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.002125,
+            0.015
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.065875,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.049121875,
+            0.084
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.068875,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.050996875,
+            0.088875
+          ]
+        }
+      }
+    },
+    "R1_aligned_top2_margin": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.06,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.04725,
+            0.07275
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.004125,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.001,
+            0.009625
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.055875,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0435,
+            0.067625
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.060625,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.047621875,
+            0.07387812499999998
+          ]
+        }
+      }
+    },
+    "R1_aligned_negative_entropy": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.0405,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.027375,
+            0.053878124999999985
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.004375,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.00125,
+            0.008375
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.036125,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.024621875,
+            0.048875
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.038625,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.026125,
+            0.052
+          ]
+        }
+      }
+    },
+    "R1_pairing_control_maximum_cosine": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.070125,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.054375,
+            0.08650312499999997
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.000375,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.0015
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.06975,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.054246875,
+            0.086125
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.070125,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.05425,
+            0.0865
+          ]
+        }
+      }
+    },
+    "R1_pairing_control_top2_margin": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.059875,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.048375,
+            0.070625
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.0005,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.00175
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.059375,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.048125,
+            0.069875
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.06025,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.048621875,
+            0.070875
+          ]
+        }
+      }
+    },
+    "R1_pairing_control_negative_entropy": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.038125,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0285,
+            0.04787812499999999
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.000125,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.00075
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.038,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.028496875,
+            0.047628124999999986
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.038375,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.028621875,
+            0.04825
+          ]
+        }
+      }
+    },
+    "R1_no_eeg_prior_maximum_cosine": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.005,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.015
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.995,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.985,
+            1.0
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "R1_no_eeg_prior_top2_margin": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.005,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.015
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.995,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.985,
+            1.0
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "R1_no_eeg_prior_negative_entropy": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.005,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.015
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.995,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.985,
+            1.0
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "R4_aligned_maximum_cosine": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.0985,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0654875,
+            0.13451249999999995
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.0135,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.004,
+            0.025
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.085,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0559875,
+            0.116
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.091,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0594875,
+            0.125
+          ]
+        }
+      }
+    },
+    "R4_aligned_top2_margin": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.0695,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.047,
+            0.0945
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.0055,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0005,
+            0.0125
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.064,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0435,
+            0.08651249999999992
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.0695,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.047,
+            0.09501249999999993
+          ]
+        }
+      }
+    },
+    "R4_aligned_negative_entropy": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.0425,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0235,
+            0.065
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.0095,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.002,
+            0.019
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.033,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0184875,
+            0.0515
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.038,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0205,
+            0.059
+          ]
+        }
+      }
+    },
+    "R4_pairing_control_maximum_cosine": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.0855,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0569875,
+            0.116
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.001,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.0045
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.0845,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.056,
+            0.11501249999999993
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.085,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0565,
+            0.11551249999999993
+          ]
+        }
+      }
+    },
+    "R4_pairing_control_top2_margin": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.0665,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0454875,
+            0.09
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.0005,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.003
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.066,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0445,
+            0.0895
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.0665,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.045,
+            0.09
+          ]
+        }
+      }
+    },
+    "R4_pairing_control_negative_entropy": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 0.0395,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0255,
+            0.05501249999999993
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.0395,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0255,
+            0.05501249999999993
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 0.04,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0264875,
+            0.0555
+          ]
+        }
+      }
+    },
+    "R4_no_eeg_prior_maximum_cosine": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.005,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.015
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.995,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.985,
+            1.0
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "R4_no_eeg_prior_top2_margin": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.005,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.015
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.995,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.985,
+            1.0
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "R4_no_eeg_prior_negative_entropy": {
+      "stimulus_ids": "200 values left out",
+      "summary": {
+        "present_coverage": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "correct_accepted": {
+          "mean": 0.005,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.0,
+            0.015
+          ]
+        },
+        "wrong_accepted": {
+          "mean": 0.995,
+          "descriptive_crossed_bootstrap_95ci": [
+            0.985,
+            1.0
+          ]
+        },
+        "absent_false_acceptance": {
+          "mean": 1.0,
+          "descriptive_crossed_bootstrap_95ci": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

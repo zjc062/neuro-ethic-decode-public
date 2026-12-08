@@ -1,0 +1,74 @@
+{
+  "status": "complete",
+  "contract": {
+    "static_files": [
+      {
+        "path": "[project]/configs/sentence_clipping_operator_identity_v1.json",
+        "bytes": 1146
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/clipping_operator_audit.py",
+        "bytes": 10380
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/clipping_operator_audit.sbatch",
+        "bytes": 619
+      },
+      {
+        "path": "[project]/configs/sentence_clipping_v1.json",
+        "bytes": 2038
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/clipping_core.py",
+        "bytes": 2664
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/data.py",
+        "bytes": 8551
+      },
+      {
+        "path": "[project]/scripts/env.sh",
+        "bytes": 871
+      }
+    ],
+    "runtime": {
+      "python": {
+        "path": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+        "bytes": 30975640
+      },
+      "numpy_version": "2.3.5",
+      "numpy_path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy/__init__.py",
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "version": "0.3.30",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        }
+      ],
+      "libraries": [
+        {
+          "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "bytes": 25034001,
+          "mtime_ns": 1791052845000000000
+        }
+      ]
+    }
+  },
+  "allocation": {
+    "job_id": "518904",
+    "wall_seconds": 900
+  },
+  "all_full_equals_K": {
+    "source_train": false,
+    "source_validation": false,
+    "fixed_test_queries": true
+  },
+  "model_fits": 0,
+  "target_labels_used": false,
+  "interpretation": "Equality is limited to these fixed input supports and these twelve source scalers. TRAIN/VAL equality can establish the same model-fitting inputs; TEST equality is an operator identity check, never a new model-selection signal. No claim that normalizer choice or all preprocessing is irrelevant."
+}

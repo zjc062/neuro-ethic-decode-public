@@ -1,0 +1,124 @@
+{
+  "status": "complete",
+  "person": 1,
+  "signature": {},
+  "fit_signature": {},
+  "queries": 218,
+  "arms": {
+    "native_no_refresh": {
+      "operating": {
+        "n": 218,
+        "threshold": 0.21279218792915344,
+        "present_accepted_n": 12,
+        "present_correct_accepted_n": 1,
+        "present_wrong_accepted_n": 11,
+        "absent_accepted_n": 11,
+        "present_correct_accepted_rate": 0.0045871559633027525,
+        "present_wrong_accepted_rate": 0.05045871559633028,
+        "present_acceptance": 0.05504587155963303,
+        "absent_false_acceptance": 0.05045871559633028,
+        "present_accuracy_if_accepted": 0.08333333333333333,
+        "present_forced_accuracy": 0.022935779816513763
+      },
+      "closed": {
+        "n": 218,
+        "top1": 0.022935779816513763,
+        "top5": 0.0871559633027523,
+        "mean_rank": 52.04128440366973,
+        "mean_target_score": 0.0667928010225296
+      }
+    },
+    "prefix_normalization_only": {
+      "operating": {
+        "n": 218,
+        "threshold": 0.21279218792915344,
+        "present_accepted_n": 6,
+        "present_correct_accepted_n": 0,
+        "present_wrong_accepted_n": 6,
+        "absent_accepted_n": 6,
+        "present_correct_accepted_rate": 0.0,
+        "present_wrong_accepted_rate": 0.027522935779816515,
+        "present_acceptance": 0.027522935779816515,
+        "absent_false_acceptance": 0.027522935779816515,
+        "present_accuracy_if_accepted": 0.0,
+        "present_forced_accuracy": 0.013761467889908258
+      },
+      "closed": {
+        "n": 218,
+        "top1": 0.013761467889908258,
+        "top5": 0.09174311926605505,
+        "mean_rank": 51.49082568807339,
+        "mean_target_score": 0.06714196503162384
+      }
+    },
+    "prefix_normalization_plus_threshold": {
+      "operating": {
+        "n": 218,
+        "threshold": 0.20169717073440552,
+        "present_accepted_n": 20,
+        "present_correct_accepted_n": 1,
+        "present_wrong_accepted_n": 19,
+        "absent_accepted_n": 19,
+        "present_correct_accepted_rate": 0.0045871559633027525,
+        "present_wrong_accepted_rate": 0.0871559633027523,
+        "present_acceptance": 0.09174311926605505,
+        "absent_false_acceptance": 0.0871559633027523,
+        "present_accuracy_if_accepted": 0.05,
+        "present_forced_accuracy": 0.013761467889908258
+      },
+      "closed": {
+        "n": 218,
+        "top1": 0.013761467889908258,
+        "top5": 0.09174311926605505,
+        "mean_rank": 51.49082568807339,
+        "mean_target_score": 0.06714196503162384
+      }
+    },
+    "target_updates": {
+      "operating": {
+        "n": 218,
+        "threshold": 0.20852509140968323,
+        "present_accepted_n": 16,
+        "present_correct_accepted_n": 2,
+        "present_wrong_accepted_n": 14,
+        "absent_accepted_n": 15,
+        "present_correct_accepted_rate": 0.009174311926605505,
+        "present_wrong_accepted_rate": 0.06422018348623854,
+        "present_acceptance": 0.07339449541284404,
+        "absent_false_acceptance": 0.06880733944954129,
+        "present_accuracy_if_accepted": 0.125,
+        "present_forced_accuracy": 0.03211009174311927
+      },
+      "closed": {
+        "n": 218,
+        "top1": 0.027522935779816515,
+        "top5": 0.10091743119266056,
+        "mean_rank": 52.22477064220183,
+        "mean_target_score": 0.07303940504789352
+      }
+    },
+    "source_replay_updates": {
+      "operating": {
+        "n": 218,
+        "threshold": 0.20325449109077454,
+        "present_accepted_n": 19,
+        "present_correct_accepted_n": 1,
+        "present_wrong_accepted_n": 18,
+        "absent_accepted_n": 18,
+        "present_correct_accepted_rate": 0.0045871559633027525,
+        "present_wrong_accepted_rate": 0.08256880733944955,
+        "present_acceptance": 0.0871559633027523,
+        "absent_false_acceptance": 0.08256880733944955,
+        "present_accuracy_if_accepted": 0.05263157894736842,
+        "present_forced_accuracy": 0.013761467889908258
+      },
+      "closed": {
+        "n": 218,
+        "top1": 0.009174311926605505,
+        "top5": 0.08256880733944955,
+        "mean_rank": 51.99082568807339,
+        "mean_target_score": 0.06810328364372253
+      }
+    }
+  }
+}

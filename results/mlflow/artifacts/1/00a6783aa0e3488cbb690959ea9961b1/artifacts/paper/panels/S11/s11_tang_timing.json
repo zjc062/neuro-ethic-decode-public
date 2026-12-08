@@ -1,0 +1,19 @@
+{
+  "bert_recall_gains": [
+    0.002822532891407865,
+    0.0009058568485823693,
+    0.0017903381606557526
+  ],
+  "contrast_1_left": "aligned_neural_timing",
+  "contrast_1_right": "aligned_train_timing",
+  "contrast_2_left": "shifted_neural_timing",
+  "contrast_2_right": "shifted_train_timing",
+  "contrast_3_left": "prior_neural_timing",
+  "contrast_3_right": "prior_train_timing",
+  "resampling_scheme": "blocks60s",
+  "wer_reductions": [
+    -1.3499604819514024,
+    -1.027225138994412,
+    0.05174227976256621
+  ]
+}

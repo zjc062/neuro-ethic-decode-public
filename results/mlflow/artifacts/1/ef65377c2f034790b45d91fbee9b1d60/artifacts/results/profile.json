@@ -1,0 +1,102 @@
+{
+  "status": "profile_complete_full_fits_not_started",
+  "config": {
+    "version": "sentence_target_access_v1",
+    "seed": 33,
+    "native_root": "[scratch]/experiments/sentence/official_reference_v1",
+    "legacy_prepared": "[scratch]/experiments/sentence/sentence_transfer_calibration_v1/prepared",
+    "scratch": "[scratch]/experiments/sentence/sentence_target_access_v1",
+    "results": "[project]/results/sentence_target_access_v1",
+    "prefix_record_fraction": 0.25,
+    "minimum_prefix_text_groups": 8,
+    "minimum_later_test_windows": 5,
+    "selection": "Lexicographically first timeline per person meeting metadata-only frozen support criteria. No cross-record chronological ordering assumed.",
+    "arms": [
+      "no_extra_target",
+      "earlier_unlabeled_prefix",
+      "same_prefix_labeled",
+      "whole_record_offline_reference"
+    ],
+    "primary": "Equal-person full-gallery Top1 on identical later target windows. Native midrank convention; raw counts and descriptive per-person outcomes.",
+    "query_support": "Each current 3s raw window is filtered/notched/resampled independently, using native parameter values and no samples outside its bounds. This deliberately differs from native whole-record processing and is shared by all new arms.",
+    "model": "Native EEGNet128channels/360samples/768GPT2outputs,seed33,ClipLoss norm_kind=y; source-only target scaler and native sourcefit max40/patience5.",
+    "normalization": "Source-only channel RobustScaler from retained source TRAIN windows; prefix arms replace channel moments using exactly the same selected earlier TRAIN windows with labels hidden or revealed. Clamp20 unchanged. Whole-record target statistics only in offline reference.",
+    "adaptation": "Same source-best start. Matched fixed-step source-replay control reused for no-extra/unlabeled/offline arms; labeled arm replaces up to8source slots with prefix windows in each64examplebatch, distinct text identities and fixedseed. Dose is one prefix, not percentage sweep.",
+    "source_training": "Other11participants, preserve native text split and purge TRAIN rawquery supports overlapping nativeVAL/TEST. Match all arms' later TEST IDs; no targetVAL selection.",
+    "fit_count_proposed": "12source fits plus12source-replay adaptations plus12labeled adaptations=36 if all12eligible; root must approve exact manifest/runtime before full fits.",
+    "initial_profile_cap": {
+      "allocated_cpu_hours": 1,
+      "gpu_hours": 0,
+      "maximum_cause_specific_repairs": 1
+    },
+    "limits": [
+      "Known task/event windows and fixed supplied candidate gallery remain available.",
+      "Within-record future evaluation is not cross-day generalization.",
+      "Window-local0.1Hzfilter cannot recreate native fullrecord filter response; new matched training required.",
+      "Underlying released raw MAT acquisition provenance remains an upstream limitation; no claim to undo acquisition preprocessing.",
+      "No new modelseeds, CIs, bootstrap, significance, downloads or external communication."
+    ]
+  },
+  "job_id": "518486",
+  "participants_eligible": 12,
+  "fit_count_if_all_eligible": 36,
+  "native_bridge": {
+    "rows": 20,
+    "splits": {
+      "train": 16,
+      "val": 4
+    },
+    "max_abs_error": 0.0,
+    "seconds": 1.4991229029837996
+  },
+  "strict_query_support": {
+    "samples_native": 1500,
+    "sampling_hz_native": 500.0,
+    "outside_query_mutation_parity": "exact",
+    "filter_warnings": [
+      "filter_length (16501) is longer than the signal (1500), distortion is likely. Reduce filter length or filter a longer signal.",
+      "filter_length (3301) is longer than the signal (1500), distortion is likely. Reduce filter length or filter a longer signal."
+    ],
+    "prefix_no_later_data_guard": "passed"
+  },
+  "raw_load_seconds": 0.3755760670173913,
+  "profiled_window_seconds": [
+    0.10984100098721683,
+    0.10686906101182103,
+    0.10813990980386734,
+    0.10776366502977908,
+    0.10818755906075239,
+    0.10798066295683384,
+    0.1080018631182611,
+    0.10824820911511779,
+    0.10794826503843069,
+    0.10813766391947865,
+    0.1079258129466325,
+    0.10950033809058368,
+    0.10881587094627321,
+    0.10813429486006498,
+    0.10784887918271124,
+    0.10848389100283384,
+    0.10826632590033114,
+    0.10801538778468966,
+    0.10830577299930155,
+    0.1083088789600879
+  ],
+  "median_window_seconds": 0.108138786861673,
+  "forward_backward_batch64_seconds": [
+    0.1976058199070394,
+    0.18491423106752336,
+    0.1839531238656491,
+    0.18564611882902682,
+    0.18340960890054703
+  ],
+  "median_forward_backward_batch64_seconds": 0.18491423106752336,
+  "train_val_window_count": 20052,
+  "projected_train_val_window_transform_seconds": 2168.398954150267,
+  "max_rss_gib": 1.3485946655273438,
+  "elapsed_seconds": 14.727037671022117,
+  "profile_model_optimizer_updates": 0,
+  "test_outputs_or_metrics_read": false,
+  "projection_limits": "One timeline, duplicate examples only in throughput batch; timing not a model-quality estimate. Source-validation/IO/checkpoints add cost; source early stopping unknown.",
+  "next_action": "Root review exact common-support contract and throughput before full export/fits."
+}

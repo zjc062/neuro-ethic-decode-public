@@ -1,0 +1,28 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1790791760000,
+  "name": "Decoder benchmark checks · ZuCo sentence preparation · seed 33",
+  "params": {
+    "seed": "33",
+    "task": "sentence"
+  },
+  "run_id": "7d4f41dbcb4347508214ec06a7132593",
+  "status": "FINISHED",
+  "tags": {
+    "completion_source_scope": "workspace",
+    "framework": "neuralbench",
+    "mlflow.parentRunId": "cdf8ab3b5924455db4d71c1f65c88d4f",
+    "mlflow.runName": "Decoder benchmark checks · ZuCo sentence preparation · seed 33",
+    "native.completion_scope": "scheduler_preparation_wrapper",
+    "native.phase": "prepare",
+    "neuroai.family": "sentences",
+    "phase": "prepare",
+    "protocol": "protocols/history/neuralbench_early/manifests/BIOB_MIGRATION_2026-09-30.md",
+    "provenance_scope": "earlier_reference",
+    "record_kind": "preparation",
+    "stage": "preparation"
+  }
+}

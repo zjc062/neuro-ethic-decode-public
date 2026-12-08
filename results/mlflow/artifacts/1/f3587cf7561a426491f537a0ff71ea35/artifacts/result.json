@@ -1,0 +1,40 @@
+{
+  "family": "controls",
+  "history": {},
+  "metrics": {
+    "equal_person.full.mrr": 0.04152007098309696,
+    "equal_person.full.top1": 0.013888888888888888,
+    "equal_person.full.top5": 0.03762125220458554,
+    "equal_person.residual.mrr": 0.06436277673734973,
+    "equal_person.residual.top1": 0.03939393939393939,
+    "equal_person.residual.top5": 0.059455667789001125,
+    "equal_person.retained.mrr": 0.04457831510808319,
+    "equal_person.retained.top1": 0.013888888888888888,
+    "equal_person.retained.top5": 0.04688051146384479,
+    "equal_person_effects_vs_full.residual.mrr": 0.022842705754252773,
+    "equal_person_effects_vs_full.residual.top1": 0.025505050505050503,
+    "equal_person_effects_vs_full.residual.top5": 0.021834415584415585,
+    "equal_person_effects_vs_full.retained.mrr": 0.0030582441249862313,
+    "equal_person_effects_vs_full.retained.top1": 0.0,
+    "equal_person_effects_vs_full.retained.top5": 0.009259259259259259,
+    "main score": 0.013888888888888888,
+    "scientific_cells": 36.0,
+    "unique_fits": 32.0
+  },
+  "mlflow_end_time_ms": 1792024320000,
+  "mlflow_start_time_ms": 1792024190000,
+  "name": "ZuCo signal clipping · cohort summary",
+  "params": {},
+  "run_id": "f3587cf7561a426491f537a0ff71ea35",
+  "source_end_time_ms": 1792024320000,
+  "source_start_time_ms": 1792024190000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "test top-1 accuracy for unclipped EEG, equal-participant mean",
+    "mlflow.runName": "ZuCo signal clipping · cohort summary",
+    "neuroai.family": "controls",
+    "neuroai.source_end_time_ms": "1792024320000",
+    "neuroai.source_start_time_ms": "1792024190000",
+    "paper_figures": "Figure S17"
+  }
+}

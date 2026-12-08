@@ -1,0 +1,20 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796268191721,
+  "mlflow_start_time_ms": 1796268191710,
+  "name": "Delta / sentence-download / 22552521",
+  "params": {},
+  "run_id": "13bc5cc1e4aa45598b5003da3454aeec",
+  "status": "FAILED",
+  "tags": {
+    "mlflow.runName": "Delta / sentence-download / 22552521",
+    "neuroai.family": "scheduler",
+    "phase": "download",
+    "protocol": "protocols/history/neuralbench_early/manifests/NEURALBENCH_SENTENCE_P01_2026-09-29.md",
+    "record_kind": "slurm_attempt",
+    "role": "download",
+    "slurm_state": "FAILED"
+  }
+}

@@ -1,0 +1,10 @@
+subject,repeats,variant,n,closed_top1,present_correct_accepted_n,present_accepted_n,absent_accepted_n,present_correct_yield,present_precision,absent_false_acceptance
+All,1,aligned,8000,0.0505,52,533,508,0.0065,0.0975609756097561,0.0635
+All,1,pairing_control,8000,0.004875,3,503,502,0.000375,0.005964214711729622,0.06275
+All,1,no_eeg_prior,8000,0.005,40,8000,8000,0.005,0.005,1.0
+All,2,aligned,4000,0.06325,32,325,308,0.008,0.09846153846153846,0.077
+All,2,pairing_control,4000,0.00275,0,297,298,0.0,0.0,0.0745
+All,2,no_eeg_prior,4000,0.005,20,4000,4000,0.005,0.005,1.0
+All,4,aligned,2000,0.0725,19,213,204,0.0095,0.0892018779342723,0.102
+All,4,pairing_control,2000,0.0055,2,176,175,0.001,0.011363636363636364,0.0875
+All,4,no_eeg_prior,2000,0.005,10,2000,2000,0.005,0.005,1.0

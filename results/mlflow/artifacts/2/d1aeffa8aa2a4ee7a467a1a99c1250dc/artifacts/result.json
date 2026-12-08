@@ -1,0 +1,33 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/518482",
+  "metrics": {
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0
+  },
+  "mlflow_end_time_ms": 1791916867000,
+  "mlflow_start_time_ms": 1791916833000,
+  "name": "slurm/marlowe/518482",
+  "params": {
+    "dataset": "THINGS-EEG2",
+    "setup": "repeat_session_composition"
+  },
+  "run_id": "d1aeffa8aa2a4ee7a467a1a99c1250dc",
+  "source_end_time_ms": 1791916867000,
+  "source_start_time_ms": 1791916833000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/518482",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791916867000",
+    "neuroai.source_start_time_ms": "1791916833000",
+    "observed_slurm_states": "COMPLETED | UNKNOWN",
+    "record_kind": "slurm_attempt",
+    "role": "session_composition_execution",
+    "slurm_exit_code": "0:0",
+    "slurm_state": "COMPLETED",
+    "stage": "session_composition_execution"
+  }
+}

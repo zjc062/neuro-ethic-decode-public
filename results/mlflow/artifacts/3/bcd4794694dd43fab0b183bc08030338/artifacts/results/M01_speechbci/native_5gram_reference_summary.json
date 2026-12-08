@@ -1,0 +1,154 @@
+{
+  "status": "complete_reference_only",
+  "n_participants": 1,
+  "overall": {
+    "n_trials": 600,
+    "reference_words": 3682,
+    "word_errors": 603,
+    "wer": 0.16376969038565997,
+    "exact_sentence_accuracy": 0.4483333333333333,
+    "empty_decodes": 0
+  },
+  "sessions": [
+    {
+      "session": "t12.2022.05.24",
+      "n_trials": 40,
+      "reference_words": 258,
+      "word_errors": 37,
+      "wer": 0.1434108527131783,
+      "exact_sentence_accuracy": 0.475,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.05.26",
+      "n_trials": 40,
+      "reference_words": 243,
+      "word_errors": 22,
+      "wer": 0.09053497942386832,
+      "exact_sentence_accuracy": 0.625,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.06.02",
+      "n_trials": 40,
+      "reference_words": 243,
+      "word_errors": 21,
+      "wer": 0.08641975308641975,
+      "exact_sentence_accuracy": 0.575,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.06.07",
+      "n_trials": 40,
+      "reference_words": 251,
+      "word_errors": 38,
+      "wer": 0.15139442231075698,
+      "exact_sentence_accuracy": 0.45,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.06.14",
+      "n_trials": 40,
+      "reference_words": 274,
+      "word_errors": 46,
+      "wer": 0.1678832116788321,
+      "exact_sentence_accuracy": 0.55,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.06.16",
+      "n_trials": 40,
+      "reference_words": 274,
+      "word_errors": 57,
+      "wer": 0.20802919708029197,
+      "exact_sentence_accuracy": 0.325,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.06.21",
+      "n_trials": 40,
+      "reference_words": 258,
+      "word_errors": 49,
+      "wer": 0.18992248062015504,
+      "exact_sentence_accuracy": 0.35,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.06.28",
+      "n_trials": 40,
+      "reference_words": 242,
+      "word_errors": 50,
+      "wer": 0.2066115702479339,
+      "exact_sentence_accuracy": 0.325,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.07.05",
+      "n_trials": 40,
+      "reference_words": 214,
+      "word_errors": 32,
+      "wer": 0.14953271028037382,
+      "exact_sentence_accuracy": 0.5,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.07.14",
+      "n_trials": 40,
+      "reference_words": 258,
+      "word_errors": 56,
+      "wer": 0.21705426356589147,
+      "exact_sentence_accuracy": 0.3,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.07.21",
+      "n_trials": 40,
+      "reference_words": 254,
+      "word_errors": 37,
+      "wer": 0.14566929133858267,
+      "exact_sentence_accuracy": 0.525,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.07.27",
+      "n_trials": 40,
+      "reference_words": 229,
+      "word_errors": 42,
+      "wer": 0.18340611353711792,
+      "exact_sentence_accuracy": 0.375,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.08.02",
+      "n_trials": 40,
+      "reference_words": 213,
+      "word_errors": 36,
+      "wer": 0.16901408450704225,
+      "exact_sentence_accuracy": 0.5,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.08.11",
+      "n_trials": 40,
+      "reference_words": 229,
+      "word_errors": 44,
+      "wer": 0.19213973799126638,
+      "exact_sentence_accuracy": 0.35,
+      "empty_decodes": 0
+    },
+    {
+      "session": "t12.2022.08.13",
+      "n_trials": 40,
+      "reference_words": 242,
+      "word_errors": 36,
+      "wer": 0.1487603305785124,
+      "exact_sentence_accuracy": 0.5,
+      "empty_decodes": 0
+    }
+  ],
+  "alignment_fixture_assertions": "repair, harm, deletion, insertion, repeated-word ambiguity and additive WER reconciliation passed",
+  "native_word_edit_reconciliation": "all reference trials matched official rnnEval.wer edit counts",
+  "scope": "600 labeled-test trials; original-training validation, not blind challenge holdout",
+  "primary_OPT_comparison_complete": false,
+  "claim_limit": "Reference performance only; cannot infer neural-LM repair or damage without OPT arm"
+}

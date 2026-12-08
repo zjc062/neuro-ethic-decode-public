@@ -1,0 +1,22 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1790498026000,
+  "name": "MindEye2 recording contribution · execution check · 40 training sessions · sub-01",
+  "params": {
+    "model": "MindEye2",
+    "training_sessions": "40",
+    "validated_records": "3"
+  },
+  "run_id": "832c8a4f64e144d28ffde5c71377b40d",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "79595f69077b48568be9bb6a781580a0",
+    "mlflow.runName": "MindEye2 recording contribution · execution check · 40 training sessions · sub-01",
+    "neuroai.family": "reconstruction",
+    "run_kind": "qualification",
+    "tracking_detail": "completion_metadata"
+  }
+}

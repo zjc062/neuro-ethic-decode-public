@@ -1,0 +1,29 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/518975",
+  "metrics": {
+    "elapsed_seconds": 279.0,
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0
+  },
+  "mlflow_end_time_ms": 1791950371000,
+  "mlflow_start_time_ms": 1791950092000,
+  "name": "slurm/marlowe/518975",
+  "params": {},
+  "run_id": "ae19ef2d236f4d899ff2ef332d1e9e04",
+  "source_end_time_ms": 1791950371000,
+  "source_start_time_ms": 1791950092000,
+  "status": "KILLED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/518975",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791950371000",
+    "neuroai.source_start_time_ms": "1791950092000",
+    "record_kind": "slurm_attempt",
+    "role": "participant_generation",
+    "slurm_exit_code": "0:0",
+    "slurm_state": "PREEMPTED"
+  }
+}

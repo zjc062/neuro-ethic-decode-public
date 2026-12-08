@@ -1,0 +1,6 @@
+{
+  "cosine_difference.train_standardized_spatial_gaussian__aligned_minus_train_standardized__aligned": 0.0009938010653818552,
+  "cosine_difference.train_standardized_spatial_gaussian__group_misaligned_minus_train_standardized__group_misaligned": 0.0008102484602899862,
+  "top1_percentage_points.train_standardized_spatial_gaussian__aligned_minus_train_standardized__aligned": 0.3499999999999998,
+  "top1_percentage_points.train_standardized_spatial_gaussian__group_misaligned_minus_train_standardized__group_misaligned": -0.05
+}

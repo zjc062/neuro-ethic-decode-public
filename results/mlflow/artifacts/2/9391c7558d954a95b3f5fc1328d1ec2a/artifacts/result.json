@@ -1,0 +1,25 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {
+    "allocated_cpus": 0.0,
+    "elapsed_seconds": 0.0
+  },
+  "mlflow_end_time_ms": 1796267736343,
+  "mlflow_start_time_ms": 1796267736285,
+  "name": "repeat_and_unique_training train",
+  "params": {
+    "dataset": "THINGS-EEG2",
+    "setup": "repeat_and_unique_training"
+  },
+  "run_id": "9391c7558d954a95b3f5fc1328d1ec2a",
+  "status": "KILLED",
+  "tags": {
+    "mlflow.runName": "repeat_and_unique_training train",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "train",
+    "slurm_state": "CANCELLED",
+    "stage": "train"
+  }
+}

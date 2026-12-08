@@ -1,0 +1,27 @@
+{
+  "family": "speech",
+  "history": {},
+  "metrics": {
+    "annotation_packets": 90.0,
+    "participants": 3.0,
+    "scored_units": 621.0,
+    "stories": 1.0
+  },
+  "mlflow_end_time_ms": 1791142882000,
+  "mlflow_start_time_ms": 1791142847000,
+  "name": "Story training transfer · released decoder comparison",
+  "params": {
+    "dataset": "Tang story listening"
+  },
+  "run_id": "478172b42834460fad3832ab7ce1e01e",
+  "source_end_time_ms": 1791142882000,
+  "source_start_time_ms": 1791142847000,
+  "status": "FINISHED",
+  "tags": {
+    "coverage": "study_counts_only",
+    "mlflow.runName": "Story training transfer · released decoder comparison",
+    "neuroai.family": "speech",
+    "neuroai.source_end_time_ms": "1791142882000",
+    "neuroai.source_start_time_ms": "1791142847000"
+  }
+}

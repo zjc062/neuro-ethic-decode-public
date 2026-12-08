@@ -1,0 +1,5 @@
+participant,trials,blocks,primary_folds,conditions,held_word_condition_balanced_accuracy
+T12,280,10,10,imagined / attempted,0.9750000000000001
+T15,462,5,5,imaginedlistening / attempted,0.8977272727272727
+T16,280,10,10,imagined / mimed,0.8428571428571429
+T17,399,4,4,imaginedlistening / attempted,0.7593984962406015

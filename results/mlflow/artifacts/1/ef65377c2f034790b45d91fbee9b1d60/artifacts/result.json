@@ -1,0 +1,34 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 14.727037671022117,
+    "max_rss_gib": 1.3485946655273438,
+    "median_forward_backward_batch64_seconds": 0.18491423106752336,
+    "median_window_seconds": 0.108138786861673,
+    "participants_eligible": 12.0,
+    "profile_model_optimizer_updates": 0.0,
+    "raw_load_seconds": 0.3755760670173913
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791917002118,
+  "name": "Earlier sentence calibration · training cost profile",
+  "params": {
+    "dataset": "Hollenstein2018Zuco",
+    "seed": "33",
+    "setting/arms": "no_extra_target, earlier_unlabeled_prefix, same_prefix_labeled, whole_record_offline_reference",
+    "setting/minimum_later_test_windows": "5",
+    "setting/minimum_prefix_text_groups": "8",
+    "setting/prefix_record_fraction": "0.25",
+    "setting/seed": "33",
+    "setup": "target_access"
+  },
+  "run_id": "ef65377c2f034790b45d91fbee9b1d60",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "b7e7eaa2d56046ef9953315ca0b19f74",
+    "mlflow.runName": "Earlier sentence calibration · training cost profile",
+    "neuroai.family": "sentences",
+    "stage": "profile"
+  }
+}

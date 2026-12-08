@@ -1,0 +1,19 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796268191643,
+  "mlflow_start_time_ms": 1796268191626,
+  "name": "Delta / gifford-download / 22550728",
+  "params": {},
+  "run_id": "daafaa9291ce4bc694b4c535ee82afcf",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Delta / gifford-download / 22550728",
+    "neuroai.family": "scheduler",
+    "phase": "download",
+    "record_kind": "slurm_attempt",
+    "role": "download",
+    "slurm_state": "COMPLETED"
+  }
+}

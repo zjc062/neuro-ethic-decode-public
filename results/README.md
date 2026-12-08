@@ -323,7 +323,7 @@ python main.py --experiment project/shared/public_benchmark_controls --stage ana
 
 ## Browse the historical runs
 
-The repository includes a portable SQLite copy of the paper’s MLflow records. From the repository root, install the version used to check the database and start the UI.
+The SQLite database holds run names, parameters and metrics. The files those runs saved are in `results/mlflow/artifacts/`. From the repository root, run the following commands to open both in MLflow.
 
 ```bash
 python -m pip install 'mlflow==3.18.0'
@@ -332,12 +332,27 @@ mlflow ui --backend-store-uri 'sqlite+pysqlite:///file:results/mlflow/tracking.d
 
 Open **Experiments** and start with **neuro-ethic-decode**. Select a run to see its parameters and status. Under **Metrics**, select a metric to inspect recorded values by step. The `neuroai.family` tag groups runs by analysis family. [Open the local MLflow UI](http://127.0.0.1:5000)
 
+For example, open **Edited image comparisons · cohort summary → Artifacts**. Under `figures/`, `cohort_comparison.png` shows how often the decoder ranked the viewed image above an edit, using aligned EEG and three control conditions. Under `results/`, `cohort_summary.json` gives accuracies and uncertainty intervals for one and four repetitions. [Saved plot](mlflow/artifacts/1/de015e1b6ce9469d9df896ac8bdb716f/artifacts/figures/cohort_comparison.png) · [Numerical results](mlflow/artifacts/1/de015e1b6ce9469d9df896ac8bdb716f/artifacts/results/cohort_summary.json)
+
+To read the same JSON in Python, run this from the repository root. It reads the local files directly, so the UI can be closed.
+
+```python
+import mlflow
+
+mlflow.set_tracking_uri("sqlite+pysqlite:///file:results/mlflow/tracking.db?mode=ro&uri=true")
+summary = mlflow.artifacts.load_dict("runs:/de015e1b6ce9469d9df896ac8bdb716f/results/cohort_summary.json")
+accuracy = summary["conditions"]["1"]["aligned"]["overall"]["mean"]["accuracy"]
+print(f"{accuracy:.1%}")  # 58.2%
+```
+
 | MLflow experiment | Runs | Contents |
 | --- | ---: | --- |
 | `neuro-ethic-decode` | 278 | Primary study runs and analyses |
 | `neuro-ethic-decode Slurm jobs` | 2,264 | Scheduler jobs and attempts |
 | `neuro-ethic-decode archive` | 271 | Includes 172 typing records (such as EEG and eye-signal comparisons), 60 image records (such as retrieval with different amounts of participant training data) and 16 reconstruction records. |
 
-The snapshot preserves all 2,813 original run IDs, statuses and timestamps, 460 parent–child links and 60,867 metric observations. The source store includes failed and cancelled attempts. The public copy retains scientific parameters and selected tags. Raw artifact files, run notes, machine paths and internal log references stay in the research archive. Use the CSVs above for the manuscript values and the database for the run history. [SQLite database](mlflow/tracking.db)
+All 2,813 runs have a `result.json` summary. Of these, 486 also have other saved files, including figures, tables, training histories or logs. Together the runs contain 4,723 files. The summaries use the parameters and tags from the public database. The exported files abbreviate cluster paths and omit private scheduler details, spreadsheet identifiers and coordination notes. Figures saved during a run can use earlier manuscript numbering. [SQLite database](mlflow/tracking.db) · [Final manuscript figures](#manuscript-figures)
+
+The database preserves the original run IDs, statuses and timestamps, 460 parent–child links and 60,867 metric observations, including failed and cancelled attempts.
 
 The figure lookup lists the run IDs associated with each figure in the earlier manuscript layout (main figures 1–5 and supplementary figures S1–S19). The paper tables above use the PNAS numbering. [Historical figure-to-run lookup](mlflow/figure_runs.tsv)

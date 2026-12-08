@@ -1,0 +1,26 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "batch_1.median_ms": 1.152088,
+    "batch_32.median_ms": 32.038376,
+    "batch_8.median_ms": 6.930468
+  },
+  "mlflow_end_time_ms": 1791259263000,
+  "mlflow_start_time_ms": 1791259224000,
+  "name": "Sentence transfer controls · processor inference timing",
+  "params": {},
+  "run_id": "7aa06853b13d47999e00a51d9d7fd48e",
+  "source_end_time_ms": 1791259263000,
+  "source_start_time_ms": 1791259224000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "fe373460ae4b4669a966d2a6842a8de4",
+    "mlflow.runName": "Sentence transfer controls · processor inference timing",
+    "neuroai.family": "sentences",
+    "neuroai.source_end_time_ms": "1791259263000",
+    "neuroai.source_start_time_ms": "1791259224000",
+    "record_kind": "historical_owner_report",
+    "role": "inference_profile"
+  }
+}

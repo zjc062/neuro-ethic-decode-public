@@ -1,0 +1,26 @@
+{
+  "character_error_rates_percent": [
+    81.27959991192888,
+    74.47664802766258,
+    28.870452149815364
+  ],
+  "interval_method": "Existing paired-participant percentile bootstrap 95% intervals, fixed model and donor map.",
+  "paired_intervals": {
+    "aligned_minus_permuted": {
+      "ci95_pp": [
+        42.20710058552887,
+        48.4304458953011
+      ],
+      "gain_pp": 45.60619587784721
+    },
+    "aligned_minus_prior": {
+      "ci95_pp": [
+        49.204300155472666,
+        55.15997927036243
+      ],
+      "gain_pp": 52.40914776211352
+    }
+  },
+  "support": "331 singletons excluded from all arms; same LM in all arms",
+  "unit": "19 participants / 190 sentences"
+}

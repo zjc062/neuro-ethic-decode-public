@@ -1,0 +1,33 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "DEV_images": 32.0,
+    "DEV_rows": 96.0,
+    "TRAIN_images": 128.0,
+    "TRAIN_rows": 384.0,
+    "alpha_fits": 9.0,
+    "arms": 3.0
+  },
+  "mlflow_end_time_ms": 1792017288000,
+  "mlflow_start_time_ms": 1792017237000,
+  "name": "Reconstruction preprocessing profile · centering, standardization and dimension reduction",
+  "params": {
+    "dataset": "NSD",
+    "model": "Ridge",
+    "split": "development",
+    "transforms": "centered_released_beta, train_standardized, train_standardized_pca64"
+  },
+  "run_id": "469a3cf8f6c6436aacd215d3241a296a",
+  "source_end_time_ms": 1792017288000,
+  "source_start_time_ms": 1792017237000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Reconstruction preprocessing profile · centering, standardization and dimension reduction",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792017288000",
+    "neuroai.source_start_time_ms": "1792017237000",
+    "run_kind": "profile",
+    "tracking_detail": "completion_metadata"
+  }
+}

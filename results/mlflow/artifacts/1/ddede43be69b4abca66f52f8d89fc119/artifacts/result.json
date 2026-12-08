@@ -1,0 +1,27 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.666134411397358,
+    "child runs/main score lowest": 0.6658700403898401,
+    "child runs/main score mean": 0.6659852259082668,
+    "child runs/with a main score": 4.0
+  },
+  "mlflow_end_time_ms": 1792046628000,
+  "mlflow_start_time_ms": 1792046462000,
+  "name": "fMRI processing · Mean-embedding baseline",
+  "params": {},
+  "run_id": "ddede43be69b4abca66f52f8d89fc119",
+  "source_end_time_ms": 1792046628000,
+  "source_start_time_ms": 1792046462000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test image-feature cosine, three repetitions averaged",
+    "mlflow.parentRunId": "a2b53d9591ec4734ad99344016c6e0a6",
+    "mlflow.runName": "fMRI processing · Mean-embedding baseline",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792046628000",
+    "neuroai.source_start_time_ms": "1792046462000",
+    "record_kind": "study group"
+  }
+}

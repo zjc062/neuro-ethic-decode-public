@@ -1,0 +1,16 @@
+{
+  "completed_fold_tasks": 21,
+  "expected_fold_tasks": 24,
+  "complete": false,
+  "cohort": {},
+  "unit": "Two fold mean within participant, then equal six-person mean",
+  "limits": [
+    "Previously inspected TEST reused; exploratory extension.",
+    "Performance differences are learner-specific feature-use effects, not total temporal information loss or information percentages.",
+    "Shared native feature metric keeps dimension and L2 geometry fixed; mean and residual are generally nonorthogonal after unequal sigma weighting.",
+    "Temporal residual and mean are components of STFT magnitudes, not cortical signal/noise or raw-voltage components.",
+    "Known onset and selected contacts remain given; CrossSession changes movie and session together.",
+    "Native VAL may overlap TEST support; profile uses fixed recipe with no validation choices and no labeled calibration.",
+    "Joint is numerically verified nativeA reuse, not an independent fitted model or added-capacity concatenation."
+  ]
+}

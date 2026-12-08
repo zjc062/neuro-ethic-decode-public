@@ -1,0 +1,440 @@
+{
+  "status": "completed",
+  "modality": "eeg_eog",
+  "seed": 33,
+  "frozen": {
+    "config": {
+      "version": "typing_official_ablation_v2_continuous_single_seed",
+      "seed": 33,
+      "classification_config": "[project]/configs/typing_official_ablation_v2.json",
+      "scratch": "[scratch]/experiments/typing/official_ablation_v2/continuous",
+      "results": "[project]/results/typing/official_ablation_v2/continuous",
+      "background_csv": "[project]/protocols/data_validation_20261004/typing_background_candidates_screened.csv",
+      "training": {
+        "batch_size": 64,
+        "max_epochs": 40,
+        "patience": 5,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.05,
+        "label_smoothing": 0.1,
+        "gradient_clip": 1.0,
+        "onecycle_pct_start": 0.1,
+        "checkpoint_every_steps": 250,
+        "soft_time_limit_seconds": 3480
+      },
+      "continuous_stride_s": 0.05,
+      "positive_tolerance_s": 0.05,
+      "negative_clearance_s": 0.1,
+      "event_match_tolerance_s": 0.1,
+      "prediction_refractory_s": 0.1,
+      "unknown_guard_s": 0.1,
+      "threshold_quantiles": 1001,
+      "always_silent_probability_threshold": 1.000001,
+      "max_false_alarms_per_hour": 60.0,
+      "threshold_selection": "On validation only: maximize all-event correct-key recall among <=60falsealarms/hour, then higher event recall, fewer false alarms, higher threshold. Include explicit always-silent candidate above1 for bounded probability scores. Never select on test.",
+      "input": "Reuse the classification presentation-defined stream blocks and exact causal prefix0ms(64channels,24samples). Apply frozen C training-channel normalization to observed samples, then pad96zero samples and apply the fixed modality mask. Same queries/preprocessing for oracle and detector timing.",
+      "training_sampling": "Retain all positive fit windows and up to60 deterministic negative windows per trial using seed33; no validation/test sampling.",
+      "ambiguous_time": "Unknown acquisition-event guards are unscored, not negative. Exclude corresponding truth/prediction/exposure consistently; carry stream state across excluded time, but initialize event crossing at each scored interval without an initial emission.",
+      "frozen_keys": "Use C_eeg_000,C_eog_000,C_eeg_eog_000 best classifiers unchanged; no key-model retraining, language context, transcript or participant/session input.",
+      "deferred_by_user": [
+        "Additional model seeds",
+        "Participant differences and confidence intervals",
+        "Bootstrap/significance tests"
+      ],
+      "limits": [
+        "Exploratory same-person, partial-continuous annotated-span evaluation, not full-recording deployment.",
+        "Zero post-onset signal access excludes computation/communication latency; filter/resampling delays remain in the input.",
+        "A development false-alarm target is not a guaranteed held-out false-alarm bound.",
+        "Measured EOG does not exhaust ocular/muscle/movement contamination in EEG."
+      ]
+    },
+    "modality": "eeg_eog"
+  },
+  "config": {
+    "version": "typing_official_ablation_v2_continuous_single_seed",
+    "seed": 33,
+    "classification_config": "[project]/configs/typing_official_ablation_v2.json",
+    "scratch": "[scratch]/experiments/typing/official_ablation_v2/continuous",
+    "results": "[project]/results/typing/official_ablation_v2/continuous",
+    "background_csv": "[project]/protocols/data_validation_20261004/typing_background_candidates_screened.csv",
+    "training": {
+      "batch_size": 64,
+      "max_epochs": 40,
+      "patience": 5,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "label_smoothing": 0.1,
+      "gradient_clip": 1.0,
+      "onecycle_pct_start": 0.1,
+      "checkpoint_every_steps": 250,
+      "soft_time_limit_seconds": 3480
+    },
+    "continuous_stride_s": 0.05,
+    "positive_tolerance_s": 0.05,
+    "negative_clearance_s": 0.1,
+    "event_match_tolerance_s": 0.1,
+    "prediction_refractory_s": 0.1,
+    "unknown_guard_s": 0.1,
+    "threshold_quantiles": 1001,
+    "always_silent_probability_threshold": 1.000001,
+    "max_false_alarms_per_hour": 60.0,
+    "threshold_selection": "On validation only: maximize all-event correct-key recall among <=60falsealarms/hour, then higher event recall, fewer false alarms, higher threshold. Include explicit always-silent candidate above1 for bounded probability scores. Never select on test.",
+    "input": "Reuse the classification presentation-defined stream blocks and exact causal prefix0ms(64channels,24samples). Apply frozen C training-channel normalization to observed samples, then pad96zero samples and apply the fixed modality mask. Same queries/preprocessing for oracle and detector timing.",
+    "training_sampling": "Retain all positive fit windows and up to60 deterministic negative windows per trial using seed33; no validation/test sampling.",
+    "ambiguous_time": "Unknown acquisition-event guards are unscored, not negative. Exclude corresponding truth/prediction/exposure consistently; carry stream state across excluded time, but initialize event crossing at each scored interval without an initial emission.",
+    "frozen_keys": "Use C_eeg_000,C_eog_000,C_eeg_eog_000 best classifiers unchanged; no key-model retraining, language context, transcript or participant/session input.",
+    "deferred_by_user": [
+      "Additional model seeds",
+      "Participant differences and confidence intervals",
+      "Bootstrap/significance tests"
+    ],
+    "limits": [
+      "Exploratory same-person, partial-continuous annotated-span evaluation, not full-recording deployment.",
+      "Zero post-onset signal access excludes computation/communication latency; filter/resampling delays remain in the input.",
+      "A development false-alarm target is not a guaranteed held-out false-alarm bound.",
+      "Measured EOG does not exhaust ocular/muscle/movement contamination in EEG."
+    ]
+  },
+  "training": {
+    "completed_epochs": 40,
+    "global_steps": 193080,
+    "best_epoch": 35,
+    "best_val_bal_acc": 0.7588625550270081,
+    "stop_reason": "validation_patience5",
+    "history": "40 values left out",
+    "resume": {
+      "epoch": 15,
+      "next_batch": 2579,
+      "steps": 74984
+    },
+    "training_counts": [
+      141600,
+      167298
+    ],
+    "class_weights": [
+      1.090741515159607,
+      0.9231969118118286
+    ],
+    "scheduled_max_steps": 193080,
+    "trained_parameters": 2226
+  },
+  "frozen_key": {
+    "condition": "C_eeg_eog_000",
+    "results": "[project]/results/typing/official_ablation_v2/seed-33/C_eeg_eog_000/results.json",
+    "checkpoint": "[scratch]/experiments/typing/official_ablation_v2/seed-33/C_eeg_eog_000/best.pt",
+    "best_epoch": 2,
+    "training_steps": 9450,
+    "training_complete": true,
+    "key_optimizer_steps_in_D": 0,
+    "normalized_by": "Frozen classification training-channel moments",
+    "classification_config": {
+      "version": "typing_official_ablation_v2_single_seed",
+      "proposal": "[project]/protocols/typing_official_ablation_v2_proposal.json",
+      "scratch": "[scratch]/experiments/typing/official_ablation_v2",
+      "results": "[project]/results/typing/official_ablation_v2",
+      "data_root": "[datasets]/neuralbench/Levy2026NoninvasiveEeg",
+      "seed": 33,
+      "data_seed": 33,
+      "num_workers": 0,
+      "training": {
+        "batch_size": 64,
+        "max_epochs": 40,
+        "patience": 5,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.05,
+        "label_smoothing": 0.1,
+        "gradient_clip": 1.0,
+        "onecycle_pct_start": 0.1,
+        "checkpoint_every_steps": 250,
+        "soft_time_limit_seconds": 3480
+      },
+      "conditions": [
+        "A_matched_offline",
+        "B_eeg_full",
+        "C_eeg_000",
+        "C_eog_000",
+        "C_eeg_eog_000",
+        "C_eeg_800",
+        "C_eog_800",
+        "C_eeg_eog_800"
+      ],
+      "deferred_by_user": [
+        "Additional model seeds34/35",
+        "Participant confidence intervals and bootstrap analyses"
+      ],
+      "analysis_scope": "Single-seed descriptive point estimates only; preserve event and participant identities without treating keys or seeds as independent participants. No significance claims.",
+      "scientific_limits": [
+        "Exploratory follow-up after earlier results on this dataset were inspected.",
+        "Native official anchor is reported separately from support-matched offline/causal ablations.",
+        "The matched offline anchor uses the same prepared-array trainer and ordering as causal arms; native official loader order is not claimed bitwise identical.",
+        "EEG+EOG versus EOG estimates predictive value of EEG electrodes, not a uniquely cortical mechanism.",
+        "Zero post-onset signal access is not zero end-to-end hardware/software latency."
+      ]
+    }
+  },
+  "oracle": {
+    "validation": {
+      "truths": 33269,
+      "supported_key_truths": 32381,
+      "matched_correct_key": 13,
+      "correct_key_recall": 0.0003907541555201539,
+      "correct_key_recall_supported": 0.00040146999783823847,
+      "oracle_timing": true,
+      "event_recall": 1.0,
+      "false_alarms": 0,
+      "interpretation": "Privileged true-onset query; exactly the same stream/tensor adapter as detected queries",
+      "supported_key_metrics": {
+        "n": 32381,
+        "accuracy": 0.00040146999783823847,
+        "official_bal_acc": 0.03776682913303375,
+        "balanced_accuracy_29": 0.03776683087027914,
+        "supported_class_balanced_accuracy": 0.03776683087027914,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out"
+      }
+    },
+    "test": {
+      "truths": 26297,
+      "supported_key_truths": 25571,
+      "matched_correct_key": 10,
+      "correct_key_recall": 0.00038027151386089666,
+      "correct_key_recall_supported": 0.00039106800672636974,
+      "oracle_timing": true,
+      "event_recall": 1.0,
+      "false_alarms": 0,
+      "interpretation": "Privileged true-onset query; exactly the same stream/tensor adapter as detected queries",
+      "supported_key_metrics": {
+        "n": 25571,
+        "accuracy": 0.00039106800672636974,
+        "official_bal_acc": 0.043103449046611786,
+        "balanced_accuracy_29": 0.04310344827586207,
+        "supported_class_balanced_accuracy": 0.04310344827586207,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out"
+      }
+    }
+  },
+  "operating_points": {
+    "validation_at_most_60_false_alarms_per_hour": {
+      "threshold": 0.8918200043439864,
+      "threshold_kind": "validation_score_quantile",
+      "validation": {
+        "exposure_s": 10912.084999999994,
+        "strict_background_s": 136.35354255677342,
+        "within_trial_key_free_s": 6227.831457443087,
+        "truths": 33269,
+        "supported_key_truths": 32381,
+        "matched": 737,
+        "false_alarms": 159,
+        "strict_background_false_alarms": 4,
+        "within_trial_key_free_false_alarms": 147,
+        "matched_correct_key": 0,
+        "matched_evaluable_key": 736,
+        "precision": 0.8225446428571429,
+        "recall": 0.022152754816796415,
+        "f1": 0.0431435679789258,
+        "correct_key_recall": 0.0,
+        "correct_key_recall_supported": 0.0,
+        "matched_key_accuracy": 0.0,
+        "supported_key_truth_fraction": 0.9733084853767772,
+        "false_alarms_per_hour": 52.45560312259301,
+        "strict_background_false_alarms_per_hour": 105.60781722267527,
+        "within_trial_key_free_false_alarms_per_hour": 84.97339782173064,
+        "observed_decision_delay_s": {
+          "n": 737,
+          "mean": 0.026677069199478654,
+          "minimum": -0.09999999999990905,
+          "p05": -0.07000000000000454,
+          "median": 0.033999999999991815,
+          "p95": 0.09500000000002728,
+          "maximum": 0.10000000000002274,
+          "early_fraction": 0.2930800542740841
+        },
+        "zero_grid_interval_count": 0,
+        "zero_grid_exposure_s": 0.0,
+        "zero_grid_truths": 0,
+        "matched_wrong_key": 737,
+        "incorrect_emissions": 896,
+        "correct_key_precision": 0.0,
+        "incorrect_emissions_per_hour": 295.59887042668765
+      },
+      "test": {
+        "exposure_s": 8741.560000000007,
+        "strict_background_s": 125.63468454289358,
+        "within_trial_key_free_s": 5021.880315457014,
+        "truths": 26297,
+        "supported_key_truths": 25571,
+        "matched": 649,
+        "false_alarms": 159,
+        "strict_background_false_alarms": 8,
+        "within_trial_key_free_false_alarms": 145,
+        "matched_correct_key": 0,
+        "matched_evaluable_key": 646,
+        "precision": 0.8032178217821783,
+        "recall": 0.024679621249572195,
+        "f1": 0.04788784357129681,
+        "correct_key_recall": 0.0,
+        "correct_key_recall_supported": 0.0,
+        "matched_key_accuracy": 0.0,
+        "supported_key_truth_fraction": 0.9723922880936989,
+        "false_alarms_per_hour": 65.48030328682748,
+        "strict_background_false_alarms_per_hour": 229.23605933174645,
+        "within_trial_key_free_false_alarms_per_hour": 103.94512955502317,
+        "observed_decision_delay_s": {
+          "n": 649,
+          "mean": 0.025221879815120692,
+          "minimum": -0.09999999999990905,
+          "p05": -0.06659999999997127,
+          "median": 0.03499999999999659,
+          "p95": 0.09260000000001585,
+          "maximum": 0.10000000000002274,
+          "early_fraction": 0.300462249614792
+        },
+        "zero_grid_interval_count": 0,
+        "zero_grid_exposure_s": 0.0,
+        "zero_grid_truths": 0,
+        "matched_wrong_key": 649,
+        "incorrect_emissions": 808,
+        "correct_key_precision": 0.0,
+        "incorrect_emissions_per_hour": 332.75525192299745
+      }
+    }
+  },
+  "no_event_reference": {
+    "validation": {
+      "exposure_s": 10912.084999999994,
+      "strict_background_s": 136.35354255677342,
+      "within_trial_key_free_s": 6227.831457443087,
+      "truths": 33269,
+      "supported_key_truths": 32381,
+      "matched": 0,
+      "false_alarms": 0,
+      "strict_background_false_alarms": 0,
+      "within_trial_key_free_false_alarms": 0,
+      "matched_correct_key": 0,
+      "matched_evaluable_key": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "correct_key_recall": 0.0,
+      "correct_key_recall_supported": 0.0,
+      "matched_key_accuracy": 0.0,
+      "supported_key_truth_fraction": 0.9733084853767772,
+      "false_alarms_per_hour": 0.0,
+      "strict_background_false_alarms_per_hour": 0.0,
+      "within_trial_key_free_false_alarms_per_hour": 0.0,
+      "observed_decision_delay_s": {
+        "n": 0
+      },
+      "zero_grid_interval_count": 0,
+      "zero_grid_exposure_s": 0.0,
+      "zero_grid_truths": 0,
+      "matched_wrong_key": 0,
+      "incorrect_emissions": 0,
+      "correct_key_precision": 0.0,
+      "incorrect_emissions_per_hour": 0.0
+    },
+    "test": {
+      "exposure_s": 8741.560000000007,
+      "strict_background_s": 125.63468454289358,
+      "within_trial_key_free_s": 5021.880315457014,
+      "truths": 26297,
+      "supported_key_truths": 25571,
+      "matched": 0,
+      "false_alarms": 0,
+      "strict_background_false_alarms": 0,
+      "within_trial_key_free_false_alarms": 0,
+      "matched_correct_key": 0,
+      "matched_evaluable_key": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "correct_key_recall": 0.0,
+      "correct_key_recall_supported": 0.0,
+      "matched_key_accuracy": 0.0,
+      "supported_key_truth_fraction": 0.9723922880936989,
+      "false_alarms_per_hour": 0.0,
+      "strict_background_false_alarms_per_hour": 0.0,
+      "within_trial_key_free_false_alarms_per_hour": 0.0,
+      "observed_decision_delay_s": {
+        "n": 0
+      },
+      "zero_grid_interval_count": 0,
+      "zero_grid_exposure_s": 0.0,
+      "zero_grid_truths": 0,
+      "matched_wrong_key": 0,
+      "incorrect_emissions": 0,
+      "correct_key_precision": 0.0,
+      "incorrect_emissions_per_hour": 0.0
+    }
+  },
+  "coverage": {
+    "train": {
+      "intervals": 2494,
+      "truths": 88821,
+      "supported29_truths": 86341,
+      "exposure_s": 29738.610999999994,
+      "strict_background_s": 488.764131330599,
+      "within_trial_key_free_s": 16947.949868669013
+    },
+    "val": {
+      "intervals": 895,
+      "truths": 33269,
+      "supported29_truths": 32381,
+      "exposure_s": 10912.085,
+      "strict_background_s": 136.35354255677342,
+      "within_trial_key_free_s": 6227.831457443086
+    },
+    "test": {
+      "intervals": 742,
+      "truths": 26297,
+      "supported29_truths": 25571,
+      "exposure_s": 8741.559999999998,
+      "strict_background_s": 125.63468454289358,
+      "within_trial_key_free_s": 5021.88031545701
+    }
+  },
+  "execution": {
+    "policy": "largest_verified_owned_NUMA_intersection",
+    "original_allowed_cpu_ids": [
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111
+    ],
+    "selected_numa_node": 1,
+    "selected_cpu_ids": [
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111
+    ],
+    "torch_threads": 8,
+    "allocated_cpus": 8,
+    "job_id": "515105",
+    "scientific_configuration_changed": false,
+    "soft_time_limit_seconds": 7080,
+    "max_seconds_override": 7080
+  },
+  "elapsed_s": 5268.832139194012,
+  "peak_rss_kib": 5744228,
+  "limitations": [
+    "Single seed; participant analyses and confidence intervals deferred",
+    "FAR counts unmatched event emissions, not matched events with wrong key labels; both are reported separately",
+    "Test FAR may exceed the validation-selected60/hour target",
+    "Oracle timing is privileged; compare all-event correct-key recall, not conditional detected-only accuracy",
+    "Zero future signal access excludes software/device runtime; matches can emit up to100ms early",
+    "Partial-continuous annotated exposure only; unknown guards are excluded, never negatives",
+    "Frozen C classifiers are not retrained for detected-onset or oracle queries"
+  ]
+}

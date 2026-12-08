@@ -1,0 +1,37 @@
+{
+  "family": "motor",
+  "history": {},
+  "metrics": {
+    "aligned_minus_prior/equal_participant_gain": 0.31843968379995985,
+    "aligned_neural/equal_participant_balanced_accuracy": 0.5684396837999599,
+    "aligned_neural/pooled/accuracy": 0.5751775848460932,
+    "aligned_neural/pooled/balanced_accuracy": 0.5755388555385527,
+    "aligned_neural/pooled/macro_f1": 0.5755737143214309,
+    "independent_people": 13.0,
+    "main score": 0.5684396837999599,
+    "queries": 25340.0,
+    "train_class_frequency_prior/equal_participant_balanced_accuracy": 0.25,
+    "train_class_frequency_prior/pooled/accuracy": 0.2739936858721389,
+    "train_class_frequency_prior/pooled/balanced_accuracy": 0.25,
+    "train_class_frequency_prior/pooled/macro_f1": 0.10753337669981104
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1792218816813,
+  "name": "EEGNet decoding of imagined movements",
+  "params": {
+    "dataset": "Stieger 2021",
+    "setting/contract/feasibility_audit/bytes": "55247",
+    "setting/contract/original_three_arm_comparison_complete": "False",
+    "setting/contract/prepared/bytes": "4022",
+    "setting/contract/training_complete/bytes": "35629"
+  },
+  "run_id": "3380cee28ea149129eafa0d5cc8112b7",
+  "status": "FINISHED",
+  "tags": {
+    "coverage": "two_of_three_original_arms",
+    "main score": "balanced accuracy with matched EEG, participants equally weighted",
+    "mlflow.runName": "EEGNet decoding of imagined movements",
+    "neuroai.family": "motor",
+    "stage": "evaluation"
+  }
+}

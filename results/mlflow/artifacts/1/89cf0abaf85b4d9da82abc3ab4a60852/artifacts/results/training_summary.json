@@ -1,0 +1,178 @@
+{
+  "status": "complete",
+  "signature": {},
+  "personal_fits": 20,
+  "unique_R1_queries": 8000,
+  "unique_R4_queries": 2000,
+  "equal_person": {
+    "1": {
+      "repeat_a": {
+        "aligned": {
+          "closed": {
+            "top1": 0.01575,
+            "top5": 0.066,
+            "mean_rank": 71.07974999999999
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0016250000000000001,
+            "absent_false_acceptance": 0.04825,
+            "present_acceptance": 0.048875
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.0055,
+            "top5": 0.025500000000000002,
+            "mean_rank": 101.28525
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.00025,
+            "absent_false_acceptance": 0.04762500000000001,
+            "present_acceptance": 0.047375
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.004999999999999999,
+            "top5": 0.025,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.004999999999999999,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      },
+      "unique_ab": {
+        "aligned": {
+          "closed": {
+            "top1": 0.015500000000000003,
+            "top5": 0.068875,
+            "mean_rank": 71.565125
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0008750000000000001,
+            "absent_false_acceptance": 0.0455,
+            "present_acceptance": 0.046125
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.0037500000000000007,
+            "top5": 0.02225,
+            "mean_rank": 100.20487499999999
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.00025,
+            "absent_false_acceptance": 0.04425,
+            "present_acceptance": 0.044375
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.004999999999999999,
+            "top5": 0.025,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.004999999999999999,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      }
+    },
+    "4": {
+      "repeat_a": {
+        "aligned": {
+          "closed": {
+            "top1": 0.028500000000000004,
+            "top5": 0.11349999999999998,
+            "mean_rank": 55.3855
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0045,
+            "absent_false_acceptance": 0.047,
+            "present_acceptance": 0.05050000000000001
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.006500000000000001,
+            "top5": 0.030000000000000006,
+            "mean_rank": 99.9275
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.0495,
+            "present_acceptance": 0.0495
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.004999999999999999,
+            "top5": 0.025,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.004999999999999999,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      },
+      "unique_ab": {
+        "aligned": {
+          "closed": {
+            "top1": 0.028500000000000004,
+            "top5": 0.1125,
+            "mean_rank": 55.4165
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.004,
+            "absent_false_acceptance": 0.05900000000000001,
+            "present_acceptance": 0.06000000000000001
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.0035000000000000005,
+            "top5": 0.024,
+            "mean_rank": 100.52
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.056499999999999995,
+            "present_acceptance": 0.05600000000000001
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.004999999999999999,
+            "top5": 0.025,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.004999999999999999,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      }
+    }
+  },
+  "primary_R4_closed_top1": {
+    "equal_person": -1.7347234759768072e-19
+  },
+  "limitations": [
+    "Different within-concept image identities/CLIP targets and multi-positive grouping are part of the intervention.",
+    "One deterministic image pairing and one model seed; not a noise decomposition or image-pair replication campaign.",
+    "Arm-specific FIT channel moments are part of the intervention.",
+    "RSVP temporal neighbors can differ even at identical ordinal session counts.",
+    "All ten are familiar-person models; this is not held-person transfer.",
+    "Native full-data personal models are implementation/competence references, not equal-dose controls.",
+    "Existing TEST support is exploratory; no settings or seed selected from these new outputs.",
+    "One chosen A/B pairing acrosspeople; no inferential claim averaging over all possible image pairings."
+  ]
+}

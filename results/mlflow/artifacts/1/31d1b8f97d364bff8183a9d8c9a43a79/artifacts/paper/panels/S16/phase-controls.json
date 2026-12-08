@@ -1,0 +1,22 @@
+{
+  "speech.arms": [
+    "magnitude",
+    "complex",
+    "joint"
+  ],
+  "speech.saved_equal_participant_mean_auroc": [
+    0.9075892826174217,
+    0.5854811130512753,
+    0.8853796029763906
+  ],
+  "word_part_speech.arms": [
+    "magnitude",
+    "complex",
+    "joint"
+  ],
+  "word_part_speech.saved_equal_participant_mean_auroc": [
+    0.6121552326587101,
+    0.5355075024785804,
+    0.5903954498536185
+  ]
+}

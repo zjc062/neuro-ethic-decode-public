@@ -1,0 +1,27 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.7269548667263795,
+    "child runs/main score lowest": 0.6646540896845167,
+    "child runs/main score mean": 0.6929820641019337,
+    "child runs/with a main score": 8.0
+  },
+  "mlflow_end_time_ms": 1792046628000,
+  "mlflow_start_time_ms": 1792044535000,
+  "name": "fMRI processing · Principal component reduction",
+  "params": {},
+  "run_id": "75984deb9948410b998ca73ef9d4757b",
+  "source_end_time_ms": 1792046628000,
+  "source_start_time_ms": 1792044535000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test image-feature cosine, three repetitions averaged",
+    "mlflow.parentRunId": "a2b53d9591ec4734ad99344016c6e0a6",
+    "mlflow.runName": "fMRI processing · Principal component reduction",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792046628000",
+    "neuroai.source_start_time_ms": "1792044535000",
+    "record_kind": "study group"
+  }
+}

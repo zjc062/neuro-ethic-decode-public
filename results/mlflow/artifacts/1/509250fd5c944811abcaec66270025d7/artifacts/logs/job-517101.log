@@ -1,0 +1,478 @@
+
+Note: the module "s" cannot be unloaded because it was not loaded.
+
+PHASE native_rnn_consumer
++ [scratch]/envs/m01_native_cpu_py39/bin/python [project]/scripts/meg_intracranial_v1/m01_fixed_rnn_inference.py
+2026-10-09 10:10:31.456173: I tensorflow/core/platform/cpu_feature_guard.cc:151] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Model: "gru"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ gru_1 (GRU)                 multiple                  28317696  
+                                                                 
+ gru_2 (GRU)                 multiple                  6297600   
+                                                                 
+ gru_3 (GRU)                 multiple                  6297600   
+                                                                 
+ gru_4 (GRU)                 multiple                  6297600   
+                                                                 
+ gru_5 (GRU)                 multiple                  6297600   
+                                                                 
+ dense (Dense)               multiple                  42025     
+                                                                 
+=================================================================
+Total params: 53,551,145
+Trainable params: 53,551,145
+Non-trainable params: 0
+_________________________________________________________________
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.04.28/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.04.28/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.05/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.05/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.17/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.17/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.19/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.19/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.24/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.24/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.26/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.26/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.02/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.02/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.07/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.07/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.14/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.14/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.16/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.16/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.21/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.21/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.28/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.06.28/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.07.05/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.07.05/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.07.14/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.07.14/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.07.21/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.07.21/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.07.27/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.07.27/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.08.02/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.08.02/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.08.11/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.08.11/test
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.08.13/train
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.08.13/test
+Model: "sequential"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_1 (Dense)             (None, None, 256)         65792     
+                                                                 
+ dropout (Dropout)           (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_1"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_2 (Dense)             (None, None, 256)         65792     
+                                                                 
+ dropout_1 (Dropout)         (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_2"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_3 (Dense)             (None, None, 256)         65792     
+                                                                 
+ dropout_2 (Dropout)         (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_3"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_4 (Dense)             (None, None, 256)         65792     
+                                                                 
+ dropout_3 (Dropout)         (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_4"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_5 (Dense)             (None, None, 256)         65792     
+                                                                 
+ dropout_4 (Dropout)         (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_5"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_6 (Dense)             (None, None, 256)         65792     
+                                                                 
+ dropout_5 (Dropout)         (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_6"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_7 (Dense)             (None, None, 256)         65792     
+                                                                 
+ dropout_6 (Dropout)         (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_7"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_8 (Dense)             (None, None, 256)         65792     
+                                                                 
+ dropout_7 (Dropout)         (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_8"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_9 (Dense)             (None, None, 256)         65792     
+                                                                 
+ dropout_8 (Dropout)         (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_9"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_10 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_9 (Dropout)         (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_10"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_11 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_10 (Dropout)        (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_11"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_12 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_11 (Dropout)        (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_12"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_13 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_12 (Dropout)        (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_13"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_14 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_13 (Dropout)        (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_14"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_15 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_14 (Dropout)        (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_15"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_16 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_15 (Dropout)        (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_16"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_17 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_16 (Dropout)        (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_17"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_18 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_17 (Dropout)        (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Model: "sequential_18"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ dense_19 (Dense)            (None, None, 256)         65792     
+                                                                 
+ dropout_18 (Dropout)        (None, None, 256)         0         
+                                                                 
+=================================================================
+Total params: 65,792
+Trainable params: 65,792
+Non-trainable params: 0
+_________________________________________________________________
+Loading from : [datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950
+Load data from [datasets]/speechbci_willett2023_v4/derived/tfRecords/t12.2022.05.24/train
+SESSION COMPLETE {"session": "t12.2022.05.24", "session_index": 4, "n_trials": 40, "sample_id_rule": "t12.2022.05.24/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.05.24.npz", "phoneme_error_rate_intermediate_not_word_error": 0.14260089686098654, "elapsed_s": 3.5182053389726207}
+SESSION COMPLETE {"session": "t12.2022.05.26", "session_index": 5, "n_trials": 40, "sample_id_rule": "t12.2022.05.26/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.05.26.npz", "phoneme_error_rate_intermediate_not_word_error": 0.14124293785310735, "elapsed_s": 3.6928304500179365}
+SESSION COMPLETE {"session": "t12.2022.06.02", "session_index": 6, "n_trials": 40, "sample_id_rule": "t12.2022.06.02/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.06.02.npz", "phoneme_error_rate_intermediate_not_word_error": 0.14947965941343425, "elapsed_s": 3.1916971519822255}
+SESSION COMPLETE {"session": "t12.2022.06.07", "session_index": 7, "n_trials": 40, "sample_id_rule": "t12.2022.06.07/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.06.07.npz", "phoneme_error_rate_intermediate_not_word_error": 0.20053475935828877, "elapsed_s": 2.870945409988053}
+SESSION COMPLETE {"session": "t12.2022.06.14", "session_index": 8, "n_trials": 40, "sample_id_rule": "t12.2022.06.14/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.06.14.npz", "phoneme_error_rate_intermediate_not_word_error": 0.16733067729083664, "elapsed_s": 3.866681182058528}
+SESSION COMPLETE {"session": "t12.2022.06.16", "session_index": 9, "n_trials": 40, "sample_id_rule": "t12.2022.06.16/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.06.16.npz", "phoneme_error_rate_intermediate_not_word_error": 0.2075, "elapsed_s": 3.6171082030050457}
+SESSION COMPLETE {"session": "t12.2022.06.21", "session_index": 10, "n_trials": 40, "sample_id_rule": "t12.2022.06.21/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.06.21.npz", "phoneme_error_rate_intermediate_not_word_error": 0.1889763779527559, "elapsed_s": 3.7620455359574407}
+SESSION COMPLETE {"session": "t12.2022.06.28", "session_index": 11, "n_trials": 40, "sample_id_rule": "t12.2022.06.28/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.06.28.npz", "phoneme_error_rate_intermediate_not_word_error": 0.19237918215613384, "elapsed_s": 3.1037158709950745}
+SESSION COMPLETE {"session": "t12.2022.07.05", "session_index": 12, "n_trials": 40, "sample_id_rule": "t12.2022.07.05/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.07.05.npz", "phoneme_error_rate_intermediate_not_word_error": 0.159682899207248, "elapsed_s": 3.2830479439580813}
+SESSION COMPLETE {"session": "t12.2022.07.14", "session_index": 13, "n_trials": 40, "sample_id_rule": "t12.2022.07.14/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.07.14.npz", "phoneme_error_rate_intermediate_not_word_error": 0.1623550401427297, "elapsed_s": 3.104019833030179}
+SESSION COMPLETE {"session": "t12.2022.07.21", "session_index": 14, "n_trials": 40, "sample_id_rule": "t12.2022.07.21/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.07.21.npz", "phoneme_error_rate_intermediate_not_word_error": 0.16877256317689532, "elapsed_s": 2.963416194077581}
+SESSION COMPLETE {"session": "t12.2022.07.27", "session_index": 15, "n_trials": 40, "sample_id_rule": "t12.2022.07.27/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.07.27.npz", "phoneme_error_rate_intermediate_not_word_error": 0.15661375661375662, "elapsed_s": 2.916933069936931}
+SESSION COMPLETE {"session": "t12.2022.08.02", "session_index": 16, "n_trials": 40, "sample_id_rule": "t12.2022.08.02/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.08.02.npz", "phoneme_error_rate_intermediate_not_word_error": 0.1696230598669623, "elapsed_s": 2.481822552974336}
+SESSION COMPLETE {"session": "t12.2022.08.11", "session_index": 17, "n_trials": 40, "sample_id_rule": "t12.2022.08.11/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.08.11.npz", "phoneme_error_rate_intermediate_not_word_error": 0.16683119447186576, "elapsed_s": 2.508978736004792}
+SESSION COMPLETE {"session": "t12.2022.08.13", "session_index": 18, "n_trials": 40, "sample_id_rule": "t12.2022.08.13/test/<zero-based TFRecord index>", "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950", "logits": "[scratch]/experiments/meg_intracranial_v1/M01_speechbci/rnn_test_logits/t12.2022.08.13.npz", "phoneme_error_rate_intermediate_not_word_error": 0.1487437185929648, "elapsed_s": 3.4866333110257983}
+WARNING:tensorflow:Unresolved object in checkpoint: (root).bestValCer
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer
+WARNING:tensorflow:Unresolved object in checkpoint: (root).step
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_0._keep_axis
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_0._reduce_axis
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_0._reduce_axis_mask
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_0._broadcast_shape
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_0.mean
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_0.variance
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_0.count
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_1._keep_axis
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_1._reduce_axis
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_1._reduce_axis_mask
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_1._broadcast_shape
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_1.mean
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_1.variance
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_1.count
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_2._keep_axis
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_2._reduce_axis
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_2._reduce_axis_mask
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_2._broadcast_shape
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_2.mean
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_2.variance
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_2.count
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_3._keep_axis
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_3._reduce_axis
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_3._reduce_axis_mask
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_3._broadcast_shape
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_3.mean
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_3.variance
+WARNING:tensorflow:Unresolved object in checkpoint: (root).normLayer_3.count
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer.iter
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer.beta_1
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer.beta_2
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer.decay
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.initStates
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_0.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_0.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_1.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_1.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_10.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_10.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_11.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_11.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_12.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_12.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_13.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_13.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_14.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_14.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_15.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_15.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_16.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_16.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_17.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_17.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_18.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_18.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_2.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_2.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_3.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_3.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_4.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_4.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_5.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_5.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_6.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_6.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_7.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_7.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_8.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_8.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_9.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).inputLayer_9.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.dense.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.dense.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.0.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.0.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.0.cell.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.1.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.1.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.1.cell.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.2.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.2.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.2.cell.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.3.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.3.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.3.cell.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.4.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.4.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'm' for (root).net.rnnLayers.4.cell.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.initStates
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_0.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_0.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_1.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_1.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_10.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_10.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_11.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_11.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_12.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_12.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_13.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_13.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_14.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_14.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_15.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_15.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_16.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_16.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_17.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_17.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_18.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_18.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_2.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_2.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_3.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_3.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_4.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_4.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_5.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_5.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_6.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_6.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_7.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_7.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_8.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_8.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_9.layer_with_weights-0.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).inputLayer_9.layer_with_weights-0.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.dense.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.dense.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.0.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.0.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.0.cell.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.1.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.1.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.1.cell.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.2.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.2.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.2.cell.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.3.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.3.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.3.cell.bias
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.4.cell.kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.4.cell.recurrent_kernel
+WARNING:tensorflow:Unresolved object in checkpoint: (root).optimizer's state 'v' for (root).net.rnnLayers.4.cell.bias
+WARNING:tensorflow:A checkpoint was restored (e.g. tf.train.Checkpoint.restore or tf.keras.Model.load_weights) but not all checkpointed values were used. See above for specific issues. Use expect_partial() on the load status object, e.g. tf.train.Checkpoint.restore(...).expect_partial(), to silence these warnings, or use assert_consumed() to make the check explicit. See https://www.tensorflow.org/guide/checkpoint#loading_mechanics for details.

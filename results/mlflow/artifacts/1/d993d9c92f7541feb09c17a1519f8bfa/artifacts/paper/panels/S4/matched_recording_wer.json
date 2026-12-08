@@ -1,0 +1,11 @@
+{
+  "keys": [
+    "donor_5gram_opt",
+    "aligned_5gram_opt"
+  ],
+  "sample": "591 utterances from one participant",
+  "values_percent": [
+    108.12760055478503,
+    13.841886269070736
+  ]
+}

@@ -1,0 +1,35 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{llrrrr}
+\caption{ZuCo retrieval performance using eye measurements, participant identity and EEG on the same test windows.}\label{tab:zuco-absolute}\\
+\toprule
+Split & Input & Top-1 (\%) & Top-5 (\%) & \begin{tabular}[b]{@{}r@{}}Mean reciprocal\\rank\end{tabular} & \begin{tabular}[b]{@{}r@{}}Percentile\\rank\end{tabular} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Split & Input & Top-1 (\%) & Top-5 (\%) & \begin{tabular}[b]{@{}r@{}}Mean reciprocal\\rank\end{tabular} & \begin{tabular}[b]{@{}r@{}}Percentile\\rank\end{tabular} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Within cohort & Identity only & 1.36 & 7.03 & 0.07519 & 0.52889 \\
+Within cohort & Identity + all eye features & 2.95 & 10.77 & 0.09869 & 0.56316 \\
+Within cohort & Identity + EEG & 2.20 & 12.00 & 0.09468 & 0.55619 \\
+Within cohort & Identity + all eye features + EEG & 3.24 & 12.10 & 0.10637 & 0.58744 \\
+Within cohort & Identity + gaze features & 3.18 & 12.17 & 0.10277 & 0.56851 \\
+Within cohort & Identity + gaze features + EEG & 2.86 & 13.78 & 0.10006 & 0.58167 \\
+Within cohort & Identity + other eye features & 2.57 & 9.21 & 0.09350 & 0.54973 \\
+Within cohort & Identity + other eye features + EEG & 2.69 & 10.43 & 0.09660 & 0.55484 \\
+Person held out & Identity only & 1.96 & 9.60 & 0.08699 & 0.55505 \\
+Person held out & Identity + all eye features & 1.65 & 9.41 & 0.08706 & 0.55073 \\
+Person held out & Identity + EEG & 1.62 & 8.10 & 0.07788 & 0.50412 \\
+Person held out & Identity + all eye features + EEG & 1.22 & 8.33 & 0.07716 & 0.54393 \\
+Person held out & Identity + gaze features & 2.53 & 11.28 & 0.09298 & 0.55164 \\
+Person held out & Identity + gaze features + EEG & 1.84 & 9.16 & 0.08378 & 0.53122 \\
+Person held out & Identity + other eye features & 1.65 & 6.99 & 0.07430 & 0.52449 \\
+Person held out & Identity + other eye features + EEG & 1.95 & 9.36 & 0.07962 & 0.52068 \\
+\end{longtable}
+\begin{tablenote}
+Recordings and eye measurements: ZuCo \citep{zuco2018}. Means give equal weight to ten participants; every condition uses the same 471 three-second test windows in total and 60 target sentences. Mean reciprocal rank is the average over test windows of one divided by the rank of the correct sentence. Identity means that the model is told which participant's data are decoded; it is supplied in every condition and is the only context given. Gaze features are 36 summaries of the recorded left-eye gaze position: the mean and standard deviation of horizontal and vertical position over the whole three-second window and in each of eight time bins. Other eye features are 28 measures: the mean and standard deviation of pupil size over the same nine periods (18), the fraction of valid eye-tracking samples (one), and the count, total duration and mean duration of fixations, saccades and blinks (nine). All eye features combine both groups (64 measures). The 471 test windows are the total across the ten participants (32 to 56 per participant). These groups do not isolate artifact or noise. Within-cohort fits and fits with the evaluated person held out (leave-person-out) are separate tests, not repeated measurements of one fitted model. No confidence interval or fraction of information originating in cortex is estimated.
+\end{tablenote}
+\endgroup

@@ -1,0 +1,49 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "context_only_duration_increment/sentence_ci95_lower": 0.14607623195229122,
+    "context_only_duration_increment/sentence_ci95_upper": 0.2763382964532328,
+    "context_only_duration_increment/sentence_weighted_delta": 0.20932909604519775,
+    "context_only_duration_increment/trial_weighted_delta": 0.2131587057010786,
+    "main score": 0.20932909604519775,
+    "participant_only/aligned_vs_shuffled_eeg/sentence_ci95_lower": 0.0020696798493408646,
+    "participant_only/aligned_vs_shuffled_eeg/sentence_ci95_upper": 0.016700047080979285,
+    "participant_only/aligned_vs_shuffled_eeg/sentence_weighted_delta": 0.009054613935969869,
+    "participant_only/aligned_vs_shuffled_eeg/trial_weighted_delta": 0.008671802773497687,
+    "participant_only/context/percentile_rank": 0.5088751926040062,
+    "participant_only/context_eeg/percentile_rank": 0.6283821263482281,
+    "participant_only/context_eyes/percentile_rank": 0.7377503852080124,
+    "participant_only/context_eyes_eeg/percentile_rank": 0.7452388289676426,
+    "participant_only/eeg_increment_beyond_eyes/sentence_ci95_lower": 0.00018053593848085627,
+    "participant_only/eeg_increment_beyond_eyes/sentence_ci95_upper": 0.016081312774639044,
+    "participant_only/eeg_increment_beyond_eyes/sentence_weighted_delta": 0.007803672316384183,
+    "participant_only/eeg_increment_beyond_eyes/trial_weighted_delta": 0.007488443759630203,
+    "participant_plus_duration/aligned_vs_shuffled_eeg/sentence_ci95_lower": -0.002668585216572505,
+    "participant_plus_duration/aligned_vs_shuffled_eeg/sentence_ci95_upper": 0.01078935577526677,
+    "participant_plus_duration/aligned_vs_shuffled_eeg/sentence_weighted_delta": 0.004197583176396735,
+    "participant_plus_duration/aligned_vs_shuffled_eeg/trial_weighted_delta": 0.004560862865947611,
+    "participant_plus_duration/context/percentile_rank": 0.7220338983050847,
+    "participant_plus_duration/context_eeg/percentile_rank": 0.7294915254237289,
+    "participant_plus_duration/context_eyes/percentile_rank": 0.7408936825885979,
+    "participant_plus_duration/context_eyes_eeg/percentile_rank": 0.7478274268104776,
+    "participant_plus_duration/eeg_increment_beyond_eyes/sentence_ci95_lower": 0.0003613661330822384,
+    "participant_plus_duration/eeg_increment_beyond_eyes/sentence_ci95_upper": 0.01321043236032643,
+    "participant_plus_duration/eeg_increment_beyond_eyes/sentence_weighted_delta": 0.006821249215317013,
+    "participant_plus_duration/eeg_increment_beyond_eyes/trial_weighted_delta": 0.006933744221879817
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791143171201,
+  "name": "Reading EEG contribution · display-duration comparison",
+  "params": {
+    "same_split_and_test_rows_verified": "True",
+    "setup": "duration_ablation"
+  },
+  "run_id": "ee7e96d33d52423eb1d862e869d8c529",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "sentence-weighted retrieval percentile-rank gain from duration",
+    "mlflow.runName": "Reading EEG contribution · display-duration comparison",
+    "neuroai.family": "sentences"
+  }
+}

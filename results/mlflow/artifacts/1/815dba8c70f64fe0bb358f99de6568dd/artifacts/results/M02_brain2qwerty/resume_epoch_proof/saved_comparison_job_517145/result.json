@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "utc": "2026-10-09T20:36:59.206547+00:00",
+  "job_id": "517145",
+  "source_failed_job": "517094",
+  "source_failed_job_preserved": true,
+  "scope": "Read-only pairwise mmap comparison of three saved TRAIN-only checkpoints; no new model calls or updates.",
+  "exact_native_last_checkpoint_epoch_boundary_match": true,
+  "exact_model_optimizer_scheduler_rng_cursor_match": true,
+  "exact_callback_decision_state_match": true,
+  "callback_metadata_exceptions": [
+    {
+      "branch": "segmented",
+      "field": "ModelCheckpoint{'monitor': 'val_CER', 'mode': 'min', 'every_n_train_steps': 0, 'every_n_epochs': 1, 'train_time_interval': None}.current_score",
+      "continuous": 1.0,
+      "resumed": null,
+      "reason": "Serialized, unrestored, non-decision metadata in native Lightning2.5.2"
+    },
+    {
+      "branch": "epoch_segmented",
+      "field": "ModelCheckpoint{'monitor': 'val_CER', 'mode': 'min', 'every_n_train_steps': 0, 'every_n_epochs': 1, 'train_time_interval': None}.current_score",
+      "continuous": 1.0,
+      "resumed": null,
+      "reason": "Serialized, unrestored, non-decision metadata in native Lightning2.5.2"
+    }
+  ],
+  "exception_source": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/lightning/pytorch/callbacks/model_checkpoint.py:342-372",
+  "comparisons": [
+    {
+      "branch": "segmented",
+      "mismatch_paths": []
+    },
+    {
+      "branch": "epoch_segmented",
+      "mismatch_paths": []
+    }
+  ],
+  "mismatch_paths": [],
+  "training": false,
+  "test_scoring": false,
+  "full_cohort_scientific_ready": false
+}

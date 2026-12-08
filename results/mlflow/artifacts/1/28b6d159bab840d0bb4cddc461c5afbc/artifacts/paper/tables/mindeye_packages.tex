@@ -1,0 +1,31 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{rlrrrr}
+\caption{Results of the released MindEye2 models for all four participants.}\label{tab:mindeye-packages}\\
+\toprule
+Person & Model & Images & CLIP cosine & Pixel correlation & Structural similarity \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Person & Model & Images & CLIP cosine & Pixel correlation & Structural similarity \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 1 session, refined & 1000 & 0.60491 & 0.19547 & 0.21446 \\
+1 & 40 sessions, unrefined & 1000 & 0.72631 & 0.31392 & 0.19656 \\
+1 & 40 sessions, refined & 1000 & 0.70425 & 0.32156 & 0.22697 \\
+2 & 1 session, refined & 1000 & 0.59732 & 0.16634 & 0.21746 \\
+2 & 40 sessions, unrefined & 1000 & 0.71774 & 0.27361 & 0.19079 \\
+2 & 40 sessions, refined & 1000 & 0.69294 & 0.28054 & 0.21981 \\
+5 & 1 session, refined & 1000 & 0.61122 & 0.14453 & 0.18659 \\
+5 & 40 sessions, unrefined & 1000 & 0.73639 & 0.25090 & 0.19136 \\
+5 & 40 sessions, refined & 1000 & 0.71063 & 0.25714 & 0.21974 \\
+7 & 1 session, refined & 1000 & 0.56984 & 0.13928 & 0.18532 \\
+7 & 40 sessions, unrefined & 1000 & 0.71374 & 0.23759 & 0.18292 \\
+7 & 40 sessions, refined & 1000 & 0.69429 & 0.24318 & 0.21271 \\
+\end{longtable}
+\begin{tablenote}
+Models are from MindEye2 \citep{mindeye2}; person numbers are the Natural Scenes Dataset participant numbers \citep{nsd}. Models differ in the number of the participant's scanning sessions used for training (1 or 40) and in whether the final image-refinement step is applied. CLIP cosine \citep{clip2021} compares numerical image features of the reconstruction and the viewed image; pixel correlation and structural similarity \citep{ssim2004} compare the images directly; higher values mean closer to the viewed image for all three. Participants and conditions share the same ordered set of 1,000 target images. Comparing released models does not isolate session count or the generative prior. Image order was checked against the release code and the Natural Scenes Dataset image identifiers, without an independent pixel comparison to the original Common Objects in Context (COCO) image files \citep{coco2014}. No population confidence interval or human judgment of realism is reported.
+\end{tablenote}
+\endgroup

@@ -1,0 +1,24 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 13.170154029037803,
+    "profile_fits": 12.0
+  },
+  "mlflow_end_time_ms": 1791934078000,
+  "mlflow_start_time_ms": 1791934061000,
+  "name": "Post-cue word decoding · runtime profile",
+  "params": {},
+  "run_id": "bacb1cb6bf0d417998fe0a06fb3140d0",
+  "source_end_time_ms": 1791934078000,
+  "source_start_time_ms": 1791934061000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "e9c08d8399b8491aa6c85f6999df76b5",
+    "mlflow.runName": "Post-cue word decoding · runtime profile",
+    "neuroai.family": "words",
+    "neuroai.source_end_time_ms": "1791934078000",
+    "neuroai.source_start_time_ms": "1791934061000",
+    "run_kind": "profile"
+  }
+}

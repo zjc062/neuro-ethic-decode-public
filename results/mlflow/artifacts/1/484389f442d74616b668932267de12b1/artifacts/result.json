@@ -1,0 +1,26 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "engineering_fits_discarded": 2.0,
+    "projected_full_cpu_seconds_2x": 485813.71488928795,
+    "source_validation_seconds": 12.468923698877916,
+    "steps_per_engineering_arm": 5.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791934287762,
+  "name": "Sentence clipping checks · training cost profile",
+  "params": {
+    "dataset": "Hollenstein2018Zuco",
+    "seed": "33",
+    "setup": "clipping"
+  },
+  "run_id": "484389f442d74616b668932267de12b1",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "f4ae6b66fb3c4b4585f48945c50879b9",
+    "mlflow.runName": "Sentence clipping checks · training cost profile",
+    "neuroai.family": "sentences",
+    "stage": "profile"
+  }
+}

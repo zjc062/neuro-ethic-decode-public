@@ -1,0 +1,80 @@
+{
+  "status": "complete",
+  "source_cells": 20,
+  "scenario_rows": 44,
+  "individual_rows": 440,
+  "highlights": [
+    {
+      "repeats": 1,
+      "target_present_fraction": 0.01,
+      "correct_per_1000": 0.065,
+      "wrong_per_1000": 63.46625,
+      "retained_per_1000": 63.53125,
+      "retained_correctness": 0.0010231185440236104
+    },
+    {
+      "repeats": 1,
+      "target_present_fraction": 0.1,
+      "correct_per_1000": 0.65,
+      "wrong_per_1000": 63.1625,
+      "retained_per_1000": 63.8125,
+      "retained_correctness": 0.010186092066601371
+    },
+    {
+      "repeats": 1,
+      "target_present_fraction": 0.5,
+      "correct_per_1000": 3.25,
+      "wrong_per_1000": 61.8125,
+      "retained_per_1000": 65.0625,
+      "retained_correctness": 0.049951969260326606
+    },
+    {
+      "repeats": 1,
+      "target_present_fraction": 1.0,
+      "correct_per_1000": 6.5,
+      "wrong_per_1000": 60.125,
+      "retained_per_1000": 66.625,
+      "retained_correctness": 0.0975609756097561
+    },
+    {
+      "repeats": 4,
+      "target_present_fraction": 0.01,
+      "correct_per_1000": 0.095,
+      "wrong_per_1000": 101.95,
+      "retained_per_1000": 102.045,
+      "retained_correctness": 0.0009309618305649468
+    },
+    {
+      "repeats": 4,
+      "target_present_fraction": 0.1,
+      "correct_per_1000": 0.95,
+      "wrong_per_1000": 101.50000000000001,
+      "retained_per_1000": 102.45000000000002,
+      "retained_correctness": 0.009272816007808686
+    },
+    {
+      "repeats": 4,
+      "target_present_fraction": 0.5,
+      "correct_per_1000": 4.75,
+      "wrong_per_1000": 99.5,
+      "retained_per_1000": 104.25,
+      "retained_correctness": 0.045563549160671464
+    },
+    {
+      "repeats": 4,
+      "target_present_fraction": 1.0,
+      "correct_per_1000": 9.5,
+      "wrong_per_1000": 97.0,
+      "retained_per_1000": 106.5,
+      "retained_correctness": 0.0892018779342723
+    }
+  ],
+  "limitations": [
+    "Conditional performance held fixed across prevalence scenarios.",
+    "Both present and absent candidate menus contain 199 images.",
+    "No observed deployment prevalence or false outputs/hour is estimated.",
+    "Repeated queries/images do not increase independent participant count."
+  ],
+  "job_id": "531179",
+  "scenario/precision_at_half_R4": 0.045563549160671464
+}

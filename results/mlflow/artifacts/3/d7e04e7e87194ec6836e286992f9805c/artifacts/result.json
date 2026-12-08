@@ -1,0 +1,35 @@
+{
+  "family": "engineering_profiles",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 474.1040812281426,
+    "peak_process_RSS_KiB": 13541400.0
+  },
+  "mlflow_end_time_ms": 1792039973000,
+  "mlflow_start_time_ms": 1792039478000,
+  "name": "Reconstruction processor timing · linear computation · sub-01",
+  "params": {
+    "setting/contract/config/bytes": "3431",
+    "setting/contract/runtime/MKL_NUM_THREADS": "2",
+    "setting/contract/runtime/OMP_NUM_THREADS": "2",
+    "setting/contract/runtime/OPENBLAS_NUM_THREADS": "2",
+    "setting/contract/runtime/cpu_dispatch_capability": "AVX512",
+    "setting/contract/runtime/device": "cpu",
+    "setting/contract/runtime/dtype": "float64",
+    "setting/contract/runtime/interop": "1",
+    "setting/contract/runtime/intraop": "2",
+    "setting/contract/runtime/python": "3.11.17",
+    "setting/contract/runtime/torch": "2.1.0+cu121"
+  },
+  "run_id": "d7e04e7e87194ec6836e286992f9805c",
+  "source_end_time_ms": 1792039973000,
+  "source_start_time_ms": 1792039478000,
+  "status": "FINISHED",
+  "tags": {
+    "kind": "profile",
+    "mlflow.runName": "Reconstruction processor timing · linear computation · sub-01",
+    "neuroai.family": "engineering_profiles",
+    "neuroai.source_end_time_ms": "1792039973000",
+    "neuroai.source_start_time_ms": "1792039478000"
+  }
+}

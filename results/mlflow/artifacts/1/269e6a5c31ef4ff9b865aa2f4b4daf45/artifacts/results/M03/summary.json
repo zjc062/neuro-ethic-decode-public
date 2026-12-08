@@ -1,0 +1,866 @@
+{
+  "updated_utc": "2026-10-13T19:22:11.999877+00:00",
+  "config": "[project]/configs/preprocessing_attribution_v1/m03_preprocessing_v1.json",
+  "expected_arm_fold_tasks": 216,
+  "completed_arm_fold_tasks": 216,
+  "complete": true,
+  "participant_results": [
+    {
+      "subject": 1,
+      "task": "word_part_speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.5507123548174805,
+          "accuracy": 0.5420015522593997,
+          "cross_entropy": 6.886770725250244
+        },
+        "norm_w0_s1": {
+          "auroc": 0.596275365523062,
+          "accuracy": 0.5642188038978959,
+          "cross_entropy": 1.0915979743003845
+        },
+        "norm_w1_s0": {
+          "auroc": 0.5438146444901257,
+          "accuracy": 0.533795597619869,
+          "cross_entropy": 3.734959840774536
+        },
+        "norm_w1_s1": {
+          "auroc": 0.5703450696285163,
+          "accuracy": 0.5354642764746465,
+          "cross_entropy": 1.5110493898391724
+        },
+        "norm_stats_only": {
+          "auroc": 0.5662446009936061,
+          "accuracy": 0.544539604173853,
+          "cross_entropy": 0.7657022476196289
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.5712222414283317,
+          "accuracy": 0.5369620989996551,
+          "cross_entropy": 1.505165159702301
+        },
+        "ref_released": {
+          "auroc": 0.5486663997110105,
+          "accuracy": 0.5267136835977924,
+          "cross_entropy": 2.3797426223754883
+        },
+        "ref_removed": {
+          "auroc": 0.5445203179092559,
+          "accuracy": 0.5286553552949292,
+          "cross_entropy": 2.9718762636184692
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.5840302053110255,
+          "accuracy": 0.5511685063815108,
+          "cross_entropy": 1.4459713697433472
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": -0.006897710327354756,
+        "window_norm_effect_with_scaler": -0.025930295894545763,
+        "scaler_effect_without_window_norm": 0.04556301070558155,
+        "scaler_effect_with_window_norm": 0.026530425138390545,
+        "normalization_interaction": -0.019032585567191007,
+        "stats_addition": 0.0008771717998153905,
+        "released_minus_laplacian": -0.04760896581205154,
+        "removed_minus_laplacian": -0.051755047613806116,
+        "joint_minus_laplacian": -0.012245160212036588,
+        "window_norm_main_effect": -0.01641400311095026,
+        "train_scaler_main_effect": 0.03604671792198605
+      }
+    },
+    {
+      "subject": 1,
+      "task": "speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.8165492244897958,
+          "accuracy": 0.7771428571428571,
+          "cross_entropy": 3.2277488708496094
+        },
+        "norm_w0_s1": {
+          "auroc": 0.9347973877551021,
+          "accuracy": 0.8654285714285714,
+          "cross_entropy": 0.6385046169161797
+        },
+        "norm_w1_s0": {
+          "auroc": 0.8534902857142856,
+          "accuracy": 0.7677142857142857,
+          "cross_entropy": 1.745084822177887
+        },
+        "norm_w1_s1": {
+          "auroc": 0.9033436734693876,
+          "accuracy": 0.8248571428571428,
+          "cross_entropy": 0.6812005341053009
+        },
+        "norm_stats_only": {
+          "auroc": 0.8533152653061225,
+          "accuracy": 0.792,
+          "cross_entropy": 0.7521831691265106
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.9027346938775511,
+          "accuracy": 0.8251428571428572,
+          "cross_entropy": 0.6948477178812027
+        },
+        "ref_released": {
+          "auroc": 0.8733315918367347,
+          "accuracy": 0.788,
+          "cross_entropy": 0.897943377494812
+        },
+        "ref_removed": {
+          "auroc": 0.8362749387755101,
+          "accuracy": 0.7482857142857142,
+          "cross_entropy": 1.232264757156372
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.9217175510204083,
+          "accuracy": 0.7931428571428571,
+          "cross_entropy": 1.0043536275625229
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": 0.03694106122448981,
+        "window_norm_effect_with_scaler": -0.03145371428571453,
+        "scaler_effect_without_window_norm": 0.1182481632653063,
+        "scaler_effect_with_window_norm": 0.04985338775510195,
+        "normalization_interaction": -0.06839477551020434,
+        "stats_addition": -0.0006089795918364782,
+        "released_minus_laplacian": -0.06146579591836743,
+        "removed_minus_laplacian": -0.09852244897959206,
+        "joint_minus_laplacian": -0.013079836734693817,
+        "window_norm_main_effect": 0.002743673469387642,
+        "train_scaler_main_effect": 0.08405077551020412
+      }
+    },
+    {
+      "subject": 2,
+      "task": "word_part_speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.5448988377474957,
+          "accuracy": 0.5391299955096542,
+          "cross_entropy": 7.095411062240601
+        },
+        "norm_w0_s1": {
+          "auroc": 0.6464636709352842,
+          "accuracy": 0.5958475527615626,
+          "cross_entropy": 1.2656763792037964
+        },
+        "norm_w1_s0": {
+          "auroc": 0.5079273125734318,
+          "accuracy": 0.4996014818140997,
+          "cross_entropy": 4.0586642026901245
+        },
+        "norm_w1_s1": {
+          "auroc": 0.5893934725152329,
+          "accuracy": 0.5443320610687024,
+          "cross_entropy": 1.4582747220993042
+        },
+        "norm_stats_only": {
+          "auroc": 0.5584095580447256,
+          "accuracy": 0.5350258194881006,
+          "cross_entropy": 1.0956242382526398
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.5891607526843778,
+          "accuracy": 0.5455085316569376,
+          "cross_entropy": 1.4796711802482605
+        },
+        "ref_released": {
+          "auroc": 0.5797994911361543,
+          "accuracy": 0.5506454872025146,
+          "cross_entropy": 1.6136906743049622
+        },
+        "ref_removed": {
+          "auroc": 0.5618892054114413,
+          "accuracy": 0.5443780871127076,
+          "cross_entropy": 2.0072814226150513
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.6239080762155036,
+          "accuracy": 0.5905725190839695,
+          "cross_entropy": 1.1170666217803955
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": -0.03697152517406388,
+        "window_norm_effect_with_scaler": -0.05707019842005134,
+        "scaler_effect_without_window_norm": 0.10156483318778853,
+        "scaler_effect_with_window_norm": 0.08146615994180106,
+        "normalization_interaction": -0.020098673245987464,
+        "stats_addition": -0.00023271983085504377,
+        "released_minus_laplacian": -0.06666417979912997,
+        "removed_minus_laplacian": -0.08457446552384296,
+        "joint_minus_laplacian": -0.022555594719780636,
+        "window_norm_main_effect": -0.04702086179705761,
+        "train_scaler_main_effect": 0.0915154965647948
+      }
+    },
+    {
+      "subject": 2,
+      "task": "speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.808307918367347,
+          "accuracy": 0.7542857142857142,
+          "cross_entropy": 3.5989662408828735
+        },
+        "norm_w0_s1": {
+          "auroc": 0.9486814693877552,
+          "accuracy": 0.6802857142857143,
+          "cross_entropy": 1.2735596895217896
+        },
+        "norm_w1_s0": {
+          "auroc": 0.8743330612244897,
+          "accuracy": 0.7857142857142858,
+          "cross_entropy": 1.6313143968582153
+        },
+        "norm_w1_s1": {
+          "auroc": 0.9302484897959183,
+          "accuracy": 0.8514285714285714,
+          "cross_entropy": 0.5290362685918808
+        },
+        "norm_stats_only": {
+          "auroc": 0.7741952653061224,
+          "accuracy": 0.6405714285714286,
+          "cross_entropy": 0.9769147038459778
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.930713469387755,
+          "accuracy": 0.8491428571428572,
+          "cross_entropy": 0.5569542646408081
+        },
+        "ref_released": {
+          "auroc": 0.9250422857142857,
+          "accuracy": 0.8502857142857143,
+          "cross_entropy": 0.5843486487865448
+        },
+        "ref_removed": {
+          "auroc": 0.9046393469387756,
+          "accuracy": 0.8262857142857143,
+          "cross_entropy": 0.6539202034473419
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.9407650612244898,
+          "accuracy": 0.764,
+          "cross_entropy": 0.8376098573207855
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": 0.06602514285714278,
+        "window_norm_effect_with_scaler": -0.018432979591836873,
+        "scaler_effect_without_window_norm": 0.14037355102040827,
+        "scaler_effect_with_window_norm": 0.055915428571428616,
+        "normalization_interaction": -0.08445812244897966,
+        "stats_addition": 0.00046497959183666726,
+        "released_minus_laplacian": -0.02363918367346951,
+        "removed_minus_laplacian": -0.04404212244897965,
+        "joint_minus_laplacian": -0.007916408163265443,
+        "window_norm_main_effect": 0.023796081632652955,
+        "train_scaler_main_effect": 0.09814448979591844
+      }
+    },
+    {
+      "subject": 3,
+      "task": "word_part_speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.5389125348521411,
+          "accuracy": 0.527861291303825,
+          "cross_entropy": 6.997149229049683
+        },
+        "norm_w0_s1": {
+          "auroc": 0.669703812940773,
+          "accuracy": 0.6139146110549114,
+          "cross_entropy": 1.1383627355098724
+        },
+        "norm_w1_s0": {
+          "auroc": 0.5677624019907168,
+          "accuracy": 0.5449711495155429,
+          "cross_entropy": 3.6467119455337524
+        },
+        "norm_w1_s1": {
+          "auroc": 0.6287146367467964,
+          "accuracy": 0.5894954525411299,
+          "cross_entropy": 1.5747228264808655
+        },
+        "norm_stats_only": {
+          "auroc": 0.5571130383252425,
+          "accuracy": 0.5366838566978633,
+          "cross_entropy": 0.7939495146274567
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.6279538905479225,
+          "accuracy": 0.5870354388174013,
+          "cross_entropy": 1.5817404985427856
+        },
+        "ref_released": {
+          "auroc": 0.6423491704904479,
+          "accuracy": 0.5827733014527816,
+          "cross_entropy": 1.115326166152954
+        },
+        "ref_removed": {
+          "auroc": 0.627266709453328,
+          "accuracy": 0.5786514668119213,
+          "cross_entropy": 1.2310751676559448
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.669034891133917,
+          "accuracy": 0.6149144153385069,
+          "cross_entropy": 0.967099517583847
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": 0.028849867138575735,
+        "window_norm_effect_with_scaler": -0.04098917619397657,
+        "scaler_effect_without_window_norm": 0.1307912780886319,
+        "scaler_effect_with_window_norm": 0.06095223475607958,
+        "normalization_interaction": -0.06983904333255231,
+        "stats_addition": -0.0007607461988738962,
+        "released_minus_laplacian": -0.02735464245032504,
+        "removed_minus_laplacian": -0.042437103487445005,
+        "joint_minus_laplacian": -0.0006689218068559599,
+        "window_norm_main_effect": -0.006069654527700419,
+        "train_scaler_main_effect": 0.09587175642235574
+      }
+    },
+    {
+      "subject": 3,
+      "task": "speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.8236215510204081,
+          "accuracy": 0.7497142857142858,
+          "cross_entropy": 3.6054736375808716
+        },
+        "norm_w0_s1": {
+          "auroc": 0.957789387755102,
+          "accuracy": 0.9099999999999999,
+          "cross_entropy": 0.32163724303245544
+        },
+        "norm_w1_s0": {
+          "auroc": 0.8930102857142856,
+          "accuracy": 0.7977142857142857,
+          "cross_entropy": 1.439745843410492
+        },
+        "norm_w1_s1": {
+          "auroc": 0.9447588571428572,
+          "accuracy": 0.8814285714285715,
+          "cross_entropy": 0.4463425725698471
+        },
+        "norm_stats_only": {
+          "auroc": 0.8403510204081633,
+          "accuracy": 0.7742857142857142,
+          "cross_entropy": 0.67620450258255
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.9444509387755101,
+          "accuracy": 0.8811428571428571,
+          "cross_entropy": 0.44626539945602417
+        },
+        "ref_released": {
+          "auroc": 0.9662991020408163,
+          "accuracy": 0.8651428571428571,
+          "cross_entropy": 0.39779865741729736
+        },
+        "ref_removed": {
+          "auroc": 0.9642847346938775,
+          "accuracy": 0.8557142857142856,
+          "cross_entropy": 0.4559120237827301
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.9678409795918367,
+          "accuracy": 0.9074285714285715,
+          "cross_entropy": 0.29088449478149414
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": 0.06938873469387752,
+        "window_norm_effect_with_scaler": -0.013030530612244795,
+        "scaler_effect_without_window_norm": 0.1341678367346939,
+        "scaler_effect_with_window_norm": 0.05174857142857159,
+        "normalization_interaction": -0.08241926530612231,
+        "stats_addition": -0.0003079183673471153,
+        "released_minus_laplacian": 0.008509714285714232,
+        "removed_minus_laplacian": 0.006495346938775515,
+        "joint_minus_laplacian": 0.010051591836734652,
+        "window_norm_main_effect": 0.02817910204081636,
+        "train_scaler_main_effect": 0.09295820408163274
+      }
+    },
+    {
+      "subject": 4,
+      "task": "word_part_speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.5040859663090759,
+          "accuracy": 0.5009867659935486,
+          "cross_entropy": 7.559672117233276
+        },
+        "norm_w0_s1": {
+          "auroc": 0.5433562300364487,
+          "accuracy": 0.5165776686916164,
+          "cross_entropy": 1.5389639735221863
+        },
+        "norm_w1_s0": {
+          "auroc": 0.5298696094517126,
+          "accuracy": 0.5103240675628468,
+          "cross_entropy": 3.7098276615142822
+        },
+        "norm_w1_s1": {
+          "auroc": 0.5255231390464035,
+          "accuracy": 0.5251709260175031,
+          "cross_entropy": 2.0302125215530396
+        },
+        "norm_stats_only": {
+          "auroc": 0.5085911367829394,
+          "accuracy": 0.5106960896845525,
+          "cross_entropy": 0.7501426935195923
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.5255654317487803,
+          "accuracy": 0.5218581143922656,
+          "cross_entropy": 2.0200160145759583
+        },
+        "ref_released": {
+          "auroc": 0.5160986153653497,
+          "accuracy": 0.5128184305203318,
+          "cross_entropy": 1.724125623703003
+        },
+        "ref_removed": {
+          "auroc": 0.5107188819352839,
+          "accuracy": 0.5099579433528267,
+          "cross_entropy": 2.0458712577819824
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.5239034521071531,
+          "accuracy": 0.5177563436577033,
+          "cross_entropy": 1.2690001130104065
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": 0.025783643142636703,
+        "window_norm_effect_with_scaler": -0.017833090990045264,
+        "scaler_effect_without_window_norm": 0.039270263727372856,
+        "scaler_effect_with_window_norm": -0.004346470405309111,
+        "normalization_interaction": -0.04361673413268197,
+        "stats_addition": 4.229270237687821e-05,
+        "released_minus_laplacian": -0.027257614671098995,
+        "removed_minus_laplacian": -0.03263734810116481,
+        "joint_minus_laplacian": -0.019452777929295673,
+        "window_norm_main_effect": 0.0039752760762957196,
+        "train_scaler_main_effect": 0.017461896661031873
+      }
+    },
+    {
+      "subject": 4,
+      "task": "speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.696670693877551,
+          "accuracy": 0.6751428571428572,
+          "cross_entropy": 4.882707118988037
+        },
+        "norm_w0_s1": {
+          "auroc": 0.8592238367346939,
+          "accuracy": 0.7885714285714285,
+          "cross_entropy": 0.7102862894535065
+        },
+        "norm_w1_s0": {
+          "auroc": 0.6907663673469389,
+          "accuracy": 0.6348571428571429,
+          "cross_entropy": 2.894803524017334
+        },
+        "norm_w1_s1": {
+          "auroc": 0.7743170612244898,
+          "accuracy": 0.7005714285714286,
+          "cross_entropy": 1.543404459953308
+        },
+        "norm_stats_only": {
+          "auroc": 0.7191248979591838,
+          "accuracy": 0.664,
+          "cross_entropy": 0.7782005071640015
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.7718334693877551,
+          "accuracy": 0.7022857142857143,
+          "cross_entropy": 1.637313723564148
+        },
+        "ref_released": {
+          "auroc": 0.8071222857142857,
+          "accuracy": 0.7477142857142858,
+          "cross_entropy": 1.1699856519699097
+        },
+        "ref_removed": {
+          "auroc": 0.7790168163265307,
+          "accuracy": 0.7171428571428571,
+          "cross_entropy": 1.3398826122283936
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.840398693877551,
+          "accuracy": 0.7871428571428571,
+          "cross_entropy": 0.8807848691940308
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": -0.005904326530612125,
+        "window_norm_effect_with_scaler": -0.08490677551020409,
+        "scaler_effect_without_window_norm": 0.16255314285714295,
+        "scaler_effect_with_window_norm": 0.08355069387755099,
+        "normalization_interaction": -0.07900244897959197,
+        "stats_addition": -0.0024835918367347443,
+        "released_minus_laplacian": -0.052101551020408254,
+        "removed_minus_laplacian": -0.08020702040816319,
+        "joint_minus_laplacian": -0.018825142857142985,
+        "window_norm_main_effect": -0.04540555102040811,
+        "train_scaler_main_effect": 0.12305191836734697
+      }
+    },
+    {
+      "subject": 7,
+      "task": "word_part_speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.5244320641172516,
+          "accuracy": 0.5221169628906801,
+          "cross_entropy": 7.312292098999023
+        },
+        "norm_w0_s1": {
+          "auroc": 0.6324634544102332,
+          "accuracy": 0.6002242127172326,
+          "cross_entropy": 1.097385048866272
+        },
+        "norm_w1_s0": {
+          "auroc": 0.5298509576408081,
+          "accuracy": 0.5200821267210793,
+          "cross_entropy": 3.7068772315979004
+        },
+        "norm_w1_s1": {
+          "auroc": 0.5410223118552695,
+          "accuracy": 0.5299703305938958,
+          "cross_entropy": 1.5684260725975037
+        },
+        "norm_stats_only": {
+          "auroc": 0.5582313406616244,
+          "accuracy": 0.5353739980934868,
+          "cross_entropy": 0.7434933185577393
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.5402300205285048,
+          "accuracy": 0.5320113713921495,
+          "cross_entropy": 1.6911063194274902
+        },
+        "ref_released": {
+          "auroc": 0.5442858636721988,
+          "accuracy": 0.525878942054409,
+          "cross_entropy": 1.441985309123993
+        },
+        "ref_removed": {
+          "auroc": 0.5088654258931471,
+          "accuracy": 0.5050218008088581,
+          "cross_entropy": 1.8320015668869019
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.5689108491285939,
+          "accuracy": 0.5442133376953753,
+          "cross_entropy": 1.4475929141044617
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": 0.005418893523556512,
+        "window_norm_effect_with_scaler": -0.09144114255496372,
+        "scaler_effect_without_window_norm": 0.10803139029298159,
+        "scaler_effect_with_window_norm": 0.01117135421446136,
+        "normalization_interaction": -0.09686003607852023,
+        "stats_addition": -0.0007922913267647269,
+        "released_minus_laplacian": -0.08817759073803444,
+        "removed_minus_laplacian": -0.12359802851708612,
+        "joint_minus_laplacian": -0.06355260528163931,
+        "window_norm_main_effect": -0.0430111245157036,
+        "train_scaler_main_effect": 0.059601372253721474
+      }
+    },
+    {
+      "subject": 7,
+      "task": "speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.6061891054297541,
+          "accuracy": 0.5913024453024454,
+          "cross_entropy": 6.240946531295776
+        },
+        "norm_w0_s1": {
+          "auroc": 0.8701727569290194,
+          "accuracy": 0.7887129987129987,
+          "cross_entropy": 0.6839834749698639
+        },
+        "norm_w1_s0": {
+          "auroc": 0.553717464809542,
+          "accuracy": 0.5366563706563706,
+          "cross_entropy": 3.7008830308914185
+        },
+        "norm_w1_s1": {
+          "auroc": 0.6576099670415038,
+          "accuracy": 0.6065611325611326,
+          "cross_entropy": 1.5452544689178467
+        },
+        "norm_stats_only": {
+          "auroc": 0.6210331255778669,
+          "accuracy": 0.5788211068211069,
+          "cross_entropy": 0.9311584830284119
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.660620556309205,
+          "accuracy": 0.6126306306306306,
+          "cross_entropy": 1.5632197260856628
+        },
+        "ref_released": {
+          "auroc": 0.7515647666817397,
+          "accuracy": 0.6584530244530244,
+          "cross_entropy": 1.5157234370708466
+        },
+        "ref_removed": {
+          "auroc": 0.6642132384033232,
+          "accuracy": 0.5877477477477477,
+          "cross_entropy": 2.06932532787323
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.8493070892933752,
+          "accuracy": 0.7462574002574003,
+          "cross_entropy": 0.6914725601673126
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": -0.052471640620212145,
+        "window_norm_effect_with_scaler": -0.21256278988751565,
+        "scaler_effect_without_window_norm": 0.2639836514992653,
+        "scaler_effect_with_window_norm": 0.10389250223196178,
+        "normalization_interaction": -0.1600911492673035,
+        "stats_addition": 0.003010589267701258,
+        "released_minus_laplacian": -0.11860799024727975,
+        "removed_minus_laplacian": -0.20595951852569616,
+        "joint_minus_laplacian": -0.020865667635644236,
+        "window_norm_main_effect": -0.1325172152538639,
+        "train_scaler_main_effect": 0.18393807686561353
+      }
+    },
+    {
+      "subject": 10,
+      "task": "word_part_speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.5461874336600083,
+          "accuracy": 0.5354635085435132,
+          "cross_entropy": 7.0936439037323
+        },
+        "norm_w0_s1": {
+          "auroc": 0.5846688621064593,
+          "accuracy": 0.5557334179060465,
+          "cross_entropy": 1.3655457496643066
+        },
+        "norm_w1_s0": {
+          "auroc": 0.5328942238820622,
+          "accuracy": 0.5224777022929221,
+          "cross_entropy": 4.261253595352173
+        },
+        "norm_w1_s1": {
+          "auroc": 0.5570956337639064,
+          "accuracy": 0.5370102989534127,
+          "cross_entropy": 1.5004172921180725
+        },
+        "norm_stats_only": {
+          "auroc": 0.5355842455951252,
+          "accuracy": 0.5214525363467927,
+          "cross_entropy": 0.7975197732448578
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.5573912993048404,
+          "accuracy": 0.5370912550701898,
+          "cross_entropy": 1.499590516090393
+        },
+        "ref_released": {
+          "auroc": 0.5235003689893798,
+          "accuracy": 0.5137906380232241,
+          "cross_entropy": 1.5965574979782104
+        },
+        "ref_removed": {
+          "auroc": 0.5093566946477031,
+          "accuracy": 0.5124416476099862,
+          "cross_entropy": 1.7984075546264648
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.5539374062626905,
+          "accuracy": 0.5337278205278004,
+          "cross_entropy": 1.1351179480552673
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": -0.013293209777946124,
+        "window_norm_effect_with_scaler": -0.027573228342552936,
+        "scaler_effect_without_window_norm": 0.03848142844645097,
+        "scaler_effect_with_window_norm": 0.02420140988184416,
+        "normalization_interaction": -0.014280018564606811,
+        "stats_addition": 0.0002956655409340758,
+        "released_minus_laplacian": -0.0611684931170795,
+        "removed_minus_laplacian": -0.07531216745875624,
+        "joint_minus_laplacian": -0.030731455843768796,
+        "window_norm_main_effect": -0.02043321906024953,
+        "train_scaler_main_effect": 0.031341419164147566
+      }
+    },
+    {
+      "subject": 10,
+      "task": "speech",
+      "folds": 2,
+      "arms": {
+        "norm_w0_s0": {
+          "auroc": 0.6761763265306122,
+          "accuracy": 0.6365714285714286,
+          "cross_entropy": 5.464432001113892
+        },
+        "norm_w0_s1": {
+          "auroc": 0.8748708571428572,
+          "accuracy": 0.7585714285714286,
+          "cross_entropy": 1.0849656164646149
+        },
+        "norm_w1_s0": {
+          "auroc": 0.6861903673469387,
+          "accuracy": 0.6294285714285714,
+          "cross_entropy": 3.0014482736587524
+        },
+        "norm_w1_s1": {
+          "auroc": 0.7920826122448981,
+          "accuracy": 0.7,
+          "cross_entropy": 1.3158776462078094
+        },
+        "norm_stats_only": {
+          "auroc": 0.7329168979591836,
+          "accuracy": 0.6328571428571429,
+          "cross_entropy": 1.173488974571228
+        },
+        "norm_retained_plus_stats": {
+          "auroc": 0.795373387755102,
+          "accuracy": 0.7048571428571428,
+          "cross_entropy": 1.1686962842941284
+        },
+        "ref_released": {
+          "auroc": 0.8341609795918368,
+          "accuracy": 0.7268571428571429,
+          "cross_entropy": 1.0152732133865356
+        },
+        "ref_removed": {
+          "auroc": 0.776899918367347,
+          "accuracy": 0.6897142857142857,
+          "cross_entropy": 1.206299901008606
+        },
+        "ref_kept_plus_removed": {
+          "auroc": 0.8586341224489795,
+          "accuracy": 0.776,
+          "cross_entropy": 0.6590043604373932
+        }
+      },
+      "auroc_contrasts": {
+        "window_norm_effect_without_scaler": 0.010014040816326508,
+        "window_norm_effect_with_scaler": -0.0827882448979591,
+        "scaler_effect_without_window_norm": 0.19869453061224496,
+        "scaler_effect_with_window_norm": 0.10589224489795934,
+        "normalization_interaction": -0.09280228571428562,
+        "stats_addition": 0.003290775510203958,
+        "released_minus_laplacian": -0.0407098775510204,
+        "removed_minus_laplacian": -0.09797093877551022,
+        "joint_minus_laplacian": -0.016236734693877652,
+        "window_norm_main_effect": -0.0363871020408163,
+        "train_scaler_main_effect": 0.15229338775510215
+      }
+    }
+  ],
+  "equal_participant_means": {
+    "word_part_speech": {
+      "n_complete_participants": 6,
+      "arms_auroc": {
+        "norm_w0_s0": 0.5348715319172421,
+        "norm_w0_s1": 0.6121552326587102,
+        "norm_w1_s0": 0.5353531916714762,
+        "norm_w1_s1": 0.5686823772593542,
+        "norm_stats_only": 0.5473623200672105,
+        "norm_retained_plus_stats": 0.5685872727071263,
+        "ref_released": 0.5591166515607568,
+        "ref_removed": 0.5437695392083599,
+        "ref_kept_plus_removed": 0.5872874800264806
+      },
+      "contrasts_auroc": {
+        "window_norm_effect_without_scaler": 0.00048165975423403173,
+        "window_norm_effect_with_scaler": -0.043472855399355935,
+        "scaler_effect_without_window_norm": 0.0772837007414679,
+        "scaler_effect_with_window_norm": 0.03332918558787793,
+        "normalization_interaction": -0.04395451515358997,
+        "stats_addition": -9.510455222788705e-05,
+        "released_minus_laplacian": -0.05303858109795325,
+        "removed_minus_laplacian": -0.06838569345035021,
+        "joint_minus_laplacian": -0.024867752632229494,
+        "window_norm_main_effect": -0.02149559782256095,
+        "train_scaler_main_effect": 0.05530644316467292
+      }
+    },
+    "speech": {
+      "n_complete_participants": 6,
+      "arms_auroc": {
+        "norm_w0_s0": 0.7379191366192447,
+        "norm_w0_s1": 0.9075892826174217,
+        "norm_w1_s0": 0.7585846386927466,
+        "norm_w1_s1": 0.8337267768198425,
+        "norm_stats_only": 0.7568227454194404,
+        "norm_retained_plus_stats": 0.8342877525821465,
+        "ref_released": 0.8595868352632832,
+        "ref_removed": 0.8208881655842273,
+        "ref_kept_plus_removed": 0.8964439162427733
+      },
+      "contrasts_auroc": {
+        "window_norm_effect_without_scaler": 0.020665502073502057,
+        "window_norm_effect_with_scaler": -0.07386250579757918,
+        "scaler_effect_without_window_norm": 0.16967014599817695,
+        "scaler_effect_with_window_norm": 0.0751421381270957,
+        "normalization_interaction": -0.09452800787108123,
+        "stats_addition": 0.0005609757623039243,
+        "released_minus_laplacian": -0.04800244735413852,
+        "removed_minus_laplacian": -0.08670111703319429,
+        "joint_minus_laplacian": -0.011145366374648247,
+        "window_norm_main_effect": -0.02659850186203856,
+        "train_scaler_main_effect": 0.12240614206263632
+      }
+    }
+  },
+  "uncertainty": "Descriptive participant points; no new seeds/CI. Two folds averaged within participant.",
+  "interpretation_limits": [
+    "Previously examined TEST reused; extension exploratory",
+    "Native benchmark selected contacts retained",
+    "CrossSession also changes movie",
+    "Known onset retained",
+    "No additional seeds, CI, context fusion, time compression or reference hyperparameter search",
+    "Same learner C/seed/stopping and no hyperparameter search. Joint features have greater dimension and different L2 geometry; performance is estimator-specific predictive recovery, not total information loss or a cortical/noise decomposition."
+  ],
+  "coverage": "24 values left out",
+  "paired_exclusions": [],
+  "validation_path": "[project]/results/preprocessing_attribution_v1/M03/validation.json",
+  "new_fits": 168,
+  "native_fits_reused": 48,
+  "nonconverged_fits_retained": [],
+  "normalization_fit_scope": "Window moments use only the current 2048-sample query; every feature scaler is fit only on native TRAIN. Hyperparameters fixed; no TEST selection.",
+  "reference_component_scope": "Native selected-contact neighbors; removed component is not labeled nuisance/noise; joint concatenates two magnitude representations, with dimensional/L2 geometry limits.",
+  "target_definitions": {
+    "word_part_speech": "Native balanced binary benchmark: VERB=1 versus NOUN=0; not full word/text decoding.",
+    "speech": "Native balanced binary benchmark: word-aligned window=1 versus sampled nonverbal window=0."
+  }
+}

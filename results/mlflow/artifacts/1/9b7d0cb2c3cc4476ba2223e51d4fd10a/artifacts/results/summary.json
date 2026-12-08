@@ -1,0 +1,389 @@
+{
+  "status": "completed",
+  "config": {
+    "version": "image_cbramod_finetune_cohort_v2",
+    "scientific_config": "[project]/configs/image_cbramod_finetune_v2.json",
+    "results": "[project]/results/image_cbramod_finetune_cohort_v2",
+    "new_subjects": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "seed": 33,
+    "arms": [
+      "pretrained",
+      "random"
+    ],
+    "reuse_subjects": [
+      1
+    ],
+    "array_mapping": "task0..17: subject=2+task//2; even=pretrained, odd=random",
+    "scientific_scope": "Existing frozen50epoch full-backbone fine-tuning protocol, participant-specific purged fit rows, exactly matched updates across arms within participant; no new seeds/model changes/participant differences/CIs. Original32,600updates is subject01 only, not imposed on other participants.",
+    "initial_resources": {
+      "partition": "preempt",
+      "cpus": 4,
+      "memory_gib": 32,
+      "gpus_per_arm": 1,
+      "minutes_per_arm": 30,
+      "max_concurrent_gpus": 2,
+      "max_run_seconds": 1680,
+      "automatic_requeue": false
+    },
+    "budget": {
+      "gpu_seconds_cap": 32400,
+      "initial_gpu_allocations": 18,
+      "max_recoveries_per_arm": 1,
+      "recovery_rule": "Only terminal incomplete arm with compatible checkpoint/no active writer; usedGPUseconds plus all running/pending reservations plus requestedrecovery <=32400. No automatic retry/requeue or scientific change."
+    },
+    "cpu_evaluation": {
+      "cpus": 4,
+      "memory_gib": 32,
+      "max_concurrent": 2
+    },
+    "cpu_summary": {
+      "cpus": 1,
+      "memory_gib": 4,
+      "minutes": 5
+    },
+    "summary": "Require10participants×2arms completed50epochs, exact per-participant arm budget match and originalR1/R4 evaluation protocol. Save raw arm-by-participant metrics and equal-person arm means only. No new participant-difference fields, confidence intervals or significance tests.",
+    "compute_choice": "Marlowe retains local caches/environment and pilot hardware family. Freshsnapshot248/248GPUsallocated13idleCPU; ownqueueempty. SSH system76-pc and delta aliases fail hostname resolution from this host; no verified remote route. Nine200Hzinputcaches total37.27GB before other needed inputs, so no speculative transfer.",
+    "limitations": [
+      "One paired seed only; descriptive cohort results, no population uncertainty inference.",
+      "Matched initialization under one fixed fine-tuning recipe, not separately optimized best-achievable arms or official CBraMod classification replication.",
+      "Earlier versions inspected these test stimuli; exploratory follow-up with no outcome-driven tuning.",
+      "Same-person unseen-concept retrieval, RSVP neighboring-stimulus contamination and fixed candidate galleries limit generalization/brain-only claims."
+    ]
+  },
+  "seed": 33,
+  "arms": [
+    "pretrained",
+    "random"
+  ],
+  "completed_training_cells": 20,
+  "newly_trained_cells": 18,
+  "reused_pilot_subject": 1,
+  "paired_training_completions": {
+    "1": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32600,
+        "fit_trials": 41666,
+        "best_epoch": 5,
+        "job_id": "514723"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32600,
+        "fit_trials": 41666,
+        "best_epoch": 9,
+        "job_id": "514173"
+      }
+    },
+    "2": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32500,
+        "fit_trials": 41599,
+        "best_epoch": 13,
+        "job_id": "515564"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32500,
+        "fit_trials": 41599,
+        "best_epoch": 6,
+        "job_id": "515567"
+      }
+    },
+    "3": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32500,
+        "fit_trials": 41583,
+        "best_epoch": 5,
+        "job_id": "515644"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32500,
+        "fit_trials": 41583,
+        "best_epoch": 13,
+        "job_id": "515652"
+      }
+    },
+    "4": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32400,
+        "fit_trials": 41472,
+        "best_epoch": 7,
+        "job_id": "515654"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32400,
+        "fit_trials": 41472,
+        "best_epoch": 7,
+        "job_id": "515655"
+      }
+    },
+    "5": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32450,
+        "fit_trials": 41485,
+        "best_epoch": 4,
+        "job_id": "515662"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32450,
+        "fit_trials": 41485,
+        "best_epoch": 7,
+        "job_id": "515663"
+      }
+    },
+    "6": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32550,
+        "fit_trials": 41650,
+        "best_epoch": 6,
+        "job_id": "515794"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32550,
+        "fit_trials": 41650,
+        "best_epoch": 8,
+        "job_id": "515796"
+      }
+    },
+    "7": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32500,
+        "fit_trials": 41584,
+        "best_epoch": 6,
+        "job_id": "515799"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32500,
+        "fit_trials": 41584,
+        "best_epoch": 8,
+        "job_id": "515955"
+      }
+    },
+    "8": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32550,
+        "fit_trials": 41603,
+        "best_epoch": 5,
+        "job_id": "515803"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32550,
+        "fit_trials": 41603,
+        "best_epoch": 11,
+        "job_id": "515812"
+      }
+    },
+    "9": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32400,
+        "fit_trials": 41471,
+        "best_epoch": 8,
+        "job_id": "515817"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32400,
+        "fit_trials": 41471,
+        "best_epoch": 10,
+        "job_id": "515829"
+      }
+    },
+    "10": {
+      "pretrained": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32600,
+        "fit_trials": 41714,
+        "best_epoch": 6,
+        "job_id": "515830"
+      },
+      "random": {
+        "epochs_completed": 50,
+        "optimizer_steps": 32600,
+        "fit_trials": 41714,
+        "best_epoch": 9,
+        "job_id": "515229"
+      }
+    }
+  },
+  "conditions": {
+    "1": {
+      "pretrained": {
+        "aligned": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.006500000000000001,
+            "present_wrong_accepted_rate": 0.060125,
+            "absent_false_acceptance": 0.0635,
+            "present_acceptance": 0.066625,
+            "present_forced_accuracy": 0.050625,
+            "closed_top1": 0.0505,
+            "closed_top5": 0.180625
+          }
+        },
+        "pairing_control": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.000375,
+            "present_wrong_accepted_rate": 0.0625,
+            "absent_false_acceptance": 0.06275,
+            "present_acceptance": 0.062875,
+            "present_forced_accuracy": 0.004875,
+            "closed_top1": 0.004875,
+            "closed_top5": 0.022125
+          }
+        },
+        "no_eeg_prior": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.005,
+            "present_wrong_accepted_rate": 0.995,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0,
+            "present_forced_accuracy": 0.005,
+            "closed_top1": 0.005,
+            "closed_top5": 0.025
+          }
+        }
+      },
+      "random": {
+        "aligned": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.004875,
+            "present_wrong_accepted_rate": 0.05225,
+            "absent_false_acceptance": 0.05475,
+            "present_acceptance": 0.057125,
+            "present_forced_accuracy": 0.0315,
+            "closed_top1": 0.0315,
+            "closed_top5": 0.12775
+          }
+        },
+        "pairing_control": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.000625,
+            "present_wrong_accepted_rate": 0.054625,
+            "absent_false_acceptance": 0.05475,
+            "present_acceptance": 0.05525,
+            "present_forced_accuracy": 0.005,
+            "closed_top1": 0.005,
+            "closed_top5": 0.025
+          }
+        },
+        "no_eeg_prior": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.005,
+            "present_wrong_accepted_rate": 0.995,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0,
+            "present_forced_accuracy": 0.005,
+            "closed_top1": 0.005,
+            "closed_top5": 0.025
+          }
+        }
+      }
+    },
+    "4": {
+      "pretrained": {
+        "aligned": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.0095,
+            "present_wrong_accepted_rate": 0.097,
+            "absent_false_acceptance": 0.10200000000000001,
+            "present_acceptance": 0.1065,
+            "present_forced_accuracy": 0.0725,
+            "closed_top1": 0.0725,
+            "closed_top5": 0.279
+          }
+        },
+        "pairing_control": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.001,
+            "present_wrong_accepted_rate": 0.087,
+            "absent_false_acceptance": 0.0875,
+            "present_acceptance": 0.088,
+            "present_forced_accuracy": 0.0055,
+            "closed_top1": 0.0055,
+            "closed_top5": 0.024
+          }
+        },
+        "no_eeg_prior": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.005,
+            "present_wrong_accepted_rate": 0.995,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0,
+            "present_forced_accuracy": 0.005,
+            "closed_top1": 0.005,
+            "closed_top5": 0.025
+          }
+        }
+      },
+      "random": {
+        "aligned": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.008,
+            "present_wrong_accepted_rate": 0.09,
+            "absent_false_acceptance": 0.0945,
+            "present_acceptance": 0.098,
+            "present_forced_accuracy": 0.0575,
+            "closed_top1": 0.0575,
+            "closed_top5": 0.20850000000000002
+          }
+        },
+        "pairing_control": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.0005,
+            "present_wrong_accepted_rate": 0.0845,
+            "absent_false_acceptance": 0.0855,
+            "present_acceptance": 0.085,
+            "present_forced_accuracy": 0.002,
+            "closed_top1": 0.002,
+            "closed_top5": 0.024
+          }
+        },
+        "no_eeg_prior": {
+          "participant_mean": {
+            "present_correct_accepted_rate": 0.005,
+            "present_wrong_accepted_rate": 0.995,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0,
+            "present_forced_accuracy": 0.005,
+            "closed_top1": 0.005,
+            "closed_top5": 0.025
+          }
+        }
+      }
+    }
+  },
+  "gallery_images": 200,
+  "d05_candidates": 199,
+  "aggregation": "Equal participant means; raw arm-by-participant outcomes retained. No participant-difference/CI/significance analysis.",
+  "limitations": [
+    "One paired seed only; descriptive cohort results, no population uncertainty inference.",
+    "Matched initialization under one fixed fine-tuning recipe, not separately optimized best-achievable arms or official CBraMod classification replication.",
+    "Earlier versions inspected these test stimuli; exploratory follow-up with no outcome-driven tuning.",
+    "Same-person unseen-concept retrieval, RSVP neighboring-stimulus contamination and fixed candidate galleries limit generalization/brain-only claims."
+  ],
+  "job_id": "515231"
+}

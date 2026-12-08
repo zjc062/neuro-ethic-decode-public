@@ -1,0 +1,15 @@
+{
+  "chance_fraction": 0.005,
+  "condition_1_label": "Random initialization",
+  "condition_1_mean_percent": 3.15,
+  "condition_1_repeats": 1,
+  "condition_2_label": "Pretrained initialization",
+  "condition_2_mean_percent": 5.050000000000001,
+  "condition_2_repeats": 1,
+  "condition_3_label": "Random initialization",
+  "condition_3_mean_percent": 5.75,
+  "condition_3_repeats": 4,
+  "condition_4_label": "Pretrained initialization",
+  "condition_4_mean_percent": 7.249999999999999,
+  "condition_4_repeats": 4
+}

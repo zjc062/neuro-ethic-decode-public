@@ -1,0 +1,1746 @@
+{
+  "status": "completed_matched_classification_only",
+  "version": "typing_official_ablation_v2_single_seed",
+  "seed": 33,
+  "completed_at": "2026-10-05T12:50:12.404803-07:00",
+  "job_id": "515000",
+  "matched_test_events": 25567,
+  "conditions": {
+    "A_matched_offline": {
+      "source": "[project]/results/typing/official_ablation_v2/seed-33/A_matched_offline/results.json",
+      "test": {
+        "n": 25567,
+        "accuracy": 0.00015645167598857902,
+        "official_bal_acc": 0.03448275849223137,
+        "balanced_accuracy_29": 0.034482758620689655,
+        "supported_class_balanced_accuracy": 0.034482758620689655,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.380719634688082
+      },
+      "validation": {
+        "n": 32383,
+        "accuracy": 0.00021616280146990704,
+        "official_bal_acc": 0.03448275849223137,
+        "balanced_accuracy_29": 0.034482758620689655,
+        "supported_class_balanced_accuracy": 0.034482758620689655,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.612749593134141
+      },
+      "training": {
+        "completed_epochs": 8,
+        "global_steps": 10800,
+        "steps_per_epoch": 1350,
+        "scheduled_max_steps": 54000,
+        "best_epoch": 3,
+        "best_val_bal_acc": 0.03448275849223137,
+        "stop_reason": "validation_patience5",
+        "history": [
+          {
+            "epoch": 1,
+            "global_steps": 1350,
+            "training_loss": 8.79015047875905,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.01281536608714449,
+              "official_bal_acc": 0.030468758195638657,
+              "balanced_accuracy_29": 0.030468759640214685,
+              "supported_class_balanced_accuracy": 0.030468759640214685,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.59895963262121
+            },
+            "learning_rate": 1.8063812313097097e-05,
+            "elapsed_this_allocation_s": 182.17633140800172
+          },
+          {
+            "epoch": 2,
+            "global_steps": 2700,
+            "training_loss": 8.407044150893705,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00018528240125992033,
+              "official_bal_acc": 0.024302136152982712,
+              "balanced_accuracy_29": 0.02430213464696223,
+              "supported_class_balanced_accuracy": 0.02430213464696223,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.037911081786756
+            },
+            "learning_rate": 5.201396521997081e-05,
+            "elapsed_this_allocation_s": 220.63107907400263
+          },
+          {
+            "epoch": 3,
+            "global_steps": 4050,
+            "training_loss": 7.766691417555372,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.612749593134141
+            },
+            "learning_rate": 8.595593461715367e-05,
+            "elapsed_this_allocation_s": 259.69333897400065
+          },
+          {
+            "epoch": 4,
+            "global_steps": 5400,
+            "training_loss": 7.6746585396390135,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.5870610228640025
+            },
+            "learning_rate": 9.999999989553629e-05,
+            "elapsed_this_allocation_s": 298.43319412100027
+          },
+          {
+            "epoch": 5,
+            "global_steps": 6750,
+            "training_loss": 7.650199577841183,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.576658175158957
+            },
+            "learning_rate": 9.980945386739863e-05,
+            "elapsed_this_allocation_s": 336.7481938480014
+          },
+          {
+            "epoch": 6,
+            "global_steps": 8100,
+            "training_loss": 7.620311410495459,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.567739732895037
+            },
+            "learning_rate": 9.92398293416803e-05,
+            "elapsed_this_allocation_s": 375.5757709970021
+          },
+          {
+            "epoch": 7,
+            "global_steps": 9450,
+            "training_loss": 7.597593207873327,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.5601769492002076
+            },
+            "learning_rate": 9.829546150497067e-05,
+            "elapsed_this_allocation_s": 414.0845275890024
+          },
+          {
+            "epoch": 8,
+            "global_steps": 10800,
+            "training_loss": 7.61880138912511,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.554309916651625
+            },
+            "learning_rate": 9.698353756673203e-05,
+            "elapsed_this_allocation_s": 453.2117417619993
+          }
+        ],
+        "class_weights": "29 values left out",
+        "training_class_counts": "29 values left out",
+        "trained_parameters": 3501,
+        "resume": {
+          "epoch": 0,
+          "next_batch": 0,
+          "global_steps": 0
+        },
+        "initial_state": "[scratch]/experiments/typing/official_ablation_v2/seed-33/A_matched_offline/initial_state.pt",
+        "actual_steps_not_identical_across_early_stopped_arms": true
+      },
+      "frequency_baseline": {
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.1332489269060927,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "test": {
+          "n": 25567,
+          "accuracy": 0.13411819924120938,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "training_frequency_class": 8
+      }
+    },
+    "B_eeg_full": {
+      "source": "[project]/results/typing/official_ablation_v2/seed-33/B_eeg_full/results.json",
+      "test": {
+        "n": 25567,
+        "accuracy": 0.00023467751398286853,
+        "official_bal_acc": 0.03325123339891434,
+        "balanced_accuracy_29": 0.0332512315270936,
+        "supported_class_balanced_accuracy": 0.0332512315270936,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.877817054784643
+      },
+      "validation": {
+        "n": 32383,
+        "accuracy": 0.0004014452027298274,
+        "official_bal_acc": 0.04039409011602402,
+        "balanced_accuracy_29": 0.040394088669950735,
+        "supported_class_balanced_accuracy": 0.040394088669950735,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 8.101131578712899
+      },
+      "training": {
+        "completed_epochs": 7,
+        "global_steps": 9450,
+        "steps_per_epoch": 1350,
+        "scheduled_max_steps": 54000,
+        "best_epoch": 2,
+        "best_val_bal_acc": 0.04039409011602402,
+        "stop_reason": "validation_patience5",
+        "history": [
+          {
+            "epoch": 1,
+            "global_steps": 1350,
+            "training_loss": 8.855867078560856,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.01735478491801254,
+              "official_bal_acc": 0.026419539004564285,
+              "balanced_accuracy_29": 0.026419537106612982,
+              "supported_class_balanced_accuracy": 0.026419537106612982,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.650997609385072
+            },
+            "learning_rate": 1.8063812313097097e-05,
+            "elapsed_this_allocation_s": 182.10854850700343
+          },
+          {
+            "epoch": 2,
+            "global_steps": 2700,
+            "training_loss": 8.46402499331934,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.0004014452027298274,
+              "official_bal_acc": 0.04039409011602402,
+              "balanced_accuracy_29": 0.040394088669950735,
+              "supported_class_balanced_accuracy": 0.040394088669950735,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.101131578712899
+            },
+            "learning_rate": 5.201396521997081e-05,
+            "elapsed_this_allocation_s": 223.90543519800121
+          },
+          {
+            "epoch": 3,
+            "global_steps": 4050,
+            "training_loss": 7.801701754854824,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.028899837285280228,
+              "balanced_accuracy_29": 0.028899835796387517,
+              "supported_class_balanced_accuracy": 0.028899835796387517,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.635088455756915
+            },
+            "learning_rate": 8.595593461715367e-05,
+            "elapsed_this_allocation_s": 264.3082535850008
+          },
+          {
+            "epoch": 4,
+            "global_steps": 5400,
+            "training_loss": 7.678636655959027,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.029228243976831436,
+              "balanced_accuracy_29": 0.02922824302134647,
+              "supported_class_balanced_accuracy": 0.02922824302134647,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.597497407728087
+            },
+            "learning_rate": 9.999999989553629e-05,
+            "elapsed_this_allocation_s": 306.3879511330015
+          },
+          {
+            "epoch": 5,
+            "global_steps": 6750,
+            "training_loss": 7.655896531904357,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.5896803368766115
+            },
+            "learning_rate": 9.980945386739863e-05,
+            "elapsed_this_allocation_s": 348.8285055260021
+          },
+          {
+            "epoch": 6,
+            "global_steps": 8100,
+            "training_loss": 7.629735833470783,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.585193836118036
+            },
+            "learning_rate": 9.92398293416803e-05,
+            "elapsed_this_allocation_s": 391.440334324001
+          },
+          {
+            "epoch": 7,
+            "global_steps": 9450,
+            "training_loss": 7.610861359361799,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.582625713327185
+            },
+            "learning_rate": 9.829546150497067e-05,
+            "elapsed_this_allocation_s": 432.51120575200184
+          }
+        ],
+        "class_weights": "29 values left out",
+        "training_class_counts": "29 values left out",
+        "trained_parameters": 3501,
+        "resume": {
+          "epoch": 0,
+          "next_batch": 0,
+          "global_steps": 0
+        },
+        "initial_state": "[scratch]/experiments/typing/official_ablation_v2/seed-33/B_eeg_full/initial_state.pt",
+        "actual_steps_not_identical_across_early_stopped_arms": true
+      },
+      "frequency_baseline": {
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.1332489269060927,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "test": {
+          "n": 25567,
+          "accuracy": 0.13411819924120938,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "training_frequency_class": 8
+      }
+    },
+    "C_eeg_000": {
+      "source": "[project]/results/typing/official_ablation_v2/seed-33/C_eeg_000/results.json",
+      "test": {
+        "n": 25567,
+        "accuracy": 0.00027379043298001327,
+        "official_bal_acc": 0.0357142873108387,
+        "balanced_accuracy_29": 0.03571428571428571,
+        "supported_class_balanced_accuracy": 0.03571428571428571,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.394801514594552
+      },
+      "validation": {
+        "n": 32383,
+        "accuracy": 0.0002779236018898805,
+        "official_bal_acc": 0.039080459624528885,
+        "balanced_accuracy_29": 0.03908045977011494,
+        "supported_class_balanced_accuracy": 0.03908045977011494,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.631061934402895
+      },
+      "training": {
+        "completed_epochs": 8,
+        "global_steps": 10800,
+        "steps_per_epoch": 1350,
+        "scheduled_max_steps": 54000,
+        "best_epoch": 3,
+        "best_val_bal_acc": 0.039080459624528885,
+        "stop_reason": "validation_patience5",
+        "history": [
+          {
+            "epoch": 1,
+            "global_steps": 1350,
+            "training_loss": 9.02090193565179,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.02729827378562826,
+              "official_bal_acc": 0.03683650866150856,
+              "balanced_accuracy_29": 0.03683650883834452,
+              "supported_class_balanced_accuracy": 0.03683650883834452,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.714215134674648
+            },
+            "learning_rate": 1.8063812313097097e-05,
+            "elapsed_this_allocation_s": 189.666636113001
+          },
+          {
+            "epoch": 2,
+            "global_steps": 2700,
+            "training_loss": 8.4602232224559,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00037056480251984066,
+              "official_bal_acc": 0.03546798229217529,
+              "balanced_accuracy_29": 0.0354679802955665,
+              "supported_class_balanced_accuracy": 0.0354679802955665,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.013756569454573
+            },
+            "learning_rate": 5.201396521997081e-05,
+            "elapsed_this_allocation_s": 230.42651095499969
+          },
+          {
+            "epoch": 3,
+            "global_steps": 4050,
+            "training_loss": 7.802921062744624,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.0002779236018898805,
+              "official_bal_acc": 0.039080459624528885,
+              "balanced_accuracy_29": 0.03908045977011494,
+              "supported_class_balanced_accuracy": 0.03908045977011494,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.631061934402895
+            },
+            "learning_rate": 8.595593461715367e-05,
+            "elapsed_this_allocation_s": 272.19022369899903
+          },
+          {
+            "epoch": 4,
+            "global_steps": 5400,
+            "training_loss": 7.6934310451026375,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.5867360652245885
+            },
+            "learning_rate": 9.999999989553629e-05,
+            "elapsed_this_allocation_s": 313.7260826929996
+          },
+          {
+            "epoch": 5,
+            "global_steps": 6750,
+            "training_loss": 7.661175326750565,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.577768035135699
+            },
+            "learning_rate": 9.980945386739863e-05,
+            "elapsed_this_allocation_s": 355.31803157000104
+          },
+          {
+            "epoch": 6,
+            "global_steps": 8100,
+            "training_loss": 7.632172433974462,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.573751226914686
+            },
+            "learning_rate": 9.92398293416803e-05,
+            "elapsed_this_allocation_s": 396.7394347090012
+          },
+          {
+            "epoch": 7,
+            "global_steps": 9450,
+            "training_loss": 7.613486259274194,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.57300408494718
+            },
+            "learning_rate": 9.829546150497067e-05,
+            "elapsed_this_allocation_s": 438.193893656
+          },
+          {
+            "epoch": 8,
+            "global_steps": 10800,
+            "training_loss": 7.63926166528769,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.570589164709385
+            },
+            "learning_rate": 9.698353756673203e-05,
+            "elapsed_this_allocation_s": 479.89954234299876
+          }
+        ],
+        "class_weights": "29 values left out",
+        "training_class_counts": "29 values left out",
+        "trained_parameters": 3549,
+        "resume": {
+          "epoch": 0,
+          "next_batch": 0,
+          "global_steps": 0
+        },
+        "initial_state": "[scratch]/experiments/typing/official_ablation_v2/seed-33/C_eeg_000/initial_state.pt",
+        "actual_steps_not_identical_across_early_stopped_arms": true
+      },
+      "frequency_baseline": {
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.1332489269060927,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "test": {
+          "n": 25567,
+          "accuracy": 0.13411819924120938,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "training_frequency_class": 8
+      }
+    },
+    "C_eog_000": {
+      "source": "[project]/results/typing/official_ablation_v2/seed-33/C_eog_000/results.json",
+      "test": {
+        "n": 25567,
+        "accuracy": 0.00023467751398286853,
+        "official_bal_acc": 0.03940886631608009,
+        "balanced_accuracy_29": 0.03940886699507389,
+        "supported_class_balanced_accuracy": 0.03940886699507389,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.390325704085122
+      },
+      "validation": {
+        "n": 32383,
+        "accuracy": 0.00024704320167989377,
+        "official_bal_acc": 0.03678160905838013,
+        "balanced_accuracy_29": 0.0367816091954023,
+        "supported_class_balanced_accuracy": 0.0367816091954023,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.618972830564337
+      },
+      "training": {
+        "completed_epochs": 8,
+        "global_steps": 10800,
+        "steps_per_epoch": 1350,
+        "scheduled_max_steps": 54000,
+        "best_epoch": 3,
+        "best_val_bal_acc": 0.03678160905838013,
+        "stop_reason": "validation_patience5",
+        "history": [
+          {
+            "epoch": 1,
+            "global_steps": 1350,
+            "training_loss": 8.980964410551868,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.020195781737331317,
+              "official_bal_acc": 0.024910109117627144,
+              "balanced_accuracy_29": 0.02491010898000951,
+              "supported_class_balanced_accuracy": 0.02491010898000951,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.686784176057394
+            },
+            "learning_rate": 1.8063812313097097e-05,
+            "elapsed_this_allocation_s": 205.61293366609607
+          },
+          {
+            "epoch": 2,
+            "global_steps": 2700,
+            "training_loss": 8.510549289496439,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.023973729461431503,
+              "balanced_accuracy_29": 0.023973727422003283,
+              "supported_class_balanced_accuracy": 0.023973727422003283,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.12778808186871
+            },
+            "learning_rate": 5.201396521997081e-05,
+            "elapsed_this_allocation_s": 240.13357603899203
+          },
+          {
+            "epoch": 3,
+            "global_steps": 4050,
+            "training_loss": 7.888631378985293,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.618972830564337
+            },
+            "learning_rate": 8.595593461715367e-05,
+            "elapsed_this_allocation_s": 274.61706699209753
+          },
+          {
+            "epoch": 4,
+            "global_steps": 5400,
+            "training_loss": 7.701127309733369,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.580077832474694
+            },
+            "learning_rate": 9.999999989553629e-05,
+            "elapsed_this_allocation_s": 309.0063467780128
+          },
+          {
+            "epoch": 5,
+            "global_steps": 6750,
+            "training_loss": 7.666774138594953,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.574820555158709
+            },
+            "learning_rate": 9.980945386739863e-05,
+            "elapsed_this_allocation_s": 343.4776308670407
+          },
+          {
+            "epoch": 6,
+            "global_steps": 8100,
+            "training_loss": 7.638156000281262,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.572085809432285
+            },
+            "learning_rate": 9.92398293416803e-05,
+            "elapsed_this_allocation_s": 377.94807874399703
+          },
+          {
+            "epoch": 7,
+            "global_steps": 9450,
+            "training_loss": 7.620519863281872,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.57162818896028
+            },
+            "learning_rate": 9.829546150497067e-05,
+            "elapsed_this_allocation_s": 412.272815939039
+          },
+          {
+            "epoch": 8,
+            "global_steps": 10800,
+            "training_loss": 7.645276455449137,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.570199713957146
+            },
+            "learning_rate": 9.698353756673203e-05,
+            "elapsed_this_allocation_s": 446.62547098100185
+          }
+        ],
+        "class_weights": "29 values left out",
+        "training_class_counts": "29 values left out",
+        "trained_parameters": 3549,
+        "resume": {
+          "epoch": 0,
+          "next_batch": 0,
+          "global_steps": 0
+        },
+        "initial_state": "[scratch]/experiments/typing/official_ablation_v2/seed-33/C_eog_000/initial_state.pt",
+        "actual_steps_not_identical_across_early_stopped_arms": true
+      },
+      "frequency_baseline": {
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.1332489269060927,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "test": {
+          "n": 25567,
+          "accuracy": 0.13411819924120938,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "training_frequency_class": 8
+      }
+    },
+    "C_eeg_eog_000": {
+      "source": "[project]/results/typing/official_ablation_v2/seed-33/C_eeg_eog_000/results.json",
+      "test": {
+        "n": 25567,
+        "accuracy": 0.0003911291899714476,
+        "official_bal_acc": 0.043103449046611786,
+        "balanced_accuracy_29": 0.04310344827586207,
+        "supported_class_balanced_accuracy": 0.04310344827586207,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.788087396751885
+      },
+      "validation": {
+        "n": 32383,
+        "accuracy": 0.0004014452027298274,
+        "official_bal_acc": 0.03776682913303375,
+        "balanced_accuracy_29": 0.03776683087027914,
+        "supported_class_balanced_accuracy": 0.03776683087027914,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 8.01513068830533
+      },
+      "training": {
+        "completed_epochs": 7,
+        "global_steps": 9450,
+        "steps_per_epoch": 1350,
+        "scheduled_max_steps": 54000,
+        "best_epoch": 2,
+        "best_val_bal_acc": 0.03776682913303375,
+        "stop_reason": "validation_patience5",
+        "history": [
+          {
+            "epoch": 1,
+            "global_steps": 1350,
+            "training_loss": 9.017451455120733,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.0276688385881481,
+              "official_bal_acc": 0.037096720188856125,
+              "balanced_accuracy_29": 0.03709671514652739,
+              "supported_class_balanced_accuracy": 0.03709671514652739,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.71314959674342
+            },
+            "learning_rate": 1.8063812313097097e-05,
+            "elapsed_this_allocation_s": 180.74353158695158
+          },
+          {
+            "epoch": 2,
+            "global_steps": 2700,
+            "training_loss": 8.46246069194532,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.0004014452027298274,
+              "official_bal_acc": 0.03776682913303375,
+              "balanced_accuracy_29": 0.03776683087027914,
+              "supported_class_balanced_accuracy": 0.03776683087027914,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.01513068830533
+            },
+            "learning_rate": 5.201396521997081e-05,
+            "elapsed_this_allocation_s": 223.8022139579989
+          },
+          {
+            "epoch": 3,
+            "global_steps": 4050,
+            "training_loss": 7.803297280481096,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03415435180068016,
+              "balanced_accuracy_29": 0.034154351395730705,
+              "supported_class_balanced_accuracy": 0.034154351395730705,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.6304359022706585
+            },
+            "learning_rate": 8.595593461715367e-05,
+            "elapsed_this_allocation_s": 266.7940705859801
+          },
+          {
+            "epoch": 4,
+            "global_steps": 5400,
+            "training_loss": 7.693114866326604,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.586246553059436
+            },
+            "learning_rate": 9.999999989553629e-05,
+            "elapsed_this_allocation_s": 311.19034992693923
+          },
+          {
+            "epoch": 5,
+            "global_steps": 6750,
+            "training_loss": 7.661276652404641,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.577599476653268
+            },
+            "learning_rate": 9.980945386739863e-05,
+            "elapsed_this_allocation_s": 355.4883083429886
+          },
+          {
+            "epoch": 6,
+            "global_steps": 8100,
+            "training_loss": 7.631931025018709,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.573422143278425
+            },
+            "learning_rate": 9.92398293416803e-05,
+            "elapsed_this_allocation_s": 399.91097807802726
+          },
+          {
+            "epoch": 7,
+            "global_steps": 9450,
+            "training_loss": 7.613254041146474,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.572913857779759
+            },
+            "learning_rate": 9.829546150497067e-05,
+            "elapsed_this_allocation_s": 441.93179620604496
+          }
+        ],
+        "class_weights": "29 values left out",
+        "training_class_counts": "29 values left out",
+        "trained_parameters": 3549,
+        "resume": {
+          "epoch": 0,
+          "next_batch": 0,
+          "global_steps": 0
+        },
+        "initial_state": "[scratch]/experiments/typing/official_ablation_v2/seed-33/C_eeg_eog_000/initial_state.pt",
+        "actual_steps_not_identical_across_early_stopped_arms": true
+      },
+      "frequency_baseline": {
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.1332489269060927,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "test": {
+          "n": 25567,
+          "accuracy": 0.13411819924120938,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "training_frequency_class": 8
+      }
+    },
+    "C_eeg_800": {
+      "source": "[project]/results/typing/official_ablation_v2/seed-33/C_eeg_800/results.json",
+      "test": {
+        "n": 25567,
+        "accuracy": 0.00011733875699143427,
+        "official_bal_acc": 0.0258620698004961,
+        "balanced_accuracy_29": 0.02586206896551724,
+        "supported_class_balanced_accuracy": 0.02586206896551724,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.425585655042012
+      },
+      "validation": {
+        "n": 32383,
+        "accuracy": 0.0003088040020998672,
+        "official_bal_acc": 0.04137931019067764,
+        "balanced_accuracy_29": 0.041379310344827586,
+        "supported_class_balanced_accuracy": 0.041379310344827586,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.642737115625506
+      },
+      "training": {
+        "completed_epochs": 8,
+        "global_steps": 10800,
+        "steps_per_epoch": 1350,
+        "scheduled_max_steps": 54000,
+        "best_epoch": 3,
+        "best_val_bal_acc": 0.04137931019067764,
+        "stop_reason": "validation_patience5",
+        "history": [
+          {
+            "epoch": 1,
+            "global_steps": 1350,
+            "training_loss": 8.97331707747167,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.03004662940431708,
+              "official_bal_acc": 0.040056630969047546,
+              "balanced_accuracy_29": 0.04005662868407227,
+              "supported_class_balanced_accuracy": 0.04005662868407227,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.739751094922603
+            },
+            "learning_rate": 1.8063812313097097e-05,
+            "elapsed_this_allocation_s": 46.219911477994174
+          },
+          {
+            "epoch": 2,
+            "global_steps": 2700,
+            "training_loss": 8.59781705790321,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.0004940864033597875,
+              "official_bal_acc": 0.03654681146144867,
+              "balanced_accuracy_29": 0.036546811266568585,
+              "supported_class_balanced_accuracy": 0.036546811266568585,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.237325891417534
+            },
+            "learning_rate": 5.201396521997081e-05,
+            "elapsed_this_allocation_s": 90.2322257560445
+          },
+          {
+            "epoch": 3,
+            "global_steps": 4050,
+            "training_loss": 7.890383591927809,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.0003088040020998672,
+              "official_bal_acc": 0.04137931019067764,
+              "balanced_accuracy_29": 0.041379310344827586,
+              "supported_class_balanced_accuracy": 0.041379310344827586,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.642737115625506
+            },
+            "learning_rate": 8.595593461715367e-05,
+            "elapsed_this_allocation_s": 134.18031450500712
+          },
+          {
+            "epoch": 4,
+            "global_steps": 5400,
+            "training_loss": 7.685775423688302,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.589946310173326
+            },
+            "learning_rate": 9.999999989553629e-05,
+            "elapsed_this_allocation_s": 177.91357393702492
+          },
+          {
+            "epoch": 5,
+            "global_steps": 6750,
+            "training_loss": 7.658199752526291,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.580811460541702
+            },
+            "learning_rate": 9.980945386739863e-05,
+            "elapsed_this_allocation_s": 221.67599747295026
+          },
+          {
+            "epoch": 6,
+            "global_steps": 8100,
+            "training_loss": 7.629537401973784,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.5757480897194585
+            },
+            "learning_rate": 9.92398293416803e-05,
+            "elapsed_this_allocation_s": 265.6716501020128
+          },
+          {
+            "epoch": 7,
+            "global_steps": 9450,
+            "training_loss": 7.610225379508427,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.574087985681088
+            },
+            "learning_rate": 9.829546150497067e-05,
+            "elapsed_this_allocation_s": 309.21922438801266
+          },
+          {
+            "epoch": 8,
+            "global_steps": 10800,
+            "training_loss": 7.631435817072267,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.5663546994165145
+            },
+            "learning_rate": 9.698353756673203e-05,
+            "elapsed_this_allocation_s": 352.92699991504196
+          }
+        ],
+        "class_weights": "29 values left out",
+        "training_class_counts": "29 values left out",
+        "trained_parameters": 3549,
+        "resume": {
+          "epoch": 0,
+          "next_batch": 0,
+          "global_steps": 0
+        },
+        "initial_state": "[scratch]/experiments/typing/official_ablation_v2/seed-33/C_eeg_800/initial_state.pt",
+        "actual_steps_not_identical_across_early_stopped_arms": true
+      },
+      "frequency_baseline": {
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.1332489269060927,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "test": {
+          "n": 25567,
+          "accuracy": 0.13411819924120938,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "training_frequency_class": 8
+      }
+    },
+    "C_eog_800": {
+      "source": "[project]/results/typing/official_ablation_v2/seed-33/C_eog_800/results.json",
+      "test": {
+        "n": 25567,
+        "accuracy": 0.0001955645949857238,
+        "official_bal_acc": 0.03694581240415573,
+        "balanced_accuracy_29": 0.03694581280788177,
+        "supported_class_balanced_accuracy": 0.03694581280788177,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.42973077242658
+      },
+      "validation": {
+        "n": 32383,
+        "accuracy": 0.00021616280146990704,
+        "official_bal_acc": 0.03448275849223137,
+        "balanced_accuracy_29": 0.034482758620689655,
+        "supported_class_balanced_accuracy": 0.034482758620689655,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.654004027070933
+      },
+      "training": {
+        "completed_epochs": 8,
+        "global_steps": 10800,
+        "steps_per_epoch": 1350,
+        "scheduled_max_steps": 54000,
+        "best_epoch": 3,
+        "best_val_bal_acc": 0.03448275849223137,
+        "stop_reason": "validation_patience5",
+        "history": [
+          {
+            "epoch": 1,
+            "global_steps": 1350,
+            "training_loss": 8.954676030382052,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.03866226106290337,
+              "official_bal_acc": 0.02709382399916649,
+              "balanced_accuracy_29": 0.027093825476906027,
+              "supported_class_balanced_accuracy": 0.027093825476906027,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.721622477142311
+            },
+            "learning_rate": 1.8063812313097097e-05,
+            "elapsed_this_allocation_s": 46.90937163494527
+          },
+          {
+            "epoch": 2,
+            "global_steps": 2700,
+            "training_loss": 8.630359791823578,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.0012043356081894822,
+              "official_bal_acc": 0.029677923768758774,
+              "balanced_accuracy_29": 0.029677923259875453,
+              "supported_class_balanced_accuracy": 0.029677923259875453,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.290617251710556
+            },
+            "learning_rate": 5.201396521997081e-05,
+            "elapsed_this_allocation_s": 88.42242445296142
+          },
+          {
+            "epoch": 3,
+            "global_steps": 4050,
+            "training_loss": 7.946869483082215,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.654004027070933
+            },
+            "learning_rate": 8.595593461715367e-05,
+            "elapsed_this_allocation_s": 130.61837759194896
+          },
+          {
+            "epoch": 4,
+            "global_steps": 5400,
+            "training_loss": 7.694420894056969,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.591213909731453
+            },
+            "learning_rate": 9.999999989553629e-05,
+            "elapsed_this_allocation_s": 172.57512989698444
+          },
+          {
+            "epoch": 5,
+            "global_steps": 6750,
+            "training_loss": 7.6624095624465225,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00018528240125992033,
+              "official_bal_acc": 0.029556650668382645,
+              "balanced_accuracy_29": 0.029556650246305417,
+              "supported_class_balanced_accuracy": 0.029556650246305417,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.582571124903883
+            },
+            "learning_rate": 9.980945386739863e-05,
+            "elapsed_this_allocation_s": 214.04054682899732
+          },
+          {
+            "epoch": 6,
+            "global_steps": 8100,
+            "training_loss": 7.636685217526334,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.581202661439303
+            },
+            "learning_rate": 9.92398293416803e-05,
+            "elapsed_this_allocation_s": 255.96895888191648
+          },
+          {
+            "epoch": 7,
+            "global_steps": 9450,
+            "training_loss": 7.6175963309948,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.579276795156528
+            },
+            "learning_rate": 9.829546150497067e-05,
+            "elapsed_this_allocation_s": 297.9347623590147
+          },
+          {
+            "epoch": 8,
+            "global_steps": 10800,
+            "training_loss": 7.643853718273481,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.578390821335517
+            },
+            "learning_rate": 9.698353756673203e-05,
+            "elapsed_this_allocation_s": 339.1833263799781
+          }
+        ],
+        "class_weights": "29 values left out",
+        "training_class_counts": "29 values left out",
+        "trained_parameters": 3549,
+        "resume": {
+          "epoch": 0,
+          "next_batch": 0,
+          "global_steps": 0
+        },
+        "initial_state": "[scratch]/experiments/typing/official_ablation_v2/seed-33/C_eog_800/initial_state.pt",
+        "actual_steps_not_identical_across_early_stopped_arms": true
+      },
+      "frequency_baseline": {
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.1332489269060927,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "test": {
+          "n": 25567,
+          "accuracy": 0.13411819924120938,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "training_frequency_class": 8
+      }
+    },
+    "C_eeg_eog_800": {
+      "source": "[project]/results/typing/official_ablation_v2/seed-33/C_eeg_eog_800/results.json",
+      "test": {
+        "n": 25567,
+        "accuracy": 0.00011733875699143427,
+        "official_bal_acc": 0.0258620698004961,
+        "balanced_accuracy_29": 0.02586206896551724,
+        "supported_class_balanced_accuracy": 0.02586206896551724,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.425270410941242
+      },
+      "validation": {
+        "n": 32383,
+        "accuracy": 0.0003396844023098539,
+        "official_bal_acc": 0.0436781607568264,
+        "balanced_accuracy_29": 0.04367816091954023,
+        "supported_class_balanced_accuracy": 0.04367816091954023,
+        "per_class_recall": "29 values left out",
+        "class_support": "29 values left out",
+        "confusion_matrix": "29 values left out",
+        "loss_batch_weighted_mean": 7.643849054113377
+      },
+      "training": {
+        "completed_epochs": 8,
+        "global_steps": 10800,
+        "steps_per_epoch": 1350,
+        "scheduled_max_steps": 54000,
+        "best_epoch": 3,
+        "best_val_bal_acc": 0.0436781607568264,
+        "stop_reason": "validation_patience5",
+        "history": [
+          {
+            "epoch": 1,
+            "global_steps": 1350,
+            "training_loss": 8.974213695539376,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.031961214217336255,
+              "official_bal_acc": 0.04308779537677765,
+              "balanced_accuracy_29": 0.04308779355670668,
+              "supported_class_balanced_accuracy": 0.04308779355670668,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.742210544562269
+            },
+            "learning_rate": 1.8063812313097097e-05,
+            "elapsed_this_allocation_s": 43.75262686004862
+          },
+          {
+            "epoch": 2,
+            "global_steps": 2700,
+            "training_loss": 8.60116063157432,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.0004632060031498008,
+              "official_bal_acc": 0.038822732865810394,
+              "balanced_accuracy_29": 0.03882273036854926,
+              "supported_class_balanced_accuracy": 0.03882273036854926,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 8.238351422147224
+            },
+            "learning_rate": 5.201396521997081e-05,
+            "elapsed_this_allocation_s": 83.40846954798326
+          },
+          {
+            "epoch": 3,
+            "global_steps": 4050,
+            "training_loss": 7.892192161557585,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.0003396844023098539,
+              "official_bal_acc": 0.0436781607568264,
+              "balanced_accuracy_29": 0.04367816091954023,
+              "supported_class_balanced_accuracy": 0.04367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.643849054113377
+            },
+            "learning_rate": 8.595593461715367e-05,
+            "elapsed_this_allocation_s": 124.06696702097543
+          },
+          {
+            "epoch": 4,
+            "global_steps": 5400,
+            "training_loss": 7.685674029734764,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00024704320167989377,
+              "official_bal_acc": 0.03678160905838013,
+              "balanced_accuracy_29": 0.0367816091954023,
+              "supported_class_balanced_accuracy": 0.0367816091954023,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.589893467875484
+            },
+            "learning_rate": 9.999999989553629e-05,
+            "elapsed_this_allocation_s": 164.43829904694576
+          },
+          {
+            "epoch": 5,
+            "global_steps": 6750,
+            "training_loss": 7.65781801852587,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.581124457774645
+            },
+            "learning_rate": 9.980945386739863e-05,
+            "elapsed_this_allocation_s": 205.1252386959968
+          },
+          {
+            "epoch": 6,
+            "global_steps": 8100,
+            "training_loss": 7.629090060199037,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.575841572684996
+            },
+            "learning_rate": 9.92398293416803e-05,
+            "elapsed_this_allocation_s": 244.60978221904952
+          },
+          {
+            "epoch": 7,
+            "global_steps": 9450,
+            "training_loss": 7.609507073444683,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.5730503108073455
+            },
+            "learning_rate": 9.829546150497067e-05,
+            "elapsed_this_allocation_s": 285.15677252900787
+          },
+          {
+            "epoch": 8,
+            "global_steps": 10800,
+            "training_loss": 7.630116470615413,
+            "validation": {
+              "n": 32383,
+              "accuracy": 0.00021616280146990704,
+              "official_bal_acc": 0.03448275849223137,
+              "balanced_accuracy_29": 0.034482758620689655,
+              "supported_class_balanced_accuracy": 0.034482758620689655,
+              "per_class_recall": "29 values left out",
+              "class_support": "29 values left out",
+              "confusion_matrix": "29 values left out",
+              "loss_batch_weighted_mean": 7.564576820251848
+            },
+            "learning_rate": 9.698353756673203e-05,
+            "elapsed_this_allocation_s": 325.65985401393846
+          }
+        ],
+        "class_weights": "29 values left out",
+        "training_class_counts": "29 values left out",
+        "trained_parameters": 3549,
+        "resume": {
+          "epoch": 0,
+          "next_batch": 0,
+          "global_steps": 0
+        },
+        "initial_state": "[scratch]/experiments/typing/official_ablation_v2/seed-33/C_eeg_eog_800/initial_state.pt",
+        "actual_steps_not_identical_across_early_stopped_arms": true
+      },
+      "frequency_baseline": {
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.1332489269060927,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "test": {
+          "n": 25567,
+          "accuracy": 0.13411819924120938,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out"
+        },
+        "training_frequency_class": 8
+      }
+    }
+  },
+  "contrasts": {
+    "preprocessing_bridge": {
+      "left": "B_eeg_full",
+      "right": "A_matched_offline",
+      "accuracy_difference_pp": 0.007822583799428951,
+      "official_bal_acc_difference_pp": -0.12315250933170319
+    },
+    "channel_layout_bridge": {
+      "left": "C_eeg_800",
+      "right": "B_eeg_full",
+      "accuracy_difference_pp": -0.011733875699143427,
+      "official_bal_acc_difference_pp": -0.7389163598418236
+    },
+    "eeg_increment_beyond_eog_at_zero": {
+      "left": "C_eeg_eog_000",
+      "right": "C_eog_000",
+      "accuracy_difference_pp": 0.015645167598857906,
+      "official_bal_acc_difference_pp": 0.36945827305316925
+    },
+    "eog_increment_beyond_eeg_at_zero": {
+      "left": "C_eeg_eog_000",
+      "right": "C_eeg_000",
+      "accuracy_difference_pp": 0.01173387569914343,
+      "official_bal_acc_difference_pp": 0.7389161735773087
+    },
+    "eeg_increment_beyond_eog_at_800": {
+      "left": "C_eeg_eog_800",
+      "right": "C_eog_800",
+      "accuracy_difference_pp": -0.007822583799428953,
+      "official_bal_acc_difference_pp": -1.108374260365963
+    },
+    "post_onset_information_eeg": {
+      "left": "C_eeg_800",
+      "right": "C_eeg_000",
+      "accuracy_difference_pp": -0.015645167598857902,
+      "official_bal_acc_difference_pp": -0.9852217510342598
+    },
+    "post_onset_information_eog": {
+      "left": "C_eog_800",
+      "right": "C_eog_000",
+      "accuracy_difference_pp": -0.003911291899714474,
+      "official_bal_acc_difference_pp": -0.24630539119243622
+    },
+    "post_onset_information_eeg_eog": {
+      "left": "C_eeg_eog_800",
+      "right": "C_eeg_eog_000",
+      "accuracy_difference_pp": -0.027379043298001334,
+      "official_bal_acc_difference_pp": -1.7241379246115685
+    }
+  },
+  "sensor_by_time_interaction": {
+    "accuracy_difference_pp": -0.023467751398286857,
+    "official_bal_acc_difference_pp": -1.4778325334191322
+  },
+  "native_reference": "Report separately from A_official_reference; native data support/loader order can differ.",
+  "deferred": [
+    "Additional model seeds",
+    "Participant differences and confidence intervals",
+    "Bootstrap/significance tests"
+  ],
+  "interpretation": "Single-seed pooled descriptive point estimates on matched events. No independent-subject, uncertainty, or significance claim. Continuous detection is a separate stage and not implied complete.",
+  "limitations": [
+    "Exploratory follow-up after earlier results on this dataset were inspected.",
+    "Native official anchor is reported separately from support-matched offline/causal ablations.",
+    "The matched offline anchor uses the same prepared-array trainer and ordering as causal arms; native official loader order is not claimed bitwise identical.",
+    "EEG+EOG versus EOG estimates predictive value of EEG electrodes, not a uniquely cortical mechanism.",
+    "Zero post-onset signal access is not zero end-to-end hardware/software latency."
+  ]
+}

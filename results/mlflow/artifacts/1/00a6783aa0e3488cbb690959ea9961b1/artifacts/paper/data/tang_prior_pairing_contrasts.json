@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "metric": "BERTScore_recall_unrescaled",
+    "direction": "higher_is_better",
+    "independent_unit": "participant",
+    "participants": 3,
+    "shared_test_stories": 1,
+    "uncertainty": "Descriptive only. No confidence interval; overlapping windows are not independent people or stories.",
+    "interpretation": [
+      "All plotted conditions use training-set word-rate timing and the test-run duration; no response values supply this timing.",
+      "Prior keeps the same language model, vocabulary filters, beam width and self-generated history but omits the recording semantic score.",
+      "High unrescaled similarity without the recording is not a fraction of content supplied by the prior."
+    ],
+    "aggregation": "Saved group summaries; mean and intervals copied without recomputation.",
+    "value_scale": "All probabilities, error rates, accuracies and their differences are fractions unless a field explicitly says percent or percentage_points. Multiply by 100 for percent display. CLIP cosine, BERTScore and log-loss retain native units."
+  },
+  "rows": [
+    {
+      "id": "aligned_train_timing-minus-prior_train_timing",
+      "mean": 0.028181528148741464,
+      "ci95": null
+    },
+    {
+      "id": "aligned_train_timing-minus-shifted_train_timing",
+      "mean": 0.016355101775671337,
+      "ci95": null
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.75cm}l>{\raggedright\arraybackslash}p{3.75cm}rrrrrrr}
+\caption{SpeechBCI error components, reported separately for the 591 utterances evaluated in all four conditions and for all 600 utterances evaluated with matched recordings.}\label{tab:speech-errors}\\
+\toprule
+Sample & Recording & Scoring & \begin{tabular}[b]{@{}r@{}}Reference\\words\end{tabular} & Matches & \begin{tabular}[b]{@{}r@{}}Substi-\\tutions\end{tabular} & \begin{tabular}[b]{@{}r@{}}Dele-\\tions\end{tabular} & \begin{tabular}[b]{@{}r@{}}Inser-\\tions\end{tabular} & Errors & \begin{tabular}[b]{@{}r@{}}Word error\\rate (\%)\end{tabular} \\
+\midrule
+\endfirsthead
+\multicolumn{10}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Sample & Recording & Scoring & \begin{tabular}[b]{@{}r@{}}Reference\\words\end{tabular} & Matches & \begin{tabular}[b]{@{}r@{}}Substi-\\tutions\end{tabular} & \begin{tabular}[b]{@{}r@{}}Dele-\\tions\end{tabular} & \begin{tabular}[b]{@{}r@{}}Inser-\\tions\end{tabular} & Errors & \begin{tabular}[b]{@{}r@{}}Word error\\rate (\%)\end{tabular} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+591, all conditions & Matched & Five-word language model & 3605 & 3029 & 554 & 22 & 19 & 595 & 16.50 \\
+591, all conditions & Matched & Five-word language model + OPT & 3605 & 3121 & 468 & 16 & 15 & 499 & 13.84 \\
+591, all conditions & Mismatched & Five-word language model & 3605 & 73 & 3162 & 370 & 367 & 3899 & 108.16 \\
+591, all conditions & Mismatched & Five-word language model + OPT & 3605 & 75 & 3161 & 369 & 368 & 3898 & 108.13 \\
+600, matched only & Matched & Five-word language model & 3682 & 3098 & 562 & 22 & 19 & 603 & 16.38 \\
+600, matched only & Matched & Five-word language model + OPT & 3682 & 3192 & 474 & 16 & 16 & 506 & 13.74 \\
+\end{longtable}
+\begin{tablenote}
+SpeechBCI predictions are from the release accompanying the attempted-speech study \citep{willett2023}, and OPT is the rescoring language model \citep{opt2022}. One participant; 15 repeated sessions are not independent people. Matched rows use each utterance's own recordings; mismatched rows use recordings from another utterance of similar duration. Word error rate = (substitutions + deletions + insertions) / reference words, so it can exceed 100\% because inserted words count as errors. Nine utterances without an eligible mismatched partner are excluded only from the 591-utterance comparison of all four conditions. Both scoring conditions start from a decoder that already contains a five-word language model (a language model over sequences of up to five words); OPT rescoring is added to that model, so the comparison is not between decoding with and without a language model.
+\end{tablenote}
+\endgroup

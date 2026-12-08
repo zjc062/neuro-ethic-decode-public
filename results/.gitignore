@@ -10,6 +10,8 @@
 !mlflow/
 !mlflow/tracking.db
 !mlflow/figure_runs.tsv
+!/mlflow/artifacts/
+!/mlflow/artifacts/**
 !/figure_data/
 !/figure_data/**
 !/figures/

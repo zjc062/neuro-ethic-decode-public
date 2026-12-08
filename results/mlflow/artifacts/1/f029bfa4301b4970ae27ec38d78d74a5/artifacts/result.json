@@ -1,0 +1,33 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "main score": 0.666134411397358,
+    "mean_image_cosine": 0.666134411397358,
+    "top1": 0.001
+  },
+  "mlflow_end_time_ms": 1792046628000,
+  "mlflow_start_time_ms": 1792046462000,
+  "name": "fMRI processing · mean-embedding baseline · test · sub-07",
+  "params": {
+    "dataset": "NSD",
+    "model": "Training mean",
+    "participant_unit": "unit-D",
+    "split": "test",
+    "transform": "TRAIN_mean_prior"
+  },
+  "run_id": "f029bfa4301b4970ae27ec38d78d74a5",
+  "source_end_time_ms": 1792046628000,
+  "source_start_time_ms": 1792046462000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "test image-feature cosine, three repetitions averaged",
+    "mlflow.parentRunId": "ddede43be69b4abca66f52f8d89fc119",
+    "mlflow.runName": "fMRI processing · mean-embedding baseline · test · sub-07",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792046628000",
+    "neuroai.source_start_time_ms": "1792046462000",
+    "run_kind": "condition_evaluation",
+    "tracking_detail": "published_figure_endpoints"
+  }
+}

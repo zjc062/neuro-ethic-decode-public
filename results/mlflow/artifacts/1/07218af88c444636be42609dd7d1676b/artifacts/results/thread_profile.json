@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "split": "val",
+  "measurements": [
+    {
+      "threads": 4,
+      "seconds": 21.48083439609036,
+      "contexts": 4,
+      "candidates": 107,
+      "parity": true,
+      "max_error": 0.0
+    },
+    {
+      "threads": 8,
+      "seconds": 12.463215949945152,
+      "contexts": 4,
+      "candidates": 107,
+      "parity": true,
+      "max_error": 0.00012476742267608643
+    },
+    {
+      "threads": 16,
+      "seconds": 8.457412443123758,
+      "contexts": 4,
+      "candidates": 107,
+      "parity": true,
+      "max_error": 0.00014522485435009003
+    }
+  ],
+  "job_id": "518407",
+  "utc": "2026-10-13T06:27:01.254841+00:00",
+  "scope": "Execution throughput only; no model, precision, context, split, or calibration change"
+}

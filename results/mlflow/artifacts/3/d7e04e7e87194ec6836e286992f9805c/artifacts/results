@@ -1,0 +1,302 @@
+{
+  "status": "passed_complete_CPU_engineering_profile",
+  "allocation": {
+    "job_id": "520114",
+    "config": {
+      "path": "[project]/configs/fmri_processing_full_cpu_profile_v1.json",
+      "bytes": 3431
+    },
+    "ticket": {
+      "path": "[project]/results/fmri_processing_full_cpu_profile_v1/tickets/520114.json",
+      "bytes": 2140
+    },
+    "review": {
+      "path": "[project]/results/fmri_processing_full_cpu_profile_v1/independent_review.json",
+      "bytes": 2124
+    },
+    "sources": [
+      {
+        "path": "[project]/scripts/fmri_processing_full_v1/common.py",
+        "bytes": 12838
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_v1/linear.py",
+        "bytes": 15124
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_v1/test_linear.py",
+        "bytes": 4867
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_v1/covariance_profile.py",
+        "bytes": 11014
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_cpu_profile_v1/cpu_profile.py",
+        "bytes": 15310
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_cpu_profile_v1/job.sh",
+        "bytes": 378
+      }
+    ],
+    "cpus": 2,
+    "gpus": 0,
+    "started_unix": 1792039482.4073958,
+    "deadline": 1792039988.0,
+    "central_budget": {
+      "actual_CPU_seconds": 690,
+      "actual_GPU_seconds": 0,
+      "active_reserved_CPU_seconds": 3300,
+      "active_reserved_GPU_seconds": 600
+    },
+    "resume_from": null
+  },
+  "contract": {
+    "config": {
+      "path": "[project]/configs/fmri_processing_full_cpu_profile_v1.json",
+      "bytes": 3431
+    },
+    "sources": [
+      {
+        "path": "[project]/scripts/fmri_processing_full_v1/common.py",
+        "bytes": 12838
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_v1/linear.py",
+        "bytes": 15124
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_v1/test_linear.py",
+        "bytes": 4867
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_v1/covariance_profile.py",
+        "bytes": 11014
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_cpu_profile_v1/cpu_profile.py",
+        "bytes": 15310
+      },
+      {
+        "path": "[project]/scripts/fmri_processing_full_cpu_profile_v1/job.sh",
+        "bytes": 378
+      }
+    ],
+    "runtime": {
+      "python": "3.11.17",
+      "torch": "2.1.0+cu121",
+      "torch_build": "PyTorch built with:\n  - GCC 9.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2022.2-Product Build 20220804 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.9.2, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=old-style-cast -Wno-invalid-partial-specialization -Wno-unused-private-field -Wno-aligned-allocation-unavailable -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Werror=cast-function-type -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=ON, TORCH_VERSION=2.1.0, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, \n",
+      "intraop": 2,
+      "interop": 1,
+      "device": "cpu",
+      "dtype": "float64",
+      "cpu_dispatch_capability": "AVX512",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2"
+    }
+  },
+  "timings_seconds": {
+    "fixtures": 0.889535560971126,
+    "fixtures_checkpoint_IO": 0.022461262065917253,
+    "TRAIN_beta_loading": 10.853127415059134,
+    "TRAIN_covariance": 75.04128334694542,
+    "TRAIN_covariance_checkpoint_IO": 3.327726430958137,
+    "TRAIN_PCA64": 253.54245179099962,
+    "TRAIN_PCA64_checkpoint_IO": 0.03219454316422343,
+    "all_TRAIN_reconstruction": 11.872748472960666,
+    "all_TRAIN_reconstruction_checkpoint_IO": 0.008174768183380365,
+    "synthetic_1024_target_RHS": 7.118534490931779,
+    "synthetic_1024_target_RHS_checkpoint_IO": 0.2190903378650546,
+    "solve_centered_released_beta_0.1": 16.43472743500024,
+    "solve_centered_released_beta_0.1_checkpoint_IO": 0.22607353399507701,
+    "predict_centered_released_beta_0.1": 0.9332204470410943,
+    "predict_centered_released_beta_0.1_checkpoint_IO": 0.00946184410713613,
+    "solve_centered_released_beta_1": 16.402926837094128,
+    "solve_centered_released_beta_1_checkpoint_IO": 0.23216944397427142,
+    "predict_centered_released_beta_1": 0.8913944291416556,
+    "predict_centered_released_beta_1_checkpoint_IO": 0.008252469822764397,
+    "solve_centered_released_beta_10": 16.426192010985687,
+    "solve_centered_released_beta_10_checkpoint_IO": 0.2240622730460018,
+    "predict_centered_released_beta_10": 0.9076771819964051,
+    "predict_centered_released_beta_10_checkpoint_IO": 0.00952895195223391,
+    "solve_train_standardized_0.1": 16.17427626508288,
+    "solve_train_standardized_0.1_checkpoint_IO": 0.2300727991387248,
+    "predict_train_standardized_0.1": 1.0265729981474578,
+    "predict_train_standardized_0.1_checkpoint_IO": 0.008565330877900124,
+    "solve_train_standardized_1": 16.259853458963335,
+    "solve_train_standardized_1_checkpoint_IO": 0.2461929889395833,
+    "predict_train_standardized_1": 1.038373262155801,
+    "predict_train_standardized_1_checkpoint_IO": 0.008796653943136334,
+    "solve_train_standardized_10": 16.61073249601759,
+    "solve_train_standardized_10_checkpoint_IO": 0.22553847613744438,
+    "predict_train_standardized_10": 1.0251461348962039,
+    "predict_train_standardized_10_checkpoint_IO": 0.008846414973959327,
+    "solve_train_standardized_pca64_0.1": 0.0019059008918702602,
+    "solve_train_standardized_pca64_0.1_checkpoint_IO": 0.010699461912736297,
+    "predict_train_standardized_pca64_0.1": 0.6079037410672754,
+    "predict_train_standardized_pca64_0.1_checkpoint_IO": 0.00922100618481636,
+    "solve_train_standardized_pca64_1": 0.0018073399551212788,
+    "solve_train_standardized_pca64_1_checkpoint_IO": 0.00882076402194798,
+    "predict_train_standardized_pca64_1": 0.5184120810590684,
+    "predict_train_standardized_pca64_1_checkpoint_IO": 0.0091738470364362,
+    "solve_train_standardized_pca64_10": 0.0015430960338562727,
+    "solve_train_standardized_pca64_10_checkpoint_IO": 0.010123600019142032,
+    "predict_train_standardized_pca64_10": 0.514387188013643,
+    "predict_train_standardized_pca64_10_checkpoint_IO": 0.009111880091950297
+  },
+  "phases": "48 values left out",
+  "real_target_head_fits": 0,
+  "DEV_outcomes": false,
+  "TEST_access": false,
+  "scientific_CPU_backend_adopted": false,
+  "CPU_target_encoding_evidence": {
+    "source": {
+      "path": "[project]/results/fmri_processing_v1/linear_profile_v1/summary.json",
+      "bytes": 135882
+    },
+    "source_code": {
+      "path": "[project]/scripts/fmri_processing_v1/linear_profile.py",
+      "bytes": 17453
+    },
+    "images": 160,
+    "cpus": 1,
+    "seconds": 18.031989926006645,
+    "cache_reused": false,
+    "unbuffered_37000_image_CPU_seconds": 4169.897670389037,
+    "twice_37000_image_CPU_seconds": 8339.795340778073,
+    "limitation": "One prior node/160-image measurement with model load and cache writing; extrapolation is not a full encoder run or backend adoption."
+  },
+  "last_phase": "predict_train_standardized_pca64_10_complete",
+  "elapsed_seconds": 474.1040812281426,
+  "support": {
+    "role": "train",
+    "row_ids": "24300 values left out",
+    "row_image_ids": "24300 values left out",
+    "image_ids": "8100 values left out",
+    "repeats": 3,
+    "rows": 24300,
+    "images": 8100
+  },
+  "voxels": 15724,
+  "pca": {
+    "method": "exact_full_FP64_symmetric_eigh",
+    "rank": 64,
+    "whiten": false,
+    "orthogonality_max_error": 2.220446049250313e-15,
+    "relative_eigen_residual": 2.1073808466348959e-16,
+    "train_variance_retained_fraction": 0.4141535888255742,
+    "minimum_full_eigenvalue": 0.002761606912634843,
+    "maximum_full_eigenvalue": 1517.8421135964245,
+    "selected_eigenvalues": "64 values left out",
+    "fit_seconds": 251.58854670706205
+  },
+  "reconstruction": {
+    "inverse_error": 8.881784197001252e-16,
+    "reconstruction_error": 1.7763568394002505e-15,
+    "variance_error": 2.220446049250313e-16
+  },
+  "solves": [
+    {
+      "solver": "exact_FP64_primal_Cholesky",
+      "alpha": 0.1,
+      "objective": "sum_squared_error/n + alpha*sum_weights_squared",
+      "maximum_per_RHS_relative_normal_residual": 1.5990445004109506e-14,
+      "coefficient_error_Frobenius_upper_bound": 9.106034292477363e-14,
+      "solve_seconds": 15.049847682006657,
+      "features": 15724,
+      "target_columns": 1024,
+      "arm": "centered_released_beta"
+    },
+    {
+      "solver": "exact_FP64_primal_Cholesky",
+      "alpha": 1.0,
+      "objective": "sum_squared_error/n + alpha*sum_weights_squared",
+      "maximum_per_RHS_relative_normal_residual": 6.541385607738338e-15,
+      "coefficient_error_Frobenius_upper_bound": 3.59955034592569e-15,
+      "solve_seconds": 15.141440683044493,
+      "features": 15724,
+      "target_columns": 1024,
+      "arm": "centered_released_beta"
+    },
+    {
+      "solver": "exact_FP64_primal_Cholesky",
+      "alpha": 10.0,
+      "objective": "sum_squared_error/n + alpha*sum_weights_squared",
+      "maximum_per_RHS_relative_normal_residual": 1.594818114056051e-15,
+      "coefficient_error_Frobenius_upper_bound": 9.960473830907413e-17,
+      "solve_seconds": 15.144429004983976,
+      "features": 15724,
+      "target_columns": 1024,
+      "arm": "centered_released_beta"
+    },
+    {
+      "solver": "exact_FP64_primal_Cholesky",
+      "alpha": 0.1,
+      "objective": "sum_squared_error/n + alpha*sum_weights_squared",
+      "maximum_per_RHS_relative_normal_residual": 1.595314568327331e-14,
+      "coefficient_error_Frobenius_upper_bound": 9.14409916047754e-14,
+      "solve_seconds": 15.03025745600462,
+      "features": 15724,
+      "target_columns": 1024,
+      "arm": "train_standardized"
+    },
+    {
+      "solver": "exact_FP64_primal_Cholesky",
+      "alpha": 1.0,
+      "objective": "sum_squared_error/n + alpha*sum_weights_squared",
+      "maximum_per_RHS_relative_normal_residual": 6.412715933286581e-15,
+      "coefficient_error_Frobenius_upper_bound": 3.613611129307921e-15,
+      "solve_seconds": 15.053223073948175,
+      "features": 15724,
+      "target_columns": 1024,
+      "arm": "train_standardized"
+    },
+    {
+      "solver": "exact_FP64_primal_Cholesky",
+      "alpha": 10.0,
+      "objective": "sum_squared_error/n + alpha*sum_weights_squared",
+      "maximum_per_RHS_relative_normal_residual": 1.6248160353143096e-15,
+      "coefficient_error_Frobenius_upper_bound": 9.977231286950043e-17,
+      "solve_seconds": 15.237523382995278,
+      "features": 15724,
+      "target_columns": 1024,
+      "arm": "train_standardized"
+    },
+    {
+      "solver": "exact_FP64_primal_Cholesky",
+      "alpha": 0.1,
+      "objective": "sum_squared_error/n + alpha*sum_weights_squared",
+      "maximum_per_RHS_relative_normal_residual": 1.578617633822421e-15,
+      "coefficient_error_Frobenius_upper_bound": 4.8418816804792056e-15,
+      "solve_seconds": 0.001316955080255866,
+      "features": 64,
+      "target_columns": 1024,
+      "arm": "train_standardized_pca64"
+    },
+    {
+      "solver": "exact_FP64_primal_Cholesky",
+      "alpha": 1.0,
+      "objective": "sum_squared_error/n + alpha*sum_weights_squared",
+      "maximum_per_RHS_relative_normal_residual": 1.548796284871298e-15,
+      "coefficient_error_Frobenius_upper_bound": 4.843723251739348e-16,
+      "solve_seconds": 0.0012990478426218033,
+      "features": 64,
+      "target_columns": 1024,
+      "arm": "train_standardized_pca64"
+    },
+    {
+      "solver": "exact_FP64_primal_Cholesky",
+      "alpha": 10.0,
+      "objective": "sum_squared_error/n + alpha*sum_weights_squared",
+      "maximum_per_RHS_relative_normal_residual": 1.3194988357366827e-15,
+      "coefficient_error_Frobenius_upper_bound": 4.215328445043305e-17,
+      "solve_seconds": 0.0011639848817139864,
+      "features": 64,
+      "target_columns": 1024,
+      "arm": "train_standardized_pca64"
+    }
+  ],
+  "peak_process_RSS_KiB": 13541400
+}

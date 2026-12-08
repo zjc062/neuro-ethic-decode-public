@@ -1,0 +1,20 @@
+{
+  "family": "movie",
+  "history": {},
+  "metrics": {
+    "fold_tasks.completed_fold_tasks": 21.0,
+    "fold_tasks.expected_fold_tasks": 24.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791931659652,
+  "name": "Movie preprocessing · temporal structure · initial 32-bit arithmetic attempt",
+  "params": {
+    "dataset": "Brain Treebank"
+  },
+  "run_id": "cd1153ed4a104973a402ec51c425d101",
+  "status": "FAILED",
+  "tags": {
+    "mlflow.runName": "Movie preprocessing · temporal structure · initial 32-bit arithmetic attempt",
+    "neuroai.family": "movie"
+  }
+}

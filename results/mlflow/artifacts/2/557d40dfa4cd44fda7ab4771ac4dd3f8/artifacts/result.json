@@ -1,0 +1,36 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/518758",
+  "metrics": {
+    "epoch0": 110.0,
+    "global_step": 264788.0,
+    "process_elapsed_s": 1522.7180686139036,
+    "resume_global_step": 251349.0,
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0,
+    "tail_updates_to_replay": 0.0
+  },
+  "mlflow_end_time_ms": 1791934928000,
+  "mlflow_start_time_ms": 1791933398000,
+  "name": "slurm/marlowe/518758",
+  "params": {},
+  "run_id": "557d40dfa4cd44fda7ab4771ac4dd3f8",
+  "source_end_time_ms": 1791934928000,
+  "source_start_time_ms": 1791933398000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/518758",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791934928000",
+    "neuroai.source_start_time_ms": "1791933398000",
+    "observed_slurm_states": "COMPLETED | UNKNOWN",
+    "record_kind": "slurm_attempt",
+    "role": "training",
+    "roles": "Brain2Qwerty training segment | M02 Brain2Qwerty | training",
+    "slurm_exit_code": "0:0",
+    "slurm_state": "COMPLETED",
+    "worker_state": "SEGMENT_CHECKPOINTED"
+  }
+}

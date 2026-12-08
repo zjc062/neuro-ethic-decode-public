@@ -1,0 +1,19 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/516656",
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267709867,
+  "mlflow_start_time_ms": 1796267709846,
+  "name": "slurm/marlowe/516656",
+  "params": {},
+  "run_id": "e5689f932ddf4b7f8c773bcc1dde9316",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/516656",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "M01 SpeechBCI",
+    "slurm_state": "COMPLETED"
+  }
+}

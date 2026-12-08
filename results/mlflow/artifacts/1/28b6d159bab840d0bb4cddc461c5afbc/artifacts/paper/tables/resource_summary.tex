@@ -1,0 +1,20 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}rrr@{}}
+\caption{Recorded input support and allocated computation for the three added analyses.}\label{tab:resource-summary}\\
+\toprule Analysis & Input support & Evaluated workload & \shortstack{CPU\\seconds} & \shortstack{CPU\\hours} & \shortstack{GPU\\seconds}\\ \midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Analysis & Input support & Evaluated workload & \shortstack{CPU\\seconds} & \shortstack{CPU\\hours} & \shortstack{GPU\\seconds}\\ \midrule
+\endhead
+\midrule\multicolumn{6}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Response encoding & 101.5--969.6 min/person & 24 final model cells & 138,755 & 38.543 & 0\\
+EEG repetition & Same 8,000 acquired trials & 8,000/4,000/2,000 queries & 556 & 0.154 & 0\\
+Instruction transfer & 500-ms supplied prefix & 1,421 trials; 86 fitted classifiers & 151 & 0.042 & 0\\
+\end{longtable}
+\begin{tablenote}
+Time is allocated CPU/GPU time, not measured utilization or a monetary compute charge. Encoding includes data retrieval, failed and successful profiles, audits, fits/retries and final validation; repetition includes its profile and inference allocations; transfer also includes its failed import and output validation. Rendering and subsequent manuscript export are outside these receipts. The different workload scopes preclude direct modality-efficiency rankings. A separate single-trial CPU embedding-forward profile recorded median 6.488~ms and 95th percentile 8.041~ms, with 0.132~s model load and 847.15~MiB whole-process peak memory. It excludes acquisition, preprocessing, candidate scoring and end-to-end output delivery.
+\end{tablenote}
+\par\endgroup

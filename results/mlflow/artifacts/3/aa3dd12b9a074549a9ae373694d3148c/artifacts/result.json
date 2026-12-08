@@ -1,0 +1,27 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.12633982222333906,
+    "child runs/main score lowest": 0.08175173664393004,
+    "child runs/main score mean": 0.09522556090040404,
+    "child runs/with a main score": 8.0
+  },
+  "mlflow_end_time_ms": 1791143531000,
+  "mlflow_start_time_ms": 1791142968000,
+  "name": "Typing controls · Ridge reference and corrected thresholds",
+  "params": {},
+  "run_id": "aa3dd12b9a074549a9ae373694d3148c",
+  "source_end_time_ms": 1791143531000,
+  "source_start_time_ms": 1791142968000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test balanced key accuracy with exact onset times",
+    "mlflow.parentRunId": "d3f7156844874fe28ca5dfb415364f56",
+    "mlflow.runName": "Typing controls · Ridge reference and corrected thresholds",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791143531000",
+    "neuroai.source_start_time_ms": "1791142968000",
+    "record_kind": "study group"
+  }
+}

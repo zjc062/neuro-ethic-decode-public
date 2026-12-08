@@ -1,0 +1,35 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "main score": 0.7569307976803269,
+    "mean_image_cosine": 0.7569307976803269,
+    "top1": 0.056
+  },
+  "mlflow_end_time_ms": 1792046628000,
+  "mlflow_start_time_ms": 1792046462000,
+  "name": "fMRI spatial smoothing · test · matched training · sub-02",
+  "params": {
+    "alignment": "aligned",
+    "alpha": "0.1",
+    "dataset": "NSD",
+    "model": "Ridge",
+    "participant_unit": "unit-B",
+    "split": "test",
+    "transform": "train_standardized_spatial_gaussian"
+  },
+  "run_id": "a5ccbacf3ced4138ad3906acbf08ee90",
+  "source_end_time_ms": 1792046628000,
+  "source_start_time_ms": 1792046462000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "test image-feature cosine, three repetitions averaged",
+    "mlflow.parentRunId": "d6d244aa596a4cb6a644aa2cb2b4da96",
+    "mlflow.runName": "fMRI spatial smoothing · test · matched training · sub-02",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792046628000",
+    "neuroai.source_start_time_ms": "1792046462000",
+    "run_kind": "condition_evaluation",
+    "tracking_detail": "published_figure_endpoints"
+  }
+}

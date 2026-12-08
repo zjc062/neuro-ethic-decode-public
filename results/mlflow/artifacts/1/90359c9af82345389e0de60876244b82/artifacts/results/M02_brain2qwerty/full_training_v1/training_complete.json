@@ -1,0 +1,52 @@
+{
+  "job_id": "519069",
+  "started_utc": "2026-10-14T04:07:49.676236+00:00",
+  "state": "COMPLETED_FIT",
+  "command": "m02_train_full.py",
+  "allocation_cpus": 4,
+  "allocation_gpus": 1,
+  "allocation_seconds": 1800,
+  "allocation_timing": {
+    "source": "slurm_environment",
+    "scheduler_start_unix": 1791950844,
+    "scheduler_end_unix": 1791952644,
+    "scheduler_allocation_seconds": 1800,
+    "requested_allocation_seconds": 10800,
+    "requested_max_seconds": 10500,
+    "effective_allocation_seconds": 1800,
+    "effective_max_seconds": 1496.365958929062,
+    "training_deadline_unix": 1791952344,
+    "cleanup_guard_seconds": 300
+  },
+  "proof": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/resume_epoch_proof/saved_comparison_job_517145/result.json",
+  "cache_result": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/full_cohort_signal_cache.json",
+  "config": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/frozen_config.json",
+  "gpu_name": "NVIDIA H100 80GB HBM3",
+  "test_scoring": false,
+  "sample_counts": {
+    "train": 153797,
+    "val": 19299,
+    "test": 19964
+  },
+  "resume": {
+    "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/last.ckpt",
+    "global_step": 278864,
+    "epoch": 115,
+    "native_epoch_end": true
+  },
+  "epoch0": 120,
+  "global_step": 288480,
+  "checkpoint": {
+    "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/last.ckpt",
+    "global_step": 288480,
+    "epoch": 119,
+    "native_epoch_end": true
+  },
+  "best_model_path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/best.ckpt",
+  "best_validation_CER": 0.4101671576499939,
+  "native_schedule_complete": true,
+  "tail_updates_to_replay": 0,
+  "utc": "2026-10-14T04:25:09.094999+00:00",
+  "completion_rule": "Native max300epochs or patience30 EarlyStopping; test evaluation pending",
+  "scientific_test_evaluation_complete": false
+}

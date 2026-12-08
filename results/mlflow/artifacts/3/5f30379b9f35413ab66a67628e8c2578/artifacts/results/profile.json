@@ -1,0 +1,315 @@
+{
+  "status": "passed",
+  "static_contract": {
+    "files": [
+      {
+        "path": "[project]/configs/history_source_v1.json",
+        "bytes": 3522
+      },
+      {
+        "path": "[project]/scripts/history_source_v1/run.py",
+        "bytes": 16699
+      },
+      {
+        "path": "[project]/scripts/history_source_v1/core.py",
+        "bytes": 4067
+      },
+      {
+        "path": "[project]/scripts/history_source_v1/job.sh",
+        "bytes": 308
+      },
+      {
+        "path": "[project]/results/history_source_v1/input_identity.json",
+        "bytes": 6778
+      },
+      {
+        "path": "[project]/scripts/env.sh",
+        "bytes": 871
+      },
+      {
+        "path": "[project]/scripts/a10_rich_context_v2/common.py",
+        "bytes": 1641
+      },
+      {
+        "path": "[project]/scripts/a10_rich_context_v2/context_score.py",
+        "bytes": 10289
+      },
+      {
+        "path": "[project]/scripts/a10_rich_context_v2/context_manifest.py",
+        "bytes": 14079
+      },
+      {
+        "path": "[project]/scripts/a10_rich_context_v2/calibrate_fusion.py",
+        "bytes": 2990
+      },
+      {
+        "path": "[project]/scripts/a10_rich_context_v2/paired_evaluate.py",
+        "bytes": 5024
+      }
+    ],
+    "config": {
+      "proposal_id": "C02_HISTORY_SOURCE",
+      "scope": "Word offline retrospective history substitution at fixed oracle-VAL calibrated fusion",
+      "results": "[project]/results/history_source_v1",
+      "scratch": "[scratch]/experiments/word/history_source_v1",
+      "snapshot": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "calibration": "[project]/results/a10_rich_context_v2/word_family/calibrate_stage.json",
+      "temperature": 2.0,
+      "weight": 0.5,
+      "neural_scale": 0.6547863427934211,
+      "profile_query_limit": 128,
+      "profile_cpu_hours": 2,
+      "profile_gpu_hours": 0.5,
+      "cpus": 2,
+      "memory_gib": 16,
+      "full_cpu_hours": null,
+      "full_gpu_hours": null,
+      "splits": {
+        "val": {
+          "neural": "[project]/results/a10_rich_context_v2/word_family/val/neural_scores.npz",
+          "oracle": "[project]/results/a10_rich_context_v2/word_family/val/oracle_past_transcript/lm/lm_scores.npz",
+          "menu": "[project]/results/a10_rich_context_v2/word_family/val/menu.json"
+        },
+        "test": {
+          "neural": "[project]/results/a10_rich_context_v2/word_family/test/neural_scores.npz",
+          "oracle": "[project]/results/a10_rich_context_v2/word_family/test/oracle_past_transcript/lm/lm_scores.npz",
+          "menu": "[project]/results/a10_rich_context_v2/word_family/test/menu.json"
+        }
+      },
+      "arms": [
+        "self_C",
+        "self_CN",
+        "shared_C",
+        "shared_CN",
+        "oracle_C",
+        "oracle_CN",
+        "N",
+        "P",
+        "nohistory_CN"
+      ],
+      "primary": "Equal-person self_CN minus oracle_CN nativeTop1 on all same66060TEST queries; deterministic emitted-string accuracy additionally",
+      "secondary": "shared_CN-minus-shared_C current-neural increment on identical N-derived past; self_CN-minus-self_C is whole-system contrast",
+      "limits": [
+        "Existing offline EEG signal and preprocessing include post-onset support; annotation-completed past eligibility is not online output availability.",
+        "Original split and native197candidate TEST menu, known onsets/count/sequence retained; no free-form generation or current-truth insertion.",
+        "Only same-split completed events enter history; missing other-split events omitted, no ground-truth correction.",
+        "Fusion remains oracle-VAL calibrated; history substitution combines history errors, distribution shift and recurrent feedback, not uniquely error propagation or best-achievable self-history decoding.",
+        "Shared history itself uses past brain-derived predictions; shared_C is not a pure non-neural prior.",
+        "Original raw-support overlap not repaired; no stronger temporal-disjointness claim.",
+        "Previously inspected TEST exploratory; no new seeds/CI/significance campaigns."
+      ],
+      "stopping": "Exactly frozen128VALqueries profile, then measured full release; full allTESTgroups, atomic group resume plus token-keyed LM cache. No new optimizer steps.",
+      "emission_ties": "np.argmax first candidate in frozen native menu order; report native midrankTop1 and deterministic emitted-string accuracy separately"
+    }
+  },
+  "runtime": {
+    "executable": {
+      "path": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+      "bytes": 30975640
+    },
+    "python": "3.12.15",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.7.1",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "threadpoolctl": "3.7.0"
+    },
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cuda": "12.6",
+    "threads": 2,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "version": null
+      }
+    ]
+  },
+  "checks": [
+    "no_truth_in_predictor",
+    "completed_only_no_simultaneous_history",
+    "own_error_history_persists",
+    "independent_arm_states",
+    "order_and_sequence_reset"
+  ],
+  "parity": {
+    "cached_full_max_error": 9.012222290039062e-05,
+    "native_VAL_LM_score_errors": [
+      9.119510650634766e-05,
+      5.030632019042969e-05,
+      8.940696716308594e-05
+    ]
+  },
+  "synthetic_upper_shape_seconds": 0.07039230107329786,
+  "synthetic_candidate_count": 256,
+  "synthetic_prefix_tokens": 64,
+  "synthetic_candidate_tokens": 5,
+  "val_queries": 128,
+  "profile_groups": [
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "103.0",
+        "",
+        ""
+      ],
+      "events": 8
+    },
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "115.0",
+        "",
+        ""
+      ],
+      "events": 7
+    },
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "121.0",
+        "",
+        ""
+      ],
+      "events": 10
+    },
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "14.0",
+        "",
+        ""
+      ],
+      "events": 15
+    },
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "158.0",
+        "",
+        ""
+      ],
+      "events": 9
+    },
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "16.0",
+        "",
+        ""
+      ],
+      "events": 25
+    },
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "166.0",
+        "",
+        ""
+      ],
+      "events": 9
+    },
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "17.0",
+        "",
+        ""
+      ],
+      "events": 16
+    },
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "175.0",
+        "",
+        ""
+      ],
+      "events": 9
+    },
+    {
+      "key": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "30.0",
+        "",
+        ""
+      ],
+      "events": 20
+    }
+  ],
+  "TEST_query_inference": false,
+  "TEST_menu_metadata_access": true,
+  "unique_LM_calls": 228,
+  "max_LM_call_seconds": 0.02396201901137829,
+  "elapsed_seconds": 25.963407741859555,
+  "projected_full_wall_seconds_2x": 37474.223393417196,
+  "projected_full_gpu_seconds_2x": 37474.223393417196,
+  "projected_full_cpu_seconds_2x": 74948.44678683439,
+  "resume_exact": true,
+  "job_id": "518901",
+  "utc": "2026-10-13T23:35:54.282168+00:00"
+}

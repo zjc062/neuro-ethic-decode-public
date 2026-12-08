@@ -1,0 +1,516 @@
+{
+  "status": "engineering_timing_complete_not_a_scientific_fit",
+  "condition": "C_eeg_000",
+  "seed": 33,
+  "batch_size": 64,
+  "warmup_steps": 2,
+  "measured_steps": 12,
+  "execution": {
+    "allocated_cpus": 8,
+    "original_owned_cpu_ids": [
+      32,
+      33,
+      34,
+      35,
+      40,
+      41,
+      42,
+      43
+    ],
+    "fixed_cpu_ids": [
+      32,
+      33,
+      34,
+      35,
+      40,
+      41,
+      42,
+      43
+    ],
+    "owned_numa_groups": {
+      "0": [
+        32,
+        33,
+        34,
+        35,
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    "policy": "One unchanged eight-owned-CPU affinity for every thread count; prefer one NUMA node",
+    "single_numa_node": true,
+    "interop_threads": 1
+  },
+  "job_id": "514996",
+  "config_path_description": "Unchanged typing_official_ablation_v2 single-seed scientific configuration",
+  "preloaded_training_batches": 14,
+  "preload_seconds": 0.05737730799955898,
+  "timings": [
+    {
+      "threads": 1,
+      "steps_measured": 12,
+      "warmup": [
+        {
+          "total_s": 0.14175521099969046,
+          "forward_s": 0.03739333900011843,
+          "backward_and_clip_s": 0.10334275100103696,
+          "optimizer_scheduler_s": 0.0010191209985350724
+        },
+        {
+          "total_s": 0.09471033700174303,
+          "forward_s": 0.03840592699998524,
+          "backward_and_clip_s": 0.05571197800236405,
+          "optimizer_scheduler_s": 0.0005924319993937388
+        }
+      ],
+      "steps": [
+        {
+          "total_s": 0.09205953100172337,
+          "forward_s": 0.037851100001716986,
+          "backward_and_clip_s": 0.053656641000998206,
+          "optimizer_scheduler_s": 0.0005517899990081787
+        },
+        {
+          "total_s": 0.09818258300219895,
+          "forward_s": 0.04233557499901508,
+          "backward_and_clip_s": 0.05530600200290792,
+          "optimizer_scheduler_s": 0.0005410060002759565
+        },
+        {
+          "total_s": 0.09589280200088979,
+          "forward_s": 0.041453809000813635,
+          "backward_and_clip_s": 0.053859596999245696,
+          "optimizer_scheduler_s": 0.0005793960008304566
+        },
+        {
+          "total_s": 0.09325343300224631,
+          "forward_s": 0.037547104999248404,
+          "backward_and_clip_s": 0.0551629250003316,
+          "optimizer_scheduler_s": 0.0005434030026663095
+        },
+        {
+          "total_s": 0.09286989100291976,
+          "forward_s": 0.03839239599983557,
+          "backward_and_clip_s": 0.05395666100230301,
+          "optimizer_scheduler_s": 0.0005208340007811785
+        },
+        {
+          "total_s": 0.10178107899992028,
+          "forward_s": 0.041614292000303976,
+          "backward_and_clip_s": 0.05960174400024698,
+          "optimizer_scheduler_s": 0.0005650429993693251
+        },
+        {
+          "total_s": 0.09755002400197554,
+          "forward_s": 0.042482457000005525,
+          "backward_and_clip_s": 0.0545499159998144,
+          "optimizer_scheduler_s": 0.0005176510021556169
+        },
+        {
+          "total_s": 0.09801492800033884,
+          "forward_s": 0.04223607400126639,
+          "backward_and_clip_s": 0.05520307699771365,
+          "optimizer_scheduler_s": 0.0005757770013588015
+        },
+        {
+          "total_s": 0.0927174409989675,
+          "forward_s": 0.036753299998963485,
+          "backward_and_clip_s": 0.055402930000127526,
+          "optimizer_scheduler_s": 0.0005612109998764936
+        },
+        {
+          "total_s": 0.09285867600192432,
+          "forward_s": 0.038207109002541984,
+          "backward_and_clip_s": 0.05414686400035862,
+          "optimizer_scheduler_s": 0.0005047029990237206
+        },
+        {
+          "total_s": 0.09779600800175103,
+          "forward_s": 0.042245617001754,
+          "backward_and_clip_s": 0.05500643299819785,
+          "optimizer_scheduler_s": 0.000543958001799183
+        },
+        {
+          "total_s": 0.09819969100135495,
+          "forward_s": 0.04227050800182042,
+          "backward_and_clip_s": 0.055414966998796444,
+          "optimizer_scheduler_s": 0.000514216000738088
+        }
+      ],
+      "median_step_s": 0.09672141300143267,
+      "mean_step_s": 0.09593134058468422,
+      "minimum_step_s": 0.09205953100172337,
+      "maximum_step_s": 0.10178107899992028,
+      "median_components_s": {
+        "total_s": 0.09672141300143267,
+        "forward_s": 0.041534050500558806,
+        "backward_and_clip_s": 0.055084678999264725,
+        "optimizer_scheduler_s": 0.0005436805022327462
+      },
+      "training_examples_per_second": 661.6942206898075,
+      "steps_per_epoch": 1350,
+      "projected_training_only_epoch_s": 130.5739075519341,
+      "projected_training_only_40epochs_s": 5222.956302077364,
+      "training_input_forward_only_batch_seconds": [
+        0.023856970998167526,
+        0.02245354499973473
+      ],
+      "trainable_parameters": 3549,
+      "identical_initial_state": true,
+      "finite_loss_and_gradients": true
+    },
+    {
+      "threads": 2,
+      "steps_measured": 12,
+      "warmup": [
+        {
+          "total_s": 0.05431795199910994,
+          "forward_s": 0.02189188099873718,
+          "backward_and_clip_s": 0.03172806799921091,
+          "optimizer_scheduler_s": 0.000698003001161851
+        },
+        {
+          "total_s": 0.05206347900093533,
+          "forward_s": 0.02164629900289583,
+          "backward_and_clip_s": 0.029874732997996034,
+          "optimizer_scheduler_s": 0.0005424470000434667
+        }
+      ],
+      "steps": [
+        {
+          "total_s": 0.0512840600022173,
+          "forward_s": 0.021588523999525933,
+          "backward_and_clip_s": 0.0291455059996224,
+          "optimizer_scheduler_s": 0.0005500300030689687
+        },
+        {
+          "total_s": 0.051260742999147624,
+          "forward_s": 0.02162982699883287,
+          "backward_and_clip_s": 0.029001921000599395,
+          "optimizer_scheduler_s": 0.0006289949997153599
+        },
+        {
+          "total_s": 0.051545538000937086,
+          "forward_s": 0.021736160000727978,
+          "backward_and_clip_s": 0.029275916000187863,
+          "optimizer_scheduler_s": 0.0005334620000212453
+        },
+        {
+          "total_s": 0.052276532998803305,
+          "forward_s": 0.021776102999865543,
+          "backward_and_clip_s": 0.02994542300075409,
+          "optimizer_scheduler_s": 0.0005550069981836714
+        },
+        {
+          "total_s": 0.055124914997577434,
+          "forward_s": 0.024520276998373447,
+          "backward_and_clip_s": 0.03000142400196637,
+          "optimizer_scheduler_s": 0.0006032139972376171
+        },
+        {
+          "total_s": 0.051897344001190504,
+          "forward_s": 0.021654391999618383,
+          "backward_and_clip_s": 0.029656806000275537,
+          "optimizer_scheduler_s": 0.0005861460012965836
+        },
+        {
+          "total_s": 0.052804137998464284,
+          "forward_s": 0.021968349999951897,
+          "backward_and_clip_s": 0.03026371200030553,
+          "optimizer_scheduler_s": 0.0005720759982068557
+        },
+        {
+          "total_s": 0.05488118599896552,
+          "forward_s": 0.024496057001670124,
+          "backward_and_clip_s": 0.02980280900010257,
+          "optimizer_scheduler_s": 0.0005823199971928261
+        },
+        {
+          "total_s": 0.054989591997582465,
+          "forward_s": 0.024755866998020792,
+          "backward_and_clip_s": 0.02968119800061686,
+          "optimizer_scheduler_s": 0.0005525269989448134
+        },
+        {
+          "total_s": 0.05428331900111516,
+          "forward_s": 0.021726489001594018,
+          "backward_and_clip_s": 0.03174252099779551,
+          "optimizer_scheduler_s": 0.0008143090017256327
+        },
+        {
+          "total_s": 0.053476594999665394,
+          "forward_s": 0.023078752998117125,
+          "backward_and_clip_s": 0.029797028000757564,
+          "optimizer_scheduler_s": 0.0006008140007907059
+        },
+        {
+          "total_s": 0.05256600600114325,
+          "forward_s": 0.021922764000919415,
+          "backward_and_clip_s": 0.03010965099747409,
+          "optimizer_scheduler_s": 0.0005335910027497448
+        }
+      ],
+      "median_step_s": 0.05268507199980377,
+      "mean_step_s": 0.05303249741640078,
+      "minimum_step_s": 0.051260742999147624,
+      "maximum_step_s": 0.055124914997577434,
+      "median_components_s": {
+        "total_s": 0.05268507199980377,
+        "forward_s": 0.02184943350039248,
+        "backward_and_clip_s": 0.029799918500430067,
+        "optimizer_scheduler_s": 0.0005771979976998409
+      },
+      "training_examples_per_second": 1214.765351373884,
+      "steps_per_epoch": 1350,
+      "projected_training_only_epoch_s": 71.12484719973509,
+      "projected_training_only_40epochs_s": 2844.9938879894034,
+      "training_input_forward_only_batch_seconds": [
+        0.012329740999120986,
+        0.011463088998425519
+      ],
+      "trainable_parameters": 3549,
+      "identical_initial_state": true,
+      "finite_loss_and_gradients": true
+    },
+    {
+      "threads": 4,
+      "steps_measured": 12,
+      "warmup": [
+        {
+          "total_s": 0.032081099998322316,
+          "forward_s": 0.013255967998702545,
+          "backward_and_clip_s": 0.018174553999415366,
+          "optimizer_scheduler_s": 0.0006505780002044048
+        },
+        {
+          "total_s": 0.02998702400145703,
+          "forward_s": 0.013067305000731722,
+          "backward_and_clip_s": 0.016401017001044238,
+          "optimizer_scheduler_s": 0.0005187019996810704
+        }
+      ],
+      "steps": [
+        {
+          "total_s": 0.030079856998781906,
+          "forward_s": 0.012922685000376077,
+          "backward_and_clip_s": 0.016612570001598215,
+          "optimizer_scheduler_s": 0.0005446019968076143
+        },
+        {
+          "total_s": 0.0306253700000525,
+          "forward_s": 0.013591537997854175,
+          "backward_and_clip_s": 0.01652951900177868,
+          "optimizer_scheduler_s": 0.0005043130004196428
+        },
+        {
+          "total_s": 0.029502086999855237,
+          "forward_s": 0.012491749999753665,
+          "backward_and_clip_s": 0.01647393199891667,
+          "optimizer_scheduler_s": 0.0005364050011849031
+        },
+        {
+          "total_s": 0.030445271997450618,
+          "forward_s": 0.013453898998704972,
+          "backward_and_clip_s": 0.016481406000821153,
+          "optimizer_scheduler_s": 0.0005099669979244936
+        },
+        {
+          "total_s": 0.030765369003347587,
+          "forward_s": 0.013278020000143442,
+          "backward_and_clip_s": 0.016953169000771595,
+          "optimizer_scheduler_s": 0.0005341800024325494
+        },
+        {
+          "total_s": 0.029738425997493323,
+          "forward_s": 0.013085869999486022,
+          "backward_and_clip_s": 0.016144315999554237,
+          "optimizer_scheduler_s": 0.0005082399984530639
+        },
+        {
+          "total_s": 0.030771637000725605,
+          "forward_s": 0.013119186001858907,
+          "backward_and_clip_s": 0.01711947500007227,
+          "optimizer_scheduler_s": 0.0005329759987944271
+        },
+        {
+          "total_s": 0.03151452100064489,
+          "forward_s": 0.014228618998458842,
+          "backward_and_clip_s": 0.016733116000978043,
+          "optimizer_scheduler_s": 0.0005527860012080055
+        },
+        {
+          "total_s": 0.03035739099868806,
+          "forward_s": 0.013041697999142343,
+          "backward_and_clip_s": 0.016779134999524103,
+          "optimizer_scheduler_s": 0.0005365580000216141
+        },
+        {
+          "total_s": 0.03121075499802828,
+          "forward_s": 0.014041949998500058,
+          "backward_and_clip_s": 0.016621399998257402,
+          "optimizer_scheduler_s": 0.0005474050012708176
+        },
+        {
+          "total_s": 0.03039808100220398,
+          "forward_s": 0.012983007000002544,
+          "backward_and_clip_s": 0.016824158003146295,
+          "optimizer_scheduler_s": 0.0005909159990551416
+        },
+        {
+          "total_s": 0.032664394999301294,
+          "forward_s": 0.014556247999280458,
+          "backward_and_clip_s": 0.017521814999781782,
+          "optimizer_scheduler_s": 0.0005863320002390537
+        }
+      ],
+      "median_step_s": 0.03053532099875156,
+      "mean_step_s": 0.030672763416381105,
+      "minimum_step_s": 0.029502086999855237,
+      "maximum_step_s": 0.032664394999301294,
+      "median_components_s": {
+        "total_s": 0.03053532099875156,
+        "forward_s": 0.013198603001001175,
+        "backward_and_clip_s": 0.016677257999617723,
+        "optimizer_scheduler_s": 0.0005364815006032586
+      },
+      "training_examples_per_second": 2095.933427476222,
+      "steps_per_epoch": 1350,
+      "projected_training_only_epoch_s": 41.222683348314604,
+      "projected_training_only_40epochs_s": 1648.9073339325842,
+      "training_input_forward_only_batch_seconds": [
+        0.006812352999986615,
+        0.0059839230016223155
+      ],
+      "trainable_parameters": 3549,
+      "identical_initial_state": true,
+      "finite_loss_and_gradients": true
+    },
+    {
+      "threads": 8,
+      "steps_measured": 12,
+      "warmup": [
+        {
+          "total_s": 0.0312953960019513,
+          "forward_s": 0.008875775001797592,
+          "backward_and_clip_s": 0.02172957699804101,
+          "optimizer_scheduler_s": 0.0006900440021126997
+        },
+        {
+          "total_s": 0.028612062997126486,
+          "forward_s": 0.010189674998400733,
+          "backward_and_clip_s": 0.01780848400085233,
+          "optimizer_scheduler_s": 0.0006139039978734218
+        }
+      ],
+      "steps": [
+        {
+          "total_s": 0.02811410499998601,
+          "forward_s": 0.00968323399865767,
+          "backward_and_clip_s": 0.017829054002504563,
+          "optimizer_scheduler_s": 0.0006018169988237787
+        },
+        {
+          "total_s": 0.028488916999776848,
+          "forward_s": 0.009907257997838315,
+          "backward_and_clip_s": 0.017994818001170643,
+          "optimizer_scheduler_s": 0.0005868410007678904
+        },
+        {
+          "total_s": 0.028018036999128526,
+          "forward_s": 0.009817436999583151,
+          "backward_and_clip_s": 0.01761939599964535,
+          "optimizer_scheduler_s": 0.0005812039999000262
+        },
+        {
+          "total_s": 0.027932040000450797,
+          "forward_s": 0.00967859199954546,
+          "backward_and_clip_s": 0.017663280999840936,
+          "optimizer_scheduler_s": 0.0005901670010644011
+        },
+        {
+          "total_s": 0.028326306000963086,
+          "forward_s": 0.010188912001467543,
+          "backward_and_clip_s": 0.017564131998369703,
+          "optimizer_scheduler_s": 0.0005732620011258405
+        },
+        {
+          "total_s": 0.028103090000513475,
+          "forward_s": 0.009897456999169663,
+          "backward_and_clip_s": 0.01762836700072512,
+          "optimizer_scheduler_s": 0.0005772660006186925
+        },
+        {
+          "total_s": 0.028358038001897512,
+          "forward_s": 0.01007331599976169,
+          "backward_and_clip_s": 0.0176946110004792,
+          "optimizer_scheduler_s": 0.0005901110016566236
+        },
+        {
+          "total_s": 0.028282360999583034,
+          "forward_s": 0.01031929999953718,
+          "backward_and_clip_s": 0.017406578997906763,
+          "optimizer_scheduler_s": 0.0005564820021390915
+        },
+        {
+          "total_s": 0.028154934996564407,
+          "forward_s": 0.010299683999619447,
+          "backward_and_clip_s": 0.01732216899836203,
+          "optimizer_scheduler_s": 0.0005330819985829294
+        },
+        {
+          "total_s": 0.029189606000727508,
+          "forward_s": 0.011299845999019453,
+          "backward_and_clip_s": 0.017347217002679827,
+          "optimizer_scheduler_s": 0.0005425429990282282
+        },
+        {
+          "total_s": 0.02881550299935043,
+          "forward_s": 0.010632165998686105,
+          "backward_and_clip_s": 0.017666338000708492,
+          "optimizer_scheduler_s": 0.0005169989999558311
+        },
+        {
+          "total_s": 0.029100785999617074,
+          "forward_s": 0.011198880001757061,
+          "backward_and_clip_s": 0.017380410001351265,
+          "optimizer_scheduler_s": 0.0005214959965087473
+        }
+      ],
+      "median_step_s": 0.02830433350027306,
+      "mean_step_s": 0.02840697699987989,
+      "minimum_step_s": 0.027932040000450797,
+      "maximum_step_s": 0.029189606000727508,
+      "median_components_s": {
+        "total_s": 0.02830433350027306,
+        "forward_s": 0.010131114000614616,
+        "backward_and_clip_s": 0.017623881500185234,
+        "optimizer_scheduler_s": 0.0005752640008722665
+      },
+      "training_examples_per_second": 2261.137857190051,
+      "steps_per_epoch": 1350,
+      "projected_training_only_epoch_s": 38.21085022536863,
+      "projected_training_only_40epochs_s": 1528.4340090147452,
+      "training_input_forward_only_batch_seconds": [
+        0.0038585759975831024,
+        0.0035597380010585766
+      ],
+      "trainable_parameters": 3549,
+      "identical_initial_state": true,
+      "finite_loss_and_gradients": true
+    }
+  ],
+  "fastest_measured_threads": 8,
+  "median_speedup_relative_to_8threads": 1.0,
+  "validation_scored": false,
+  "test_scored": false,
+  "checkpoints_written": false,
+  "model_updates_discarded": true,
+  "peak_rss_kib": 1876084,
+  "limits": [
+    "Short development timing on one assigned CPU set, not a runtime guarantee",
+    "Times exclude loading, checkpoint writing and full development evaluation",
+    "Thread count is an execution parameter; labels, architecture, seed, batch size and training recipe were fixed"
+  ]
+}

@@ -1,0 +1,1538 @@
+{
+  "status": "complete",
+  "version": "paper_revision_v3_reliability",
+  "evidence_status": "exploratory reuse of previously examined TEST outputs",
+  "seed": 33,
+  "conditions": 120,
+  "missing_conditions": 0,
+  "new_model_calls": 0,
+  "new_training": 0,
+  "addressed_todos": [
+    "R03",
+    "A01 (CBraMod)",
+    "A02 (CBraMod)",
+    "A03 (CBraMod)",
+    "E05 evidence",
+    "U01 (CBraMod uncertainty audit)"
+  ],
+  "uncertainty": "No inferential intervals supplied by fine-tuned cohort. All 10 paired participants displayed; one seed, fixed shared 200 images. No trial-independent CI or p value manufactured.",
+  "design": {
+    "present_menu": 199,
+    "absent_menu": 199,
+    "closed_menu": 200,
+    "repetition": "R4 averages the same four trials used separately in R1 before encoding.",
+    "threshold": "Separate arm/person/repetition/control thresholds fixed by strict greater-than calibration absent higher 0.95 quantile; 5% is nominal calibration FAR, not guaranteed TEST FAR.",
+    "matching": "Same architecture, head initialization seed, epoch minibatch/dropout seeds, FIT support, schedule and number of updates within participant; backbone initialization differs. Separate DEV checkpoint choices get identical opportunity.",
+    "weighting": "Query coverage/yield use all queries; equal-person and pooled query rates coincide here because n is equal within R. Accepted-output precision uses either ratio of summed counts (acceptance-weighted) or explicit mean of defined person ratios; those are different estimands.",
+    "prevalence": "Present/absent menus are experimental conditions, not a deployment mixture. No prevalence-weighted precision or false outputs/hour estimated."
+  },
+  "training_match": [
+    {
+      "subject": 1,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41666,
+      "updates": 32600,
+      "random_best_epoch": 9,
+      "pretrained_best_epoch": 5,
+      "paired_config_and_update_check": true
+    },
+    {
+      "subject": 2,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41599,
+      "updates": 32500,
+      "random_best_epoch": 6,
+      "pretrained_best_epoch": 13,
+      "paired_config_and_update_check": true
+    },
+    {
+      "subject": 3,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41583,
+      "updates": 32500,
+      "random_best_epoch": 13,
+      "pretrained_best_epoch": 5,
+      "paired_config_and_update_check": true
+    },
+    {
+      "subject": 4,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41472,
+      "updates": 32400,
+      "random_best_epoch": 7,
+      "pretrained_best_epoch": 7,
+      "paired_config_and_update_check": true
+    },
+    {
+      "subject": 5,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41485,
+      "updates": 32450,
+      "random_best_epoch": 7,
+      "pretrained_best_epoch": 4,
+      "paired_config_and_update_check": true
+    },
+    {
+      "subject": 6,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41650,
+      "updates": 32550,
+      "random_best_epoch": 8,
+      "pretrained_best_epoch": 6,
+      "paired_config_and_update_check": true
+    },
+    {
+      "subject": 7,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41584,
+      "updates": 32500,
+      "random_best_epoch": 8,
+      "pretrained_best_epoch": 6,
+      "paired_config_and_update_check": true
+    },
+    {
+      "subject": 8,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41603,
+      "updates": 32550,
+      "random_best_epoch": 11,
+      "pretrained_best_epoch": 5,
+      "paired_config_and_update_check": true
+    },
+    {
+      "subject": 9,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41471,
+      "updates": 32400,
+      "random_best_epoch": 10,
+      "pretrained_best_epoch": 8,
+      "paired_config_and_update_check": true
+    },
+    {
+      "subject": 10,
+      "seed": 33,
+      "epochs": 50,
+      "fit_trials": 41714,
+      "updates": 32600,
+      "random_best_epoch": 9,
+      "pretrained_best_epoch": 6,
+      "paired_config_and_update_check": true
+    }
+  ],
+  "operating_points": [
+    {
+      "repeats": 1,
+      "arm": "random",
+      "variant": "aligned",
+      "n_present": 8000,
+      "n_absent": 8000,
+      "present_accepted_n": 457,
+      "present_correct_accepted_n": 39,
+      "present_wrong_accepted_n": 418,
+      "present_rejected_n": 7543,
+      "absent_accepted_n": 438,
+      "absent_rejected_n": 7562,
+      "pooled_present_precision": 0.08533916849015317,
+      "pooled_present_error_given_acceptance": 0.9146608315098468,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 0.057125,
+        "present_correct_yield": 0.004875,
+        "present_wrong_yield": 0.05225,
+        "absent_false_acceptance": 0.05475,
+        "closed_top1": 0.0315,
+        "closed_top5": 0.12775,
+        "present_forced_accuracy": 0.0315,
+        "present_accepted_precision_defined_person_mean": 0.0892686797927485
+      }
+    },
+    {
+      "repeats": 1,
+      "arm": "random",
+      "variant": "pairing_control",
+      "n_present": 8000,
+      "n_absent": 8000,
+      "present_accepted_n": 442,
+      "present_correct_accepted_n": 5,
+      "present_wrong_accepted_n": 437,
+      "present_rejected_n": 7558,
+      "absent_accepted_n": 438,
+      "absent_rejected_n": 7562,
+      "pooled_present_precision": 0.011312217194570135,
+      "pooled_present_error_given_acceptance": 0.9886877828054299,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 0.05525,
+        "present_correct_yield": 0.000625,
+        "present_wrong_yield": 0.054625,
+        "absent_false_acceptance": 0.05475,
+        "closed_top1": 0.005,
+        "closed_top5": 0.025,
+        "present_forced_accuracy": 0.005,
+        "present_accepted_precision_defined_person_mean": 0.00978159748747984
+      }
+    },
+    {
+      "repeats": 1,
+      "arm": "random",
+      "variant": "no_eeg_prior",
+      "n_present": 8000,
+      "n_absent": 8000,
+      "present_accepted_n": 8000,
+      "present_correct_accepted_n": 40,
+      "present_wrong_accepted_n": 7960,
+      "present_rejected_n": 0,
+      "absent_accepted_n": 8000,
+      "absent_rejected_n": 0,
+      "pooled_present_precision": 0.005,
+      "pooled_present_error_given_acceptance": 0.995,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 1.0,
+        "present_correct_yield": 0.005,
+        "present_wrong_yield": 0.995,
+        "absent_false_acceptance": 1.0,
+        "closed_top1": 0.005,
+        "closed_top5": 0.025,
+        "present_forced_accuracy": 0.005,
+        "present_accepted_precision_defined_person_mean": 0.005
+      }
+    },
+    {
+      "repeats": 1,
+      "arm": "pretrained",
+      "variant": "aligned",
+      "n_present": 8000,
+      "n_absent": 8000,
+      "present_accepted_n": 533,
+      "present_correct_accepted_n": 52,
+      "present_wrong_accepted_n": 481,
+      "present_rejected_n": 7467,
+      "absent_accepted_n": 508,
+      "absent_rejected_n": 7492,
+      "pooled_present_precision": 0.0975609756097561,
+      "pooled_present_error_given_acceptance": 0.9024390243902439,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 0.066625,
+        "present_correct_yield": 0.006500000000000001,
+        "present_wrong_yield": 0.060125,
+        "absent_false_acceptance": 0.0635,
+        "closed_top1": 0.0505,
+        "closed_top5": 0.180625,
+        "present_forced_accuracy": 0.050625,
+        "present_accepted_precision_defined_person_mean": 0.09315806828342482
+      }
+    },
+    {
+      "repeats": 1,
+      "arm": "pretrained",
+      "variant": "pairing_control",
+      "n_present": 8000,
+      "n_absent": 8000,
+      "present_accepted_n": 503,
+      "present_correct_accepted_n": 3,
+      "present_wrong_accepted_n": 500,
+      "present_rejected_n": 7497,
+      "absent_accepted_n": 502,
+      "absent_rejected_n": 7498,
+      "pooled_present_precision": 0.005964214711729622,
+      "pooled_present_error_given_acceptance": 0.9940357852882704,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 0.062875,
+        "present_correct_yield": 0.000375,
+        "present_wrong_yield": 0.0625,
+        "absent_false_acceptance": 0.06275,
+        "closed_top1": 0.004875,
+        "closed_top5": 0.022125,
+        "present_forced_accuracy": 0.004875,
+        "present_accepted_precision_defined_person_mean": 0.005903400199174847
+      }
+    },
+    {
+      "repeats": 1,
+      "arm": "pretrained",
+      "variant": "no_eeg_prior",
+      "n_present": 8000,
+      "n_absent": 8000,
+      "present_accepted_n": 8000,
+      "present_correct_accepted_n": 40,
+      "present_wrong_accepted_n": 7960,
+      "present_rejected_n": 0,
+      "absent_accepted_n": 8000,
+      "absent_rejected_n": 0,
+      "pooled_present_precision": 0.005,
+      "pooled_present_error_given_acceptance": 0.995,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 1.0,
+        "present_correct_yield": 0.005,
+        "present_wrong_yield": 0.995,
+        "absent_false_acceptance": 1.0,
+        "closed_top1": 0.005,
+        "closed_top5": 0.025,
+        "present_forced_accuracy": 0.005,
+        "present_accepted_precision_defined_person_mean": 0.005
+      }
+    },
+    {
+      "repeats": 4,
+      "arm": "random",
+      "variant": "aligned",
+      "n_present": 2000,
+      "n_absent": 2000,
+      "present_accepted_n": 196,
+      "present_correct_accepted_n": 16,
+      "present_wrong_accepted_n": 180,
+      "present_rejected_n": 1804,
+      "absent_accepted_n": 189,
+      "absent_rejected_n": 1811,
+      "pooled_present_precision": 0.08163265306122448,
+      "pooled_present_error_given_acceptance": 0.9183673469387755,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 0.098,
+        "present_correct_yield": 0.008,
+        "present_wrong_yield": 0.09,
+        "absent_false_acceptance": 0.0945,
+        "closed_top1": 0.0575,
+        "closed_top5": 0.20850000000000002,
+        "present_forced_accuracy": 0.0575,
+        "present_accepted_precision_defined_person_mean": 0.08163144660587116
+      }
+    },
+    {
+      "repeats": 4,
+      "arm": "random",
+      "variant": "pairing_control",
+      "n_present": 2000,
+      "n_absent": 2000,
+      "present_accepted_n": 170,
+      "present_correct_accepted_n": 1,
+      "present_wrong_accepted_n": 169,
+      "present_rejected_n": 1830,
+      "absent_accepted_n": 171,
+      "absent_rejected_n": 1829,
+      "pooled_present_precision": 0.0058823529411764705,
+      "pooled_present_error_given_acceptance": 0.9941176470588236,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 0.085,
+        "present_correct_yield": 0.0005,
+        "present_wrong_yield": 0.0845,
+        "absent_false_acceptance": 0.0855,
+        "closed_top1": 0.002,
+        "closed_top5": 0.024,
+        "present_forced_accuracy": 0.002,
+        "present_accepted_precision_defined_person_mean": 0.0058823529411764705
+      }
+    },
+    {
+      "repeats": 4,
+      "arm": "random",
+      "variant": "no_eeg_prior",
+      "n_present": 2000,
+      "n_absent": 2000,
+      "present_accepted_n": 2000,
+      "present_correct_accepted_n": 10,
+      "present_wrong_accepted_n": 1990,
+      "present_rejected_n": 0,
+      "absent_accepted_n": 2000,
+      "absent_rejected_n": 0,
+      "pooled_present_precision": 0.005,
+      "pooled_present_error_given_acceptance": 0.995,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 1.0,
+        "present_correct_yield": 0.005,
+        "present_wrong_yield": 0.995,
+        "absent_false_acceptance": 1.0,
+        "closed_top1": 0.005,
+        "closed_top5": 0.025,
+        "present_forced_accuracy": 0.005,
+        "present_accepted_precision_defined_person_mean": 0.005
+      }
+    },
+    {
+      "repeats": 4,
+      "arm": "pretrained",
+      "variant": "aligned",
+      "n_present": 2000,
+      "n_absent": 2000,
+      "present_accepted_n": 213,
+      "present_correct_accepted_n": 19,
+      "present_wrong_accepted_n": 194,
+      "present_rejected_n": 1787,
+      "absent_accepted_n": 204,
+      "absent_rejected_n": 1796,
+      "pooled_present_precision": 0.0892018779342723,
+      "pooled_present_error_given_acceptance": 0.9107981220657277,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 0.1065,
+        "present_correct_yield": 0.0095,
+        "present_wrong_yield": 0.097,
+        "absent_false_acceptance": 0.10200000000000001,
+        "closed_top1": 0.0725,
+        "closed_top5": 0.279,
+        "present_forced_accuracy": 0.0725,
+        "present_accepted_precision_defined_person_mean": 0.09543217893217892
+      }
+    },
+    {
+      "repeats": 4,
+      "arm": "pretrained",
+      "variant": "pairing_control",
+      "n_present": 2000,
+      "n_absent": 2000,
+      "present_accepted_n": 176,
+      "present_correct_accepted_n": 2,
+      "present_wrong_accepted_n": 174,
+      "present_rejected_n": 1824,
+      "absent_accepted_n": 175,
+      "absent_rejected_n": 1825,
+      "pooled_present_precision": 0.011363636363636364,
+      "pooled_present_error_given_acceptance": 0.9886363636363636,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 0.088,
+        "present_correct_yield": 0.001,
+        "present_wrong_yield": 0.087,
+        "absent_false_acceptance": 0.0875,
+        "closed_top1": 0.0055,
+        "closed_top5": 0.024,
+        "present_forced_accuracy": 0.0055,
+        "present_accepted_precision_defined_person_mean": 0.009808612440191388
+      }
+    },
+    {
+      "repeats": 4,
+      "arm": "pretrained",
+      "variant": "no_eeg_prior",
+      "n_present": 2000,
+      "n_absent": 2000,
+      "present_accepted_n": 2000,
+      "present_correct_accepted_n": 10,
+      "present_wrong_accepted_n": 1990,
+      "present_rejected_n": 0,
+      "absent_accepted_n": 2000,
+      "absent_rejected_n": 0,
+      "pooled_present_precision": 0.005,
+      "pooled_present_error_given_acceptance": 0.995,
+      "precision_defined_participants": 10,
+      "equal_participant_mean": {
+        "present_coverage": 1.0,
+        "present_correct_yield": 0.005,
+        "present_wrong_yield": 0.995,
+        "absent_false_acceptance": 1.0,
+        "closed_top1": 0.005,
+        "closed_top5": 0.025,
+        "present_forced_accuracy": 0.005,
+        "present_accepted_precision_defined_person_mean": 0.005
+      }
+    }
+  ],
+  "paired_initialization_contrasts": [
+    {
+      "repeats": 1,
+      "metric": "closed_top1",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.019,
+      "positive_person_differences": 10,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.0325,
+          "pretrained": 0.05375,
+          "difference": 0.021249999999999998
+        },
+        {
+          "subject": 2,
+          "random": 0.02375,
+          "pretrained": 0.03125,
+          "difference": 0.0075
+        },
+        {
+          "subject": 3,
+          "random": 0.02,
+          "pretrained": 0.03875,
+          "difference": 0.01875
+        },
+        {
+          "subject": 4,
+          "random": 0.045,
+          "pretrained": 0.0575,
+          "difference": 0.012500000000000004
+        },
+        {
+          "subject": 5,
+          "random": 0.02,
+          "pretrained": 0.0425,
+          "difference": 0.022500000000000003
+        },
+        {
+          "subject": 6,
+          "random": 0.03625,
+          "pretrained": 0.0525,
+          "difference": 0.01625
+        },
+        {
+          "subject": 7,
+          "random": 0.04,
+          "pretrained": 0.055,
+          "difference": 0.015
+        },
+        {
+          "subject": 8,
+          "random": 0.02375,
+          "pretrained": 0.07,
+          "difference": 0.046250000000000006
+        },
+        {
+          "subject": 9,
+          "random": 0.02625,
+          "pretrained": 0.03,
+          "difference": 0.00375
+        },
+        {
+          "subject": 10,
+          "random": 0.0475,
+          "pretrained": 0.07375,
+          "difference": 0.026249999999999996
+        }
+      ]
+    },
+    {
+      "repeats": 1,
+      "metric": "closed_top5",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.05287499999999999,
+      "positive_person_differences": 9,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.11375,
+          "pretrained": 0.17625,
+          "difference": 0.062499999999999986
+        },
+        {
+          "subject": 2,
+          "random": 0.12375,
+          "pretrained": 0.10375,
+          "difference": -0.020000000000000004
+        },
+        {
+          "subject": 3,
+          "random": 0.095,
+          "pretrained": 0.15125,
+          "difference": 0.056249999999999994
+        },
+        {
+          "subject": 4,
+          "random": 0.16,
+          "pretrained": 0.195,
+          "difference": 0.035
+        },
+        {
+          "subject": 5,
+          "random": 0.09875,
+          "pretrained": 0.16,
+          "difference": 0.06125
+        },
+        {
+          "subject": 6,
+          "random": 0.13875,
+          "pretrained": 0.195,
+          "difference": 0.056249999999999994
+        },
+        {
+          "subject": 7,
+          "random": 0.1675,
+          "pretrained": 0.19375,
+          "difference": 0.026249999999999996
+        },
+        {
+          "subject": 8,
+          "random": 0.1175,
+          "pretrained": 0.2475,
+          "difference": 0.13
+        },
+        {
+          "subject": 9,
+          "random": 0.1,
+          "pretrained": 0.14125,
+          "difference": 0.04124999999999998
+        },
+        {
+          "subject": 10,
+          "random": 0.1625,
+          "pretrained": 0.2425,
+          "difference": 0.07999999999999999
+        }
+      ]
+    },
+    {
+      "repeats": 1,
+      "metric": "present_coverage",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.0095,
+      "positive_person_differences": 7,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.07875,
+          "pretrained": 0.05875,
+          "difference": -0.020000000000000004
+        },
+        {
+          "subject": 2,
+          "random": 0.02375,
+          "pretrained": 0.05625,
+          "difference": 0.0325
+        },
+        {
+          "subject": 3,
+          "random": 0.06,
+          "pretrained": 0.06875,
+          "difference": 0.008750000000000008
+        },
+        {
+          "subject": 4,
+          "random": 0.0675,
+          "pretrained": 0.055,
+          "difference": -0.012500000000000004
+        },
+        {
+          "subject": 5,
+          "random": 0.06375,
+          "pretrained": 0.06625,
+          "difference": 0.0025000000000000022
+        },
+        {
+          "subject": 6,
+          "random": 0.0775,
+          "pretrained": 0.095,
+          "difference": 0.0175
+        },
+        {
+          "subject": 7,
+          "random": 0.06875,
+          "pretrained": 0.05875,
+          "difference": -0.010000000000000009
+        },
+        {
+          "subject": 8,
+          "random": 0.055,
+          "pretrained": 0.0975,
+          "difference": 0.0425
+        },
+        {
+          "subject": 9,
+          "random": 0.02125,
+          "pretrained": 0.03125,
+          "difference": 0.009999999999999998
+        },
+        {
+          "subject": 10,
+          "random": 0.055,
+          "pretrained": 0.07875,
+          "difference": 0.02375
+        }
+      ]
+    },
+    {
+      "repeats": 1,
+      "metric": "present_correct_yield",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.0016250000000000001,
+      "positive_person_differences": 5,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.00375,
+          "pretrained": 0.01,
+          "difference": 0.00625
+        },
+        {
+          "subject": 2,
+          "random": 0.0025,
+          "pretrained": 0.00125,
+          "difference": -0.00125
+        },
+        {
+          "subject": 3,
+          "random": 0.0075,
+          "pretrained": 0.00375,
+          "difference": -0.00375
+        },
+        {
+          "subject": 4,
+          "random": 0.00375,
+          "pretrained": 0.005,
+          "difference": 0.0012500000000000002
+        },
+        {
+          "subject": 5,
+          "random": 0.00125,
+          "pretrained": 0.0025,
+          "difference": 0.00125
+        },
+        {
+          "subject": 6,
+          "random": 0.00875,
+          "pretrained": 0.005,
+          "difference": -0.0037500000000000007
+        },
+        {
+          "subject": 7,
+          "random": 0.00875,
+          "pretrained": 0.005,
+          "difference": -0.0037500000000000007
+        },
+        {
+          "subject": 8,
+          "random": 0.0025,
+          "pretrained": 0.0175,
+          "difference": 0.015000000000000001
+        },
+        {
+          "subject": 9,
+          "random": 0.0025,
+          "pretrained": 0.0025,
+          "difference": 0.0
+        },
+        {
+          "subject": 10,
+          "random": 0.0075,
+          "pretrained": 0.0125,
+          "difference": 0.005000000000000001
+        }
+      ]
+    },
+    {
+      "repeats": 1,
+      "metric": "present_wrong_yield",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.007875000000000002,
+      "positive_person_differences": 7,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.075,
+          "pretrained": 0.04875,
+          "difference": -0.026249999999999996
+        },
+        {
+          "subject": 2,
+          "random": 0.02125,
+          "pretrained": 0.055,
+          "difference": 0.03375
+        },
+        {
+          "subject": 3,
+          "random": 0.0525,
+          "pretrained": 0.065,
+          "difference": 0.012500000000000004
+        },
+        {
+          "subject": 4,
+          "random": 0.06375,
+          "pretrained": 0.05,
+          "difference": -0.013749999999999998
+        },
+        {
+          "subject": 5,
+          "random": 0.0625,
+          "pretrained": 0.06375,
+          "difference": 0.0012500000000000011
+        },
+        {
+          "subject": 6,
+          "random": 0.06875,
+          "pretrained": 0.09,
+          "difference": 0.02124999999999999
+        },
+        {
+          "subject": 7,
+          "random": 0.06,
+          "pretrained": 0.05375,
+          "difference": -0.006249999999999999
+        },
+        {
+          "subject": 8,
+          "random": 0.0525,
+          "pretrained": 0.08,
+          "difference": 0.027500000000000004
+        },
+        {
+          "subject": 9,
+          "random": 0.01875,
+          "pretrained": 0.02875,
+          "difference": 0.010000000000000002
+        },
+        {
+          "subject": 10,
+          "random": 0.0475,
+          "pretrained": 0.06625,
+          "difference": 0.018750000000000003
+        }
+      ]
+    },
+    {
+      "repeats": 1,
+      "metric": "absent_false_acceptance",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.00875,
+      "positive_person_differences": 7,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.07875,
+          "pretrained": 0.055,
+          "difference": -0.02375
+        },
+        {
+          "subject": 2,
+          "random": 0.0225,
+          "pretrained": 0.05625,
+          "difference": 0.03375
+        },
+        {
+          "subject": 3,
+          "random": 0.0575,
+          "pretrained": 0.0675,
+          "difference": 0.010000000000000002
+        },
+        {
+          "subject": 4,
+          "random": 0.06625,
+          "pretrained": 0.055,
+          "difference": -0.011250000000000003
+        },
+        {
+          "subject": 5,
+          "random": 0.0625,
+          "pretrained": 0.065,
+          "difference": 0.0025000000000000022
+        },
+        {
+          "subject": 6,
+          "random": 0.07625,
+          "pretrained": 0.0925,
+          "difference": 0.01625
+        },
+        {
+          "subject": 7,
+          "random": 0.0625,
+          "pretrained": 0.05625,
+          "difference": -0.006249999999999999
+        },
+        {
+          "subject": 8,
+          "random": 0.05375,
+          "pretrained": 0.08625,
+          "difference": 0.032499999999999994
+        },
+        {
+          "subject": 9,
+          "random": 0.01875,
+          "pretrained": 0.03125,
+          "difference": 0.0125
+        },
+        {
+          "subject": 10,
+          "random": 0.04875,
+          "pretrained": 0.07,
+          "difference": 0.021250000000000005
+        }
+      ]
+    },
+    {
+      "repeats": 1,
+      "metric": "present_accepted_precision",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.00388938849067633,
+      "positive_person_differences": 5,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.047619047619047616,
+          "pretrained": 0.1702127659574468,
+          "difference": 0.12259371833839919
+        },
+        {
+          "subject": 2,
+          "random": 0.10526315789473684,
+          "pretrained": 0.022222222222222223,
+          "difference": -0.08304093567251461
+        },
+        {
+          "subject": 3,
+          "random": 0.125,
+          "pretrained": 0.05454545454545454,
+          "difference": -0.07045454545454546
+        },
+        {
+          "subject": 4,
+          "random": 0.05555555555555555,
+          "pretrained": 0.09090909090909091,
+          "difference": 0.03535353535353536
+        },
+        {
+          "subject": 5,
+          "random": 0.0196078431372549,
+          "pretrained": 0.03773584905660377,
+          "difference": 0.01812800591934887
+        },
+        {
+          "subject": 6,
+          "random": 0.11290322580645161,
+          "pretrained": 0.05263157894736842,
+          "difference": -0.06027164685908319
+        },
+        {
+          "subject": 7,
+          "random": 0.12727272727272726,
+          "pretrained": 0.0851063829787234,
+          "difference": -0.04216634429400386
+        },
+        {
+          "subject": 8,
+          "random": 0.045454545454545456,
+          "pretrained": 0.1794871794871795,
+          "difference": 0.13403263403263405
+        },
+        {
+          "subject": 9,
+          "random": 0.11764705882352941,
+          "pretrained": 0.08,
+          "difference": -0.03764705882352941
+        },
+        {
+          "subject": 10,
+          "random": 0.13636363636363635,
+          "pretrained": 0.15873015873015872,
+          "difference": 0.022366522366522368
+        }
+      ]
+    },
+    {
+      "repeats": 4,
+      "metric": "closed_top1",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.015,
+      "positive_person_differences": 7,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.065,
+          "pretrained": 0.07,
+          "difference": 0.0050000000000000044
+        },
+        {
+          "subject": 2,
+          "random": 0.05,
+          "pretrained": 0.05,
+          "difference": 0.0
+        },
+        {
+          "subject": 3,
+          "random": 0.06,
+          "pretrained": 0.05,
+          "difference": -0.009999999999999995
+        },
+        {
+          "subject": 4,
+          "random": 0.065,
+          "pretrained": 0.09,
+          "difference": 0.024999999999999994
+        },
+        {
+          "subject": 5,
+          "random": 0.035,
+          "pretrained": 0.045,
+          "difference": 0.009999999999999995
+        },
+        {
+          "subject": 6,
+          "random": 0.065,
+          "pretrained": 0.04,
+          "difference": -0.025
+        },
+        {
+          "subject": 7,
+          "random": 0.045,
+          "pretrained": 0.07,
+          "difference": 0.02500000000000001
+        },
+        {
+          "subject": 8,
+          "random": 0.075,
+          "pretrained": 0.105,
+          "difference": 0.03
+        },
+        {
+          "subject": 9,
+          "random": 0.035,
+          "pretrained": 0.085,
+          "difference": 0.05
+        },
+        {
+          "subject": 10,
+          "random": 0.08,
+          "pretrained": 0.12,
+          "difference": 0.039999999999999994
+        }
+      ]
+    },
+    {
+      "repeats": 4,
+      "metric": "closed_top5",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.07050000000000001,
+      "positive_person_differences": 8,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.145,
+          "pretrained": 0.25,
+          "difference": 0.10500000000000001
+        },
+        {
+          "subject": 2,
+          "random": 0.245,
+          "pretrained": 0.19,
+          "difference": -0.05499999999999999
+        },
+        {
+          "subject": 3,
+          "random": 0.14,
+          "pretrained": 0.275,
+          "difference": 0.135
+        },
+        {
+          "subject": 4,
+          "random": 0.25,
+          "pretrained": 0.335,
+          "difference": 0.08500000000000002
+        },
+        {
+          "subject": 5,
+          "random": 0.165,
+          "pretrained": 0.21,
+          "difference": 0.044999999999999984
+        },
+        {
+          "subject": 6,
+          "random": 0.28,
+          "pretrained": 0.245,
+          "difference": -0.03500000000000003
+        },
+        {
+          "subject": 7,
+          "random": 0.265,
+          "pretrained": 0.34,
+          "difference": 0.07500000000000001
+        },
+        {
+          "subject": 8,
+          "random": 0.21,
+          "pretrained": 0.395,
+          "difference": 0.18500000000000003
+        },
+        {
+          "subject": 9,
+          "random": 0.16,
+          "pretrained": 0.225,
+          "difference": 0.065
+        },
+        {
+          "subject": 10,
+          "random": 0.225,
+          "pretrained": 0.325,
+          "difference": 0.1
+        }
+      ]
+    },
+    {
+      "repeats": 4,
+      "metric": "present_coverage",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.008499999999999995,
+      "positive_person_differences": 6,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.135,
+          "pretrained": 0.075,
+          "difference": -0.06000000000000001
+        },
+        {
+          "subject": 2,
+          "random": 0.055,
+          "pretrained": 0.09,
+          "difference": 0.034999999999999996
+        },
+        {
+          "subject": 3,
+          "random": 0.15,
+          "pretrained": 0.15,
+          "difference": 0.0
+        },
+        {
+          "subject": 4,
+          "random": 0.11,
+          "pretrained": 0.15,
+          "difference": 0.039999999999999994
+        },
+        {
+          "subject": 5,
+          "random": 0.085,
+          "pretrained": 0.075,
+          "difference": -0.010000000000000009
+        },
+        {
+          "subject": 6,
+          "random": 0.1,
+          "pretrained": 0.125,
+          "difference": 0.024999999999999994
+        },
+        {
+          "subject": 7,
+          "random": 0.135,
+          "pretrained": 0.11,
+          "difference": -0.02500000000000001
+        },
+        {
+          "subject": 8,
+          "random": 0.115,
+          "pretrained": 0.135,
+          "difference": 0.020000000000000004
+        },
+        {
+          "subject": 9,
+          "random": 0.01,
+          "pretrained": 0.035,
+          "difference": 0.025
+        },
+        {
+          "subject": 10,
+          "random": 0.085,
+          "pretrained": 0.12,
+          "difference": 0.03499999999999999
+        }
+      ]
+    },
+    {
+      "repeats": 4,
+      "metric": "present_correct_yield",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.0014999999999999998,
+      "positive_person_differences": 2,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.01,
+          "pretrained": 0.01,
+          "difference": 0.0
+        },
+        {
+          "subject": 2,
+          "random": 0.01,
+          "pretrained": 0.01,
+          "difference": 0.0
+        },
+        {
+          "subject": 3,
+          "random": 0.01,
+          "pretrained": 0.01,
+          "difference": 0.0
+        },
+        {
+          "subject": 4,
+          "random": 0.01,
+          "pretrained": 0.01,
+          "difference": 0.0
+        },
+        {
+          "subject": 5,
+          "random": 0.005,
+          "pretrained": 0.005,
+          "difference": 0.0
+        },
+        {
+          "subject": 6,
+          "random": 0.005,
+          "pretrained": 0.005,
+          "difference": 0.0
+        },
+        {
+          "subject": 7,
+          "random": 0.01,
+          "pretrained": 0.01,
+          "difference": 0.0
+        },
+        {
+          "subject": 8,
+          "random": 0.005,
+          "pretrained": 0.015,
+          "difference": 0.009999999999999998
+        },
+        {
+          "subject": 9,
+          "random": 0.0,
+          "pretrained": 0.005,
+          "difference": 0.005
+        },
+        {
+          "subject": 10,
+          "random": 0.015,
+          "pretrained": 0.015,
+          "difference": 0.0
+        }
+      ]
+    },
+    {
+      "repeats": 4,
+      "metric": "present_wrong_yield",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.007,
+      "positive_person_differences": 6,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.125,
+          "pretrained": 0.065,
+          "difference": -0.06
+        },
+        {
+          "subject": 2,
+          "random": 0.045,
+          "pretrained": 0.08,
+          "difference": 0.035
+        },
+        {
+          "subject": 3,
+          "random": 0.14,
+          "pretrained": 0.14,
+          "difference": 0.0
+        },
+        {
+          "subject": 4,
+          "random": 0.1,
+          "pretrained": 0.14,
+          "difference": 0.04000000000000001
+        },
+        {
+          "subject": 5,
+          "random": 0.08,
+          "pretrained": 0.07,
+          "difference": -0.009999999999999995
+        },
+        {
+          "subject": 6,
+          "random": 0.095,
+          "pretrained": 0.12,
+          "difference": 0.024999999999999994
+        },
+        {
+          "subject": 7,
+          "random": 0.125,
+          "pretrained": 0.1,
+          "difference": -0.024999999999999994
+        },
+        {
+          "subject": 8,
+          "random": 0.11,
+          "pretrained": 0.12,
+          "difference": 0.009999999999999995
+        },
+        {
+          "subject": 9,
+          "random": 0.01,
+          "pretrained": 0.03,
+          "difference": 0.019999999999999997
+        },
+        {
+          "subject": 10,
+          "random": 0.07,
+          "pretrained": 0.105,
+          "difference": 0.03499999999999999
+        }
+      ]
+    },
+    {
+      "repeats": 4,
+      "metric": "absent_false_acceptance",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.0075000000000000015,
+      "positive_person_differences": 7,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.13,
+          "pretrained": 0.07,
+          "difference": -0.06
+        },
+        {
+          "subject": 2,
+          "random": 0.055,
+          "pretrained": 0.085,
+          "difference": 0.030000000000000006
+        },
+        {
+          "subject": 3,
+          "random": 0.145,
+          "pretrained": 0.15,
+          "difference": 0.0050000000000000044
+        },
+        {
+          "subject": 4,
+          "random": 0.105,
+          "pretrained": 0.15,
+          "difference": 0.045
+        },
+        {
+          "subject": 5,
+          "random": 0.085,
+          "pretrained": 0.07,
+          "difference": -0.015
+        },
+        {
+          "subject": 6,
+          "random": 0.1,
+          "pretrained": 0.125,
+          "difference": 0.024999999999999994
+        },
+        {
+          "subject": 7,
+          "random": 0.125,
+          "pretrained": 0.1,
+          "difference": -0.024999999999999994
+        },
+        {
+          "subject": 8,
+          "random": 0.11,
+          "pretrained": 0.125,
+          "difference": 0.015
+        },
+        {
+          "subject": 9,
+          "random": 0.01,
+          "pretrained": 0.035,
+          "difference": 0.025
+        },
+        {
+          "subject": 10,
+          "random": 0.08,
+          "pretrained": 0.11,
+          "difference": 0.03
+        }
+      ]
+    },
+    {
+      "repeats": 4,
+      "metric": "present_accepted_precision",
+      "paired_participants": 10,
+      "equal_participant_difference": 0.01380073232630777,
+      "positive_person_differences": 5,
+      "pairs": [
+        {
+          "subject": 1,
+          "random": 0.07407407407407407,
+          "pretrained": 0.13333333333333333,
+          "difference": 0.05925925925925926
+        },
+        {
+          "subject": 2,
+          "random": 0.18181818181818182,
+          "pretrained": 0.1111111111111111,
+          "difference": -0.07070707070707072
+        },
+        {
+          "subject": 3,
+          "random": 0.06666666666666667,
+          "pretrained": 0.06666666666666667,
+          "difference": 0.0
+        },
+        {
+          "subject": 4,
+          "random": 0.09090909090909091,
+          "pretrained": 0.06666666666666667,
+          "difference": -0.024242424242424246
+        },
+        {
+          "subject": 5,
+          "random": 0.058823529411764705,
+          "pretrained": 0.06666666666666667,
+          "difference": 0.00784313725490196
+        },
+        {
+          "subject": 6,
+          "random": 0.05,
+          "pretrained": 0.04,
+          "difference": -0.010000000000000002
+        },
+        {
+          "subject": 7,
+          "random": 0.07407407407407407,
+          "pretrained": 0.09090909090909091,
+          "difference": 0.01683501683501684
+        },
+        {
+          "subject": 8,
+          "random": 0.043478260869565216,
+          "pretrained": 0.1111111111111111,
+          "difference": 0.06763285024154589
+        },
+        {
+          "subject": 9,
+          "random": 0.0,
+          "pretrained": 0.14285714285714285,
+          "difference": 0.14285714285714285
+        },
+        {
+          "subject": 10,
+          "random": 0.17647058823529413,
+          "pretrained": 0.125,
+          "difference": -0.05147058823529413
+        }
+      ]
+    }
+  ],
+  "risk_coverage": {
+    "status": "complete",
+    "calibration_quantiles": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      0.97,
+      0.99,
+      1.0
+    ],
+    "selection": "Fixed grid chosen for descriptive display; thresholds exclusively from saved calibration scores, TEST outcomes never choose a point.",
+    "intervals": "none",
+    "curve_points": "56 values left out"
+  },
+  "public_benchmark": {
+    "released_cells": 607,
+    "modeled_cells": 503,
+    "baseline_cells": 104,
+    "tasks": 36,
+    "category_counts": {
+      "classic": 287,
+      "foundation": 216,
+      "baseline": 104
+    },
+    "coverage": {
+      "tasks": 36,
+      "modeled_entries": 14,
+      "model_categories": {
+        "foundation": [
+          "bendr",
+          "biot",
+          "cbramod",
+          "luna",
+          "labram",
+          "reve"
+        ],
+        "classic": [
+          "atcnet",
+          "bdtcn",
+          "ctnet",
+          "deep4net",
+          "eegconformer",
+          "eegnet",
+          "shallow_fbcsp_net",
+          "simpleconv_time_agg"
+        ]
+      },
+      "baseline_entries": [
+        "dummy",
+        "chance",
+        "feature_based"
+      ],
+      "released_cells": 607,
+      "missing_cells": {
+        "atcnet": [],
+        "bdtcn": [],
+        "bendr": [],
+        "biot": [],
+        "cbramod": [],
+        "ctnet": [],
+        "chance": [],
+        "deep4net": [
+          "psychopathology"
+        ],
+        "dummy": [
+          "age",
+          "psychopathology",
+          "reaction_time"
+        ],
+        "eegconformer": [],
+        "eegnet": [],
+        "feature_based": [
+          "psychopathology"
+        ],
+        "luna": [],
+        "labram": [],
+        "reve": [],
+        "shallow_fbcsp_net": [],
+        "simpleconv_time_agg": []
+      },
+      "complete_modeled_tasks": 35,
+      "strict_dummy_normalized_tasks": 33,
+      "normalized_exclusions": [
+        "age",
+        "psychopathology",
+        "reaction_time"
+      ]
+    },
+    "definition": "503 architecture-model × task cells = 216 foundation + 287 classic; 104 reference cells = 36 chance + 33 Dummy + 35 feature-based. Repeated measures across tasks; not 607 independent experiments.",
+    "model_counts": {
+      "atcnet": 36,
+      "bdtcn": 36,
+      "bendr": 36,
+      "biot": 36,
+      "cbramod": 36,
+      "ctnet": 36,
+      "chance": 36,
+      "deep4net": 35,
+      "eegconformer": 36,
+      "eegnet": 36,
+      "feature_based": 35,
+      "luna": 36,
+      "labram": 36,
+      "reve": 36,
+      "shallow_fbcsp_net": 36,
+      "simpleconv_time_agg": 36,
+      "dummy": 33
+    },
+    "status": "supplementary descriptive architecture comparison, no causal pretraining attribution"
+  },
+  "limits": [
+    "One seed and one fixed fine-tuning recipe; not best-achievable initialization comparison.",
+    "Same-person unseen concepts; RSVP neighboring responses remain a possible contribution.",
+    "Rejection describes fixed candidate menus, not continuous event detection or a real emission gate.",
+    "Shared 200 images and repeated trials are not independent people.",
+    "Public cross-architecture benchmark does not isolate pretraining. Unknown corpus members remain unknown."
+  ]
+}

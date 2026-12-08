@@ -1,0 +1,31 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/518396",
+  "metrics": {
+    "cpus": 4.0,
+    "elapsed_seconds": 163.0,
+    "gpus": 0.0,
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0
+  },
+  "mlflow_end_time_ms": 1791871291000,
+  "mlflow_start_time_ms": 1791871128000,
+  "name": "slurm/marlowe/518396",
+  "params": {},
+  "run_id": "a1302ab00a9e459bb10d984a35009489",
+  "source_end_time_ms": 1791871291000,
+  "source_start_time_ms": 1791871128000,
+  "status": "FAILED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/518396",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791871291000",
+    "neuroai.source_start_time_ms": "1791871128000",
+    "record_kind": "slurm_attempt",
+    "role": "Context and neural fusion · export_val",
+    "slurm_exit_code": "1:0",
+    "slurm_state": "FAILED"
+  }
+}

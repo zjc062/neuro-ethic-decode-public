@@ -1,0 +1,10 @@
+{
+  "conditions": [
+    "Repeat A",
+    "A + new B"
+  ],
+  "mean_top1_percent": [
+    2.8500000000000005,
+    2.8500000000000005
+  ]
+}

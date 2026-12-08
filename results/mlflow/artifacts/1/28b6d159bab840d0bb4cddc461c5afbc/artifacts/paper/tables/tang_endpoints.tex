@@ -1,0 +1,34 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.3cm}rrrrr@{}}
+\caption{Primary and secondary outcomes for the Tang fMRI story decoder.}\label{tab:tang-endpoints}\\
+\toprule
+Condition & \begin{tabular}[b]{@{}r@{}}Participant 1\\recall\end{tabular} & \begin{tabular}[b]{@{}r@{}}Participant 2\\recall\end{tabular} & \begin{tabular}[b]{@{}r@{}}Participant 3\\recall\end{tabular} & \begin{tabular}[b]{@{}r@{}}Mean\\recall\end{tabular} & \begin{tabular}[b]{@{}r@{}}Mean word\\error rate (\%)\end{tabular} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Condition & \begin{tabular}[b]{@{}r@{}}Participant 1\\recall\end{tabular} & \begin{tabular}[b]{@{}r@{}}Participant 2\\recall\end{tabular} & \begin{tabular}[b]{@{}r@{}}Participant 3\\recall\end{tabular} & \begin{tabular}[b]{@{}r@{}}Mean\\recall\end{tabular} & \begin{tabular}[b]{@{}r@{}}Mean word\\error rate (\%)\end{tabular} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{6}{@{}l}{\textit{Primary analysis: 563 overlapping 20-second windows}}\\
+Matched / fMRI-derived timing & 0.80956 & 0.80839 & 0.81239 & 0.81011 & 93.64 \\
+Time-shifted / fMRI-derived timing & 0.79403 & 0.79110 & 0.79271 & 0.79261 & 95.98 \\
+Language-model-only / fMRI-derived timing & 0.78086 & 0.78218 & 0.78237 & 0.78180 & 95.40 \\
+Matched / training-rate timing & 0.80643 & 0.80544 & 0.81101 & 0.80763 & 92.89 \\
+Time-shifted / training-rate timing & 0.79106 & 0.79170 & 0.79105 & 0.79127 & 95.47 \\
+Language-model-only / training-rate timing & 0.77944 & 0.77944 & 0.77944 & 0.77944 & 95.98 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Secondary analysis: ten nonoverlapping 60-second blocks}}\\
+Matched / fMRI-derived timing & 0.80183 & 0.80172 & 0.80661 & 0.80339 & 92.04 \\
+Time-shifted / fMRI-derived timing & 0.78766 & 0.78629 & 0.78701 & 0.78698 & 94.10 \\
+Language-model-only / fMRI-derived timing & 0.77084 & 0.76950 & 0.76984 & 0.77006 & 93.60 \\
+Matched / training-rate timing & 0.79838 & 0.79811 & 0.80521 & 0.80057 & 90.69 \\
+Time-shifted / training-rate timing & 0.78551 & 0.78641 & 0.78632 & 0.78608 & 93.08 \\
+Language-model-only / training-rate timing & 0.76827 & 0.76827 & 0.76827 & 0.76827 & 93.65 \\
+\end{longtable}
+\begin{tablenote}
+Participant 1, Participant 2 and Participant 3 are the three people who heard the shared test story \citep{tang2023}; recall is BERTScore recall \citep{bertscore2020}. The primary analysis uses BERTScore recall in its original form, without baseline rescaling, with fixed inverse-document-frequency weights on 563 overlapping 20-second windows per output, weighted equally. The secondary analysis uses ten nonoverlapping blocks (the last lasts 42 seconds), weighted by duration. Means give equal weight to the three people. Matched and time-shifted rows use the matched and time-shifted fMRI responses; language-model-only rows run the same language model without the fMRI-derived semantic score. With fMRI-derived timing, word times are estimated from the recording, so the language-model-only baseline under that timing still uses information from the recording; training-rate timing uses only the mean word rate in the training data and the run duration. The mean word error rate averages window or block values rather than pooling errors over the whole story. Dependent windows are not used to infer a confidence interval.
+\end{tablenote}
+\endgroup

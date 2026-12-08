@@ -1,0 +1,23 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "classes": 29.0,
+    "rows": 58999.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791936268227,
+  "name": "MEG chronological preparation · recording date and split summary",
+  "params": {
+    "dataset": "Pinet2024Meg",
+    "modality": "MEG"
+  },
+  "run_id": "d631c4249e2c407896c6d784c50f875d",
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "metadata_audit",
+    "mlflow.parentRunId": "32543187ee804943832a7b5e1916f7b1",
+    "mlflow.runName": "MEG chronological preparation · recording date and split summary",
+    "neuroai.family": "typing"
+  }
+}

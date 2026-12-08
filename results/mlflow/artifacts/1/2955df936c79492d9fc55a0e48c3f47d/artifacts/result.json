@@ -1,0 +1,27 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.16376969038565997,
+    "child runs/main score lowest": 0.1374253123302553,
+    "child runs/main score mean": 0.15059750135795763,
+    "child runs/with a main score": 2.0
+  },
+  "mlflow_end_time_ms": 1791957489000,
+  "mlflow_start_time_ms": 1791402474000,
+  "name": "Recording and language-model controls across neural decoders",
+  "params": {},
+  "run_id": "2955df936c79492d9fc55a0e48c3f47d",
+  "source_end_time_ms": 1791957489000,
+  "source_start_time_ms": 1791402474000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "word error rate after language processing",
+    "mlflow.runName": "Recording and language-model controls across neural decoders",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791957489000",
+    "neuroai.source_start_time_ms": "1791402474000",
+    "paper_figures": "Figure 4; Figure S4",
+    "record_kind": "study"
+  }
+}

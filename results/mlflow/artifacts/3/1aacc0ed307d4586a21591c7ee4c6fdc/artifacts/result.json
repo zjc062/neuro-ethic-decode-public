@@ -1,0 +1,42 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "equal_participant_mean_accuracy": 0.00016129032258064516,
+    "equal_participant_mean_balanced_accuracy_29": 0.0017241379310344827,
+    "main score": 0.0017241379310344827,
+    "pooled.accuracy": 0.0002620545073375262,
+    "pooled.balanced_accuracy_29": 0.034482758620689655,
+    "pooled.n": 3816.0,
+    "pooled.official_bal_acc": 0.03448275849223137,
+    "pooled.supported_class_balanced_accuracy": 0.03571428571428571
+  },
+  "mlflow_end_time_ms": 1791251932000,
+  "mlflow_start_time_ms": 1791251911000,
+  "name": "Typing controls · EEGNet released reference · matched",
+  "params": {
+    "condition": "aligned",
+    "model": "native_official",
+    "setting/batch_size": "64",
+    "setting/conditions": "aligned, half_recording_shift",
+    "setting/models": "native_official, A_matched_offline",
+    "setting/no_new_analyses": "no new training or model seeds, no participant-difference analyses, no confidence intervals or significance testing, no threshold tuning or outcome-driven offsets",
+    "setting/seed": "33",
+    "setting/window/channels": "61",
+    "setting/window/duration_s": "1.0",
+    "setting/window/sfreq": "120",
+    "setting/window/start_s": "-0.2"
+  },
+  "run_id": "1aacc0ed307d4586a21591c7ee4c6fdc",
+  "source_end_time_ms": 1791251932000,
+  "source_start_time_ms": 1791251911000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "participant-averaged balanced key accuracy, time-shift controls",
+    "mlflow.parentRunId": "ce3b49042446476fa41912e55f5a262d",
+    "mlflow.runName": "Typing controls · EEGNet released reference · matched",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791251932000",
+    "neuroai.source_start_time_ms": "1791251911000"
+  }
+}

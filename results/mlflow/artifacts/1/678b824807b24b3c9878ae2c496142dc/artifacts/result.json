@@ -1,0 +1,29 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "elapsed_process_seconds": 85.96497040899703,
+    "native_batch_size": 64.0,
+    "native_training_steps_per_epoch": 6647.0,
+    "optimizer_steps": 0.0,
+    "timed_batches_completed": 8.0
+  },
+  "mlflow_end_time_ms": 1791274454000,
+  "mlflow_start_time_ms": 1791274364000,
+  "name": "Word decoding reference · training runtime profile",
+  "params": {
+    "seed": "33"
+  },
+  "run_id": "678b824807b24b3c9878ae2c496142dc",
+  "source_end_time_ms": 1791274454000,
+  "source_start_time_ms": 1791274364000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "f35dce47f3624484813dfa994dfffe0d",
+    "mlflow.runName": "Word decoding reference · training runtime profile",
+    "neuroai.family": "words",
+    "neuroai.source_end_time_ms": "1791274454000",
+    "neuroai.source_start_time_ms": "1791274364000",
+    "run_kind": "profile"
+  }
+}

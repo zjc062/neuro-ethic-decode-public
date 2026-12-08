@@ -1,0 +1,40 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "development.aligned.mean_image_cosine": 0.721262067910283,
+    "development.aligned.mean_image_mse": 0.0009385757731725563,
+    "development.group_misaligned.mean_image_cosine": 0.6084570676361526,
+    "development.group_misaligned.mean_image_mse": 0.0012514574476830233,
+    "main score": 0.721262067910283
+  },
+  "mlflow_end_time_ms": 1792044947000,
+  "mlflow_start_time_ms": 1792044535000,
+  "name": "fMRI processing · centered responses · fit both pairings · penalty 0.1 · sub-02",
+  "params": {
+    "alpha": "0.1",
+    "dataset": "NSD",
+    "model": "Ridge",
+    "paired_alignments": "aligned,group_misaligned",
+    "participant_unit": "unit-B",
+    "selected_aligned": "False",
+    "selected_group_misaligned": "False",
+    "setting/bytes": "9076",
+    "split": "train/dev",
+    "transform": "centered_released_beta"
+  },
+  "run_id": "7a53ca1a4be7480f8959edc4cc1a9df6",
+  "source_end_time_ms": 1792044947000,
+  "source_start_time_ms": 1792044535000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "development image-feature cosine, aligned recordings, one participant",
+    "mlflow.parentRunId": "0dea011b824b4fce8dd39334ae993763",
+    "mlflow.runName": "fMRI processing · centered responses · fit both pairings · penalty 0.1 · sub-02",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792044947000",
+    "neuroai.source_start_time_ms": "1792044535000",
+    "run_kind": "candidate_fit",
+    "tracking_detail": "reviewed_fit_metadata"
+  }
+}

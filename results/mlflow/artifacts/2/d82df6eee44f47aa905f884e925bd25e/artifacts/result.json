@@ -1,0 +1,18 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267873294,
+  "mlflow_start_time_ms": 1796267873278,
+  "name": "Farmako prior and pairing · published_reproduction · 522946",
+  "params": {},
+  "run_id": "d82df6eee44f47aa905f884e925bd25e",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Farmako prior and pairing · published_reproduction · 522946",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "published_reproduction",
+    "slurm_state": "COMPLETED"
+  }
+}

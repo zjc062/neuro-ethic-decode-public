@@ -1,0 +1,25 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796268192112,
+  "mlflow_start_time_ms": 1796268191991,
+  "name": "Delta / sentence / EEGNet/REVE debug gate / 22552525",
+  "params": {
+    "task": "sentence"
+  },
+  "run_id": "f1c5a4e5fc66499391a629094459713e",
+  "status": "KILLED",
+  "tags": {
+    "completion_source_scope": "workspace",
+    "framework": "neuralbench",
+    "mlflow.runName": "Delta / sentence / EEGNet/REVE debug gate / 22552525",
+    "neuroai.family": "scheduler",
+    "phase": "debug",
+    "protocol": "protocols/history/neuralbench_early/manifests/NEURALBENCH_SENTENCE_P01_2026-09-29.md",
+    "provenance_scope": "earlier_reference",
+    "record_kind": "slurm_attempt",
+    "role": "debug",
+    "slurm_state": "CANCELLED"
+  }
+}

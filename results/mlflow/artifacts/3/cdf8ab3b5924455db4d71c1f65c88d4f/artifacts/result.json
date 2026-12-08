@@ -1,0 +1,22 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.14702293276786804,
+    "child runs/main score lowest": 0.005177514627575874,
+    "child runs/main score mean": 0.04723557794932276,
+    "child runs/with a main score": 4.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1790723256000,
+  "name": "EEGNet and REVE image retrieval with sentence preparation",
+  "params": {},
+  "run_id": "cdf8ab3b5924455db4d71c1f65c88d4f",
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test top-1 image retrieval accuracy",
+    "mlflow.runName": "EEGNet and REVE image retrieval with sentence preparation",
+    "neuroai.family": "sentences",
+    "record_kind": "study"
+  }
+}

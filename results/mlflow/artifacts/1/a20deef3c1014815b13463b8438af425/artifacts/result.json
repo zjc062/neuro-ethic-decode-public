@@ -1,0 +1,26 @@
+{
+  "family": "images",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.009375,
+    "child runs/main score lowest": 0.009375,
+    "child runs/main score mean": 0.009375,
+    "child runs/with a main score": 1.0
+  },
+  "mlflow_end_time_ms": 1791145985000,
+  "mlflow_start_time_ms": 1791145498000,
+  "name": "Ridge regression and EEGNet image retrieval",
+  "params": {},
+  "run_id": "a20deef3c1014815b13463b8438af425",
+  "source_end_time_ms": 1791145985000,
+  "source_start_time_ms": 1791145498000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "ridge cohort mean test top-1 accuracy, single recording",
+    "mlflow.runName": "Ridge regression and EEGNet image retrieval",
+    "neuroai.family": "images",
+    "neuroai.source_end_time_ms": "1791145985000",
+    "neuroai.source_start_time_ms": "1791145498000",
+    "record_kind": "study"
+  }
+}

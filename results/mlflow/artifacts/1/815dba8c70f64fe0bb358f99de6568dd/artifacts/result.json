@@ -1,0 +1,28 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1791578221000,
+  "mlflow_start_time_ms": 1791578139000,
+  "name": "Decoder controls · Brain2Qwerty · restart equivalence check",
+  "params": {
+    "exact_callback_decision_state_match": "True",
+    "exact_model_optimizer_scheduler_rng_cursor_match": "True",
+    "exact_native_last_checkpoint_epoch_boundary_match": "True",
+    "full_cohort_scientific_ready": "False",
+    "test_scoring": "False",
+    "training": "False"
+  },
+  "run_id": "815dba8c70f64fe0bb358f99de6568dd",
+  "source_end_time_ms": 1791578221000,
+  "source_start_time_ms": 1791578139000,
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "validation",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · Brain2Qwerty · restart equivalence check",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791578221000",
+    "neuroai.source_start_time_ms": "1791578139000"
+  }
+}

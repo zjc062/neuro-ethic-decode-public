@@ -1,0 +1,120 @@
+{
+  "complete": true,
+  "experiment": "ZuCo_fixed3s_EEGNet_residual_over_frozen_eyes_v1",
+  "slurm_job_id": "514022",
+  "selected_epoch": 5,
+  "selected_validation_percentile_rank": 0.6093338872732308,
+  "epochs_trained": 20,
+  "data": {
+    "train": 1700,
+    "validation": 249,
+    "test": 471,
+    "sampling_hz": 100,
+    "gallery": 60
+  },
+  "metrics": {
+    "frozen_context_eyes": {
+      "n": 471,
+      "top1": 0.027600849256900213,
+      "top5": 0.10615711252653928,
+      "mrr": 0.0967000242339135,
+      "percentile_rank": 0.5612652488394688,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "frozen_context_eyes_plus_eegnet": {
+      "n": 471,
+      "top1": 0.027600849256900213,
+      "top5": 0.11040339702760085,
+      "mrr": 0.09766095028978174,
+      "percentile_rank": 0.5636762747849869,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "test_eeg_shuffle_833": {
+      "n": 471,
+      "top1": 0.025477707006369428,
+      "top5": 0.11040339702760085,
+      "mrr": 0.09656385792502457,
+      "percentile_rank": 0.5635683183993667,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "test_eeg_shuffle_933": {
+      "n": 471,
+      "top1": 0.025477707006369428,
+      "top5": 0.11040339702760085,
+      "mrr": 0.0965736565010736,
+      "percentile_rank": 0.5634963474756199,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "test_eeg_shuffle_1033": {
+      "n": 471,
+      "top1": 0.025477707006369428,
+      "top5": 0.11040339702760085,
+      "mrr": 0.09659828156613941,
+      "percentile_rank": 0.5638562020943538,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "test_eeg_shuffle_1133": {
+      "n": 471,
+      "top1": 0.025477707006369428,
+      "top5": 0.11040339702760085,
+      "mrr": 0.09641330680805034,
+      "percentile_rank": 0.5633524056281262,
+      "fraction_with_tied_candidates": 0.0
+    },
+    "test_eeg_shuffle_1233": {
+      "n": 471,
+      "top1": 0.025477707006369428,
+      "top5": 0.11040339702760085,
+      "mrr": 0.09659711642412316,
+      "percentile_rank": 0.5637482457087337,
+      "fraction_with_tied_candidates": 0.0
+    }
+  },
+  "primary": {
+    "trial_weighted_delta": 0.00241102594551801,
+    "sentence_weighted_delta": 0.0020993784854744352,
+    "sentence_cluster_bootstrap_95ci": [
+      -0.000149559057559632,
+      0.004463809774604087
+    ],
+    "uncertainty_scope": "Paired sentence resampling conditional on these participants/folds; not participant-population inference"
+  },
+  "alignment_control": {
+    "trial_weighted_delta": 7.197092374681379e-05,
+    "sentence_weighted_delta": 9.90410527899838e-05,
+    "sentence_cluster_bootstrap_95ci": [
+      -0.00019083414271577395,
+      0.00038440080619052804
+    ],
+    "uncertainty_scope": "Paired sentence resampling conditional on these participants/folds; not participant-population inference"
+  },
+  "shuffle_design": {
+    "833": {
+      "singleton_run_strata_merged": [],
+      "cross_run_rows": 0
+    },
+    "933": {
+      "singleton_run_strata_merged": [],
+      "cross_run_rows": 0
+    },
+    "1033": {
+      "singleton_run_strata_merged": [],
+      "cross_run_rows": 0
+    },
+    "1133": {
+      "singleton_run_strata_merged": [],
+      "cross_run_rows": 0
+    },
+    "1233": {
+      "singleton_run_strata_merged": [],
+      "cross_run_rows": 0
+    }
+  },
+  "limitations": [
+    "One preset EEGNet-style architecture/seed, within-cohort/new-content exploratory reference; previously inspected N01 cohort, not a published NeuralBench reproduction, unseen-person evidence, or neural-origin identification",
+    "EEGNet may exploit residual ocular/muscle/physiological information not exhausted by eye summaries.",
+    "Shuffled conditions use the same aligned-trained selected checkpoint with shuffled test EEG, not models refitted on shuffled training.",
+    "Sentence-bootstrap uncertainty is conditional on these ten participants, one architecture/seed and this fixed content split.",
+    "Three-second inclusion requires a sufficiently long display; no original full-duration value enters the prediction features."
+  ]
+}

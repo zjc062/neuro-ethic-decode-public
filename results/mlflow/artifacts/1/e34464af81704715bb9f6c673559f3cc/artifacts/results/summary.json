@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "schema": "word-behavior-transfer-result-v1",
+  "independent_unit": "participant",
+  "n_participants": 4,
+  "n_trials": 1421,
+  "primary_equal_person_transfer_gap": -0.18099794941900205,
+  "equal_person_word_arms": {
+    "train_0_test_0": 0.4559466848940533,
+    "train_1_test_0": 0.4188311688311688,
+    "train_0_test_1": 0.41320915926179086,
+    "train_1_test_1": 0.7380895420369105
+  },
+  "equal_person_held_word_behavior_balanced_accuracy": 0.8687457279562543,
+  "word_model_fits": 58,
+  "behavior_model_fits": 28,
+  "profile_model_fits": 8,
+  "uncertainty": "No population intervals; all four participant values and within-participant paired contrasts.",
+  "aggregate_description": "Transfer across participant-specific paired instructed conditions",
+  "profile_binding": {
+    "path": "[project]/results/prediction_scope/word_behavior_transfer/profile_binding.json",
+    "bytes": 1789
+  },
+  "limits": [
+    "Four participants with one recorded session each; participants, not trials or folds, are the independent units.",
+    "Cued, closed seven-word/two-condition support and known go timing; no spontaneous intention or endorsement target.",
+    "The paired instructed conditions differ across participants: imagined/attempted (T12), imaginedlistening/attempted (T15,T17), imagined/mimed (T16). The equal-person aggregate does not homogenize these behaviors.",
+    "Released binned features already underwent upstream filtering/denoising; no causal acquisition or end-to-end latency claim.",
+    "Primary whole-block folds test within-session transfer. Trial selection and folds were frozen from metadata before scoring.",
+    "Secondary binary behavior classifiers hold out words, not recording blocks.",
+    "Previously examined recording cohort; exploratory generalization analysis, no preregistration or unseen-cohort claim.",
+    "Transfer does not establish statistical independence, a unique mechanism, or equivalent performance from a near-zero difference.",
+    "No added smoothing, all-record normalization, behavior projection, hyperparameter tuning, extra windows, seeds or population confidence intervals."
+  ],
+  "elapsed_seconds": 19.875700537115335,
+  "job_id": "531183",
+  "test/word_transfer_gap": -0.18099794941900205
+}

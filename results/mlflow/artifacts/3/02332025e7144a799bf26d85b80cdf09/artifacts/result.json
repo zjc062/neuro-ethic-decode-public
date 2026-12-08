@@ -1,0 +1,49 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "added_insertion_errors": 11.0,
+    "after_errors": 603.0,
+    "after_insertions": 19.0,
+    "after_wer": 0.16376969038565997,
+    "ambiguous_alignment_utterances": 38.0,
+    "before_errors": 695.0,
+    "before_insertions": 19.0,
+    "before_wer": 0.18875611080934274,
+    "delta_wer_after_minus_before": -0.024986420423682782,
+    "main score": 0.16376969038565997,
+    "n_participants": 1.0,
+    "n_sessions": 15.0,
+    "n_utterances": 600.0,
+    "originally_correct_words": 3006.0,
+    "reference_words": 3682.0,
+    "removed_insertion_errors": 11.0,
+    "right_to_wrong_words": 64.0,
+    "wrong_to_right_words": 156.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791567865971,
+  "name": "Decoder controls · SpeechBCI · two-word and four-word context decoders",
+  "params": {
+    "setting/acoustic_scale": "0.8",
+    "setting/beam": "18",
+    "setting/blank_penalty": "log(2)",
+    "setting/ctc_blank_skip_threshold": "1.0",
+    "setting/frozen_before_3gram_test_outcomes": "True",
+    "setting/lattice_beam": "8.0",
+    "setting/length_penalty": "0.0",
+    "setting/max_active": "7000",
+    "setting/min_active": "200",
+    "setting/nbest": "1",
+    "setting/no_selection_based_on_test_performance": "True",
+    "setting/rescore": "False"
+  },
+  "run_id": "02332025e7144a799bf26d85b80cdf09",
+  "status": "FINISHED",
+  "tags": {
+    "comparison_scope": "decoder_recipe_comparison",
+    "main score": "word error rate after language processing",
+    "mlflow.runName": "Decoder controls · SpeechBCI · two-word and four-word context decoders",
+    "neuroai.family": "multimodal"
+  }
+}

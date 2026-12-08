@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "job_id": "531184",
+  "checked_utc": "2026-10-27T19:44:56Z",
+  "model_checkpoints": 86,
+  "primary_blocks_disjoint": true,
+  "primary_training_counts_matched": true,
+  "destination_tests_identical": true,
+  "held_words_excluded_from_secondary_training": true,
+  "all_saved_predictions_reconciled": true,
+  "all_primary_metrics_independently_recomputed": true,
+  "no_new_model_fits": true,
+  "no_new_intervals": true,
+  "sources": {
+    "frozen_manifest.json": "8182060ae460c8b5f9b3a5b03e67834351d77739d1ac0c70518c35d227f3fe0d",
+    "profile_binding.json": "3b5fc9a718d2ce8cec98f05cb1326ef7a475f2f4775ab4bc5dd31122256e79de",
+    "summary.json": "9ca9cd982b9cc0bcb795d78e9ceef03ca28cf8ff02e3d1e843bf34e7a5c8fc1a",
+    "predictions.csv": "92d4c5b2069f03f48fa990efd9125cdb47bb94d29ecde8e4433e8550fb4d6ec4"
+  }
+}

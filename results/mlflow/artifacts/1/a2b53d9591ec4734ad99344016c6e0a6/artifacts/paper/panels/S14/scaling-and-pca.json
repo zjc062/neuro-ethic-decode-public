@@ -1,0 +1,6 @@
+{
+  "cosine_difference.train_standardized__aligned_minus_centered_released_beta__aligned": -6.107253948672842e-07,
+  "cosine_difference.train_standardized_pca64__aligned_minus_train_standardized__aligned": -0.039053843273428784,
+  "top1_percentage_points.train_standardized__aligned_minus_centered_released_beta__aligned": 0.0,
+  "top1_percentage_points.train_standardized_pca64__aligned_minus_train_standardized__aligned": -4.65
+}

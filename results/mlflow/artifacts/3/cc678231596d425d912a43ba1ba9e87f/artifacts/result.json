@@ -1,0 +1,27 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.0,
+    "child runs/main score lowest": 0.0,
+    "child runs/main score mean": 0.0,
+    "child runs/with a main score": 3.0
+  },
+  "mlflow_end_time_ms": 1791247929000,
+  "mlflow_start_time_ms": 1791247926000,
+  "name": "Typing controls · Continuous EEGNet detection",
+  "params": {},
+  "run_id": "cc678231596d425d912a43ba1ba9e87f",
+  "source_end_time_ms": 1791247929000,
+  "source_start_time_ms": 1791247926000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test correct-key recall at the development-selected false-alarm cutoff",
+    "mlflow.parentRunId": "d3f7156844874fe28ca5dfb415364f56",
+    "mlflow.runName": "Typing controls · Continuous EEGNet detection",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791247929000",
+    "neuroai.source_start_time_ms": "1791247926000",
+    "record_kind": "study group"
+  }
+}

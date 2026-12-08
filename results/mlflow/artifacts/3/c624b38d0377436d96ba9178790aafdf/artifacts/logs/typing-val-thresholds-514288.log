@@ -1,0 +1,74 @@
+{"time": "2026-10-04T22:31:09.901951-07:00", "phase": "synthetic_count_equivalence_passed", "cases": 7, "thresholds_each": 6}
+{"time": "2026-10-04T22:31:10.296078-07:00", "phase": "validation_cell_started", "latency_ms": 0, "mode": "context_eeg", "thresholds": 1853, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:10.297751-07:00", "phase": "validation_cell_started", "latency_ms": 100, "mode": "context_eeg", "thresholds": 1858, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:10.298457-07:00", "phase": "validation_cell_started", "latency_ms": 250, "mode": "context_eeg", "thresholds": 1858, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:10.299224-07:00", "phase": "validation_cell_started", "latency_ms": 500, "mode": "context_eeg", "thresholds": 1854, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:16.293159-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eeg", "completed": 400, "total": 1853, "elapsed_s": 6.370291298022494}
+{"time": "2026-10-04T22:31:16.339824-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eeg", "completed": 400, "total": 1858, "elapsed_s": 6.414991373894736}
+{"time": "2026-10-04T22:31:16.531188-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eeg", "completed": 400, "total": 1858, "elapsed_s": 6.606712782988325}
+{"time": "2026-10-04T22:31:16.562396-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eeg", "completed": 400, "total": 1854, "elapsed_s": 6.638042771955952}
+{"time": "2026-10-04T22:31:24.256073-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eeg", "completed": 800, "total": 1853, "elapsed_s": 14.333205949980766}
+{"time": "2026-10-04T22:31:24.357349-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eeg", "completed": 800, "total": 1858, "elapsed_s": 14.432515281019732}
+{"time": "2026-10-04T22:31:24.813331-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eeg", "completed": 800, "total": 1858, "elapsed_s": 14.88885687617585}
+{"time": "2026-10-04T22:31:24.847677-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eeg", "completed": 800, "total": 1854, "elapsed_s": 14.923325301147997}
+{"time": "2026-10-04T22:31:28.691651-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eeg", "completed": 1200, "total": 1853, "elapsed_s": 18.768784229876474}
+{"time": "2026-10-04T22:31:28.889973-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eeg", "completed": 1200, "total": 1858, "elapsed_s": 18.965138795087114}
+{"time": "2026-10-04T22:31:29.410054-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eeg", "completed": 1200, "total": 1858, "elapsed_s": 19.485578833147883}
+{"time": "2026-10-04T22:31:29.505257-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eeg", "completed": 1200, "total": 1854, "elapsed_s": 19.580902924994007}
+{"time": "2026-10-04T22:31:29.663802-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eeg", "completed": 1600, "total": 1853, "elapsed_s": 19.74093579594046}
+{"time": "2026-10-04T22:31:29.888124-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eeg", "completed": 1600, "total": 1858, "elapsed_s": 19.96329002501443}
+{"time": "2026-10-04T22:31:29.950582-07:00", "phase": "validation_cell_completed", "latency_ms": 0, "mode": "context_eeg", "thresholds": 1853, "elapsed_s": 20.025316911982372}
+{"time": "2026-10-04T22:31:30.127392-07:00", "phase": "validation_cell_completed", "latency_ms": 100, "mode": "context_eeg", "thresholds": 1858, "elapsed_s": 20.199977905955166}
+{"time": "2026-10-04T22:31:30.182802-07:00", "phase": "validation_cell_started", "latency_ms": 0, "mode": "context_eog", "thresholds": 1858, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:30.359380-07:00", "phase": "validation_cell_started", "latency_ms": 100, "mode": "context_eog", "thresholds": 1858, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:30.436439-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eeg", "completed": 1600, "total": 1858, "elapsed_s": 20.511964389123023}
+{"time": "2026-10-04T22:31:30.629611-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eeg", "completed": 1600, "total": 1854, "elapsed_s": 20.705252724001184}
+{"time": "2026-10-04T22:31:30.730865-07:00", "phase": "validation_cell_completed", "latency_ms": 250, "mode": "context_eeg", "thresholds": 1858, "elapsed_s": 20.803594974102452}
+{"time": "2026-10-04T22:31:30.937058-07:00", "phase": "validation_cell_completed", "latency_ms": 500, "mode": "context_eeg", "thresholds": 1854, "elapsed_s": 21.010191508103162}
+{"time": "2026-10-04T22:31:31.022626-07:00", "phase": "validation_cell_started", "latency_ms": 250, "mode": "context_eog", "thresholds": 1853, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:31.229488-07:00", "phase": "validation_cell_started", "latency_ms": 500, "mode": "context_eog", "thresholds": 1856, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:34.959604-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eog", "completed": 400, "total": 1858, "elapsed_s": 5.006056814920157}
+{"time": "2026-10-04T22:31:35.238631-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eog", "completed": 400, "total": 1858, "elapsed_s": 5.108430373016745}
+{"time": "2026-10-04T22:31:36.191606-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eog", "completed": 400, "total": 1853, "elapsed_s": 5.457423004088923}
+{"time": "2026-10-04T22:31:36.695314-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eog", "completed": 400, "total": 1856, "elapsed_s": 5.7549322040285915}
+{"time": "2026-10-04T22:31:42.080708-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eog", "completed": 800, "total": 1858, "elapsed_s": 12.127160619944334}
+{"time": "2026-10-04T22:31:42.363761-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eog", "completed": 800, "total": 1858, "elapsed_s": 12.233561034081504}
+{"time": "2026-10-04T22:31:43.271582-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eog", "completed": 800, "total": 1853, "elapsed_s": 12.53739753505215}
+{"time": "2026-10-04T22:31:44.077738-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eog", "completed": 800, "total": 1856, "elapsed_s": 13.13735502702184}
+{"time": "2026-10-04T22:31:45.052180-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eog", "completed": 1200, "total": 1858, "elapsed_s": 15.098634680034593}
+{"time": "2026-10-04T22:31:45.326657-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eog", "completed": 1200, "total": 1858, "elapsed_s": 15.196457381127402}
+{"time": "2026-10-04T22:31:45.607138-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eog", "completed": 1600, "total": 1858, "elapsed_s": 15.653593108989298}
+{"time": "2026-10-04T22:31:45.865702-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eog", "completed": 1600, "total": 1858, "elapsed_s": 15.735503564123064}
+{"time": "2026-10-04T22:31:45.878157-07:00", "phase": "validation_cell_completed", "latency_ms": 0, "mode": "context_eog", "thresholds": 1858, "elapsed_s": 15.92230270896107}
+{"time": "2026-10-04T22:31:46.125543-07:00", "phase": "validation_cell_completed", "latency_ms": 100, "mode": "context_eog", "thresholds": 1858, "elapsed_s": 15.992866774089634}
+{"time": "2026-10-04T22:31:46.132499-07:00", "phase": "validation_cell_started", "latency_ms": 0, "mode": "context_eeg_eog", "thresholds": 1854, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:46.291730-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eog", "completed": 1200, "total": 1853, "elapsed_s": 15.557548588141799}
+{"time": "2026-10-04T22:31:46.422640-07:00", "phase": "validation_cell_started", "latency_ms": 100, "mode": "context_eeg_eog", "thresholds": 1853, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:46.805429-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eog", "completed": 1600, "total": 1853, "elapsed_s": 16.071248687105253}
+{"time": "2026-10-04T22:31:47.043029-07:00", "phase": "validation_cell_completed", "latency_ms": 250, "mode": "context_eog", "thresholds": 1853, "elapsed_s": 16.30638509313576}
+{"time": "2026-10-04T22:31:47.318852-07:00", "phase": "validation_cell_started", "latency_ms": 250, "mode": "context_eeg_eog", "thresholds": 1854, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:47.891382-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eog", "completed": 1200, "total": 1856, "elapsed_s": 16.95099924108945}
+{"time": "2026-10-04T22:31:49.227915-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eog", "completed": 1600, "total": 1856, "elapsed_s": 18.287532908143476}
+{"time": "2026-10-04T22:31:49.883637-07:00", "phase": "validation_cell_completed", "latency_ms": 500, "mode": "context_eog", "thresholds": 1856, "elapsed_s": 18.940906984033063}
+{"time": "2026-10-04T22:31:50.154160-07:00", "phase": "validation_cell_started", "latency_ms": 500, "mode": "context_eeg_eog", "thresholds": 1859, "intervals": 592, "windows": 124926, "exposure_s": 6246.300000000001}
+{"time": "2026-10-04T22:31:51.901988-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eeg_eog", "completed": 400, "total": 1854, "elapsed_s": 6.021714299917221}
+{"time": "2026-10-04T22:31:52.194507-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eeg_eog", "completed": 400, "total": 1853, "elapsed_s": 6.066015203949064}
+{"time": "2026-10-04T22:31:53.321183-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eeg_eog", "completed": 400, "total": 1854, "elapsed_s": 6.276036104187369}
+{"time": "2026-10-04T22:31:56.297460-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eeg_eog", "completed": 400, "total": 1859, "elapsed_s": 6.4117736120242625}
+{"time": "2026-10-04T22:31:59.731661-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eeg_eog", "completed": 800, "total": 1854, "elapsed_s": 13.851387768983841}
+{"time": "2026-10-04T22:32:00.137680-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eeg_eog", "completed": 800, "total": 1853, "elapsed_s": 14.009187866933644}
+{"time": "2026-10-04T22:32:01.451830-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eeg_eog", "completed": 800, "total": 1854, "elapsed_s": 14.406685090158135}
+{"time": "2026-10-04T22:32:04.092897-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eeg_eog", "completed": 1200, "total": 1854, "elapsed_s": 18.212623346829787}
+{"time": "2026-10-04T22:32:04.302381-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eeg_eog", "completed": 800, "total": 1859, "elapsed_s": 14.41669667698443}
+{"time": "2026-10-04T22:32:04.422995-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eeg_eog", "completed": 1200, "total": 1853, "elapsed_s": 18.294504242949188}
+{"time": "2026-10-04T22:32:04.998972-07:00", "phase": "threshold_progress", "latency_ms": 0, "mode": "context_eeg_eog", "completed": 1600, "total": 1854, "elapsed_s": 19.11869870382361}
+{"time": "2026-10-04T22:32:05.259733-07:00", "phase": "validation_cell_completed", "latency_ms": 0, "mode": "context_eeg_eog", "thresholds": 1854, "elapsed_s": 19.37703968095593}
+{"time": "2026-10-04T22:32:05.383867-07:00", "phase": "threshold_progress", "latency_ms": 100, "mode": "context_eeg_eog", "completed": 1600, "total": 1853, "elapsed_s": 19.25537670007907}
+{"time": "2026-10-04T22:32:05.601699-07:00", "phase": "validation_cell_completed", "latency_ms": 100, "mode": "context_eeg_eog", "thresholds": 1853, "elapsed_s": 19.47086294204928}
+{"time": "2026-10-04T22:32:05.948637-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eeg_eog", "completed": 1200, "total": 1854, "elapsed_s": 18.903490799013525}
+{"time": "2026-10-04T22:32:06.959343-07:00", "phase": "threshold_progress", "latency_ms": 250, "mode": "context_eeg_eog", "completed": 1600, "total": 1854, "elapsed_s": 19.914196094032377}
+{"time": "2026-10-04T22:32:07.243839-07:00", "phase": "validation_cell_completed", "latency_ms": 250, "mode": "context_eeg_eog", "thresholds": 1854, "elapsed_s": 20.196551233064383}
+{"time": "2026-10-04T22:32:09.000079-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eeg_eog", "completed": 1200, "total": 1859, "elapsed_s": 19.11439165705815}
+{"time": "2026-10-04T22:32:10.130997-07:00", "phase": "threshold_progress", "latency_ms": 500, "mode": "context_eeg_eog", "completed": 1600, "total": 1859, "elapsed_s": 20.245311118196696}
+{"time": "2026-10-04T22:32:10.380564-07:00", "phase": "validation_cell_completed", "latency_ms": 500, "mode": "context_eeg_eog", "thresholds": 1859, "elapsed_s": 20.492445534095168}
+{"time": "2026-10-04T22:32:10.398566-07:00", "phase": "all_validation_cells_completed", "cells": 12, "test_scored": false}

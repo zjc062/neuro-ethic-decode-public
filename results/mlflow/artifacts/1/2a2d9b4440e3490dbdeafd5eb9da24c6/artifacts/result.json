@@ -1,0 +1,26 @@
+{
+  "family": "controls",
+  "history": {},
+  "metrics": {
+    "allocated_cpus": 4.0,
+    "elapsed_seconds": 3.0094866743311286,
+    "fold_train_val_seconds": 2.7481939122080803,
+    "test_queries_fitted_or_scored": 0.0
+  },
+  "mlflow_end_time_ms": 1791925151000,
+  "mlflow_start_time_ms": 1791925143000,
+  "name": "EEG beyond eyes · training and validation profile",
+  "params": {},
+  "run_id": "2a2d9b4440e3490dbdeafd5eb9da24c6",
+  "source_end_time_ms": 1791925151000,
+  "source_start_time_ms": 1791925143000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "0e51ec231e9f44d2bdaecbbd8c8a7451",
+    "mlflow.runName": "EEG beyond eyes · training and validation profile",
+    "neuroai.family": "controls",
+    "neuroai.source_end_time_ms": "1791925151000",
+    "neuroai.source_start_time_ms": "1791925143000",
+    "stage": "profile"
+  }
+}

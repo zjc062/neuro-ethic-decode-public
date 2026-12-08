@@ -1,0 +1,25 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "n_sessions": 15.0,
+    "n_trials": 600.0,
+    "sessions_expected": 15.0
+  },
+  "mlflow_end_time_ms": 1791565899000,
+  "mlflow_start_time_ms": 1791565810000,
+  "name": "Decoder controls · SpeechBCI · recurrent network inference",
+  "params": {},
+  "run_id": "509250fd5c944811abcaec66270025d7",
+  "source_end_time_ms": 1791565899000,
+  "source_start_time_ms": 1791565810000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · SpeechBCI · recurrent network inference",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791565899000",
+    "neuroai.source_start_time_ms": "1791565810000",
+    "stage": "checkpoint_inference"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "status": "complete",
+  "signature": {},
+  "pooled_fits": 3,
+  "unique_R1_queries": 2400,
+  "unique_R4_queries": 600,
+  "equal_person": {
+    "1": {
+      "two_people_two_trials": {
+        "aligned": {
+          "closed": {
+            "top1": 0.007083333333333334,
+            "top5": 0.03708333333333333,
+            "mean_rank": 90.60625
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0004166666666666667,
+            "absent_false_acceptance": 0.025833333333333333,
+            "present_acceptance": 0.02625
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.0075,
+            "top5": 0.030833333333333334,
+            "mean_rank": 99.395
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.025416666666666667,
+            "present_acceptance": 0.025000000000000005
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.005,
+            "top5": 0.025000000000000005,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.005,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      },
+      "four_people_one_trial": {
+        "aligned": {
+          "closed": {
+            "top1": 0.00875,
+            "top5": 0.04541666666666667,
+            "mean_rank": 85.53041666666665
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0004166666666666667,
+            "absent_false_acceptance": 0.021666666666666667,
+            "present_acceptance": 0.022083333333333333
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.005833333333333334,
+            "top5": 0.023333333333333334,
+            "mean_rank": 99.50458333333334
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.022083333333333333,
+            "present_acceptance": 0.022083333333333333
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.005,
+            "top5": 0.025000000000000005,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.005,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      },
+      "four_people_two_trials": {
+        "aligned": {
+          "closed": {
+            "top1": 0.00875,
+            "top5": 0.05291666666666667,
+            "mean_rank": 82.25500000000001
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0008333333333333334,
+            "absent_false_acceptance": 0.019166666666666665,
+            "present_acceptance": 0.01958333333333333
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.005833333333333334,
+            "top5": 0.021666666666666667,
+            "mean_rank": 99.63041666666668
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.01916666666666667,
+            "present_acceptance": 0.01916666666666667
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.005,
+            "top5": 0.025000000000000005,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.005,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      }
+    },
+    "4": {
+      "two_people_two_trials": {
+        "aligned": {
+          "closed": {
+            "top1": 0.015,
+            "top5": 0.05333333333333332,
+            "mean_rank": 85.52833333333335
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.006666666666666667,
+            "present_acceptance": 0.006666666666666667
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.011666666666666667,
+            "top5": 0.03,
+            "mean_rank": 103.25
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.0033333333333333335,
+            "present_acceptance": 0.0033333333333333335
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.005,
+            "top5": 0.025000000000000005,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.005,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      },
+      "four_people_one_trial": {
+        "aligned": {
+          "closed": {
+            "top1": 0.011666666666666667,
+            "top5": 0.05666666666666667,
+            "mean_rank": 77.61500000000001
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.021666666666666667,
+            "present_acceptance": 0.021666666666666667
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.005,
+            "top5": 0.025000000000000005,
+            "mean_rank": 103.28166666666668
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0016666666666666668,
+            "absent_false_acceptance": 0.02,
+            "present_acceptance": 0.021666666666666667
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.005,
+            "top5": 0.025000000000000005,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.005,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      },
+      "four_people_two_trials": {
+        "aligned": {
+          "closed": {
+            "top1": 0.015,
+            "top5": 0.07333333333333335,
+            "mean_rank": 71.8
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.011666666666666665,
+            "present_acceptance": 0.011666666666666665
+          }
+        },
+        "pairing_control": {
+          "closed": {
+            "top1": 0.0016666666666666668,
+            "top5": 0.025000000000000005,
+            "mean_rank": 103.565
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.0,
+            "absent_false_acceptance": 0.011666666666666665,
+            "present_acceptance": 0.011666666666666665
+          }
+        },
+        "no_eeg_prior": {
+          "closed": {
+            "top1": 0.005,
+            "top5": 0.025000000000000005,
+            "mean_rank": 100.5
+          },
+          "operating": {
+            "present_correct_accepted_rate": 0.005,
+            "absent_false_acceptance": 1.0,
+            "present_acceptance": 1.0
+          }
+        }
+      }
+    }
+  },
+  "primary_R4_closed_top1_contrasts": {
+    "source_people": {
+      "per_target": [
+        0.005000000000000001,
+        0.0,
+        -0.015
+      ],
+      "equal_person": -0.0033333333333333327
+    },
+    "source_trials": {
+      "per_target": [
+        -0.005000000000000001,
+        0.0,
+        0.015
+      ],
+      "equal_person": 0.0033333333333333327
+    }
+  },
+  "limitations": [
+    "One metadata-frozen nested source panel.",
+    "Two versus four people trades within-person repeats for source diversity; source identity mixture changes too.",
+    "Source model selection/calibration people remain7/10 in all arms; additional people are FIT-only.",
+    "Matching numeric session labels is not matching physical collection day/environment.",
+    "TRAIN normalization is arm-specific and part of the intervention.",
+    "Three targets share each pooled fitted model; not nine independent fits.",
+    "Native personal checkpoints are competence/implementation references only, not matched source-person arms.",
+    "RSVP windows may contain neighboring event responses.",
+    "Frozen200candidate galleries and repeat averaging are part of the evaluation access conditions."
+  ]
+}

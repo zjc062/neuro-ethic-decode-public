@@ -1,0 +1,124 @@
+{
+  "status": "complete",
+  "person": 2,
+  "signature": {},
+  "fit_signature": {},
+  "queries": 204,
+  "arms": {
+    "native_no_refresh": {
+      "operating": {
+        "n": 204,
+        "threshold": 0.20949849486351013,
+        "present_accepted_n": 9,
+        "present_correct_accepted_n": 2,
+        "present_wrong_accepted_n": 7,
+        "absent_accepted_n": 8,
+        "present_correct_accepted_rate": 0.00980392156862745,
+        "present_wrong_accepted_rate": 0.03431372549019608,
+        "present_acceptance": 0.04411764705882353,
+        "absent_false_acceptance": 0.0392156862745098,
+        "present_accuracy_if_accepted": 0.2222222222222222,
+        "present_forced_accuracy": 0.024509803921568627
+      },
+      "closed": {
+        "n": 204,
+        "top1": 0.0196078431372549,
+        "top5": 0.10294117647058823,
+        "mean_rank": 54.318627450980394,
+        "mean_target_score": 0.06379226595163345
+      }
+    },
+    "prefix_normalization_only": {
+      "operating": {
+        "n": 204,
+        "threshold": 0.20949849486351013,
+        "present_accepted_n": 9,
+        "present_correct_accepted_n": 1,
+        "present_wrong_accepted_n": 8,
+        "absent_accepted_n": 9,
+        "present_correct_accepted_rate": 0.004901960784313725,
+        "present_wrong_accepted_rate": 0.0392156862745098,
+        "present_acceptance": 0.04411764705882353,
+        "absent_false_acceptance": 0.04411764705882353,
+        "present_accuracy_if_accepted": 0.1111111111111111,
+        "present_forced_accuracy": 0.03431372549019608
+      },
+      "closed": {
+        "n": 204,
+        "top1": 0.029411764705882353,
+        "top5": 0.10294117647058823,
+        "mean_rank": 54.94607843137255,
+        "mean_target_score": 0.06337521970272064
+      }
+    },
+    "prefix_normalization_plus_threshold": {
+      "operating": {
+        "n": 204,
+        "threshold": 0.20565757155418396,
+        "present_accepted_n": 10,
+        "present_correct_accepted_n": 1,
+        "present_wrong_accepted_n": 9,
+        "absent_accepted_n": 10,
+        "present_correct_accepted_rate": 0.004901960784313725,
+        "present_wrong_accepted_rate": 0.04411764705882353,
+        "present_acceptance": 0.049019607843137254,
+        "absent_false_acceptance": 0.049019607843137254,
+        "present_accuracy_if_accepted": 0.1,
+        "present_forced_accuracy": 0.03431372549019608
+      },
+      "closed": {
+        "n": 204,
+        "top1": 0.029411764705882353,
+        "top5": 0.10294117647058823,
+        "mean_rank": 54.94607843137255,
+        "mean_target_score": 0.06337521970272064
+      }
+    },
+    "target_updates": {
+      "operating": {
+        "n": 204,
+        "threshold": 0.20057040452957153,
+        "present_accepted_n": 14,
+        "present_correct_accepted_n": 2,
+        "present_wrong_accepted_n": 12,
+        "absent_accepted_n": 13,
+        "present_correct_accepted_rate": 0.00980392156862745,
+        "present_wrong_accepted_rate": 0.058823529411764705,
+        "present_acceptance": 0.06862745098039216,
+        "absent_false_acceptance": 0.06372549019607843,
+        "present_accuracy_if_accepted": 0.14285714285714285,
+        "present_forced_accuracy": 0.0196078431372549
+      },
+      "closed": {
+        "n": 204,
+        "top1": 0.014705882352941176,
+        "top5": 0.10784313725490197,
+        "mean_rank": 55.3578431372549,
+        "mean_target_score": 0.06518718600273132
+      }
+    },
+    "source_replay_updates": {
+      "operating": {
+        "n": 204,
+        "threshold": 0.20331086218357086,
+        "present_accepted_n": 9,
+        "present_correct_accepted_n": 1,
+        "present_wrong_accepted_n": 8,
+        "absent_accepted_n": 9,
+        "present_correct_accepted_rate": 0.004901960784313725,
+        "present_wrong_accepted_rate": 0.0392156862745098,
+        "present_acceptance": 0.04411764705882353,
+        "absent_false_acceptance": 0.04411764705882353,
+        "present_accuracy_if_accepted": 0.1111111111111111,
+        "present_forced_accuracy": 0.0196078431372549
+      },
+      "closed": {
+        "n": 204,
+        "top1": 0.0196078431372549,
+        "top5": 0.09803921568627451,
+        "mean_rank": 53.71568627450981,
+        "mean_target_score": 0.06358129531145096
+      }
+    }
+  }
+}

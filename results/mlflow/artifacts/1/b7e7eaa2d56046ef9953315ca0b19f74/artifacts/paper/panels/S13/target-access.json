@@ -1,0 +1,18 @@
+{
+  "A.condition_keys": [
+    "no_extra_target",
+    "earlier_unlabeled_prefix",
+    "same_prefix_labeled"
+  ],
+  "A.pooled_correct_counts": [
+    2,
+    2,
+    2
+  ],
+  "A.pooled_denominator": 246,
+  "A.stored_means": [
+    1.3888888888888888,
+    0.6172839506172839,
+    0.6172839506172839
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 139.01650016894564,
+    "splits.test.batches": 6.0,
+    "splits.test.keys": 12054.0,
+    "splits.test.sentences": 314.0,
+    "splits.test.tensor_queries": 0.0,
+    "splits.train.batches": 509.0,
+    "splits.train.keys": 32548.0,
+    "splits.train.sentences": 878.0,
+    "splits.train.tensor_queries": 12.0,
+    "splits.val.batches": 8.0,
+    "splits.val.keys": 14397.0,
+    "splits.val.sentences": 382.0,
+    "splits.val.tensor_queries": 12.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791937458053,
+  "name": "MEG chronological preparation · loader comparison",
+  "params": {
+    "dataset": "Pinet2024Meg",
+    "modality": "MEG"
+  },
+  "run_id": "4873ad6551e1472b9921482140c4eaca",
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "data_profile",
+    "mlflow.parentRunId": "32543187ee804943832a7b5e1916f7b1",
+    "mlflow.runName": "MEG chronological preparation · loader comparison",
+    "neuroai.family": "typing"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "family": "prediction_scope",
+  "history": {},
+  "metrics": {
+    "equal_person_held_word_behavior_balanced_accuracy": 0.8687457279562543,
+    "main score": -0.18099794941900205,
+    "primary_equal_person_transfer_gap": -0.18099794941900205,
+    "word_balanced_accuracy/train_0_test_0": 0.4559466848940533,
+    "word_balanced_accuracy/train_0_test_1": 0.41320915926179086,
+    "word_balanced_accuracy/train_1_test_0": 0.4188311688311688,
+    "word_balanced_accuracy/train_1_test_1": 0.7380895420369105
+  },
+  "mlflow_end_time_ms": 1793130250000,
+  "mlflow_start_time_ms": 1793130203000,
+  "name": "Word decoding across attempted and imagined speech instructions",
+  "params": {},
+  "run_id": "e34464af81704715bb9f6c673559f3cc",
+  "source_end_time_ms": 1793130250000,
+  "source_start_time_ms": 1793130203000,
+  "status": "FINISHED",
+  "tags": {
+    "kind": "analysis",
+    "main score": "balanced accuracy difference between other-instruction and same-instruction training",
+    "mlflow.runName": "Word decoding across attempted and imagined speech instructions",
+    "neuroai.family": "prediction_scope",
+    "neuroai.source_end_time_ms": "1793130250000",
+    "neuroai.source_start_time_ms": "1793130203000",
+    "paper_figures": "Figure 3"
+  }
+}

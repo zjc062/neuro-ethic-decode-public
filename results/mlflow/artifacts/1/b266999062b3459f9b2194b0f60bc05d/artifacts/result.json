@@ -1,0 +1,26 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": -0.032738836222030714,
+    "child runs/main score lowest": -0.032738836222030714,
+    "child runs/main score mean": -0.032738836222030714,
+    "child runs/with a main score": 1.0
+  },
+  "mlflow_end_time_ms": 1791145929000,
+  "mlflow_start_time_ms": 1791143058000,
+  "name": "EEG contributions beyond eye measurements in ZuCo reading",
+  "params": {},
+  "run_id": "b266999062b3459f9b2194b0f60bc05d",
+  "source_end_time_ms": 1791145929000,
+  "source_start_time_ms": 1791143058000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "sentence-weighted retrieval percentile-rank change for held-out readers",
+    "mlflow.runName": "EEG contributions beyond eye measurements in ZuCo reading",
+    "neuroai.family": "sentences",
+    "neuroai.source_end_time_ms": "1791145929000",
+    "neuroai.source_start_time_ms": "1791143058000",
+    "record_kind": "study"
+  }
+}

@@ -1,0 +1,22 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrrrrr}
+\caption{SpeechBCI word errors corrected or introduced by OPT rescoring.}\label{tab:speech-transitions}\\
+\toprule
+Sample & \begin{tabular}[b]{@{}r@{}}Reference\\words\end{tabular} & Corrected & New errors & \begin{tabular}[b]{@{}r@{}}Insertions\\removed\end{tabular} & \begin{tabular}[b]{@{}r@{}}Insertions\\added\end{tabular} & \begin{tabular}[b]{@{}r@{}}Net\\reduction\end{tabular} & \begin{tabular}[b]{@{}r@{}}Ambiguous\\utterances\end{tabular} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Sample & \begin{tabular}[b]{@{}r@{}}Reference\\words\end{tabular} & Corrected & New errors & \begin{tabular}[b]{@{}r@{}}Insertions\\removed\end{tabular} & \begin{tabular}[b]{@{}r@{}}Insertions\\added\end{tabular} & \begin{tabular}[b]{@{}r@{}}Net\\reduction\end{tabular} & \begin{tabular}[b]{@{}r@{}}Ambiguous\\utterances\end{tabular} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+591, matched & 3605 & 118 & 26 & 5 & 1 & 96 & 33 \\
+591, mismatched & 3605 & 5 & 3 & 29 & 30 & 1 & 455 \\
+600, matched & 3682 & 121 & 27 & 5 & 2 & 97 & 33 \\
+\end{longtable}
+\begin{tablenote}
+Sources: SpeechBCI \citep{willett2023} and OPT \citep{opt2022}. The 591 utterances are those evaluated in all four conditions; the 600 utterances are all those evaluated with matched recordings. The mismatched row uses recordings from another utterance of similar duration. Corrected counts reference words made correct; new errors count previously correct reference words made incorrect. Net error reduction = corrected reference words $-$ newly incorrect reference words $+$ removed insertions $-$ added insertions. The deterministic rule for breaking ties between optimal alignments can change which reference words are counted as corrected or made incorrect; the word error rate pooled over all reference words is unchanged. Ambiguous utterances are those with more than one optimal alignment. These counts do not label negation or semantic roles, or indicate whether the participant endorses an output.
+\end{tablenote}
+\endgroup

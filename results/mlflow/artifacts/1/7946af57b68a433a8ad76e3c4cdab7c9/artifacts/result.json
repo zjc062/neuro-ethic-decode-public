@@ -1,0 +1,28 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "A_native_accuracy": 0.5601719277347628,
+    "A_native_auroc": 0.5962363126954396,
+    "A_native_cross_entropy": 1.4657197992006938,
+    "B_window_accuracy": 0.5265158115658414,
+    "B_window_auroc": 0.5392867195992421,
+    "B_window_cross_entropy": 4.029648065567017,
+    "main score": -0.056949593096197536,
+    "normalization_auroc_B_minus_A": -0.056949593096197536
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791570881345,
+  "name": "Decoder controls · Brain Treebank · GPT-2 word surprisal",
+  "params": {
+    "task": "gpt2_surprisal"
+  },
+  "run_id": "7946af57b68a433a8ad76e3c4cdab7c9",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "discrimination change from window normalization, area under the curve",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · Brain Treebank · GPT-2 word surprisal",
+    "neuroai.family": "multimodal"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "independent_unit": "Four participants shown on the same two image IDs; 32 paired generated images",
+  "limitations": [
+    "Output examples are not a representative accuracy estimate.",
+    "Refinement off retains the trained decoder and generative priors.",
+    "No human realism or factuality ratings are supplied."
+  ],
+  "selection": "First two IDs in the existing metadata-only SHA256-ordered manifest, all four participants and all four conditions; no score-based selection",
+  "uncertainty": "No intervals or population interpretation; qualitative examples with stored per-image cosine"
+}

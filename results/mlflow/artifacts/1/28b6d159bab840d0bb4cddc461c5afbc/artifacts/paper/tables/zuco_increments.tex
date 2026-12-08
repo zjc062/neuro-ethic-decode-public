@@ -1,0 +1,27 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{llrrrr}
+\caption{Change in ZuCo retrieval performance when EEG is added to eye measurements or to participant identity alone.}\label{tab:zuco-increments}\\
+\toprule
+Split & EEG added to & \begin{tabular}[b]{@{}r@{}}Change in Top-1\\(percentage points)\end{tabular} & \begin{tabular}[b]{@{}r@{}}Change in Top-5\\(percentage points)\end{tabular} & \begin{tabular}[b]{@{}r@{}}Change in mean\\reciprocal rank\end{tabular} & \begin{tabular}[b]{@{}r@{}}Change in\\percentile rank\end{tabular} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Split & EEG added to & \begin{tabular}[b]{@{}r@{}}Change in Top-1\\(percentage points)\end{tabular} & \begin{tabular}[b]{@{}r@{}}Change in Top-5\\(percentage points)\end{tabular} & \begin{tabular}[b]{@{}r@{}}Change in mean\\reciprocal rank\end{tabular} & \begin{tabular}[b]{@{}r@{}}Change in\\percentile rank\end{tabular} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Within cohort & Gaze features & -0.32 & 1.62 & -0.00271 & 0.01316 \\
+Within cohort & Other eye features & 0.13 & 1.22 & 0.00311 & 0.00511 \\
+Within cohort & All eye features & 0.29 & 1.33 & 0.00768 & 0.02428 \\
+Within cohort & Identity only & 0.84 & 4.98 & 0.01948 & 0.02730 \\
+Person held out & Gaze features & -0.70 & -2.12 & -0.00919 & -0.02042 \\
+Person held out & Other eye features & 0.31 & 2.37 & 0.00533 & -0.00381 \\
+Person held out & All eye features & -0.44 & -1.08 & -0.00990 & -0.00680 \\
+Person held out & Identity only & -0.35 & -1.49 & -0.00911 & -0.05093 \\
+\end{longtable}
+\begin{tablenote}
+Recordings and eye measurements: ZuCo \citep{zuco2018}. Each change is the score of a model with EEG minus the score of the same model without EEG; every model is also told which participant's data are decoded. Paired differences use the same 471 test windows and give ten participants equal weight. They do not estimate the fraction of contamination caused by eye signals or establish a cortical origin for the remaining information. The accompanying results contain all participant values.
+\end{tablenote}
+\endgroup

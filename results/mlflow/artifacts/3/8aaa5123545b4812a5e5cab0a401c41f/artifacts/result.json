@@ -1,0 +1,34 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "correct": 4.0,
+    "equal_person_accuracy": 0.00011374980552818544,
+    "equal_person_entropy_nats": 3.156934893131256,
+    "main score": 0.00011374980552818544,
+    "n": 25992.0,
+    "pooled_accuracy": 0.0001538935056940597
+  },
+  "mlflow_end_time_ms": 1791253768000,
+  "mlflow_start_time_ms": 1791253722000,
+  "name": "Typing controls · replacement inputs · Gaussian noise at training amplitude",
+  "params": {
+    "input": "training_amplitude_gaussian",
+    "setting/batch_size": "64",
+    "setting/conditions": "aligned_saved, zero, training_mean, training_amplitude_gaussian",
+    "setting/namespace": "typing_null_input_v1",
+    "setting/perturbation_seed": "33"
+  },
+  "run_id": "8aaa5123545b4812a5e5cab0a401c41f",
+  "source_end_time_ms": 1791253768000,
+  "source_start_time_ms": 1791253722000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "participant-averaged key accuracy, replacement inputs",
+    "mlflow.parentRunId": "ce3b49042446476fa41912e55f5a262d",
+    "mlflow.runName": "Typing controls · replacement inputs · Gaussian noise at training amplitude",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791253768000",
+    "neuroai.source_start_time_ms": "1791253722000"
+  }
+}

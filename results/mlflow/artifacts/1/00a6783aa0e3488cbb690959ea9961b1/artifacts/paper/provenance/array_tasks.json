@@ -1,0 +1,859 @@
+{
+  "accounting": {
+    "sources": [
+      "results/experiments/speech/tang_native/continuation_chain.json",
+      "results/experiments/speech/tang_native/run_record.json",
+      "sources/paper-slurm-accounting.tsv",
+      "runs.tsv"
+    ],
+    "status": "Each of the 94 array identifiers has concrete completed children. Parent-level terminal state is unverified.",
+    "tasks": [
+      {
+        "accounted_tasks": 6,
+        "array_parent": "520423",
+        "completed_tasks": 6,
+        "finished_mlflow_runs": 6,
+        "producer_recorded_tasks": 6,
+        "submitted_array_expression": "0-5%2",
+        "submitted_tasks": 6
+      },
+      {
+        "accounted_tasks": 12,
+        "array_parent": "520430",
+        "completed_tasks": 12,
+        "finished_mlflow_runs": 12,
+        "producer_recorded_tasks": 12,
+        "submitted_array_expression": "6-17%4",
+        "submitted_tasks": 12
+      },
+      {
+        "accounted_tasks": 6,
+        "array_parent": "520436",
+        "completed_tasks": 6,
+        "finished_mlflow_runs": 6,
+        "producer_recorded_tasks": 6,
+        "submitted_array_expression": "0-5%2",
+        "submitted_tasks": 6
+      },
+      {
+        "accounted_tasks": 6,
+        "array_parent": "520437",
+        "completed_tasks": 6,
+        "finished_mlflow_runs": 6,
+        "producer_recorded_tasks": 6,
+        "submitted_array_expression": "0-5%2",
+        "submitted_tasks": 6
+      },
+      {
+        "accounted_tasks": 6,
+        "array_parent": "520438",
+        "completed_tasks": 6,
+        "finished_mlflow_runs": 6,
+        "producer_recorded_tasks": 6,
+        "submitted_array_expression": "0-5%2",
+        "submitted_tasks": 6
+      },
+      {
+        "accounted_tasks": 6,
+        "array_parent": "520439",
+        "completed_tasks": 6,
+        "finished_mlflow_runs": 6,
+        "producer_recorded_tasks": 6,
+        "submitted_array_expression": "0-5%2",
+        "submitted_tasks": 6
+      },
+      {
+        "accounted_tasks": 6,
+        "array_parent": "520440",
+        "completed_tasks": 6,
+        "finished_mlflow_runs": 6,
+        "producer_recorded_tasks": 6,
+        "submitted_array_expression": "0-5%2",
+        "submitted_tasks": 6
+      },
+      {
+        "accounted_tasks": 6,
+        "array_parent": "520441",
+        "completed_tasks": 6,
+        "finished_mlflow_runs": 6,
+        "producer_recorded_tasks": 6,
+        "submitted_array_expression": "0-5%2",
+        "submitted_tasks": 6
+      },
+      {
+        "accounted_tasks": 6,
+        "array_parent": "520442",
+        "completed_tasks": 6,
+        "finished_mlflow_runs": 6,
+        "producer_recorded_tasks": 6,
+        "submitted_array_expression": "0-5%2",
+        "submitted_tasks": 6
+      },
+      {
+        "accounted_tasks": 6,
+        "array_parent": "520443",
+        "completed_tasks": 6,
+        "finished_mlflow_runs": 6,
+        "producer_recorded_tasks": 6,
+        "submitted_array_expression": "0-5%2",
+        "submitted_tasks": 6
+      },
+      {
+        "accounted_tasks": 12,
+        "array_parent": "520444",
+        "completed_tasks": 12,
+        "finished_mlflow_runs": 12,
+        "producer_recorded_tasks": 12,
+        "submitted_array_expression": "6-17%4",
+        "submitted_tasks": 12
+      },
+      {
+        "accounted_tasks": 12,
+        "array_parent": "520445",
+        "completed_tasks": 12,
+        "finished_mlflow_runs": 12,
+        "producer_recorded_tasks": 12,
+        "submitted_array_expression": "6-17%4",
+        "submitted_tasks": 12
+      },
+      {
+        "accounted_tasks": 12,
+        "array_parent": "520446",
+        "completed_tasks": 12,
+        "finished_mlflow_runs": 12,
+        "producer_recorded_tasks": 12,
+        "submitted_array_expression": "6-17%4",
+        "submitted_tasks": 12
+      },
+      {
+        "accounted_tasks": 12,
+        "array_parent": "520447",
+        "completed_tasks": 12,
+        "finished_mlflow_runs": 12,
+        "producer_recorded_tasks": 12,
+        "submitted_array_expression": "6-17%4",
+        "submitted_tasks": 12
+      },
+      {
+        "accounted_tasks": 12,
+        "array_parent": "520448",
+        "completed_tasks": 12,
+        "finished_mlflow_runs": 12,
+        "producer_recorded_tasks": 12,
+        "submitted_array_expression": "6-17%4",
+        "submitted_tasks": 12
+      },
+      {
+        "accounted_tasks": 12,
+        "array_parent": "520449",
+        "completed_tasks": 12,
+        "finished_mlflow_runs": 12,
+        "producer_recorded_tasks": 12,
+        "submitted_array_expression": "6-17%4",
+        "submitted_tasks": 12
+      },
+      {
+        "accounted_tasks": 12,
+        "array_parent": "520450",
+        "completed_tasks": 12,
+        "finished_mlflow_runs": 12,
+        "producer_recorded_tasks": 12,
+        "submitted_array_expression": "6-17%4",
+        "submitted_tasks": 12
+      },
+      {
+        "accounted_tasks": 12,
+        "array_parent": "520451",
+        "completed_tasks": 12,
+        "finished_mlflow_runs": 12,
+        "producer_recorded_tasks": 12,
+        "submitted_array_expression": "6-17%4",
+        "submitted_tasks": 12
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520710",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520727",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520774",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520788",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520799",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520821",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520831",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520845",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520856",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520873",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520885",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520899",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520910",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520924",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520934",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520948",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520957",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520973",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "520985",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "520998",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521011",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521027",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521035",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521051",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521063",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521083",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521094",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521113",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521125",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521142",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521152",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521168",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521178",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521194",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521205",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521227",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521238",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521269",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521284",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521310",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521324",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521342",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521350",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521371",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521386",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521412",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521435",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521480",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521494",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521517",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521528",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521560",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521610",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521630",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521641",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521658",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521668",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521683",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521694",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521710",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521723",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521742",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521751",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521769",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 4,
+        "array_parent": "521779",
+        "completed_tasks": 4,
+        "finished_mlflow_runs": 4,
+        "producer_recorded_tasks": 4,
+        "submitted_array_expression": "0,1,3,4%2",
+        "submitted_tasks": 4
+      },
+      {
+        "accounted_tasks": 8,
+        "array_parent": "521794",
+        "completed_tasks": 8,
+        "finished_mlflow_runs": 8,
+        "producer_recorded_tasks": 8,
+        "submitted_array_expression": "6,7,9,10,12,13,15,16%4",
+        "submitted_tasks": 8
+      },
+      {
+        "accounted_tasks": 3,
+        "array_parent": "521806",
+        "completed_tasks": 3,
+        "finished_mlflow_runs": 3,
+        "producer_recorded_tasks": 3,
+        "submitted_array_expression": "0,1,3%2",
+        "submitted_tasks": 3
+      },
+      {
+        "accounted_tasks": 7,
+        "array_parent": "521820",
+        "completed_tasks": 7,
+        "finished_mlflow_runs": 7,
+        "producer_recorded_tasks": 7,
+        "submitted_array_expression": "6,7,9,10,12,13,15%4",
+        "submitted_tasks": 7
+      },
+      {
+        "accounted_tasks": 2,
+        "array_parent": "521830",
+        "completed_tasks": 2,
+        "finished_mlflow_runs": 2,
+        "producer_recorded_tasks": 2,
+        "submitted_array_expression": "0,1%2",
+        "submitted_tasks": 2
+      },
+      {
+        "accounted_tasks": 2,
+        "array_parent": "521846",
+        "completed_tasks": 2,
+        "finished_mlflow_runs": 2,
+        "producer_recorded_tasks": 2,
+        "submitted_array_expression": "0,1%2",
+        "submitted_tasks": 2
+      },
+      {
+        "accounted_tasks": 5,
+        "array_parent": "521852",
+        "completed_tasks": 5,
+        "finished_mlflow_runs": 5,
+        "producer_recorded_tasks": 5,
+        "submitted_array_expression": "6,7,12,13,15%4",
+        "submitted_tasks": 5
+      },
+      {
+        "accounted_tasks": 2,
+        "array_parent": "521859",
+        "completed_tasks": 2,
+        "finished_mlflow_runs": 2,
+        "producer_recorded_tasks": 2,
+        "submitted_array_expression": "0,1%2",
+        "submitted_tasks": 2
+      },
+      {
+        "accounted_tasks": 3,
+        "array_parent": "521866",
+        "completed_tasks": 3,
+        "finished_mlflow_runs": 3,
+        "producer_recorded_tasks": 3,
+        "submitted_array_expression": "6,12,13%4",
+        "submitted_tasks": 3
+      },
+      {
+        "accounted_tasks": 2,
+        "array_parent": "521872",
+        "completed_tasks": 2,
+        "finished_mlflow_runs": 2,
+        "producer_recorded_tasks": 2,
+        "submitted_array_expression": "0,1%2",
+        "submitted_tasks": 2
+      },
+      {
+        "accounted_tasks": 1,
+        "array_parent": "521879",
+        "completed_tasks": 1,
+        "finished_mlflow_runs": 1,
+        "producer_recorded_tasks": 1,
+        "submitted_array_expression": "6%4",
+        "submitted_tasks": 1
+      },
+      {
+        "accounted_tasks": 1,
+        "array_parent": "521883",
+        "completed_tasks": 1,
+        "finished_mlflow_runs": 1,
+        "producer_recorded_tasks": 1,
+        "submitted_array_expression": "1%2",
+        "submitted_tasks": 1
+      }
+    ]
+  }
+}

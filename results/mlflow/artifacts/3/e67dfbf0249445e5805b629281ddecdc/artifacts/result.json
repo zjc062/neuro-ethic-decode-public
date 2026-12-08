@@ -1,0 +1,41 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "channel_layout_bridge.accuracy_difference_pp": -0.011733875699143427,
+    "channel_layout_bridge.official_bal_acc_difference_pp": -0.7389163598418236,
+    "eeg_increment_beyond_eog_at_800.accuracy_difference_pp": -0.007822583799428953,
+    "eeg_increment_beyond_eog_at_800.official_bal_acc_difference_pp": -1.108374260365963,
+    "eeg_increment_beyond_eog_at_zero.accuracy_difference_pp": 0.015645167598857906,
+    "eeg_increment_beyond_eog_at_zero.official_bal_acc_difference_pp": 0.36945827305316925,
+    "eog_increment_beyond_eeg_at_zero.accuracy_difference_pp": 0.01173387569914343,
+    "eog_increment_beyond_eeg_at_zero.official_bal_acc_difference_pp": 0.7389161735773087,
+    "main score": -1.4778325334191322,
+    "post_onset_information_eeg.accuracy_difference_pp": -0.015645167598857902,
+    "post_onset_information_eeg.official_bal_acc_difference_pp": -0.9852217510342598,
+    "post_onset_information_eeg_eog.accuracy_difference_pp": -0.027379043298001334,
+    "post_onset_information_eeg_eog.official_bal_acc_difference_pp": -1.7241379246115685,
+    "post_onset_information_eog.accuracy_difference_pp": -0.003911291899714474,
+    "post_onset_information_eog.official_bal_acc_difference_pp": -0.24630539119243622,
+    "preprocessing_bridge.accuracy_difference_pp": 0.007822583799428951,
+    "preprocessing_bridge.official_bal_acc_difference_pp": -0.12315250933170319,
+    "sensor_by_time_interaction.accuracy_difference_pp": -0.023467751398286857,
+    "sensor_by_time_interaction.official_bal_acc_difference_pp": -1.4778325334191322
+  },
+  "mlflow_end_time_ms": 1791229812000,
+  "mlflow_start_time_ms": 1791229809000,
+  "name": "Typing controls · EEGNet · matched sensor and time comparison",
+  "params": {},
+  "run_id": "e67dfbf0249445e5805b629281ddecdc",
+  "source_end_time_ms": 1791229812000,
+  "source_start_time_ms": 1791229809000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "balanced accuracy interaction between sensor choice and post-onset access",
+    "mlflow.parentRunId": "4eb0a3d4039649c4963ee6c5befd4e16",
+    "mlflow.runName": "Typing controls · EEGNet · matched sensor and time comparison",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791229812000",
+    "neuroai.source_start_time_ms": "1791229809000"
+  }
+}

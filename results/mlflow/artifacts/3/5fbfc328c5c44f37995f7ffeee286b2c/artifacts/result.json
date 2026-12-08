@@ -1,0 +1,46 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "joint_minus_eog_detected_correct_key_recall_pp": 0.0,
+    "main score": 0.0,
+    "oracle_minus_detected_eeg_eog_pp": 0.03802715138608966,
+    "oracle_minus_detected_eeg_pp": 0.026619005970262767,
+    "oracle_minus_detected_eog_pp": 0.0228162908316538
+  },
+  "mlflow_end_time_ms": 1791247929000,
+  "mlflow_start_time_ms": 1791247926000,
+  "name": "Typing controls · EEGNet continuous detection · sensor comparison",
+  "params": {
+    "setting/always_silent_probability_threshold": "1.000001",
+    "setting/continuous_stride_s": "0.05",
+    "setting/event_match_tolerance_s": "0.1",
+    "setting/max_false_alarms_per_hour": "60.0",
+    "setting/negative_clearance_s": "0.1",
+    "setting/positive_tolerance_s": "0.05",
+    "setting/prediction_refractory_s": "0.1",
+    "setting/seed": "33",
+    "setting/threshold_quantiles": "1001",
+    "setting/training/batch_size": "64",
+    "setting/training/gradient_clip": "1.0",
+    "setting/training/label_smoothing": "0.1",
+    "setting/training/learning_rate": "0.0001",
+    "setting/training/max_epochs": "40",
+    "setting/training/onecycle_pct_start": "0.1",
+    "setting/training/patience": "5",
+    "setting/training/weight_decay": "0.05",
+    "setting/unknown_guard_s": "0.1"
+  },
+  "run_id": "5fbfc328c5c44f37995f7ffeee286b2c",
+  "source_end_time_ms": 1791247929000,
+  "source_start_time_ms": 1791247926000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "correct-key recall gain from adding EEG to eye signals",
+    "mlflow.parentRunId": "cc678231596d425d912a43ba1ba9e87f",
+    "mlflow.runName": "Typing controls · EEGNet continuous detection · sensor comparison",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791247929000",
+    "neuroai.source_start_time_ms": "1791247926000"
+  }
+}

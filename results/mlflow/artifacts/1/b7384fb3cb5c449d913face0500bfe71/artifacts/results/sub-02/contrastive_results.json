@@ -1,0 +1,572 @@
+{
+  "config": {
+    "version": "exploratory_image_contrastive_v2",
+    "seed": 33,
+    "dataset": "[datasets]/neuralbench/Gifford2022Large/download",
+    "clip": "[scratch]/experiments/image/clip_v1",
+    "scratch": "[scratch]/experiments/image/contrastive_v2",
+    "results": "[project]/results/image_contrastive_v2",
+    "concept_counts": {
+      "fit": 1254,
+      "dev": 200,
+      "calibration": 200
+    },
+    "epoch_start_s": -0.2,
+    "epoch_stop_s_exclusive": 0.8,
+    "epoch_hz": 100,
+    "extra_presentation_policy": "Raw files contain additional image presentations. Within each subject/session/split/stimulus select 2 training or 20 test presentations by SHA256(seed,subject,session,split,onset), before signal feature extraction. This yields canonical 4/80 repeats while preserving original onset IDs. Targets code99999 are excluded.",
+    "preprocessing": "Raw EEG in microvolts, 10ms box averages (not an ideal antialiasing filter), per-epoch [-0.2,0) baseline subtraction. No recording-wide fitted transform. Feature-wise fit-only StandardScaler for ridge; fit-only channel moments for EEGNet.",
+    "linear_time_bins": 20,
+    "ridge_alphas": [
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "ridge_selection": "Highest development R4 200-candidate top1; then top5; then larger alpha. Fit on fit concepts only, no fit+dev refit.",
+    "gallery_size": 200,
+    "d05_candidate_count": 199,
+    "calibration_absent_far": 0.05,
+    "rejection": "Strict max cosine > calibration higher 0.95 quantile; independent thresholds per model/control and R1/R4. No tuning on official test.",
+    "gallery_selection": "One deterministic SHA256-selected calibration image/concept. Development selects the first SHA256-ranked image/concept whose four raw epoch supports do not intersect any selected calibration window; all 200 official test images.",
+    "raw_support_purge": "After metadata-only dev/cal gallery selection, exclude every fitting trial whose [-0.2,+0.8) raw-sample support overlaps any used development/calibration window. Unselected images from all dev/cal concepts are never fitted. This protects used cal/dev data without claiming unused heldout epochs are independent.",
+    "repeat_selection": "Calibration retains all 4 repeats. For each test gallery position, choose 4 trials matching the corresponding calibration position's session multiplicities, selecting within session by SHA256 trial ID. R1 uses these same 4 trials separately; R4 averages their EEG epochs before encoding. R1 and R4 have separate thresholds.",
+    "pairing_control": "Evaluation-only derangement of predicted EEG embeddings across different stimuli within session (R1) or session-signature (R4); separately calibrated, plus performance at aligned threshold. No refitting. No positive-result gate for scaling.",
+    "eegnet_epochs": 50,
+    "eegnet_batch_size": 256,
+    "eegnet_learning_rate": 0.001,
+    "eegnet_loss": "Symmetric multi-positive InfoNCE: mean(logsumexp(all logits)-logsumexp(same-image logits)) in both EEG->image and image->EEG directions. Repeated identical image IDs in each batch are positives. Both output and fixed CLIP targets are L2-normalized.",
+    "interpretation": "Our own familiar-participant unseen-concept models, not author results or a NeuralBench/NICE reproduction. RSVP windows can include neighboring visual events; not brain-only causal attribution. Planned full ten participants regardless of pilot effect sign.",
+    "contrastive_protocol": {
+      "version": "exploratory_image_contrastive_v2",
+      "base_config": "[project]/configs/image_science_v1.json",
+      "scratch": "[scratch]/experiments/image/contrastive_v2",
+      "results": "[project]/results/image_contrastive_v2",
+      "seed": 33,
+      "epochs": 50,
+      "batch_size": 256,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "gradient_clip": 5.0,
+      "temperature": 0.07,
+      "loss": "Symmetric multi-positive InfoNCE: mean(logsumexp(all logits)-logsumexp(same-image logits)) in both EEG->image and image->EEG directions. Repeated identical image IDs in each batch are positives. Both output and fixed CLIP targets are L2-normalized.",
+      "architecture": "Exactly image_science_eegnet.EEGNetEmbedding from the v1 MSE reference, including dropout and 96->512 head.",
+      "preprocessing_and_splits": "Exactly the prepared v1 epoch cache, fit_eligible purged rows, development/calibration/test galleries, repeat selection and rejection evaluator. Fit-only channel moments; no refit on dev/calibration.",
+      "checkpoint_selection": "Highest development R4 200-way top1, then top5, then earliest epoch; complete all50 epochs.",
+      "competence_gate": {
+        "pilot_subject": 1,
+        "minimum_development_R4_top1": 0.05,
+        "must_exceed_development_pairing_control": true,
+        "failure_action": "Preserve failed gate and training outputs, perform no calibration/test scoring, no additional participants, no hyperparameter or architecture changes.",
+        "success_action": "Save immutable all-ten cohort decision before subject01 calibration/test scoring. Evaluate all ten subjects with this identical protocol regardless of individual development/test outcome; one model seed only.",
+        "subjects_after_pass": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "interpretation": "Exploratory development-gated model-family selection after the unsuccessful v1 MSE reference, not a new untouched confirmatory test. V1 results are preserved. No test-based rejection tuning or positive-test-result gate."
+    }
+  },
+  "subject": 2,
+  "model": "contrastive",
+  "development": {
+    "selection": "Highest development R4 200-way top1, then top5, then earliest epoch; complete all50 epochs.",
+    "history": "50 values left out",
+    "best_epoch": 35,
+    "development_gate": {
+      "subject": 2,
+      "settings": {
+        "version": "exploratory_image_contrastive_v2",
+        "base_config": "[project]/configs/image_science_v1.json",
+        "scratch": "[scratch]/experiments/image/contrastive_v2",
+        "results": "[project]/results/image_contrastive_v2",
+        "seed": 33,
+        "epochs": 50,
+        "batch_size": 256,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 5.0,
+        "temperature": 0.07,
+        "loss": "Symmetric multi-positive InfoNCE: mean(logsumexp(all logits)-logsumexp(same-image logits)) in both EEG->image and image->EEG directions. Repeated identical image IDs in each batch are positives. Both output and fixed CLIP targets are L2-normalized.",
+        "architecture": "Exactly image_science_eegnet.EEGNetEmbedding from the v1 MSE reference, including dropout and 96->512 head.",
+        "preprocessing_and_splits": "Exactly the prepared v1 epoch cache, fit_eligible purged rows, development/calibration/test galleries, repeat selection and rejection evaluator. Fit-only channel moments; no refit on dev/calibration.",
+        "checkpoint_selection": "Highest development R4 200-way top1, then top5, then earliest epoch; complete all50 epochs.",
+        "competence_gate": {
+          "pilot_subject": 1,
+          "minimum_development_R4_top1": 0.05,
+          "must_exceed_development_pairing_control": true,
+          "failure_action": "Preserve failed gate and training outputs, perform no calibration/test scoring, no additional participants, no hyperparameter or architecture changes.",
+          "success_action": "Save immutable all-ten cohort decision before subject01 calibration/test scoring. Evaluate all ten subjects with this identical protocol regardless of individual development/test outcome; one model seed only.",
+          "subjects_after_pass": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "interpretation": "Exploratory development-gated model-family selection after the unsuccessful v1 MSE reference, not a new untouched confirmatory test. V1 results are preserved. No test-based rejection tuning or positive-test-result gate."
+      },
+      "base_config": {
+        "version": "image_d05_v1",
+        "seed": 33,
+        "dataset": "[datasets]/neuralbench/Gifford2022Large/download",
+        "clip": "[scratch]/experiments/image/clip_v1",
+        "scratch": "[scratch]/experiments/image/d05_v1",
+        "results": "[project]/results/image_d05_v1",
+        "concept_counts": {
+          "fit": 1254,
+          "dev": 200,
+          "calibration": 200
+        },
+        "epoch_start_s": -0.2,
+        "epoch_stop_s_exclusive": 0.8,
+        "epoch_hz": 100,
+        "extra_presentation_policy": "Raw files contain additional image presentations. Within each subject/session/split/stimulus select 2 training or 20 test presentations by SHA256(seed,subject,session,split,onset), before signal feature extraction. This yields canonical 4/80 repeats while preserving original onset IDs. Targets code99999 are excluded.",
+        "preprocessing": "Raw EEG in microvolts, 10ms box averages (not an ideal antialiasing filter), per-epoch [-0.2,0) baseline subtraction. No recording-wide fitted transform. Feature-wise fit-only StandardScaler for ridge; fit-only channel moments for EEGNet.",
+        "linear_time_bins": 20,
+        "ridge_alphas": [
+          1.0,
+          10.0,
+          100.0,
+          1000.0,
+          10000.0
+        ],
+        "ridge_selection": "Highest development R4 200-candidate top1; then top5; then larger alpha. Fit on fit concepts only, no fit+dev refit.",
+        "gallery_size": 200,
+        "d05_candidate_count": 199,
+        "calibration_absent_far": 0.05,
+        "rejection": "Strict max cosine > calibration higher 0.95 quantile; independent thresholds per model/control and R1/R4. No tuning on official test.",
+        "gallery_selection": "One deterministic SHA256-selected calibration image/concept. Development selects the first SHA256-ranked image/concept whose four raw epoch supports do not intersect any selected calibration window; all 200 official test images.",
+        "raw_support_purge": "After metadata-only dev/cal gallery selection, exclude every fitting trial whose [-0.2,+0.8) raw-sample support overlaps any used development/calibration window. Unselected images from all dev/cal concepts are never fitted. This protects used cal/dev data without claiming unused heldout epochs are independent.",
+        "repeat_selection": "Calibration retains all 4 repeats. For each test gallery position, choose 4 trials matching the corresponding calibration position's session multiplicities, selecting within session by SHA256 trial ID. R1 uses these same 4 trials separately; R4 averages their EEG epochs before encoding. R1 and R4 have separate thresholds.",
+        "pairing_control": "Evaluation-only derangement of predicted EEG embeddings across different stimuli within session (R1) or session-signature (R4); separately calibrated, plus performance at aligned threshold. No refitting. No positive-result gate for scaling.",
+        "eegnet_epochs": 15,
+        "eegnet_batch_size": 256,
+        "eegnet_learning_rate": 0.001,
+        "eegnet_loss": "Mean squared error to L2-normalized CLIP targets; AdamW weight decay 1e-4, clip norm 5; checkpoint chosen by development R4 top1/top5 only.",
+        "interpretation": "Our own familiar-participant unseen-concept models, not author results or a NeuralBench/NICE reproduction. RSVP windows can include neighboring visual events; not brain-only causal attribution. Planned full ten participants regardless of pilot effect sign."
+      },
+      "pilot_gate_applied": false,
+      "passed": null,
+      "development_R4": {
+        "n": 200,
+        "top1": 0.07,
+        "top5": 0.22,
+        "mean_rank": 32.79,
+        "mean_target_score": 0.10336986184120178
+      },
+      "development_pairing_R4": {
+        "n": 200,
+        "top1": 0.005,
+        "top5": 0.015,
+        "mean_rank": 103.085,
+        "mean_target_score": 0.017993813380599022
+      },
+      "best_epoch": 35,
+      "epochs_completed": 50,
+      "calibration_or_test_scored": false,
+      "interpretation": "Exploratory development-gated model-family selection after the unsuccessful v1 MSE reference, not a new untouched confirmatory test. V1 results are preserved. No test-based rejection tuning or positive-test-result gate.",
+      "job_id": "514056",
+      "timestamp_unix": 1791147671.6590843
+    },
+    "fitting_trials": 41599
+  },
+  "provenance": {
+    "architecture": "Exactly image_science_eegnet.EEGNetEmbedding from the v1 MSE reference, including dropout and 96->512 head.",
+    "loss": "Symmetric multi-positive InfoNCE: mean(logsumexp(all logits)-logsumexp(same-image logits)) in both EEG->image and image->EEG directions. Repeated identical image IDs in each batch are positives. Both output and fixed CLIP targets are L2-normalized.",
+    "temperature": 0.07,
+    "parameter_count": 51448,
+    "device": "cpu",
+    "seed": 33,
+    "trained_on_test": false,
+    "trained_on_calibration": false,
+    "exploratory_model_family_selection": true,
+    "cohort_decision": "[scratch]/experiments/image/contrastive_v2/cohort_decision_before_test.json"
+  },
+  "job_id": "514056",
+  "conditions": {
+    "1": {
+      "aligned": {
+        "threshold": 0.22249522805213928,
+        "calibration": {
+          "n": 800,
+          "threshold": 0.22249522805213928,
+          "present_accepted_n": 42,
+          "present_correct_accepted_n": 4,
+          "present_wrong_accepted_n": 38,
+          "absent_accepted_n": 39,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.0475,
+          "present_acceptance": 0.0525,
+          "absent_false_acceptance": 0.04875,
+          "present_accuracy_if_accepted": 0.09523809523809523,
+          "present_forced_accuracy": 0.03375
+        },
+        "calibration_closed": {
+          "n": 800,
+          "top1": 0.03375,
+          "top5": 0.1675,
+          "mean_rank": 47.1575,
+          "mean_target_score": 0.08082583546638489
+        },
+        "test": {
+          "n": 800,
+          "threshold": 0.22249522805213928,
+          "present_accepted_n": 32,
+          "present_correct_accepted_n": 3,
+          "present_wrong_accepted_n": 29,
+          "absent_accepted_n": 30,
+          "present_correct_accepted_rate": 0.00375,
+          "present_wrong_accepted_rate": 0.03625,
+          "present_acceptance": 0.04,
+          "absent_false_acceptance": 0.0375,
+          "present_accuracy_if_accepted": 0.09375,
+          "present_forced_accuracy": 0.025
+        },
+        "test_closed": {
+          "n": 800,
+          "top1": 0.025,
+          "top5": 0.12875,
+          "mean_rank": 48.0775,
+          "mean_target_score": 0.07349441200494766
+        },
+        "test_at_aligned_threshold": {
+          "n": 800,
+          "threshold": 0.22249522805213928,
+          "present_accepted_n": 32,
+          "present_correct_accepted_n": 3,
+          "present_wrong_accepted_n": 29,
+          "absent_accepted_n": 30,
+          "present_correct_accepted_rate": 0.00375,
+          "present_wrong_accepted_rate": 0.03625,
+          "present_acceptance": 0.04,
+          "absent_false_acceptance": 0.0375,
+          "present_accuracy_if_accepted": 0.09375,
+          "present_forced_accuracy": 0.025
+        }
+      },
+      "pairing_control": {
+        "threshold": 0.22426553070545197,
+        "calibration": {
+          "n": 800,
+          "threshold": 0.22426553070545197,
+          "present_accepted_n": 39,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 39,
+          "absent_accepted_n": 39,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.04875,
+          "present_acceptance": 0.04875,
+          "absent_false_acceptance": 0.04875,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.00125
+        },
+        "calibration_closed": {
+          "n": 800,
+          "top1": 0.00125,
+          "top5": 0.01375,
+          "mean_rank": 101.20875,
+          "mean_target_score": 0.015491720288991928
+        },
+        "test": {
+          "n": 800,
+          "threshold": 0.22426553070545197,
+          "present_accepted_n": 31,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 31,
+          "absent_accepted_n": 31,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.03875,
+          "present_acceptance": 0.03875,
+          "absent_false_acceptance": 0.03875,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.005
+        },
+        "test_closed": {
+          "n": 800,
+          "top1": 0.005,
+          "top5": 0.02375,
+          "mean_rank": 98.9875,
+          "mean_target_score": 0.017244327813386917
+        },
+        "test_at_aligned_threshold": {
+          "n": 800,
+          "threshold": 0.22249522805213928,
+          "present_accepted_n": 32,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 32,
+          "absent_accepted_n": 32,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.04,
+          "present_acceptance": 0.04,
+          "absent_false_acceptance": 0.04,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.005
+        }
+      },
+      "no_eeg_prior": {
+        "threshold": 0.8301743865013123,
+        "calibration": {
+          "n": 800,
+          "threshold": 0.8301743865013123,
+          "present_accepted_n": 0,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 0,
+          "absent_accepted_n": 0,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.0,
+          "present_acceptance": 0.0,
+          "absent_false_acceptance": 0.0,
+          "present_accuracy_if_accepted": null,
+          "present_forced_accuracy": 0.005
+        },
+        "calibration_closed": {
+          "n": 800,
+          "top1": 0.005,
+          "top5": 0.025,
+          "mean_rank": 100.5,
+          "mean_target_score": 0.7317270636558533
+        },
+        "test": {
+          "n": 800,
+          "threshold": 0.8301743865013123,
+          "present_accepted_n": 800,
+          "present_correct_accepted_n": 4,
+          "present_wrong_accepted_n": 796,
+          "absent_accepted_n": 800,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.995,
+          "present_acceptance": 1.0,
+          "absent_false_acceptance": 1.0,
+          "present_accuracy_if_accepted": 0.005,
+          "present_forced_accuracy": 0.005
+        },
+        "test_closed": {
+          "n": 800,
+          "top1": 0.005,
+          "top5": 0.025,
+          "mean_rank": 100.5,
+          "mean_target_score": 0.7263025045394897
+        },
+        "test_at_aligned_threshold": {
+          "n": 800,
+          "threshold": 0.22249522805213928,
+          "present_accepted_n": 800,
+          "present_correct_accepted_n": 4,
+          "present_wrong_accepted_n": 796,
+          "absent_accepted_n": 800,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.995,
+          "present_acceptance": 1.0,
+          "absent_false_acceptance": 1.0,
+          "present_accuracy_if_accepted": 0.005,
+          "present_forced_accuracy": 0.005
+        }
+      }
+    },
+    "4": {
+      "aligned": {
+        "threshold": 0.22855207324028015,
+        "calibration": {
+          "n": 200,
+          "threshold": 0.22855207324028015,
+          "present_accepted_n": 12,
+          "present_correct_accepted_n": 4,
+          "present_wrong_accepted_n": 8,
+          "absent_accepted_n": 9,
+          "present_correct_accepted_rate": 0.02,
+          "present_wrong_accepted_rate": 0.04,
+          "present_acceptance": 0.06,
+          "absent_false_acceptance": 0.045,
+          "present_accuracy_if_accepted": 0.3333333333333333,
+          "present_forced_accuracy": 0.09
+        },
+        "calibration_closed": {
+          "n": 200,
+          "top1": 0.09,
+          "top5": 0.25,
+          "mean_rank": 30.91,
+          "mean_target_score": 0.10927312821149826
+        },
+        "test": {
+          "n": 200,
+          "threshold": 0.22855207324028015,
+          "present_accepted_n": 7,
+          "present_correct_accepted_n": 1,
+          "present_wrong_accepted_n": 6,
+          "absent_accepted_n": 7,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.03,
+          "present_acceptance": 0.035,
+          "absent_false_acceptance": 0.035,
+          "present_accuracy_if_accepted": 0.14285714285714285,
+          "present_forced_accuracy": 0.06
+        },
+        "test_closed": {
+          "n": 200,
+          "top1": 0.06,
+          "top5": 0.24,
+          "mean_rank": 29.84,
+          "mean_target_score": 0.09931513667106628
+        },
+        "test_at_aligned_threshold": {
+          "n": 200,
+          "threshold": 0.22855207324028015,
+          "present_accepted_n": 7,
+          "present_correct_accepted_n": 1,
+          "present_wrong_accepted_n": 6,
+          "absent_accepted_n": 7,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.03,
+          "present_acceptance": 0.035,
+          "absent_false_acceptance": 0.035,
+          "present_accuracy_if_accepted": 0.14285714285714285,
+          "present_forced_accuracy": 0.06
+        }
+      },
+      "pairing_control": {
+        "threshold": 0.23269164562225342,
+        "calibration": {
+          "n": 200,
+          "threshold": 0.23269164562225342,
+          "present_accepted_n": 9,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 9,
+          "absent_accepted_n": 9,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.045,
+          "present_acceptance": 0.045,
+          "absent_false_acceptance": 0.045,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.0
+        },
+        "calibration_closed": {
+          "n": 200,
+          "top1": 0.0,
+          "top5": 0.02,
+          "mean_rank": 106.41,
+          "mean_target_score": 0.012839369475841522
+        },
+        "test": {
+          "n": 200,
+          "threshold": 0.23269164562225342,
+          "present_accepted_n": 6,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 6,
+          "absent_accepted_n": 6,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.03,
+          "present_acceptance": 0.03,
+          "absent_false_acceptance": 0.03,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.005
+        },
+        "test_closed": {
+          "n": 200,
+          "top1": 0.005,
+          "top5": 0.035,
+          "mean_rank": 105.54,
+          "mean_target_score": 0.01575334742665291
+        },
+        "test_at_aligned_threshold": {
+          "n": 200,
+          "threshold": 0.22855207324028015,
+          "present_accepted_n": 7,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 7,
+          "absent_accepted_n": 7,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.035,
+          "present_acceptance": 0.035,
+          "absent_false_acceptance": 0.035,
+          "present_accuracy_if_accepted": 0.0,
+          "present_forced_accuracy": 0.005
+        }
+      },
+      "no_eeg_prior": {
+        "threshold": 0.8301743865013123,
+        "calibration": {
+          "n": 200,
+          "threshold": 0.8301743865013123,
+          "present_accepted_n": 0,
+          "present_correct_accepted_n": 0,
+          "present_wrong_accepted_n": 0,
+          "absent_accepted_n": 0,
+          "present_correct_accepted_rate": 0.0,
+          "present_wrong_accepted_rate": 0.0,
+          "present_acceptance": 0.0,
+          "absent_false_acceptance": 0.0,
+          "present_accuracy_if_accepted": null,
+          "present_forced_accuracy": 0.005
+        },
+        "calibration_closed": {
+          "n": 200,
+          "top1": 0.005,
+          "top5": 0.025,
+          "mean_rank": 100.5,
+          "mean_target_score": 0.7317270636558533
+        },
+        "test": {
+          "n": 200,
+          "threshold": 0.8301743865013123,
+          "present_accepted_n": 200,
+          "present_correct_accepted_n": 1,
+          "present_wrong_accepted_n": 199,
+          "absent_accepted_n": 200,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.995,
+          "present_acceptance": 1.0,
+          "absent_false_acceptance": 1.0,
+          "present_accuracy_if_accepted": 0.005,
+          "present_forced_accuracy": 0.005
+        },
+        "test_closed": {
+          "n": 200,
+          "top1": 0.005,
+          "top5": 0.025,
+          "mean_rank": 100.5,
+          "mean_target_score": 0.7263025641441345
+        },
+        "test_at_aligned_threshold": {
+          "n": 200,
+          "threshold": 0.22855207324028015,
+          "present_accepted_n": 200,
+          "present_correct_accepted_n": 1,
+          "present_wrong_accepted_n": 199,
+          "absent_accepted_n": 200,
+          "present_correct_accepted_rate": 0.005,
+          "present_wrong_accepted_rate": 0.995,
+          "present_acceptance": 1.0,
+          "absent_false_acceptance": 1.0,
+          "present_accuracy_if_accepted": 0.005,
+          "present_forced_accuracy": 0.005
+        }
+      }
+    }
+  },
+  "artifact_directory": "[scratch]/experiments/image/contrastive_v2/sub-02/contrastive",
+  "limitations": [
+    "Our fitted model, not released NICE/NeuralBench results.",
+    "Same-person, unseen concepts; stimulus/repeat dependence is retained, not treated as independent people.",
+    "R1 uses four prespecified repetitions/image, R4 averages those same EEG trials. Not 80-repeat inference.",
+    "Matched 199-item D05 galleries describe concept/file identities in this release, not exhaustive semantic equivalence.",
+    "RSVP epochs may contain responses to neighboring stimuli; EEG associations are not brain-only causal evidence.",
+    "Box averaging is a lightweight feature baseline, not full published NICE preprocessing.",
+    "Pairing control is evaluation-only and conditioned on the fitted model, not shuffled-label retraining."
+  ]
+}

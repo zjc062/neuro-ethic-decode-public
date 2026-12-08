@@ -1,0 +1,40 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/514398_2",
+  "metrics": {
+    "detector_epochs": 15.0,
+    "elapsed_seconds": 986.0,
+    "key_epochs": 15.0,
+    "peak_rss_kib": 16044356.0,
+    "resumed_after_epoch": 5.0,
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0,
+    "threads": 6.0
+  },
+  "mlflow_end_time_ms": 1791185209000,
+  "mlflow_start_time_ms": 1791184223000,
+  "name": "slurm/marlowe/514398_2",
+  "params": {
+    "evaluated": "True",
+    "latency_ms": "0",
+    "modality": "eeg_eog",
+    "resumed_role": "key"
+  },
+  "run_id": "7e63fa1995c24fbc9ec19a184b54253c",
+  "source_end_time_ms": 1791185209000,
+  "source_start_time_ms": 1791184223000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/514398_2",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791185209000",
+    "neuroai.source_start_time_ms": "1791184223000",
+    "record_kind": "slurm_attempt",
+    "role": "training",
+    "slurm_exit_code": "0:0",
+    "slurm_state": "COMPLETED",
+    "study_stage": "checkpoint_continuation"
+  }
+}

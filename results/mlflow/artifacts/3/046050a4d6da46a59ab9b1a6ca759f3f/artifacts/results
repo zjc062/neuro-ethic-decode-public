@@ -1,0 +1,378 @@
+{
+  "status": "passed",
+  "job_id": "518937",
+  "static_contract": {
+    "files": [
+      {
+        "path": "[project]/configs/history_source_cpu_profile_v2.json",
+        "bytes": 1782
+      },
+      {
+        "path": "[project]/scripts/history_source_cpu_profile_v2/common.py",
+        "bytes": 2947
+      },
+      {
+        "path": "[project]/scripts/history_source_cpu_profile_v2/run.py",
+        "bytes": 12346
+      },
+      {
+        "path": "[project]/scripts/history_source_cpu_profile_v2/job.sh",
+        "bytes": 346
+      },
+      {
+        "path": "[project]/results/history_source_cpu_profile_v2/input_identity.json",
+        "bytes": 9800
+      }
+    ],
+    "config": {
+      "scope": "Version2 oneCPU exactmenu128VAL parity and empiricalremainingcost profile; noTESTqueryinference",
+      "scratch": "[scratch]/experiments/word/history_source_cpu_profile_v2",
+      "parent_config": "[project]/configs/history_source_v1.json",
+      "parent_full_release": "[project]/results/history_source_v1/full_release.json",
+      "gpu_profile": "[project]/results/history_source_v1/profile.json",
+      "gpu_cache": "[scratch]/experiments/word/history_source_v1/profile.sqlite",
+      "auxiliary_run_record": "[project]/results/history_source_cpu_profile_v2/run_record.json",
+      "completed_group_prefix": 1395,
+      "total_TEST_groups": 3494,
+      "cpus": 1,
+      "gpus": 0,
+      "wall_seconds": 600,
+      "inclusive_parent_CPU_seconds": 86400,
+      "inclusive_parent_GPU_seconds": 43200,
+      "full_execution_authorized": false,
+      "parity": {
+        "atol": 0.0002,
+        "rtol": 2e-05,
+        "exact_recurrent_history_and_choices": true
+      },
+      "test_access": "Only unchangedmenu and event/group countmetadata; noTESTneural arrays, LMscore arrays, targets used or inference",
+      "timing_repetitions": 3,
+      "coarse_profile": "[project]/results/history_source_cpu_profile_v1/profile.json",
+      "estimator": "OneCPU; max of realcall and exact197menu65prefixshape,3calls/query; max of realoverhead minusLMcalls and no-model maxremaininggroup threehistoryconstruction+tokenization;2x and600secondsvalidation; empiricalforecastnotformalguarantee"
+    }
+  },
+  "runtime": {
+    "device": "cpu",
+    "executable": {
+      "path": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+      "bytes": 30975640
+    },
+    "python": "3.12.15",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.7.1",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "threadpoolctl": "3.7.0"
+    },
+    "cuda_build": "12.6",
+    "visible_cuda_devices": 0,
+    "threads": 1,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "version": null
+      }
+    ],
+    "library_identities": [
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "bytes": 25034001
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "bytes": 253289
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "bytes": 25094609
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "bytes": 254273
+      }
+    ],
+    "torch_module": {
+      "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/__init__.py",
+      "bytes": 100862
+    }
+  },
+  "checks": [
+    "no_truth_in_predictor",
+    "completed_only_no_simultaneous_history",
+    "own_error_history_persists",
+    "independent_arm_states",
+    "order_and_sequence_reset"
+  ],
+  "parity": {
+    "cached_full_max_error": 5.996227264404297e-05,
+    "native_VAL_LM_score_errors": [
+      1.71661376953125e-05,
+      1.2159347534179688e-05,
+      2.5510787963867188e-05
+    ]
+  },
+  "max_recurrent_score_error": 9.107589721679688e-05,
+  "all_recurrent_histories_choices_exact": true,
+  "original_gpu_saved_predictions_replay_exact": true,
+  "cpu_saved_replay_exact": true,
+  "val_queries": 128,
+  "artifacts": [
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "103.0",
+        "",
+        ""
+      ],
+      "queries": 8,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_f63a4e07f83f5abd05f83658cb1334cc8c77917d66cc0b88f46204a51cda15d0.json",
+        "bytes": 10400
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "115.0",
+        "",
+        ""
+      ],
+      "queries": 7,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_7b2920faa04541c80b69061945fef12a2c5eb121ceba9d272faff138614a70ce.json",
+        "bytes": 8241
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "121.0",
+        "",
+        ""
+      ],
+      "queries": 10,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_1f5af97d308e21845390ea1c832b82ed9ca441d4b7fa200da7eb9fe1caeace50.json",
+        "bytes": 15089
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "14.0",
+        "",
+        ""
+      ],
+      "queries": 15,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_337c3b5e1289c9256a2c22f4c1def74424e07ab2e26084517ac79a56ee35f5c3.json",
+        "bytes": 30423
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "158.0",
+        "",
+        ""
+      ],
+      "queries": 9,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_81154638e1649556062928f7e0e0a177af338a3bb09fdd812ac0b5f9c3bfb075.json",
+        "bytes": 12572
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "16.0",
+        "",
+        ""
+      ],
+      "queries": 25,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_cdb545f5c7cf812add0fb60d7e66a5f305886fe0f4614b99b7ec9cdeed938465.json",
+        "bytes": 77801
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "166.0",
+        "",
+        ""
+      ],
+      "queries": 9,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_30c61855443d2f877eff885b99aa86c3530c0e206045a74d2a6da59f6d1389e1.json",
+        "bytes": 12567
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "17.0",
+        "",
+        ""
+      ],
+      "queries": 16,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_5bc8be8775e814b5bdc9d7c5cf96814a3af837e8b42aa13f5bd1e4d6ca148908.json",
+        "bytes": 34315
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "175.0",
+        "",
+        ""
+      ],
+      "queries": 9,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_4d128953042757a4b6135c836446ff9742845cde039185345dfdfd9280f1d38b.json",
+        "bytes": 12565
+      }
+    },
+    {
+      "group": [
+        "val",
+        "Nieuwland2018Large/BIRM_1",
+        "Nieuwland2018Large:fix_log=False,path=[datasets]/neuralbench/Nieuwland2018Large,site=BIRM,site_subject=1,subject=BIRM_1,task=None",
+        "None",
+        "30.0",
+        "",
+        ""
+      ],
+      "queries": 20,
+      "audit": {
+        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_ae1adbbad1cabface412401f4b5152a1b79f517f22c3951813e11824eff04d53.json",
+        "bytes": 51430
+      }
+    }
+  ],
+  "cpu_cache": {
+    "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/cpu_val.sqlite",
+    "bytes": 503808
+  },
+  "gpu_cache_readonly": true,
+  "TEST_inference": false,
+  "TEST_target_labels_used": false,
+  "TEST_metadata_count_only": true,
+  "completed_group_prefix": 1395,
+  "remaining_groups": 2099,
+  "remaining_queries": 39637,
+  "synthetic_upper_shape_seconds": 0.4392018399666995,
+  "max_LM_call_seconds": 0.25974619411863387,
+  "unique_LM_calls": 228,
+  "exact_menu_shape": {
+    "candidate_count": 197,
+    "prefix_tokens_including_BOS": 65,
+    "continuation_batches": [
+      {
+        "candidate_indices": "27 values left out",
+        "suffix_width": 2
+      }
+    ],
+    "timing_seconds": [
+      0.43163860915228724,
+      0.41489682300016284,
+      0.4392018399666995
+    ]
+  },
+  "no_model_overhead_fixture": {
+    "fixtures": [
+      {
+        "forced_menu_index": 16,
+        "UTF8_bytes": 8,
+        "BPE_tokens": 3,
+        "query_count": 31,
+        "all_three_histories": true
+      },
+      {
+        "forced_menu_index": 89,
+        "UTF8_bytes": 11,
+        "BPE_tokens": 1,
+        "query_count": 31,
+        "all_three_histories": true
+      }
+    ],
+    "max_menu_UTF8_bytes": 11,
+    "max_menu_BPE_tokens": 3,
+    "neural_forward_calls": 0,
+    "fake_vectors_for_cost_only": true
+  },
+  "coarse_v1_profile": {
+    "path": "[project]/results/history_source_cpu_profile_v1/profile.json",
+    "bytes": 17437
+  },
+  "projection_kind": "Empirical conservative2xforecast; actualallocationcapremainsbinding; not formalworsttimeguarantee",
+  "projected_remaining_wall_seconds_2x": 109209.13744095233,
+  "projected_remaining_CPU_seconds_2x": 109209.13744095233,
+  "conservative_completed_live_plus_remaining_CPU_seconds": 119295.13744095233,
+  "fits_shared24CPUh_with_current_reservations": false,
+  "elapsed_seconds": 68.99216086394154,
+  "full_CPU_execution_authorized": false
+}

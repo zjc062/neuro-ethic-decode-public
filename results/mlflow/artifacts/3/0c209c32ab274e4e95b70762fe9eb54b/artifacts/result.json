@@ -1,0 +1,42 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "equal_participant_mean_accuracy": 0.0,
+    "equal_participant_mean_balanced_accuracy_29": 0.0,
+    "main score": 0.0,
+    "pooled.accuracy": 0.0,
+    "pooled.balanced_accuracy_29": 0.0,
+    "pooled.n": 3816.0,
+    "pooled.official_bal_acc": 0.0,
+    "pooled.supported_class_balanced_accuracy": 0.0
+  },
+  "mlflow_end_time_ms": 1791251932000,
+  "mlflow_start_time_ms": 1791251911000,
+  "name": "Typing controls · EEGNet matched preprocessing · half-recording shift",
+  "params": {
+    "condition": "half_recording_shift",
+    "model": "A_matched_offline",
+    "setting/batch_size": "64",
+    "setting/conditions": "aligned, half_recording_shift",
+    "setting/models": "native_official, A_matched_offline",
+    "setting/no_new_analyses": "no new training or model seeds, no participant-difference analyses, no confidence intervals or significance testing, no threshold tuning or outcome-driven offsets",
+    "setting/seed": "33",
+    "setting/window/channels": "61",
+    "setting/window/duration_s": "1.0",
+    "setting/window/sfreq": "120",
+    "setting/window/start_s": "-0.2"
+  },
+  "run_id": "0c209c32ab274e4e95b70762fe9eb54b",
+  "source_end_time_ms": 1791251932000,
+  "source_start_time_ms": 1791251911000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "participant-averaged balanced key accuracy, time-shift controls",
+    "mlflow.parentRunId": "ce3b49042446476fa41912e55f5a262d",
+    "mlflow.runName": "Typing controls · EEGNet matched preprocessing · half-recording shift",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791251932000",
+    "neuroai.source_start_time_ms": "1791251911000"
+  }
+}

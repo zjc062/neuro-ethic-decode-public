@@ -1,0 +1,26 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.6201,
+    "child runs/main score lowest": 0.6201,
+    "child runs/main score mean": 0.6201,
+    "child runs/with a main score": 1.0
+  },
+  "mlflow_end_time_ms": 1791259299000,
+  "mlflow_start_time_ms": 1791259224000,
+  "name": "Sentence transfer, calibration and recording controls",
+  "params": {},
+  "run_id": "fe373460ae4b4669a966d2a6842a8de4",
+  "source_end_time_ms": 1791259299000,
+  "source_start_time_ms": 1791259224000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "top-1 accuracy after full calibration, averaged across participants",
+    "mlflow.runName": "Sentence transfer, calibration and recording controls",
+    "neuroai.family": "sentences",
+    "neuroai.source_end_time_ms": "1791259299000",
+    "neuroai.source_start_time_ms": "1791259224000",
+    "record_kind": "study"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "status": "complete",
+  "queries": 66060,
+  "candidates": 197,
+  "calibration": {
+    "split": "val",
+    "temperature": 2.0,
+    "lambda": 0.5,
+    "neural_scale": 0.6547863427934211,
+    "recovered_DEV_neural_scale": 0.6547863427934212,
+    "constant_neural_scores": false,
+    "temperature_selection": [
+      {
+        "temperature": 0.5,
+        "loss": 11.034136495276643
+      },
+      {
+        "temperature": 1.0,
+        "loss": 6.6270183748829075
+      },
+      {
+        "temperature": 2.0,
+        "loss": 5.209436873963951
+      }
+    ],
+    "weight_selection": [
+      {
+        "weight": 0.0,
+        "loss": 5.209436873963951
+      },
+      {
+        "weight": 0.25,
+        "loss": 5.153554471839384
+      },
+      {
+        "weight": 0.5,
+        "loss": 5.150206579225344
+      },
+      {
+        "weight": 1.0,
+        "loss": 5.280759651759483
+      },
+      {
+        "weight": 2.0,
+        "loss": 5.957803886352703
+      },
+      {
+        "weight": 4.0,
+        "loss": 8.305814105014836
+      }
+    ],
+    "validation_rows": 57592,
+    "validation_gallery": 168,
+    "objective": "equal-person mean conditional-gallery log loss",
+    "original_validation_reused": true,
+    "no_new_EEG_training": true,
+    "history": "fixed N-derived same-split completed-past history shared by C and CN",
+    "val_receipt": {
+      "path": "[project]/results/history_calibration_v1/val_receipt.json",
+      "bytes": 3239983
+    },
+    "TEST_labels_read": false,
+    "TEST_outcomes_used_for_selection": false,
+    "prior_TEST_inspection": true,
+    "scope": "Exploratory recalibration on existing DEV, not untouched confirmation"
+  },
+  "TEST_receipt": {
+    "path": "[project]/results/history_calibration_v1/test_receipt.json",
+    "bytes": 3330318
+  },
+  "arms": {
+    "N": {
+      "top1": 0.020446264023364753,
+      "top5": 0.08357127725320909,
+      "mrr": 0.06758241917515083,
+      "expected_tie_top1": 0.020446264023364753,
+      "log_loss": 5.189917067734182,
+      "emitted_top1": 0.020446264023364753
+    },
+    "shared_C": {
+      "top1": 0.026336034277187715,
+      "top5": 0.10350550368664516,
+      "mrr": 0.08239891334732193,
+      "expected_tie_top1": 0.026336034277187715,
+      "log_loss": 5.436716837469637,
+      "emitted_top1": 0.026336034277187715
+    },
+    "shared_CN": {
+      "top1": 0.03310518556650407,
+      "top5": 0.12942175716668558,
+      "mrr": 0.09517393644546464,
+      "expected_tie_top1": 0.03310518556650407,
+      "log_loss": 5.38725059872903,
+      "emitted_top1": 0.03310518556650407
+    },
+    "oldcal_shared_C": {
+      "top1": 0.026336034277187715,
+      "top5": 0.10350550368664516,
+      "mrr": 0.08239891334732193,
+      "expected_tie_top1": 0.026336034277187715,
+      "log_loss": 5.436716837469637,
+      "emitted_top1": 0.026336034277187715
+    },
+    "oldcal_shared_CN": {
+      "top1": 0.03310518556650407,
+      "top5": 0.12942175716668558,
+      "mrr": 0.09517393644546464,
+      "expected_tie_top1": 0.03310518556650407,
+      "log_loss": 5.38725059872903,
+      "emitted_top1": 0.03310518556650407
+    }
+  },
+  "pooled_arms": {
+    "N": {
+      "top1": 0.020420829548894945,
+      "top5": 0.08353012412957916,
+      "mrr": 0.06754662367296713,
+      "expected_tie_top1": 0.020420829548894945,
+      "log_loss": 5.189928030303867,
+      "emitted_top1": 0.020420829548894945
+    },
+    "shared_C": {
+      "top1": 0.026369966696942172,
+      "top5": 0.10366333636088404,
+      "mrr": 0.08244598034547844,
+      "expected_tie_top1": 0.026369966696942172,
+      "log_loss": 5.436747658623287,
+      "emitted_top1": 0.026369966696942172
+    },
+    "shared_CN": {
+      "top1": 0.03312140478353012,
+      "top5": 0.12951861943687556,
+      "mrr": 0.09520482613331845,
+      "expected_tie_top1": 0.03312140478353012,
+      "log_loss": 5.387166997617379,
+      "emitted_top1": 0.03312140478353012
+    },
+    "oldcal_shared_C": {
+      "top1": 0.026369966696942172,
+      "top5": 0.10366333636088404,
+      "mrr": 0.08244598034547844,
+      "expected_tie_top1": 0.026369966696942172,
+      "log_loss": 5.436747658623287,
+      "emitted_top1": 0.026369966696942172
+    },
+    "oldcal_shared_CN": {
+      "top1": 0.03312140478353012,
+      "top5": 0.12951861943687556,
+      "mrr": 0.09520482613331845,
+      "expected_tie_top1": 0.03312140478353012,
+      "log_loss": 5.387166997617379,
+      "emitted_top1": 0.03312140478353012
+    }
+  },
+  "paired_effects": {
+    "shared_CN-minus-shared_C": {
+      "top1": 0.006769151289316344,
+      "top5": 0.025916253480040414,
+      "mrr": 0.012775023098142704,
+      "expected_tie_top1": 0.006769151289316344,
+      "log_loss": -0.04946623874060751,
+      "emitted_top1": 0.006769151289316344
+    },
+    "oldcal_shared_CN-minus-oldcal_shared_C": {
+      "top1": 0.006769151289316344,
+      "top5": 0.025916253480040414,
+      "mrr": 0.012775023098142704,
+      "expected_tie_top1": 0.006769151289316344,
+      "log_loss": -0.04946623874060751,
+      "emitted_top1": 0.006769151289316344
+    },
+    "shared_CN-minus-oldcal_shared_CN": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "mrr": 0.0,
+      "expected_tie_top1": 0.0,
+      "log_loss": 0.0,
+      "emitted_top1": 0.0
+    }
+  },
+  "backend_queries": {
+    "original_GPU": 26423,
+    "CPU_v2": 39637
+  },
+  "limits": [
+    "Both C and CN receive past N-derived predictions; C is not a non-neural prior.",
+    "Fixed-history calibration does not calibrate a self-recursive CN system; that requires new candidate trajectories.",
+    "Existing TEST outcomes previously inspected; this is exploratory existing-support analysis.",
+    "Offline windows, known timing/count/sequence and original split/menu retained; raw-support overlap not repaired.",
+    "Mixed saved GPU/CPU TEST scores retained and compared on identical rows/backends; DEV-to-TEST numerical backend difference not eliminated.",
+    "Equal-person descriptive means; no new seeds, intervals or significance claims.",
+    "Native Top1 uses midrank handling; emitted_top1 uses deterministic first-argmax menu tie policy."
+  ]
+}

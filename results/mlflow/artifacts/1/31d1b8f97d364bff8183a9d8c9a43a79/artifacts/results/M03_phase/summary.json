@@ -1,0 +1,80 @@
+{
+  "status": "complete",
+  "cohort": {
+    "word_part_speech": {
+      "n_people": 6,
+      "arms": {
+        "magnitude": {
+          "auroc": 0.6121552326587101,
+          "accuracy": 0.5744193778382108,
+          "cross_entropy": 1.2495886435111363
+        },
+        "complex": {
+          "auroc": 0.5355075024785804,
+          "accuracy": 0.5219659162722403,
+          "cross_entropy": 1.502451499303182
+        },
+        "joint": {
+          "auroc": 0.5903954498536185,
+          "accuracy": 0.5607647038335334,
+          "cross_entropy": 1.6814700762430828
+        }
+      },
+      "effects": {
+        "complex_minus_magnitude": {
+          "auroc": -0.07664773018012973,
+          "accuracy": -0.05245346156597056,
+          "cross_entropy": 0.2528628557920456
+        },
+        "joint_minus_magnitude": {
+          "auroc": -0.02175978280509161,
+          "accuracy": -0.013654674004677477,
+          "cross_entropy": 0.4318814327319463
+        }
+      }
+    },
+    "speech": {
+      "n_people": 6,
+      "arms": {
+        "magnitude": {
+          "auroc": 0.9075892826174217,
+          "accuracy": 0.7985950235950235,
+          "cross_entropy": 0.7854894883930683
+        },
+        "complex": {
+          "auroc": 0.5854811130512753,
+          "accuracy": 0.5607421707421708,
+          "cross_entropy": 1.706006536881129
+        },
+        "joint": {
+          "auroc": 0.8853796029763906,
+          "accuracy": 0.7666477906477907,
+          "cross_entropy": 1.0164979497591655
+        }
+      },
+      "effects": {
+        "complex_minus_magnitude": {
+          "auroc": -0.32210816956614646,
+          "accuracy": -0.23785285285285282,
+          "cross_entropy": 0.9205170484880606
+        },
+        "joint_minus_magnitude": {
+          "auroc": -0.022209679641031006,
+          "accuracy": -0.031947232947232874,
+          "cross_entropy": 0.23100846136609712
+        }
+      }
+    }
+  },
+  "limits": [
+    "Previously inspected TEST reused only after profile/full-budget release; exploratory extension.",
+    "Complex features contain amplitude and signed phase-sensitive coordinates; they are not phase-only.",
+    "Joint adds active coefficients and expands the fixed linear hypothesis class; predictive gain is estimator/capacity-dependent, not pure phase information or an information fraction.",
+    "Magnitude is a nonlinear function of real/imag, so ambient zero embedding equalizes array width but not feature-space geometry or effective capacity.",
+    "No change to known event onset, native1s support, selected contacts, prior native preprocessing or CrossSession movie/session confounding.",
+    "Retained0:4:148Hz complex coefficients do not reconstruct the complete raw voltage, which contains excluded frequencies.",
+    "No phase-angle branch cuts or phase unwrapping; zero magnitude has real=imag=0.",
+    "Native VAL and TEST chronology may overlap; fixed profile recipe makes no VAL selection or calibration, and native TEST remains closed until release."
+  ],
+  "independent_unit": "Two fold means within participant, then equal six-person mean"
+}

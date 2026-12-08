@@ -1,0 +1,27 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.03310518556650407,
+    "child runs/main score lowest": 0.03310518556650407,
+    "child runs/main score mean": 0.03310518556650407,
+    "child runs/with a main score": 1.0
+  },
+  "mlflow_end_time_ms": 1792446756000,
+  "mlflow_start_time_ms": 1792446667000,
+  "name": "Calibration for shared and model-generated word histories",
+  "params": {},
+  "run_id": "291f1b5093754828b4d797959aa853a0",
+  "source_end_time_ms": 1792446756000,
+  "source_start_time_ms": 1792446667000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "top-1 accuracy with shared decoded history and the current EEG score",
+    "mlflow.runName": "Calibration for shared and model-generated word histories",
+    "neuroai.family": "words",
+    "neuroai.source_end_time_ms": "1792446756000",
+    "neuroai.source_start_time_ms": "1792446667000",
+    "paper_figures": "Figure 3; Figure S1",
+    "record_kind": "study"
+  }
+}

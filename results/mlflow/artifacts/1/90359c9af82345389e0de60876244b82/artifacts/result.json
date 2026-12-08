@@ -1,0 +1,26 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "best_validation_CER": 0.4101671576499939,
+    "main score": 0.4101671576499939
+  },
+  "mlflow_end_time_ms": 1791951913000,
+  "mlflow_start_time_ms": 1791950844000,
+  "name": "Decoder controls · Brain2Qwerty · full training",
+  "params": {
+    "global_step": "288480"
+  },
+  "run_id": "90359c9af82345389e0de60876244b82",
+  "source_end_time_ms": 1791951913000,
+  "source_start_time_ms": 1791950844000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "best validation character error rate during typing training",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · Brain2Qwerty · full training",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791951913000",
+    "neuroai.source_start_time_ms": "1791950844000"
+  }
+}

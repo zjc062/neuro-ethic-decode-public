@@ -1,0 +1,22 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {
+    "cpus": 1.0,
+    "elapsed_seconds": 0.0,
+    "gpus": 0.0
+  },
+  "mlflow_end_time_ms": 1796267715548,
+  "mlflow_start_time_ms": 1796267715526,
+  "name": "Context and neural fusion · verified_report_and_figure · job 518406",
+  "params": {},
+  "run_id": "f87739b9e3b9448e83ab57bef5dc8689",
+  "status": "KILLED",
+  "tags": {
+    "mlflow.runName": "Context and neural fusion · verified_report_and_figure · job 518406",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "Context and neural fusion · verified_report_and_figure",
+    "slurm_state": "CANCELLED"
+  }
+}

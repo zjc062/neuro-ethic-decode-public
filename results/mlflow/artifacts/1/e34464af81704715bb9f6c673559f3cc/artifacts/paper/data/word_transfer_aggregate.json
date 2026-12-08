@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "independent_unit": "participant",
+    "n_participants": 4,
+    "n_trials": 1421,
+    "uncertainty": "No population intervals; all four participant values and within-participant paired contrasts.",
+    "aggregate_description": "Transfer across participant-specific paired instructed conditions",
+    "limits": [
+      "Four participants with one recorded session each; participants, not trials or folds, are the independent units.",
+      "Cued, closed seven-word/two-condition support and known go timing; no spontaneous intention or endorsement target.",
+      "The paired instructed conditions differ across participants: imagined/attempted (T12), imaginedlistening/attempted (T15,T17), imagined/mimed (T16). The equal-person aggregate does not homogenize these behaviors.",
+      "Released binned features already underwent upstream filtering/denoising; no causal acquisition or end-to-end latency claim.",
+      "Primary whole-block folds test within-session transfer. Trial selection and folds were frozen from metadata before scoring.",
+      "Secondary binary behavior classifiers hold out words, not recording blocks.",
+      "Previously examined recording cohort; exploratory generalization analysis, no preregistration or unseen-cohort claim.",
+      "Transfer does not establish statistical independence, a unique mechanism, or equivalent performance from a near-zero difference.",
+      "No added smoothing, all-record normalization, behavior projection, hyperparameter tuning, extra windows, seeds or population confidence intervals."
+    ],
+    "units": "Balanced accuracy fraction; transfer gap is a difference of fractions.",
+    "condition_codes": "0/1 are source-specific paired conditions, not a uniform behavior across people."
+  },
+  "rows": [
+    {
+      "metric": "equal_person_word_balanced_accuracy",
+      "arm": "train_0_test_0",
+      "value": 0.4559466848940533
+    },
+    {
+      "metric": "equal_person_word_balanced_accuracy",
+      "arm": "train_1_test_0",
+      "value": 0.4188311688311688
+    },
+    {
+      "metric": "equal_person_word_balanced_accuracy",
+      "arm": "train_0_test_1",
+      "value": 0.41320915926179086
+    },
+    {
+      "metric": "equal_person_word_balanced_accuracy",
+      "arm": "train_1_test_1",
+      "value": 0.7380895420369105
+    },
+    {
+      "metric": "primary_equal_person_transfer_gap",
+      "value": -0.18099794941900205
+    },
+    {
+      "metric": "equal_person_held_word_behavior_balanced_accuracy",
+      "value": 0.8687457279562543
+    }
+  ]
+}

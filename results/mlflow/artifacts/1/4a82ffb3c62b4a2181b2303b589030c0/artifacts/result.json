@@ -1,0 +1,36 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "CN_top1_percent": 31.019623002630848,
+    "C_top1_percent": 28.969081281251835,
+    "N_top1_percent": 2.0446264023364753,
+    "P_top1_percent": 2.6454256043029436,
+    "damages": 2255.0,
+    "log_loss_gain_nats": 0.050664497595252024,
+    "main score": 2.0505417213790063,
+    "mismatch_gain_percentage_points": 2.9006297761448625,
+    "primary_CN_minus_C_percentage_points": 2.0505417213790063,
+    "repairs": 3609.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791873788624,
+  "name": "Context and EEG · presented words · supplied transcript history",
+  "params": {
+    "context": "oracle_past_transcript",
+    "gallery": "197",
+    "participants": "222",
+    "rows": "66060",
+    "task": "word_family",
+    "temperature": "2.0",
+    "weight": "0.5"
+  },
+  "run_id": "4a82ffb3c62b4a2181b2303b589030c0",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "top-1 accuracy gain from adding EEG, percentage points",
+    "mlflow.parentRunId": "647b1127ca2f49ada9b42132d990e46b",
+    "mlflow.runName": "Context and EEG · presented words · supplied transcript history",
+    "neuroai.family": "multimodal"
+  }
+}

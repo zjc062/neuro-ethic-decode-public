@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "independent_unit": "participant",
+    "participants": 4,
+    "units": "Percent correct word identification; cued feature-window milliseconds.",
+    "limitations": "Cued seven-word support; feature window is not end-to-end device latency; no population interval."
+  },
+  "rows": [
+    {
+      "window_ms": 100,
+      "equal_person_word_accuracy_percent": 32.585868079289135
+    },
+    {
+      "window_ms": 200,
+      "equal_person_word_accuracy_percent": 38.41806220095694
+    },
+    {
+      "window_ms": 500,
+      "equal_person_word_accuracy_percent": 58.96459899749373
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "aligned_wer": 0.1650485436893204,
+    "delta_mismatched_minus_aligned_wer": 0.916504854368932,
+    "main score": 0.1650485436893204,
+    "mismatched_wer": 1.0815533980582523,
+    "n_excluded": 9.0,
+    "n_participants": 1.0,
+    "n_reference_words": 3605.0,
+    "n_sessions": 15.0,
+    "n_trials": 591.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791774755405,
+  "name": "Decoder controls · SpeechBCI · matched versus mismatched recordings",
+  "params": {},
+  "run_id": "28502718b02243c1956617b7aa80cd22",
+  "status": "FINISHED",
+  "tags": {
+    "comparison_scope": "session_matched_alignment",
+    "main score": "word error rate with matched speech recordings",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · SpeechBCI · matched versus mismatched recordings",
+    "neuroai.family": "multimodal"
+  }
+}

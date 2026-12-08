@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "participants": 10,
+    "units": "Pooled query/answer counts; the same original recording pool is reused.",
+    "thresholds": "Each participant/repetition/control CAL absent higher q95; strict greater than. Nominal CAL criterion, not guaranteed TEST FAR.",
+    "limitations": [
+      "Exploratory reuse of previously inspected TEST support and R1/R4 endpoints.",
+      "No population uncertainty or significance test; no new independent people.",
+      "Target absent means removed from a fixed 199-item candidate menu, not absence of intent.",
+      "RSVP responses can contain neighboring-stimulus information; pairing control is evaluation-only.",
+      "R2 uses the same original four trials, grouped into two cross-session pairs; no new acquisition."
+    ],
+    "new_training": false,
+    "seed": 33,
+    "aggregation": "Saved counts across participants; n is query opportunities, not independent people."
+  },
+  "rows": [
+    {
+      "repeats": 1,
+      "n": 8000,
+      "present_accepted_n": 533,
+      "present_correct_accepted_n": 52,
+      "present_wrong_accepted_n": 481,
+      "absent_accepted_n": 508
+    },
+    {
+      "repeats": 2,
+      "n": 4000,
+      "present_accepted_n": 325,
+      "present_correct_accepted_n": 32,
+      "present_wrong_accepted_n": 293,
+      "absent_accepted_n": 308
+    },
+    {
+      "repeats": 4,
+      "n": 2000,
+      "present_accepted_n": 213,
+      "present_correct_accepted_n": 19,
+      "present_wrong_accepted_n": 194,
+      "absent_accepted_n": 204
+    }
+  ]
+}

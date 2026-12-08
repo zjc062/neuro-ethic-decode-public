@@ -1,0 +1,26 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Retrieval and filtering under matched, mismatched and recording-free inputs.}\label{tab:repetition-controls}\\
+\toprule Input & Reps & Queries & \shortstack{Top-1\\(\%)} & \shortstack{Correct/all\\(\%)} & \shortstack{Correct/retained\\(\%)} & \shortstack{Absent accepted\\(\%)}\\ \midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Input & Reps & Queries & \shortstack{Top-1\\(\%)} & \shortstack{Correct/all\\(\%)} & \shortstack{Correct/retained\\(\%)} & \shortstack{Absent accepted\\(\%)}\\ \midrule
+\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Matched & 1 & 8,000 & 5.050 & 0.650 & 9.756 & 6.350\\
+Mismatched & 1 & 8,000 & 0.487 & 0.037 & 0.596 & 6.275\\
+No recording & 1 & 8,000 & 0.500 & 0.500 & 0.500 & 100.000\\
+Matched & 2 & 4,000 & 6.325 & 0.800 & 9.846 & 7.700\\
+Mismatched & 2 & 4,000 & 0.275 & 0.000 & 0.000 & 7.450\\
+No recording & 2 & 4,000 & 0.500 & 0.500 & 0.500 & 100.000\\
+Matched & 4 & 2,000 & 7.250 & 0.950 & 8.920 & 10.200\\
+Mismatched & 4 & 2,000 & 0.550 & 0.100 & 1.136 & 8.750\\
+No recording & 4 & 2,000 & 0.500 & 0.500 & 0.500 & 100.000\\
+\end{longtable}
+\begin{tablenote}
+All conditions use the same ten participants, image targets and retained query groups. Each input condition and repetition level has its own target-absent calibration cutoff, set by the same rule without selecting on new test outcomes. The mean-image-feature baseline uses no recording. A nominal calibration tail probability does not guarantee the same acceptance rate on the test candidate list. Matched Top-1 exceeds mismatched Top-1 for all ten people at all three repetition levels. These controls show task-specific predictive dependence, without isolating a purely neural physiological source. All 90 participant-by-repetition-by-input cells, including exact counts and cutoffs, accompany the manuscript as a CSV file.
+\end{tablenote}
+\par\endgroup

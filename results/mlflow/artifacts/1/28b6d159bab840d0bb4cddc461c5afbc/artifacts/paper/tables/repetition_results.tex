@@ -1,0 +1,50 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrrrr@{}}
+\caption{Matched EEG repetition results for every participant and all-query pooled counts.}\label{tab:repetition-results}\\
+\toprule Person & Reps & Queries & \shortstack{Top-1\\(\%)} & \shortstack{Correct/\\retained} & \shortstack{Correct/all\\(\%)} & \shortstack{Correct/retained\\(\%)} & \shortstack{Absent accepted\\(\%)}\\ \midrule
+\endfirsthead
+\multicolumn{8}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Person & Reps & Queries & \shortstack{Top-1\\(\%)} & \shortstack{Correct/\\retained} & \shortstack{Correct/all\\(\%)} & \shortstack{Correct/retained\\(\%)} & \shortstack{Absent accepted\\(\%)}\\ \midrule
+\endhead
+\midrule\multicolumn{8}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+1 & 1 & 800 & 5.375 & 8/47 & 1.00 & 17.02 & 5.50\\
+1 & 2 & 400 & 6.000 & 3/26 & 0.75 & 11.54 & 6.25\\
+1 & 4 & 200 & 7.000 & 2/15 & 1.00 & 13.33 & 7.00\\
+2 & 1 & 800 & 3.125 & 1/45 & 0.12 & 2.22 & 5.62\\
+2 & 2 & 400 & 3.000 & 1/28 & 0.25 & 3.57 & 6.75\\
+2 & 4 & 200 & 5.000 & 2/18 & 1.00 & 11.11 & 8.50\\
+3 & 1 & 800 & 3.875 & 3/55 & 0.38 & 5.45 & 6.75\\
+3 & 2 & 400 & 4.750 & 2/33 & 0.50 & 6.06 & 8.25\\
+3 & 4 & 200 & 5.000 & 2/30 & 1.00 & 6.67 & 15.00\\
+4 & 1 & 800 & 5.750 & 4/44 & 0.50 & 9.09 & 5.50\\
+4 & 2 & 400 & 8.500 & 6/33 & 1.50 & 18.18 & 7.75\\
+4 & 4 & 200 & 9.000 & 2/30 & 1.00 & 6.67 & 15.00\\
+5 & 1 & 800 & 4.250 & 2/53 & 0.25 & 3.77 & 6.50\\
+5 & 2 & 400 & 5.000 & 1/26 & 0.25 & 3.85 & 6.25\\
+5 & 4 & 200 & 4.500 & 1/15 & 0.50 & 6.67 & 7.00\\
+6 & 1 & 800 & 5.250 & 4/76 & 0.50 & 5.26 & 9.25\\
+6 & 2 & 400 & 5.750 & 1/44 & 0.25 & 2.27 & 11.00\\
+6 & 4 & 200 & 4.000 & 1/25 & 0.50 & 4.00 & 12.50\\
+7 & 1 & 800 & 5.500 & 4/47 & 0.50 & 8.51 & 5.62\\
+7 & 2 & 400 & 7.250 & 4/36 & 1.00 & 11.11 & 8.25\\
+7 & 4 & 200 & 7.000 & 2/22 & 1.00 & 9.09 & 10.00\\
+8 & 1 & 800 & 7.000 & 14/78 & 1.75 & 17.95 & 8.62\\
+8 & 2 & 400 & 10.500 & 6/42 & 1.50 & 14.29 & 9.50\\
+8 & 4 & 200 & 10.500 & 3/27 & 1.50 & 11.11 & 12.50\\
+9 & 1 & 800 & 3.000 & 2/25 & 0.25 & 8.00 & 3.12\\
+9 & 2 & 400 & 3.750 & 1/19 & 0.25 & 5.26 & 4.75\\
+9 & 4 & 200 & 8.500 & 1/7 & 0.50 & 14.29 & 3.50\\
+10 & 1 & 800 & 7.375 & 10/63 & 1.25 & 15.87 & 7.00\\
+10 & 2 & 400 & 8.750 & 7/38 & 1.75 & 18.42 & 8.25\\
+10 & 4 & 200 & 12.000 & 3/24 & 1.50 & 12.50 & 11.00\\
+All & 1 & 8,000 & 5.050 & 52/533 & 0.65 & 9.76 & 6.35\\*
+All & 2 & 4,000 & 6.325 & 32/325 & 0.80 & 9.85 & 7.70\\*
+All & 4 & 2,000 & 7.250 & 19/213 & 0.95 & 8.92 & 10.20\\
+\end{longtable}
+\begin{tablenote}
+Reps: recordings averaged before encoding each query. All three levels use the same four trials for each of 200 images in each of ten participants. Two-repetition queries use disjoint pairs (0,2) and (1,3); one- and four-repetition outcomes are reused. Top-1 uses 200 candidates. The three filtering measures use 199 candidates and the independently calibrated cutoff for that participant and repetition level: correct/all divides correct retained answers by all target-present queries; correct/retained divides by accepted target-present queries; absent accepted divides accepted target-absent queries by all target-absent queries. The count column gives correct and retained target-present answers. Aggregate precision pools these counts; it does not average participant precision. The equal-person four-minus-one-repetition correct-retained-yield difference is +0.30 percentage points (seven positive, two zero, one negative).
+\end{tablenote}
+\par\endgroup

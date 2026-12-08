@@ -1,0 +1,19 @@
+{
+  "CN_top1_percent": 0.0,
+  "C_top1_percent": 0.0,
+  "N_top1_percent": 0.6389760758023858,
+  "P_top1_percent": 0.1728809167138065,
+  "context_nonempty_rows": 5267,
+  "damages": 0,
+  "gallery": 241,
+  "log_loss_gain_nats": 0.022780849966215138,
+  "participants": 12,
+  "primary_CN_minus_C_percentage_points": 0.0,
+  "regime": "oracle_past_transcript",
+  "repairs": 0,
+  "rows": 5767,
+  "task": "sentence",
+  "temperature": 2.0,
+  "unique_contexts": 222,
+  "weight": 0.5
+}

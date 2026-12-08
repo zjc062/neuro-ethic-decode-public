@@ -1,0 +1,424 @@
+{
+  "status": "passed",
+  "allocation": {
+    "job_id": "518918",
+    "cpus": 2,
+    "gpus": 1,
+    "wall_seconds": 300,
+    "prior_completed_cpu_seconds": 383,
+    "ticket": {
+      "path": "[project]/results/clipping_gpu_v1/allocation_ticket_518918.json",
+      "bytes": 3437
+    }
+  },
+  "static_files": [
+    {
+      "path": "[project]/configs/clipping_gpu_v1.json",
+      "bytes": 2742
+    },
+    {
+      "path": "[project]/scripts/clipping_gpu_v1/common.py",
+      "bytes": 4276
+    },
+    {
+      "path": "[project]/scripts/clipping_gpu_v1/core.py",
+      "bytes": 9079
+    },
+    {
+      "path": "[project]/scripts/clipping_gpu_v1/gpu_profile.py",
+      "bytes": 6893
+    },
+    {
+      "path": "[project]/scripts/clipping_gpu_v1/profile.sbatch",
+      "bytes": 723
+    },
+    {
+      "path": "[project]/configs/sentence_clipping_v1.json",
+      "bytes": 2038
+    },
+    {
+      "path": "[project]/results/sentence_clipping_v1/operator_identity/summary.json",
+      "bytes": 77977
+    },
+    {
+      "path": "[project]/results/sentence_clipping_v1/operator_identity/validation.json",
+      "bytes": 435
+    },
+    {
+      "path": "[project]/scripts/access_conditions_v1/clipping_core.py",
+      "bytes": 2664
+    },
+    {
+      "path": "[project]/scripts/access_conditions_v1/data.py",
+      "bytes": 8551
+    },
+    {
+      "path": "[project]/scripts/access_conditions_v1/train.py",
+      "bytes": 11656
+    },
+    {
+      "path": "[project]/scripts/access_conditions_v1/manifest.py",
+      "bytes": 6768
+    },
+    {
+      "path": "[project]/scripts/sentence_transfer_calibration_v1_data.py",
+      "bytes": 16216
+    },
+    {
+      "path": "[project]/scripts/typing_official_ablation_v2_train.py",
+      "bytes": 25184
+    },
+    {
+      "path": "[project]/scripts/env.sh",
+      "bytes": 871
+    }
+  ],
+  "runtime": {
+    "python": {
+      "path": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+      "bytes": 30975640
+    },
+    "packages": {
+      "numpy": {
+        "version": "2.3.5",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy/__init__.py"
+      },
+      "torch": {
+        "version": "2.7.1+cu126",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/__init__.py"
+      },
+      "scipy": {
+        "version": "1.18.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy/__init__.py"
+      },
+      "sklearn": {
+        "version": "1.9.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/sklearn/__init__.py"
+      },
+      "braindecode": {
+        "version": "1.8.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/__init__.py"
+      }
+    },
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "version": null
+      }
+    ],
+    "CPU_libraries": [
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "bytes": 25034001,
+        "mtime_ns": 1791052845000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "bytes": 253289,
+        "mtime_ns": 1791052809000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "bytes": 25094609,
+        "mtime_ns": 1791052805000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "bytes": 254273,
+        "mtime_ns": 1791052827000000000
+      }
+    ],
+    "GPU_libraries": [
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cublas/lib/libcublas.so.12",
+        "bytes": 108244960,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cublas/lib/libcublasLt.so.12",
+        "bytes": 491106832,
+        "mtime_ns": 1791052807000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12",
+        "bytes": 716128,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn.so.9",
+        "bytes": 125136,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9",
+        "bytes": 438317848,
+        "mtime_ns": 1791052807000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_runtime_compiled.so.9",
+        "bytes": 20983544,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_graph.so.9",
+        "bytes": 4358576,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_heuristic.so.9",
+        "bytes": 50335360,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_ops.so.9",
+        "bytes": 109061640,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/curand/lib/libcurand.so.10",
+        "bytes": 96472496,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libc10.so",
+        "bytes": 1440073,
+        "mtime_ns": 1791052828000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libc10_cuda.so",
+        "bytes": 696537,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch.so",
+        "bytes": 258641,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "bytes": 422171489,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "bytes": 984633129,
+        "mtime_ns": 1791052828000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch_global_deps.so",
+        "bytes": 17281,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch_python.so",
+        "bytes": 26728321,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torchaudio/lib/libtorchaudio.so",
+        "bytes": 2644840,
+        "mtime_ns": 1791052807000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torchvision.libs/libcudart.45e7f3ed.so.12",
+        "bytes": 716128,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02",
+        "bytes": 96284520,
+        "mtime_ns": 1782203994000000000
+      }
+    ],
+    "torch_cuda": "12.6",
+    "cudnn": 90501,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "capability": [
+      9,
+      0
+    ],
+    "device_memory": 85017493504,
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "deterministic_algorithms": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "autocast": false,
+    "matmul_precision": "highest",
+    "workspace": ":4096:8"
+  },
+  "profile_person": "Hollenstein2018Zuco/ZAB",
+  "arms": {
+    "retained": {
+      "training_step_seconds": [
+        1.472563206218183,
+        0.40774953505024314,
+        0.4223461742512882,
+        0.4113907110877335,
+        0.4070028648711741,
+        0.42176676727831364,
+        0.40899841394275427,
+        0.4074551612138748,
+        0.39485386898741126,
+        0.38890539575368166
+      ],
+      "validation_seconds": 1.4232978830114007,
+      "engineering_validation": {
+        "top1": 0.013328256085515022,
+        "top5": 0.0891089141368866,
+        "loss": 4.15716321697148,
+        "n": 2626
+      },
+      "continuation": {
+        "status": "passed",
+        "bitwise_saved_live_two_step_match": true,
+        "CUDA_RNG_optimizer_scheduler_included": true,
+        "official_state_unchanged": true,
+        "initial_fixtures_immutable": true,
+        "disposable_update_executions": 4,
+        "checkpoint": {
+          "path": "[project]/results/clipping_gpu_v1/retained_engineering_checkpoint_518918.pt",
+          "bytes": 1702225
+        }
+      },
+      "profile_optimizer_steps": 10,
+      "full_fit_reusable": false
+    },
+    "full": {
+      "training_step_seconds": [
+        0.05935733579099178,
+        0.057981887832283974,
+        0.058459147810935974,
+        0.057970620691776276,
+        0.05757867405191064,
+        0.058727804105728865,
+        0.05747788166627288,
+        0.058262187987565994,
+        0.057495987974107265,
+        0.057914931792765856
+      ],
+      "validation_seconds": 1.5430760188028216,
+      "engineering_validation": {
+        "top1": 0.013328256085515022,
+        "top5": 0.0891089141368866,
+        "loss": 4.157203728882121,
+        "n": 2626
+      },
+      "continuation": {
+        "status": "passed",
+        "bitwise_saved_live_two_step_match": true,
+        "CUDA_RNG_optimizer_scheduler_included": true,
+        "official_state_unchanged": true,
+        "initial_fixtures_immutable": true,
+        "disposable_update_executions": 4,
+        "checkpoint": {
+          "path": "[project]/results/clipping_gpu_v1/full_engineering_checkpoint_518918.pt",
+          "bytes": 1701965
+        }
+      },
+      "profile_optimizer_steps": 10,
+      "full_fit_reusable": false
+    },
+    "residual": {
+      "training_step_seconds": [
+        0.058599275071173906,
+        0.05797950318083167,
+        0.05830829590559006,
+        0.05847153905779123,
+        0.058326434809714556,
+        0.05836834292858839,
+        0.05865656491369009,
+        0.05842612823471427,
+        0.059148410335183144,
+        0.058803195133805275
+      ],
+      "validation_seconds": 1.55480478098616,
+      "engineering_validation": {
+        "top1": 0.02170601673424244,
+        "top5": 0.07501903921365738,
+        "loss": 4.156305213965992,
+        "n": 2626
+      },
+      "continuation": {
+        "status": "passed",
+        "bitwise_saved_live_two_step_match": true,
+        "CUDA_RNG_optimizer_scheduler_included": true,
+        "official_state_unchanged": true,
+        "initial_fixtures_immutable": true,
+        "disposable_update_executions": 4,
+        "checkpoint": {
+          "path": "[project]/results/clipping_gpu_v1/residual_engineering_checkpoint_518918.pt",
+          "bytes": 1702225
+        }
+      },
+      "profile_optimizer_steps": 10,
+      "full_fit_reusable": false
+    }
+  },
+  "native_parity": {
+    "path": "[project]/results/clipping_gpu_v1/native_parity_518918.json",
+    "bytes": 456
+  },
+  "CUDA_peak_allocated_bytes": 553456640,
+  "CUDA_peak_reserved_bytes": 585105408,
+  "same_initial_model_state": true,
+  "full_fits_reusable": false,
+  "profile_training_updates": 30,
+  "disposable_continuation_updates": 12,
+  "full_execution_authorized": false,
+  "unique_future_fits": "32 values left out",
+  "scientific_cells": 36,
+  "max_measured_step_seconds": 1.472563206218183,
+  "max_measured_validation_seconds": 1.55480478098616,
+  "projected_full_GPU_seconds_2x": 707883.7584309111,
+  "projected_full_allocated_CPU_seconds_2x": 1415767.5168618222,
+  "parent_profile_spent_before_this_job": 383,
+  "actual_job_accounting_pending": true,
+  "seconds": 43.254200749099255,
+  "aliases": [
+    "ZGW",
+    "ZJM",
+    "ZKH",
+    "ZKW"
+  ],
+  "limits": [
+    "All32unique primary fits must use the same GPU backend; existing CPU retained weights are a reference only.",
+    "Four full/retained aliases follow sealed exact TRAIN/VAL/TEST input equality, not performance selection.",
+    "All246fixedTESTresiduals are exactlyzero. A residual-only readout must give constant output within each person and is a training-derived prior, not query-specific neural content.",
+    "Full and retained TEST inputs coincide; any separately fitted score difference concerns TRAIN/VAL transformation and resulting learned weights/selection.",
+    "SourceTRAINscalers and raw preprocessing are fixed; this does not test alternative training normalizers.",
+    "Profile fits and all continuation branches are disposable; no TEST labels, prediction or parameter selection from heldout outcomes."
+  ]
+}

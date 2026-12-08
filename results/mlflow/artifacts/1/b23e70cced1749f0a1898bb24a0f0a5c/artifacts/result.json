@@ -1,0 +1,28 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "A_native_accuracy": 0.7985950235950235,
+    "A_native_auroc": 0.9075892826174217,
+    "A_native_cross_entropy": 0.7854894883930683,
+    "B_window_accuracy": 0.692014157014157,
+    "B_window_auroc": 0.7585846386927466,
+    "B_window_cross_entropy": 2.4022133151690164,
+    "main score": -0.14900464392467488,
+    "normalization_auroc_B_minus_A": -0.14900464392467488
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791570881345,
+  "name": "Decoder controls · Brain Treebank · speech detection",
+  "params": {
+    "task": "speech"
+  },
+  "run_id": "b23e70cced1749f0a1898bb24a0f0a5c",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "discrimination change from window normalization, area under the curve",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · Brain Treebank · speech detection",
+    "neuroai.family": "multimodal"
+  }
+}

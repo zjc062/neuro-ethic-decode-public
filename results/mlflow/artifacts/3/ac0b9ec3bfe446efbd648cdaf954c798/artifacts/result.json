@@ -1,0 +1,30 @@
+{
+  "family": "images",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1791178782000,
+  "mlflow_start_time_ms": 1791178686000,
+  "name": "Training data amount · 10% of training concepts · seed 33 · sub-02",
+  "params": {
+    "dataset": "THINGS-EEG2",
+    "development_selected_epoch": "50",
+    "epochs_completed": "50",
+    "fit_fraction": "0.1",
+    "model_seed": "33",
+    "optimizer_steps": "850",
+    "setup": "learning_curve"
+  },
+  "run_id": "ac0b9ec3bfe446efbd648cdaf954c798",
+  "source_end_time_ms": 1791178782000,
+  "source_start_time_ms": 1791178686000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "9197d3c6f6204b3a85667b719cefb124",
+    "mlflow.runName": "Training data amount · 10% of training concepts · seed 33 · sub-02",
+    "neuroai.family": "images",
+    "neuroai.source_end_time_ms": "1791178782000",
+    "neuroai.source_start_time_ms": "1791178686000",
+    "record_type": "training_fit",
+    "stage": "train"
+  }
+}

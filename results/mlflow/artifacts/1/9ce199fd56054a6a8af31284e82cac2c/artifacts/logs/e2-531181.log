@@ -1,0 +1,32 @@
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+INFO:neuralbench.experiment_config:=== PREDICTING repetition_retrieval FROM eeg ===
+INFO:neuralbench.experiment_config:--- USING MODEL frozen_cbramod_repetitions ---
+INFO:neuralbench.experiment_config:~~~ USING DATASET: cpu ~~~
+INFO:neuralbench.experiment_config:--- GRID CONFIGURATION ---
+INFO:neuralbench.experiment_config:Grid:
+seed: [33]
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130164.6658335, "subject": 1, "elapsed_s": 9.291496443096548}
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130169.1787813, "subject": 2, "elapsed_s": 13.804444849025458}
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130174.1985328, "subject": 3, "elapsed_s": 18.82419686485082}
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130179.109031, "subject": 4, "elapsed_s": 23.734694922808558}
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130184.0729113, "subject": 5, "elapsed_s": 28.69857561495155}
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130188.693937, "subject": 6, "elapsed_s": 33.31960161123425}
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130193.746802, "subject": 7, "elapsed_s": 38.37246645288542}
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130198.8678904, "subject": 8, "elapsed_s": 43.49355378607288}
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130203.361418, "subject": 9, "elapsed_s": 47.987081902101636}
+{"stage": "E2_CALIBRATION_COMPLETE", "time": 1793130207.8992052, "subject": 10, "elapsed_s": 52.52486930321902}
+{"stage": "E2_ALL_CALIBRATIONS_FROZEN", "time": 1793130207.916071, "participants": 10}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130212.733485, "subject": 1, "elapsed_s": 57.35914845298976}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130216.8207774, "subject": 2, "elapsed_s": 61.4464409458451}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130221.146104, "subject": 3, "elapsed_s": 65.77176775317639}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130225.4561284, "subject": 4, "elapsed_s": 70.08179241698235}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130229.637059, "subject": 5, "elapsed_s": 74.26272301282734}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130234.245824, "subject": 6, "elapsed_s": 78.871488109231}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130239.405897, "subject": 7, "elapsed_s": 84.03156103705987}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130244.5947523, "subject": 8, "elapsed_s": 89.22041670093313}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130248.9644907, "subject": 9, "elapsed_s": 93.59015398984775}
+{"stage": "E2_TEST_COMPLETE", "time": 1793130253.6528175, "subject": 10, "elapsed_s": 98.27848163386807}
+{"stage": "E2_COMPLETE", "time": 1793130253.667268, "participants": 10, "conditions": 90, "seconds": 98.29293292807415}

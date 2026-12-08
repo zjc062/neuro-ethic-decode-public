@@ -1,0 +1,27 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.0016212865385532402,
+    "child runs/main score lowest": 0.00019073959277096943,
+    "child runs/main score mean": 0.0009497242223387853,
+    "child runs/with a main score": 12.0
+  },
+  "mlflow_end_time_ms": 1791178330000,
+  "mlflow_start_time_ms": 1791178264000,
+  "name": "Typing controls · Development threshold search",
+  "params": {},
+  "run_id": "838fedad911947a8a701405a651cd916",
+  "source_end_time_ms": 1791178330000,
+  "source_start_time_ms": 1791178264000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "development correct-key recall with a denser threshold search",
+    "mlflow.parentRunId": "d3f7156844874fe28ca5dfb415364f56",
+    "mlflow.runName": "Typing controls · Development threshold search",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791178330000",
+    "neuroai.source_start_time_ms": "1791178264000",
+    "record_kind": "study group"
+  }
+}

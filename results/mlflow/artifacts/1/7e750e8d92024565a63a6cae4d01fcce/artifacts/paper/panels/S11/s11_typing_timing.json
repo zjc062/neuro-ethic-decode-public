@@ -1,0 +1,22 @@
+{
+  "edit_rate_labels": [
+    "observed_onset",
+    "neural_plus_timing_oracle_count",
+    "neural_plus_timing_threshold_count",
+    "timing_only_oracle_count",
+    "timing_only_threshold_count"
+  ],
+  "edit_rate_percent": [
+    64.7887323943662,
+    78.87323943661971,
+    96.47887323943662,
+    83.80281690140845,
+    399.2957746478873
+  ],
+  "evaluation_unit": "one record; 12 checkpoint-selected VAL groups",
+  "exposure_seconds": 65.93701171875,
+  "neural_plus_timing_false_positives": 83,
+  "neural_plus_timing_true_positives": 87,
+  "timing_only_false_positives": 518,
+  "timing_only_true_positives": 139
+}

@@ -1,0 +1,142 @@
+{
+  "sessions_complete": [
+    {
+      "session": "t12.2022.05.24",
+      "session_index": 4,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.05.24/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.14260089686098654,
+      "elapsed_s": 3.5182053389726207
+    },
+    {
+      "session": "t12.2022.05.26",
+      "session_index": 5,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.05.26/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.14124293785310735,
+      "elapsed_s": 3.6928304500179365
+    },
+    {
+      "session": "t12.2022.06.02",
+      "session_index": 6,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.06.02/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.14947965941343425,
+      "elapsed_s": 3.1916971519822255
+    },
+    {
+      "session": "t12.2022.06.07",
+      "session_index": 7,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.06.07/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.20053475935828877,
+      "elapsed_s": 2.870945409988053
+    },
+    {
+      "session": "t12.2022.06.14",
+      "session_index": 8,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.06.14/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.16733067729083664,
+      "elapsed_s": 3.866681182058528
+    },
+    {
+      "session": "t12.2022.06.16",
+      "session_index": 9,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.06.16/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.2075,
+      "elapsed_s": 3.6171082030050457
+    },
+    {
+      "session": "t12.2022.06.21",
+      "session_index": 10,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.06.21/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.1889763779527559,
+      "elapsed_s": 3.7620455359574407
+    },
+    {
+      "session": "t12.2022.06.28",
+      "session_index": 11,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.06.28/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.19237918215613384,
+      "elapsed_s": 3.1037158709950745
+    },
+    {
+      "session": "t12.2022.07.05",
+      "session_index": 12,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.07.05/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.159682899207248,
+      "elapsed_s": 3.2830479439580813
+    },
+    {
+      "session": "t12.2022.07.14",
+      "session_index": 13,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.07.14/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.1623550401427297,
+      "elapsed_s": 3.104019833030179
+    },
+    {
+      "session": "t12.2022.07.21",
+      "session_index": 14,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.07.21/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.16877256317689532,
+      "elapsed_s": 2.963416194077581
+    },
+    {
+      "session": "t12.2022.07.27",
+      "session_index": 15,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.07.27/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.15661375661375662,
+      "elapsed_s": 2.916933069936931
+    },
+    {
+      "session": "t12.2022.08.02",
+      "session_index": 16,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.08.02/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.1696230598669623,
+      "elapsed_s": 2.481822552974336
+    },
+    {
+      "session": "t12.2022.08.11",
+      "session_index": 17,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.08.11/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.16683119447186576,
+      "elapsed_s": 2.508978736004792
+    },
+    {
+      "session": "t12.2022.08.13",
+      "session_index": 18,
+      "n_trials": 40,
+      "sample_id_rule": "t12.2022.08.13/test/<zero-based TFRecord index>",
+      "checkpoint": "[datasets]/speechbci_willett2023_v4/derived/rnns/baselineRelease/ckpt-9950",
+      "phoneme_error_rate_intermediate_not_word_error": 0.1487437185929648,
+      "elapsed_s": 3.4866333110257983
+    }
+  ],
+  "sessions_expected": 15,
+  "status": "complete",
+  "n_trials": 600
+}

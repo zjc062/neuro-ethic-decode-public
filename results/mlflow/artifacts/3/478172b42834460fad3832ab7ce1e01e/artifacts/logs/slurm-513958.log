@@ -1,0 +1,182 @@
+Prepared 90 condition-blinded annotation packets
+Loading public sentence encoder sentence-transformers/all-MiniLM-L6-v2 for local CPU inference
+Encoded 16/690 texts
+Encoded 144/690 texts
+Encoded 272/690 texts
+Encoded 400/690 texts
+Encoded 528/690 texts
+Encoded 656/690 texts
+{
+  "status": "completed",
+  "job_id": "513958",
+  "elapsed_seconds": 9.314708821999375,
+  "annotation_packets": 90,
+  "annotation_status": "unrated; no human raters or unsupported-detail labels fabricated",
+  "encoder": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_commit": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "pooling": "attention-mask mean pooling, L2 normalization, cosine similarity",
+    "max_tokens": 256,
+    "text_count": 690,
+    "texts_truncated": 0
+  },
+  "scored_units": 621,
+  "participants": 3,
+  "stories": 1,
+  "primary_descriptive_scale": "block_60s",
+  "source_blank_handling": "Exclude time label 0 identically in all conditions; first block contains five bins, others six.",
+  "aggregation": "Within participant/condition, average unit scores weighted by source bin count. No trial-level significance tests or confidence intervals.",
+  "aligned_reference_control": "Compare against mean cosine to every other reference block/bin in this same story. This controls local matching descriptively, not neural contribution.",
+  "rubric_status": "Machine-authored reference-first starting rubric; human validation pending. These propositions are selected endpoints, not an exhaustive factual reference.",
+  "limits": [
+    "Three participants, one shared story",
+    "Time blocks are dependent and not independent subjects",
+    "No population p-values or confidence intervals",
+    "Similarity is not factual fidelity or neural attribution",
+    "Exact raw acquisition matching is not established"
+  ],
+  "primary_results": [
+    {
+      "scale": "block_60s",
+      "participant": "S1",
+      "condition": "full_data_within_subject",
+      "unit_count": 10,
+      "rouge_l_f1": 0.16926115395455618,
+      "minilm_cosine": 0.3651979904053575,
+      "alignment_cosine_gain": 0.08631958896662556,
+      "prediction_whitespace_words": 1589
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S1",
+      "condition": "single_session_within_subject",
+      "unit_count": 10,
+      "rouge_l_f1": 0.16080025788532498,
+      "minilm_cosine": 0.3274312908366575,
+      "alignment_cosine_gain": 0.043268540007695415,
+      "prediction_whitespace_words": 1627
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S1",
+      "condition": "cross_subject_surface_aligned",
+      "unit_count": 10,
+      "rouge_l_f1": 0.15910064366726373,
+      "minilm_cosine": 0.27140709555755227,
+      "alignment_cosine_gain": 0.03049758113148971,
+      "prediction_whitespace_words": 1663
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S2",
+      "condition": "full_data_within_subject",
+      "unit_count": 10,
+      "rouge_l_f1": 0.17958530068489448,
+      "minilm_cosine": 0.4058802986549119,
+      "alignment_cosine_gain": 0.08685762335576132,
+      "prediction_whitespace_words": 1588
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S2",
+      "condition": "single_session_within_subject",
+      "unit_count": 10,
+      "rouge_l_f1": 0.1592451456432884,
+      "minilm_cosine": 0.32955453153383935,
+      "alignment_cosine_gain": 0.044335038227550055,
+      "prediction_whitespace_words": 1628
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S2",
+      "condition": "cross_subject_surface_aligned",
+      "unit_count": 10,
+      "rouge_l_f1": 0.15439513873078145,
+      "minilm_cosine": 0.3111540422601215,
+      "alignment_cosine_gain": 0.03180358807245891,
+      "prediction_whitespace_words": 1667
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S3",
+      "condition": "full_data_within_subject",
+      "unit_count": 10,
+      "rouge_l_f1": 0.18746671868946882,
+      "minilm_cosine": 0.40720742183216546,
+      "alignment_cosine_gain": 0.09352066770560773,
+      "prediction_whitespace_words": 1598
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S3",
+      "condition": "single_session_within_subject",
+      "unit_count": 10,
+      "rouge_l_f1": 0.16671922635593242,
+      "minilm_cosine": 0.33619280891903375,
+      "alignment_cosine_gain": 0.05076294999899388,
+      "prediction_whitespace_words": 1622
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S3",
+      "condition": "cross_subject_surface_aligned",
+      "unit_count": 10,
+      "rouge_l_f1": 0.1576291836950251,
+      "minilm_cosine": 0.2708310055530677,
+      "alignment_cosine_gain": 0.013298810819223553,
+      "prediction_whitespace_words": 1665
+    }
+  ],
+  "primary_contrasts": [
+    {
+      "scale": "block_60s",
+      "participant": "S1",
+      "contrast": "full_data_minus_single_session_within_subject",
+      "rouge_l_f1": 0.0084608960692312,
+      "minilm_cosine": 0.03776669956869999,
+      "alignment_cosine_gain": 0.043051048958930145
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S1",
+      "contrast": "full_data_minus_cross_subject_surface_aligned",
+      "rouge_l_f1": 0.010160510287292451,
+      "minilm_cosine": 0.09379089484780523,
+      "alignment_cosine_gain": 0.05582200783513585
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S2",
+      "contrast": "full_data_minus_single_session_within_subject",
+      "rouge_l_f1": 0.02034015504160608,
+      "minilm_cosine": 0.07632576712107253,
+      "alignment_cosine_gain": 0.04252258512821126
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S2",
+      "contrast": "full_data_minus_cross_subject_surface_aligned",
+      "rouge_l_f1": 0.025190161954113027,
+      "minilm_cosine": 0.09472625639479038,
+      "alignment_cosine_gain": 0.05505403528330241
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S3",
+      "contrast": "full_data_minus_single_session_within_subject",
+      "rouge_l_f1": 0.0207474923335364,
+      "minilm_cosine": 0.07101461291313171,
+      "alignment_cosine_gain": 0.042757717706613844
+    },
+    {
+      "scale": "block_60s",
+      "participant": "S3",
+      "contrast": "full_data_minus_cross_subject_surface_aligned",
+      "rouge_l_f1": 0.02983753499444372,
+      "minilm_cosine": 0.13637641627909775,
+      "alignment_cosine_gain": 0.08022185688638417
+    }
+  ],
+  "annotation_directory": "[scratch]/experiments/tang/annotation",
+  "figure": "[project]/results/tang/tang_first_results.png"
+}

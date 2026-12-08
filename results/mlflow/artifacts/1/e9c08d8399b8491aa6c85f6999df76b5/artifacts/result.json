@@ -1,0 +1,41 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "equal_person/prefix100/behavior_accuracy": 0.7712562656641604,
+    "equal_person/prefix100/joint14_accuracy": 0.241566985645933,
+    "equal_person/prefix100/word_accuracy": 0.3258586807928913,
+    "equal_person/prefix200/behavior_accuracy": 0.8038035429482798,
+    "equal_person/prefix200/joint14_accuracy": 0.30367538163590796,
+    "equal_person/prefix200/word_accuracy": 0.3841806220095694,
+    "equal_person/prefix500/behavior_accuracy": 0.880119332421964,
+    "equal_person/prefix500/joint14_accuracy": 0.532897584871269,
+    "equal_person/prefix500/word_accuracy": 0.5896459899749373,
+    "main score": 0.5896459899749373,
+    "paired_differences/prefix100/behavior_accuracy": -0.10886306675780366,
+    "paired_differences/prefix100/joint14_accuracy": -0.291330599225336,
+    "paired_differences/prefix100/word_accuracy": -0.263787309182046,
+    "paired_differences/prefix200/behavior_accuracy": -0.07631578947368423,
+    "paired_differences/prefix200/joint14_accuracy": -0.22922220323536108,
+    "paired_differences/prefix200/word_accuracy": -0.20546536796536796,
+    "support/participants": 4.0,
+    "support/trials": 1421.0
+  },
+  "mlflow_end_time_ms": 1791934243000,
+  "mlflow_start_time_ms": 1791934212000,
+  "name": "Word decoding with shorter post-cue recording windows",
+  "params": {},
+  "run_id": "e9c08d8399b8491aa6c85f6999df76b5",
+  "source_end_time_ms": 1791934243000,
+  "source_start_time_ms": 1791934212000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "word accuracy, five hundred millisecond window, participants averaged",
+    "mlflow.runName": "Word decoding with shorter post-cue recording windows",
+    "neuroai.family": "words",
+    "neuroai.source_end_time_ms": "1791934243000",
+    "neuroai.source_start_time_ms": "1791934212000",
+    "paper_figures": "Figure 5; Figure S11",
+    "run_kind": "evaluation"
+  }
+}

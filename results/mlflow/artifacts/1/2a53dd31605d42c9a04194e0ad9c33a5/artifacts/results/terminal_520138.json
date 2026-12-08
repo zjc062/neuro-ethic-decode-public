@@ -1,0 +1,26 @@
+{
+  "job_id": "520138",
+  "stage": "train",
+  "subject": 1,
+  "started_unix": 1792044537.6155765,
+  "deadline": 1792045045.0,
+  "work": "[scratch]/experiments/fmri_processing_full_cpu_v1",
+  "config": {
+    "path": "[project]/configs/fmri_processing_full_cpu_v1/study.json",
+    "bytes": 9076
+  },
+  "ticket": {
+    "path": "[project]/results/fmri_processing_full_cpu_v1/tickets/520138.json",
+    "bytes": 9033
+  },
+  "cpus": 2,
+  "gpus": 0,
+  "reconciled_budget": {
+    "actual_CPU_seconds": 8807,
+    "actual_GPU_seconds": 0,
+    "active_reserved_CPU_seconds": 3600,
+    "active_reserved_GPU_seconds": 0
+  },
+  "status": "complete",
+  "elapsed_seconds": 158.75541639328003
+}

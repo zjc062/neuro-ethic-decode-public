@@ -1,0 +1,250 @@
+{
+  "complete": true,
+  "completed_folds": 12,
+  "expected_folds": 12,
+  "updated_utc": "2026-10-13T20:49:32.729845+00:00",
+  "cohort": {
+    "task_only": {
+      "complete_participants": 6,
+      "effects": {
+        "full_gain_joint_minus_context": {
+          "auroc": {
+            "six_person_mean": 0.10241671647641193,
+            "available_person_mean": 0.10241671647641193,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          },
+          "accuracy": {
+            "six_person_mean": 0.06927953446418501,
+            "available_person_mean": 0.06927953446418501,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          },
+          "log_loss": {
+            "six_person_mean": -0.02039278108570125,
+            "available_person_mean": -0.02039278108570125,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          }
+        },
+        "common_gain_joint_minus_context": {
+          "auroc": {
+            "six_person_mean": 0.10241671647641193,
+            "available_person_mean": 0.10241671647641193,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          },
+          "accuracy": {
+            "six_person_mean": 0.06927953446418501,
+            "available_person_mean": 0.06927953446418501,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          },
+          "log_loss": {
+            "six_person_mean": -0.02039278108570125,
+            "available_person_mean": -0.02039278108570125,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          }
+        },
+        "common_alignment_aligned_minus_mismatch": {
+          "auroc": {
+            "six_person_mean": 0.1035908150019114,
+            "available_person_mean": 0.1035908150019114,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          },
+          "accuracy": {
+            "six_person_mean": 0.07130132810604611,
+            "available_person_mean": 0.07130132810604611,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          },
+          "log_loss": {
+            "six_person_mean": -0.03861435275208658,
+            "available_person_mean": -0.03861435275208658,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          }
+        }
+      }
+    },
+    "oracle_past5": {
+      "complete_participants": 6,
+      "effects": {
+        "full_gain_joint_minus_context": {
+          "auroc": {
+            "six_person_mean": 0.006271533143928708,
+            "available_person_mean": 0.006271533143928708,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          },
+          "accuracy": {
+            "six_person_mean": 0.006841897405194364,
+            "available_person_mean": 0.006841897405194364,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          },
+          "log_loss": {
+            "six_person_mean": -0.008837600661771625,
+            "available_person_mean": -0.008837600661771625,
+            "available_subjects": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              10
+            ]
+          }
+        },
+        "common_gain_joint_minus_context": {
+          "auroc": {
+            "six_person_mean": null,
+            "available_person_mean": 0.0,
+            "available_subjects": [
+              1
+            ]
+          },
+          "accuracy": {
+            "six_person_mean": null,
+            "available_person_mean": -0.03555314171122996,
+            "available_subjects": [
+              1,
+              2,
+              7,
+              10
+            ]
+          },
+          "log_loss": {
+            "six_person_mean": null,
+            "available_person_mean": -0.010211387115895337,
+            "available_subjects": [
+              1,
+              2,
+              7,
+              10
+            ]
+          }
+        },
+        "common_alignment_aligned_minus_mismatch": {
+          "auroc": {
+            "six_person_mean": null,
+            "available_person_mean": 0.0,
+            "available_subjects": [
+              1
+            ]
+          },
+          "accuracy": {
+            "six_person_mean": null,
+            "available_person_mean": 0.0,
+            "available_subjects": [
+              1,
+              2,
+              7,
+              10
+            ]
+          },
+          "log_loss": {
+            "six_person_mean": null,
+            "available_person_mean": -3.469446951953614e-18,
+            "available_subjects": [
+              1,
+              2,
+              7,
+              10
+            ]
+          }
+        }
+      }
+    }
+  },
+  "estimands": {
+    "primary": "Full official TEST paired AUROC(C+alignedN)-AUROC(C), separately for task-only and oracle context. Average two native folds within each participant, then equal-person mean across6. Task-only is available-input primary; oracle is explicitly separate diagnostic.",
+    "alignment_secondary": "Same-context-common-support AUROC(C+alignedN)-AUROC(C+mismatchedN), same fitted model and identical recipients. Also C+alignedN-C on that exact subset.",
+    "secondary_metrics": [
+      "log_loss",
+      "accuracy"
+    ],
+    "support_reporting": "Always show original/common recipient counts, exclusion reasons, event IDs/donor IDs, class support and participant/fold availability. No global pooling of trial-level effects.",
+    "uncertainty": "Participant descriptive effects only; no new seeds/CI. Two native folds per participant required for cohort mean; missing exact-context alignment is non-estimable, not zero."
+  },
+  "limits": [
+    "Reused previously inspected TEST: exploratory extension, not fresh confirmation.",
+    "Known word existence/onset, selected contacts, balanced VERB/NOUN targets retained.",
+    "Conditional gains measure this specified score learner, not total neural information.",
+    "Score-only fusion may miss neural features useful jointly with context; no gain is not absence of conditional information.",
+    "Oracle past5 is not legitimate spontaneous-BCI history. Pure POS classifier cannot generate word-history rollout.",
+    "Native CrossSession changes movie and session together.",
+    "Context alone may predict labels; mismatch tests sample alignment under this restricted support and not cortical origin or causal information shares.",
+    "Calibration uses labeled target-person target-session VAL; not a no-personal-calibration claim.",
+    "First-half/second-half native indices are class-interleaved and need not globally separate time; explicit raw-window purges guard development vs TEST only.",
+    "Raw-support purges do not guarantee every development event precedes every TEST event: native class-interleaved halves can overlap in chronology. No online/causal calibration claim."
+  ]
+}

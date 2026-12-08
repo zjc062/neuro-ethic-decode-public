@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "model_seed": 33,
+  "upstream_commit": "cde475910dc3b55e0e89286d71c9e1f56bbd3285",
+  "completed_epochs": 8,
+  "global_step": 10960,
+  "early_stopped": true,
+  "metrics": {
+    "test/loss": 7.269300937652588,
+    "test/acc": 0.0001538935030112043,
+    "test/f1_score_micro": 0.0001538935030112043,
+    "test/f1_score_macro": 1.1155407264595851e-05,
+    "test/bal_acc": 0.03448275849223137,
+    "test/auroc": 0.5183310508728027,
+    "test/auprc": 0.03605657070875168
+  },
+  "total_parameters": 3501,
+  "trainable_parameters": 3501,
+  "best_checkpoint": "[scratch]/experiments/typing/official_ablation_v2/A_official_reference/official_cache_checkpoint_fix/neuralbench.main.Experiment.run,1/seed=33,task_name=typing,brain_model_output_size=29,compute_class_weights=True,save_test_predictions=True,brain_model_config.nam...791-c181e269/best.ckpt",
+  "resume_checkpoint": "[scratch]/experiments/typing/official_ablation_v2/A_official_reference/official_cache_checkpoint_fix/neuralbench.main.Experiment.run,1/seed=33,task_name=typing,brain_model_output_size=29,compute_class_weights=True,save_test_predictions=True,brain_model_config.nam...791-c181e269/last.ckpt",
+  "split_windows": {
+    "train": 87650,
+    "val": 32909,
+    "test": 25992
+  },
+  "elapsed_this_allocation_s": 636.9510348750009,
+  "job_id": "515003",
+  "device": "cpu",
+  "interpretation": "Native official-protocol anchor, seed33 only; no repeated seeds or confidence intervals."
+}

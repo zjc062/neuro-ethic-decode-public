@@ -1,0 +1,26 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "exact_sentence_accuracy": 0.4483333333333333,
+    "main score": 0.16376969038565997,
+    "n_participants": 1.0,
+    "n_sessions": 15.0,
+    "n_trials": 600.0,
+    "reference_words": 3682.0,
+    "wer": 0.16376969038565997,
+    "word_errors": 603.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791567918721,
+  "name": "Decoder controls · SpeechBCI · four-word context decoder reference",
+  "params": {},
+  "run_id": "bcd4794694dd43fab0b183bc08030338",
+  "status": "FINISHED",
+  "tags": {
+    "comparison_scope": "reference_evaluation",
+    "main score": "word error rate with the reference four-word context decoder",
+    "mlflow.runName": "Decoder controls · SpeechBCI · four-word context decoder reference",
+    "neuroai.family": "multimodal"
+  }
+}

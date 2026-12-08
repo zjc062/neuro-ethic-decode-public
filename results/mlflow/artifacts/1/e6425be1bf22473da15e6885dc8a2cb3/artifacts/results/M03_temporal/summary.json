@@ -1,0 +1,102 @@
+{
+  "completed_fold_tasks": 24,
+  "expected_fold_tasks": 24,
+  "complete": true,
+  "cohort": {
+    "word_part_speech": {
+      "n_people": 6,
+      "arms": {
+        "full": {
+          "auroc": 0.6121552326587101,
+          "accuracy": 0.5744193778382108,
+          "cross_entropy": 1.2495886435111363
+        },
+        "temporal_mean": {
+          "auroc": 0.5602570740149914,
+          "accuracy": 0.5394773687386966,
+          "cross_entropy": 4.8449167013168335
+        },
+        "temporal_residual": {
+          "auroc": 0.5635396531829913,
+          "accuracy": 0.5461636924675414,
+          "cross_entropy": 1.116831511259079
+        },
+        "joint_sum": {
+          "auroc": 0.6121552326587101,
+          "accuracy": 0.5744193778382108,
+          "cross_entropy": 1.2495886435111363
+        }
+      },
+      "effects": {
+        "temporal_mean_minus_full": {
+          "auroc": -0.05189815864371868,
+          "accuracy": -0.03494200909951428,
+          "cross_entropy": 3.595328057805697
+        },
+        "temporal_residual_minus_full": {
+          "auroc": -0.04861557947571878,
+          "accuracy": -0.028255685370669525,
+          "cross_entropy": -0.1327571322520574
+        },
+        "joint_sum_minus_full": {
+          "auroc": 0.0,
+          "accuracy": 0.0,
+          "cross_entropy": 0.0
+        }
+      }
+    },
+    "speech": {
+      "n_people": 6,
+      "arms": {
+        "full": {
+          "auroc": 0.9075892826174217,
+          "accuracy": 0.7985950235950235,
+          "cross_entropy": 0.7854894883930683
+        },
+        "temporal_mean": {
+          "auroc": 0.8489409063691381,
+          "accuracy": 0.7545997425997427,
+          "cross_entropy": 2.0024314473072686
+        },
+        "temporal_residual": {
+          "auroc": 0.648919000845302,
+          "accuracy": 0.6073667953667954,
+          "cross_entropy": 1.1280588606993358
+        },
+        "joint_sum": {
+          "auroc": 0.9075892826174217,
+          "accuracy": 0.7985950235950235,
+          "cross_entropy": 0.7854894883930683
+        }
+      },
+      "effects": {
+        "temporal_mean_minus_full": {
+          "auroc": -0.05864837624828364,
+          "accuracy": -0.04399528099528096,
+          "cross_entropy": 1.2169419589142005
+        },
+        "temporal_residual_minus_full": {
+          "auroc": -0.25867028177211965,
+          "accuracy": -0.1912282282282282,
+          "cross_entropy": 0.34256937230626744
+        },
+        "joint_sum_minus_full": {
+          "auroc": 0.0,
+          "accuracy": 0.0,
+          "cross_entropy": 0.0
+        }
+      }
+    }
+  },
+  "unit": "Two fold mean within participant, then equal six-person mean",
+  "limits": [
+    "Previously inspected TEST reused; exploratory extension.",
+    "Performance differences are learner-specific feature-use effects, not total temporal information loss or information percentages.",
+    "Shared native feature metric keeps dimension and L2 geometry fixed; mean and residual are generally nonorthogonal after unequal sigma weighting.",
+    "Temporal residual and mean are components of STFT magnitudes, not cortical signal/noise or raw-voltage components.",
+    "Known onset and selected contacts remain given; CrossSession changes movie and session together.",
+    "Native VAL may overlap TEST support; profile uses fixed recipe with no validation choices and no labeled calibration.",
+    "Joint is numerically verified nativeA reuse, not an independent fitted model or added-capacity concatenation.",
+    "Joint reconstruction is before independent component quantization. It does not establish exact recoverability from the separately rounded float32 K/R arrays; their cancellation errors are reported."
+  ]
+}

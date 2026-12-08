@@ -1,0 +1,112 @@
+{
+  "conditions": [
+    {
+      "absent_accepted_n": 438,
+      "absent_rejected_n": 7562,
+      "arm": "random",
+      "equal_participant_mean": {
+        "absent_false_acceptance": 0.05475,
+        "closed_top1": 0.0315,
+        "closed_top5": 0.12775,
+        "present_accepted_precision_defined_person_mean": 0.0892686797927485,
+        "present_correct_yield": 0.004875,
+        "present_coverage": 0.057125,
+        "present_forced_accuracy": 0.0315,
+        "present_wrong_yield": 0.05225
+      },
+      "n_absent": 8000,
+      "n_present": 8000,
+      "participants": 10,
+      "pooled_present_error_given_acceptance": 0.9146608315098468,
+      "pooled_present_precision": 0.08533916849015317,
+      "precision_defined_participants": 10,
+      "present_accepted_n": 457,
+      "present_correct_accepted_n": 39,
+      "present_rejected_n": 7543,
+      "present_wrong_accepted_n": 418,
+      "repeats": 1,
+      "variant": "aligned"
+    },
+    {
+      "absent_accepted_n": 508,
+      "absent_rejected_n": 7492,
+      "arm": "pretrained",
+      "equal_participant_mean": {
+        "absent_false_acceptance": 0.0635,
+        "closed_top1": 0.0505,
+        "closed_top5": 0.180625,
+        "present_accepted_precision_defined_person_mean": 0.09315806828342482,
+        "present_correct_yield": 0.006500000000000001,
+        "present_coverage": 0.066625,
+        "present_forced_accuracy": 0.050625,
+        "present_wrong_yield": 0.060125
+      },
+      "n_absent": 8000,
+      "n_present": 8000,
+      "participants": 10,
+      "pooled_present_error_given_acceptance": 0.9024390243902439,
+      "pooled_present_precision": 0.0975609756097561,
+      "precision_defined_participants": 10,
+      "present_accepted_n": 533,
+      "present_correct_accepted_n": 52,
+      "present_rejected_n": 7467,
+      "present_wrong_accepted_n": 481,
+      "repeats": 1,
+      "variant": "aligned"
+    },
+    {
+      "absent_accepted_n": 189,
+      "absent_rejected_n": 1811,
+      "arm": "random",
+      "equal_participant_mean": {
+        "absent_false_acceptance": 0.0945,
+        "closed_top1": 0.0575,
+        "closed_top5": 0.20850000000000002,
+        "present_accepted_precision_defined_person_mean": 0.08163144660587116,
+        "present_correct_yield": 0.008,
+        "present_coverage": 0.098,
+        "present_forced_accuracy": 0.0575,
+        "present_wrong_yield": 0.09
+      },
+      "n_absent": 2000,
+      "n_present": 2000,
+      "participants": 10,
+      "pooled_present_error_given_acceptance": 0.9183673469387755,
+      "pooled_present_precision": 0.08163265306122448,
+      "precision_defined_participants": 10,
+      "present_accepted_n": 196,
+      "present_correct_accepted_n": 16,
+      "present_rejected_n": 1804,
+      "present_wrong_accepted_n": 180,
+      "repeats": 4,
+      "variant": "aligned"
+    },
+    {
+      "absent_accepted_n": 204,
+      "absent_rejected_n": 1796,
+      "arm": "pretrained",
+      "equal_participant_mean": {
+        "absent_false_acceptance": 0.10200000000000001,
+        "closed_top1": 0.0725,
+        "closed_top5": 0.279,
+        "present_accepted_precision_defined_person_mean": 0.09543217893217892,
+        "present_correct_yield": 0.0095,
+        "present_coverage": 0.1065,
+        "present_forced_accuracy": 0.0725,
+        "present_wrong_yield": 0.097
+      },
+      "n_absent": 2000,
+      "n_present": 2000,
+      "participants": 10,
+      "pooled_present_error_given_acceptance": 0.9107981220657277,
+      "pooled_present_precision": 0.0892018779342723,
+      "precision_defined_participants": 10,
+      "present_accepted_n": 213,
+      "present_correct_accepted_n": 19,
+      "present_rejected_n": 1787,
+      "present_wrong_accepted_n": 194,
+      "repeats": 4,
+      "variant": "aligned"
+    }
+  ]
+}

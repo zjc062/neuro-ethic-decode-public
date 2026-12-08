@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    "515265",
+    "515270_[0-10]%4",
+    "515271_[0-65]%4",
+    "515272"
+  ],
+  "record": "results/sentence_transfer_calibration_v1/run_record.json",
+  "result": "All84fits complete12people/5767windows/241texts. Equal-person top1 sourcebest0.4072percent; D01percent0/1/5/10/25/100=0.4236/0.5105/0.6060/0.6045/0.5192/0.6201percent. Total16.3942CPUh; remaining15.2108CPUh. No retries/inference.",
+  "status": "all12_held_person_folds_completed"
+}

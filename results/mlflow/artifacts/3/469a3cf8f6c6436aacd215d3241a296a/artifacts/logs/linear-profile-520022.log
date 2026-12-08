@@ -1,0 +1,17 @@
+[scratch]/experiments/fmri_native_controls_v1/env/lib/python3.11/site-packages/huggingface_hub/file_download.py:1142: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[scratch]/experiments/fmri_native_controls_v1/env/lib/python3.11/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Encoded 16/160 fixed TRAIN/DEV targets
+Encoded 32/160 fixed TRAIN/DEV targets
+Encoded 48/160 fixed TRAIN/DEV targets
+Encoded 64/160 fixed TRAIN/DEV targets
+Encoded 80/160 fixed TRAIN/DEV targets
+Encoded 96/160 fixed TRAIN/DEV targets
+Encoded 112/160 fixed TRAIN/DEV targets
+Encoded 128/160 fixed TRAIN/DEV targets
+Encoded 144/160 fixed TRAIN/DEV targets
+Encoded 160/160 fixed TRAIN/DEV targets
+Completed fixed 3-alpha development profile for centered_released_beta
+Completed fixed 3-alpha development profile for train_standardized
+Completed fixed 3-alpha development profile for train_standardized_pca64

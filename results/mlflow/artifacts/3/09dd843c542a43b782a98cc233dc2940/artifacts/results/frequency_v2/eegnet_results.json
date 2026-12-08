@@ -1,0 +1,311 @@
+{
+  "job_id": "514043",
+  "model": "EEGNet-style small convolutional classifier",
+  "device": "CPU",
+  "training_n": 49233,
+  "validation_n": 20055,
+  "test_n": 13695,
+  "eeg_channels": "61 values left out",
+  "classes": "28 values left out",
+  "config": {
+    "version": "typing_frequency_v2",
+    "seed": 264,
+    "audit": "[project]/protocols/data_validation_20261004/typing_coverage.json",
+    "background": "[project]/protocols/data_validation_20261004/typing_background_candidates_screened.csv",
+    "scratch": "[scratch]/experiments/typing/frequency_v2",
+    "results": "[project]/results/typing/frequency_v2",
+    "split_fractions": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "epoch_start_s": -0.2,
+    "epoch_end_s": 0.8,
+    "epoch_hz": 100,
+    "continuous_stride_s": 0.05,
+    "detection_positive_tolerance_s": 0.05,
+    "detection_negative_clearance_s": 0.1,
+    "event_match_tolerance_s": 0.1,
+    "prediction_refractory_s": 0.1,
+    "max_detector_train_windows_per_interval": 60,
+    "jitter_s": [
+      0.0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "ridge_alpha": 1000.0,
+    "gpu_epochs": 15,
+    "gpu_batch_size": 256,
+    "gpu_learning_rate": 0.001,
+    "max_records": 0,
+    "source_cache_config": "[project]/configs/typing_science_v1.json",
+    "loss": "unweighted_cross_entropy",
+    "validation_selection": "accuracy",
+    "interpretation": "Exploratory frequency-aware reference after v1 inspection; fixed15epochs, no architecture or hyperparameter search",
+    "pairing_control": "Five nonzero circular shifts of output logits within recording and held-out sentence group; same model, conditional association only"
+  },
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "loss": 2.887722383509028,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.13582647718773372,
+        "balanced_accuracy": 0.036757540184077175,
+        "macro_f1": 0.015517520558749958,
+        "top5": 0.5198703565195711
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 2.737388036411661,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.14330590875093493,
+        "balanced_accuracy": 0.04069543206815418,
+        "macro_f1": 0.021877424711965226,
+        "top5": 0.5290949887808527
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 2.709753845639797,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.15552231363749688,
+        "balanced_accuracy": 0.04663210193279114,
+        "macro_f1": 0.030331107823683062,
+        "top5": 0.5508850660683121
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 2.687725808336327,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.15846422338568936,
+        "balanced_accuracy": 0.04713720008685022,
+        "macro_f1": 0.0303683980968384,
+        "top5": 0.5601595612066816
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 2.673791283770546,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.1631014709548741,
+        "balanced_accuracy": 0.04999154342554427,
+        "macro_f1": 0.03289318790724768,
+        "top5": 0.5675891298927949
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": 2.6622215713244026,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.16599351782597857,
+        "balanced_accuracy": 0.05009359950530184,
+        "macro_f1": 0.03271211408640901,
+        "top5": 0.5679880329094988
+      }
+    },
+    {
+      "epoch": 7,
+      "loss": 2.6544303128138726,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.1681376215407629,
+        "balanced_accuracy": 0.05224699062912058,
+        "macro_f1": 0.03645615468436468,
+        "top5": 0.575268012964348
+      }
+    },
+    {
+      "epoch": 8,
+      "loss": 2.647870998926113,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.16968337073049114,
+        "balanced_accuracy": 0.051824859455678225,
+        "macro_f1": 0.03625076986804975,
+        "top5": 0.5721765145848915
+      }
+    },
+    {
+      "epoch": 9,
+      "loss": 2.6443906188628836,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.17107953128895537,
+        "balanced_accuracy": 0.05330169439415938,
+        "macro_f1": 0.03566065477603565,
+        "top5": 0.5737721266517078
+      }
+    },
+    {
+      "epoch": 10,
+      "loss": 2.640101021435594,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.17018199950137122,
+        "balanced_accuracy": 0.05289124982593164,
+        "macro_f1": 0.03567333641275416,
+        "top5": 0.5780603340812764
+      }
+    },
+    {
+      "epoch": 11,
+      "loss": 2.6395645561613565,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.16978309648466716,
+        "balanced_accuracy": 0.05124958800141385,
+        "macro_f1": 0.0348077256364942,
+        "top5": 0.5787085514834206
+      }
+    },
+    {
+      "epoch": 12,
+      "loss": 2.635889040991432,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.17287459486412365,
+        "balanced_accuracy": 0.05385405028164094,
+        "macro_f1": 0.03727891603119844,
+        "top5": 0.5804537521815009
+      }
+    },
+    {
+      "epoch": 13,
+      "loss": 2.6323621223627596,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.17217651458489155,
+        "balanced_accuracy": 0.05439602710334356,
+        "macro_f1": 0.03735091589490941,
+        "top5": 0.5800548491647968
+      }
+    },
+    {
+      "epoch": 14,
+      "loss": 2.633895021646134,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.17147843430565943,
+        "balanced_accuracy": 0.053212995977166874,
+        "macro_f1": 0.03716226874534594,
+        "top5": 0.5819496384941412
+      }
+    },
+    {
+      "epoch": 15,
+      "loss": 2.6299307432817054,
+      "validation": {
+        "n": 20055,
+        "accuracy": 0.17347294938917976,
+        "balanced_accuracy": 0.05407137913553025,
+        "macro_f1": 0.03818199401046107,
+        "top5": 0.5824981301421092
+      }
+    }
+  ],
+  "selection_metric": "accuracy",
+  "best_validation_score": 0.17347294938917976,
+  "best_validation_balanced_accuracy": null,
+  "global_training_frequency_baseline": {
+    "n": 13695,
+    "accuracy": 0.14581964220518437,
+    "balanced_accuracy": 0.037037037037037035,
+    "macro_f1": 0.009426836982279245,
+    "top5": 0.5435560423512231
+  },
+  "same_recording_sentence_pairing_controls": [
+    {
+      "replicate": 0,
+      "n": 13695,
+      "accuracy": 0.12245345016429354,
+      "balanced_accuracy": 0.03641203964078234,
+      "macro_f1": 0.02388774885196091,
+      "top5": 0.4941219423147134,
+      "unshifted_singleton_queries": 0
+    },
+    {
+      "replicate": 1,
+      "n": 13695,
+      "accuracy": 0.13048557867834976,
+      "balanced_accuracy": 0.03915133709156541,
+      "macro_f1": 0.026321867037400734,
+      "top5": 0.5007667031763418,
+      "unshifted_singleton_queries": 0
+    },
+    {
+      "replicate": 2,
+      "n": 13695,
+      "accuracy": 0.12143117926250456,
+      "balanced_accuracy": 0.03636510267174254,
+      "macro_f1": 0.02425746982351577,
+      "top5": 0.4954362906170135,
+      "unshifted_singleton_queries": 0
+    },
+    {
+      "replicate": 3,
+      "n": 13695,
+      "accuracy": 0.12427893391748814,
+      "balanced_accuracy": 0.037236277543745415,
+      "macro_f1": 0.024880165712233945,
+      "top5": 0.49521723256663014,
+      "unshifted_singleton_queries": 0
+    },
+    {
+      "replicate": 4,
+      "n": 13695,
+      "accuracy": 0.12113910186199343,
+      "balanced_accuracy": 0.03604380799432943,
+      "macro_f1": 0.02360143084638572,
+      "top5": 0.49565534866739686,
+      "unshifted_singleton_queries": 0
+    }
+  ],
+  "test_key_conditions": {
+    "0.0": {
+      "n": 13695,
+      "accuracy": 0.18342460752099307,
+      "balanced_accuracy": 0.05719495113393066,
+      "macro_f1": 0.041948472265627854,
+      "top5": 0.6075940124132895
+    },
+    "0.1": {
+      "n": 13695,
+      "accuracy": 0.16356334428623584,
+      "balanced_accuracy": 0.05033017851350971,
+      "macro_f1": 0.0359409153703819,
+      "top5": 0.5687477181453086
+    },
+    "0.25": {
+      "n": 13695,
+      "accuracy": 0.13537787513691127,
+      "balanced_accuracy": 0.041135297570097346,
+      "macro_f1": 0.028311609724401093,
+      "top5": 0.5198977729098211
+    },
+    "0.5": {
+      "n": 13695,
+      "accuracy": 0.12676159182183278,
+      "balanced_accuracy": 0.038343186835416126,
+      "macro_f1": 0.025983424455779686,
+      "top5": 0.5009857612267251
+    }
+  },
+  "elapsed_s": 152.90882277488708,
+  "limitations": [
+    "Same-person, held-out sentence groups; no new-person claim.",
+    "100Hz box-averaged DC-centered raw epochs, not official benchmark preprocessing.",
+    "All decisions use +0.8 seconds of future signal.",
+    "This stage tests key identity at exact/jittered timing; partial-continuous detection is separately evaluated by CPU linear models.",
+    "Checkpoint selected only by validation accuracy; test evaluated once afterward.",
+    "Pairing controls, if present, preserve the recording and sentence group and do not isolate cortical sources."
+  ]
+}

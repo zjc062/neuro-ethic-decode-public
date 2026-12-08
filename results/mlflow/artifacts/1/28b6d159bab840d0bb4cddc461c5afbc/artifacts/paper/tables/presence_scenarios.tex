@@ -1,0 +1,39 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}rrrrrrr@{}}
+\caption{Target-presence scenarios with the measured conditional rates held fixed.}\label{tab:presence-scenarios}\\
+\toprule \shortstack{Target present\\(\%)} & \shortstack{R1 correct\\per 1,000} & \shortstack{R4 correct\\per 1,000} & \shortstack{R1 retained\\per 1,000} & \shortstack{R4 retained\\per 1,000} & \shortstack{R1 correct/\\retained (\%)} & \shortstack{R4 correct/\\retained (\%)}\\ \midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule \shortstack{Target present\\(\%)} & \shortstack{R1 correct\\per 1,000} & \shortstack{R4 correct\\per 1,000} & \shortstack{R1 retained\\per 1,000} & \shortstack{R4 retained\\per 1,000} & \shortstack{R1 correct/\\retained (\%)} & \shortstack{R4 correct/\\retained (\%)}\\ \midrule
+\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+0 & 0.000 & 0.000 & 63.500 & 102.000 & 0.000 & 0.000\\
+1 & 0.065 & 0.095 & 63.531 & 102.045 & 0.102 & 0.093\\
+5 & 0.325 & 0.475 & 63.656 & 102.225 & 0.511 & 0.465\\
+10 & 0.650 & 0.950 & 63.812 & 102.450 & 1.019 & 0.927\\
+15 & 0.975 & 1.425 & 63.969 & 102.675 & 1.524 & 1.388\\
+20 & 1.300 & 1.900 & 64.125 & 102.900 & 2.027 & 1.846\\
+25 & 1.625 & 2.375 & 64.281 & 103.125 & 2.528 & 2.303\\
+30 & 1.950 & 2.850 & 64.438 & 103.350 & 3.026 & 2.758\\
+35 & 2.275 & 3.325 & 64.594 & 103.575 & 3.522 & 3.210\\
+40 & 2.600 & 3.800 & 64.750 & 103.800 & 4.015 & 3.661\\
+45 & 2.925 & 4.275 & 64.906 & 104.025 & 4.506 & 4.110\\
+50 & 3.250 & 4.750 & 65.062 & 104.250 & 4.995 & 4.556\\
+55 & 3.575 & 5.225 & 65.219 & 104.475 & 5.482 & 5.001\\
+60 & 3.900 & 5.700 & 65.375 & 104.700 & 5.966 & 5.444\\
+65 & 4.225 & 6.175 & 65.531 & 104.925 & 6.447 & 5.885\\
+70 & 4.550 & 6.650 & 65.688 & 105.150 & 6.927 & 6.324\\
+75 & 4.875 & 7.125 & 65.844 & 105.375 & 7.404 & 6.762\\
+80 & 5.200 & 7.600 & 66.000 & 105.600 & 7.879 & 7.197\\
+85 & 5.525 & 8.075 & 66.156 & 105.825 & 8.351 & 7.631\\
+90 & 5.850 & 8.550 & 66.312 & 106.050 & 8.822 & 8.062\\
+95 & 6.175 & 9.025 & 66.469 & 106.275 & 9.290 & 8.492\\
+100 & 6.500 & 9.500 & 66.625 & 106.500 & 9.756 & 8.920\\
+\end{longtable}
+\begin{tablenote}
+R1 and R4 use one and four recordings per query. The target-present fraction is an assumption about whether the correct candidate occurs in the supplied list. Correct and retained counts are expected values per 1,000 hypothetical queries, not observations or acquisition-normalized throughput. Each of the 22 scenarios reuses the same ten participants and frozen conditional rates. The 440 participant-level scenario rows are included with the source files; they are not independent replications. At a 50\% target-present fraction, the retained fractions correct are 4.995\% and 4.556\%.
+\end{tablenote}
+\par\endgroup

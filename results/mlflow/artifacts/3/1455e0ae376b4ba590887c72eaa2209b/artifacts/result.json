@@ -1,0 +1,42 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "aligned_minus_frequency_prior.ci95_high": 0.049420899205816916,
+    "aligned_minus_frequency_prior.ci95_low": 0.012086003757826556,
+    "aligned_minus_frequency_prior.difference": 0.03207839549786659,
+    "aligned_minus_pairing_control_mean.ci95_high": 0.07114747417375512,
+    "aligned_minus_pairing_control_mean.ci95_low": 0.03605729366338218,
+    "aligned_minus_pairing_control_mean.difference": 0.05464943103074779,
+    "equal_person_then_sentence_accuracy.aligned": 0.18173168142244814,
+    "equal_person_then_sentence_accuracy.frequency_prior": 0.14965328592458152,
+    "equal_person_then_sentence_accuracy.pairing_control_mean": 0.12708225039170035,
+    "main score": 0.18173168142244814,
+    "pooled_accuracy.aligned": 0.18342460752099307,
+    "pooled_accuracy.frequency_prior": 0.14581964220518437,
+    "pooled_accuracy.pairing_control_mean": 0.1239576487769259
+  },
+  "mlflow_end_time_ms": 1791146497000,
+  "mlflow_start_time_ms": 1791146493000,
+  "name": "Typing controls · unweighted EEGNet · pairing and key-frequency comparison",
+  "params": {
+    "analysis": "pairing_and_frequency_controls",
+    "observed_person_sentence_cells": "320",
+    "participants": "18",
+    "retained_test_keys": "13695",
+    "retained_test_sentence_groups": "33",
+    "setup": "unweighted"
+  },
+  "run_id": "1455e0ae376b4ba590887c72eaa2209b",
+  "source_end_time_ms": 1791146497000,
+  "source_start_time_ms": 1791146493000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "participant-and-sentence-averaged key accuracy with matched recordings",
+    "mlflow.parentRunId": "ea61dd444f794455bf08255898cd1a5a",
+    "mlflow.runName": "Typing controls · unweighted EEGNet · pairing and key-frequency comparison",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791146497000",
+    "neuroai.source_start_time_ms": "1791146493000"
+  }
+}

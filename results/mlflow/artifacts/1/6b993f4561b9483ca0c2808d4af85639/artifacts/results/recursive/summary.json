@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "queries": 66060,
+  "candidates": 197,
+  "calibration": {
+    "status": "complete",
+    "split": "val",
+    "temperature": 2.0,
+    "lambda": 0.5,
+    "neural_scale": 0.6547863427934211,
+    "temperature_selection": [
+      {
+        "temperature": 0.5,
+        "loss": 16.478216215965343
+      },
+      {
+        "temperature": 1.0,
+        "loss": 8.76233314023893
+      },
+      {
+        "temperature": 2.0,
+        "loss": 5.7012432961188875
+      }
+    ],
+    "weight_selection": [
+      {
+        "weight": 0.0,
+        "loss": 5.7012432961188875
+      },
+      {
+        "weight": 0.25,
+        "loss": 5.603978958272359
+      },
+      {
+        "weight": 0.5,
+        "loss": 5.547943430586021
+      },
+      {
+        "weight": 1.0,
+        "loss": 5.634124793161345
+      },
+      {
+        "weight": 2.0,
+        "loss": 6.219615511318184
+      },
+      {
+        "weight": 4.0,
+        "loss": 8.449972709240788
+      }
+    ],
+    "queries": 57592,
+    "candidates": 168,
+    "base_contract": "f876d1e903818bcef7a23b6bffd06b526f3531d1f4f6f4bce847aa4915d2b370",
+    "implementation": {
+      "path": "[project]/scripts/history_calibration_v1/recursive.py",
+      "bytes": 18874
+    },
+    "temperature_receipt": {
+      "path": "[project]/results/history_calibration_v1/recursive/temperature.json",
+      "bytes": 854
+    },
+    "backend": {
+      "path": "[project]/results/history_calibration_v1/recursive/backend.json",
+      "bytes": 5961
+    },
+    "TEST_outcomes_used_for_selection": false,
+    "trajectory_rule": "Own full recursive DEV history for every weight; C-only history is temperature-invariant",
+    "objective": "equal_participant_conditional_gallery_log_loss",
+    "no_decoder_training": true
+  },
+  "base_contract": "f876d1e903818bcef7a23b6bffd06b526f3531d1f4f6f4bce847aa4915d2b370",
+  "calibration_receipt": {
+    "path": "[project]/results/history_calibration_v1/recursive/calibration.json",
+    "bytes": 1885
+  },
+  "backend": {
+    "path": "[project]/results/history_calibration_v1/recursive/backend.json",
+    "bytes": 5961
+  },
+  "arms": {
+    "selected_CN": {
+      "top1": 0.028044667224642345,
+      "top5": 0.11313138220124438,
+      "mrr": 0.08583091868365136,
+      "expected_tie_top1": 0.028044667224642345,
+      "log_loss": 5.823437842182694,
+      "emitted_top1": 0.028044667224642345
+    },
+    "old_parameter_CN": {
+      "top1": 0.028044667224642345,
+      "top5": 0.11313138220124438,
+      "mrr": 0.08583091868365136,
+      "expected_tie_top1": 0.028044667224642345,
+      "log_loss": 5.823437842182694,
+      "emitted_top1": 0.028044667224642345
+    },
+    "self_C": {
+      "top1": 0.03020235147031604,
+      "top5": 0.096549738228325,
+      "mrr": 0.07829185136102604,
+      "expected_tie_top1": 0.03020235147031604,
+      "log_loss": 6.228943577229858,
+      "emitted_top1": 0.03020235147031604
+    }
+  },
+  "paired_effects": {
+    "selected_CN-minus-old_parameter_CN": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "mrr": 0.0,
+      "expected_tie_top1": 0.0,
+      "log_loss": 0.0,
+      "emitted_top1": 0.0
+    },
+    "selected_CN-minus-self_C": {
+      "top1": -0.0021576842456736923,
+      "top5": 0.01658164397291933,
+      "mrr": 0.007539067322625277,
+      "expected_tie_top1": -0.0021576842456736923,
+      "log_loss": -0.40550573504715587,
+      "emitted_top1": -0.0021576842456736923
+    }
+  },
+  "query_metrics": {
+    "path": "[scratch]/experiments/word/history_calibration_v1/recursive/test_metrics.npz",
+    "bytes": 2298508
+  },
+  "matched_old_parameter_anchor": true,
+  "TEST_outcome_selection": false,
+  "limitations": [
+    "No decoder training or new checkpoint fitting",
+    "No TEST outcome-based calibration or configuration selection",
+    "DEV and TEST native candidate menus remain separate",
+    "Same-split completed past only; group reset; no current truth in histories",
+    "Historical TEST already inspected: retrospective analysis, not fresh confirmation",
+    "Original raw-signal overlap and offline access persist",
+    "A shared_C contains earlier neural information",
+    "Existing mixed CPU/GPU TEST import keeps exact group provenance; any new recursive TEST uses current backend and reports parity"
+  ],
+  "scope": "Retrospective recursive system comparison; no fresh confirmation",
+  "utc": "2026-10-20T00:58:32.265344+00:00"
+}

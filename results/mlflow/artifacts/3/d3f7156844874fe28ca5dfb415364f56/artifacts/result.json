@@ -1,0 +1,26 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 0.03448275849223137,
+    "child runs/main score lowest": 0.03448275849223137,
+    "child runs/main score mean": 0.03448275849223137,
+    "child runs/with a main score": 1.0
+  },
+  "mlflow_end_time_ms": 1791254292000,
+  "mlflow_start_time_ms": 1791142968000,
+  "name": "Sensor, timing and baseline comparisons for EEG typing",
+  "params": {},
+  "run_id": "d3f7156844874fe28ca5dfb415364f56",
+  "source_end_time_ms": 1791254292000,
+  "source_start_time_ms": 1791142968000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "test balanced key accuracy, released EEGNet recipe",
+    "mlflow.runName": "Sensor, timing and baseline comparisons for EEG typing",
+    "neuroai.family": "typing",
+    "neuroai.source_end_time_ms": "1791254292000",
+    "neuroai.source_start_time_ms": "1791142968000",
+    "record_kind": "study"
+  }
+}

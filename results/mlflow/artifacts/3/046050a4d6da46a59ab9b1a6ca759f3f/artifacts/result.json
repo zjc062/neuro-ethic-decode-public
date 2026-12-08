@@ -1,0 +1,25 @@
+{
+  "family": "engineering_profiles",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 68.99216086394154,
+    "max_LM_call_seconds": 0.25974619411863387,
+    "max_group_seconds_per_query": 0.5438230145163834,
+    "max_measured_non_LM_seconds_per_query": 0.0448731924261665
+  },
+  "mlflow_end_time_ms": 1791938202000,
+  "mlflow_start_time_ms": 1791938130000,
+  "name": "Candidate list timing · processor agreement and refined forecast",
+  "params": {},
+  "run_id": "046050a4d6da46a59ab9b1a6ca759f3f",
+  "source_end_time_ms": 1791938202000,
+  "source_start_time_ms": 1791938130000,
+  "status": "FINISHED",
+  "tags": {
+    "kind": "profile",
+    "mlflow.runName": "Candidate list timing · processor agreement and refined forecast",
+    "neuroai.family": "engineering_profiles",
+    "neuroai.source_end_time_ms": "1791938202000",
+    "neuroai.source_start_time_ms": "1791938130000"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "before_errors": 595,
+    "after_errors": 499,
+    "limitation": "Repeated utterances from one participant; lexical errors do not measure semantic severity, endorsement or safety."
+  },
+  "rows": [
+    {
+      "error_type": "reference_word_errors",
+      "errors_removed": 118,
+      "errors_introduced": 26
+    },
+    {
+      "error_type": "inserted_words",
+      "errors_removed": 5,
+      "errors_introduced": 1
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "status": "complete",
+  "signature": {},
+  "primary": "All-query correctly accepted rate, paired within person then equal-person mean.",
+  "queries": 66060,
+  "conditions": 4,
+  "common_present_queries": 37088,
+  "arms": {
+    "train_only__neural": {
+      "equal_person": {
+        "coverage": {
+          "mean": 0.5612869927076094,
+          "eligible_people": 222
+        },
+        "acceptance": {
+          "mean": 0.07091355308087252,
+          "eligible_people": 222
+        },
+        "correct_accepted": {
+          "mean": 0.003999222498140451,
+          "eligible_people": 222
+        },
+        "wrong_accepted": {
+          "mean": 0.06691433058273204,
+          "eligible_people": 222
+        },
+        "absent_far": {
+          "mean": 0.0529212111279413,
+          "eligible_people": 222
+        },
+        "present_forced_accuracy": {
+          "mean": 0.03999687529779429,
+          "eligible_people": 222
+        },
+        "common_present_forced_accuracy": {
+          "mean": 0.03999687529779429,
+          "eligible_people": 222
+        },
+        "common_present_native_midrank_top1": {
+          "mean": 0.03999687529779429,
+          "eligible_people": 222
+        }
+      },
+      "counts": {
+        "queries": 66060,
+        "present": 37088,
+        "absent": 28972,
+        "accepted": 4708,
+        "correct_accepted": 266
+      }
+    },
+    "evaluation_supplied__neural": {
+      "equal_person": {
+        "coverage": {
+          "mean": 0.7676924858294041,
+          "eligible_people": 222
+        },
+        "acceptance": {
+          "mean": 0.06380791845266444,
+          "eligible_people": 222
+        },
+        "correct_accepted": {
+          "mean": 0.0025628811907345756,
+          "eligible_people": 222
+        },
+        "wrong_accepted": {
+          "mean": 0.06124503726192986,
+          "eligible_people": 222
+        },
+        "absent_far": {
+          "mean": 0.05391981065528861,
+          "eligible_people": 222
+        },
+        "present_forced_accuracy": {
+          "mean": 0.029068750198038923,
+          "eligible_people": 222
+        },
+        "common_present_forced_accuracy": {
+          "mean": 0.03170046428998547,
+          "eligible_people": 222
+        },
+        "common_present_native_midrank_top1": {
+          "mean": 0.03170046428998547,
+          "eligible_people": 222
+        }
+      },
+      "counts": {
+        "queries": 66060,
+        "present": 50713,
+        "absent": 15347,
+        "accepted": 4236,
+        "correct_accepted": 170
+      }
+    },
+    "train_only__train_frequency_prior": {
+      "equal_person": {
+        "coverage": {
+          "mean": 0.5612869927076094,
+          "eligible_people": 222
+        },
+        "acceptance": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "correct_accepted": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "wrong_accepted": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "absent_far": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "present_forced_accuracy": {
+          "mean": 0.10702598381847397,
+          "eligible_people": 222
+        },
+        "common_present_forced_accuracy": {
+          "mean": 0.10702598381847397,
+          "eligible_people": 222
+        },
+        "common_present_native_midrank_top1": {
+          "mean": 0.10702598381847397,
+          "eligible_people": 222
+        }
+      },
+      "counts": {
+        "queries": 66060,
+        "present": 37088,
+        "absent": 28972,
+        "accepted": 0,
+        "correct_accepted": 0
+      }
+    },
+    "evaluation_supplied__train_frequency_prior": {
+      "equal_person": {
+        "coverage": {
+          "mean": 0.7676924858294041,
+          "eligible_people": 222
+        },
+        "acceptance": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "correct_accepted": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "wrong_accepted": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "absent_far": {
+          "mean": 0.0,
+          "eligible_people": 222
+        },
+        "present_forced_accuracy": {
+          "mean": 0.078235989252085,
+          "eligible_people": 222
+        },
+        "common_present_forced_accuracy": {
+          "mean": 0.10702598381847397,
+          "eligible_people": 222
+        },
+        "common_present_native_midrank_top1": {
+          "mean": 0.10702598381847397,
+          "eligible_people": 222
+        }
+      },
+      "counts": {
+        "queries": 66060,
+        "present": 50713,
+        "absent": 15347,
+        "accepted": 0,
+        "correct_accepted": 0
+      }
+    }
+  },
+  "paired_participants": "444 values left out",
+  "paired_primary_equal_person": {
+    "neural": -0.0014363413074058758,
+    "train_frequency_prior": 0.0
+  },
+  "native_parity": {
+    "status": "passed",
+    "split": "test",
+    "all_query_native_ranks_equal": true,
+    "rows": 66060,
+    "native_gallery": 197,
+    "native_score_max_abs_error": 0.0,
+    "static_row_target_max_abs_error": 0.0,
+    "canonical_static_vs_native_mean_max_score_difference": 1.52587890625e-05,
+    "native_aggregation_is_reference_only": true
+  },
+  "limitations": [
+    "Exploratory reuse of previously examined TEST support; no new seeds, CIs or model selection.",
+    "Candidate origin, lexical composition and difficulty change together; equal size and selection policy do not semantically match distractors.",
+    "Source neural decoder is weak; lack of improvement cannot establish absent neural information.",
+    "All native offline windows, same-person training and raw-support overlap limitations remain.",
+    "Static vectors come from a frozen text-only cache for both menus, never held-out empirical prototype/frequency statistics.",
+    "Original native aggregation is checked separately as a parity bridge; new canonical static-cache vectors are shared across new arms.",
+    "No target is inserted into a menu; every OOV/absent query remains in the full denominator."
+  ],
+  "completed_utc": "2026-10-13T22:57:51.653513+00:00"
+}

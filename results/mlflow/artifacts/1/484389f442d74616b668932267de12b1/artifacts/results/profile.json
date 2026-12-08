@@ -1,0 +1,215 @@
+{
+  "status": "passed",
+  "static_contract": {
+    "files": [
+      {
+        "path": "[project]/configs/sentence_clipping_v1.json",
+        "bytes": 2038
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/clipping_run.py",
+        "bytes": 14448
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/clipping_core.py",
+        "bytes": 2664
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/clipping.sbatch",
+        "bytes": 371
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/data.py",
+        "bytes": 8551
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/train.py",
+        "bytes": 11656
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/manifest.py",
+        "bytes": 6768
+      },
+      {
+        "path": "[project]/scripts/access_conditions_v1/dose_metadata.py",
+        "bytes": 4900
+      },
+      {
+        "path": "[project]/scripts/sentence_transfer_calibration_v1_data.py",
+        "bytes": 16216
+      },
+      {
+        "path": "[project]/scripts/typing_official_ablation_v2_train.py",
+        "bytes": 25184
+      },
+      {
+        "path": "[project]/scripts/env.sh",
+        "bytes": 871
+      }
+    ],
+    "config": {
+      "proposal_id": "E-SCALE-CLIP",
+      "scope": "Sentence native clipping retained/full/residual at fixedsourceTRAINnormalization only; recordwide-vsTRAINscaler access remains separate",
+      "seed": 33,
+      "arms": [
+        "retained",
+        "full",
+        "residual"
+      ],
+      "scratch": "[scratch]/experiments/sentence/clipping_v1",
+      "results": "[project]/results/sentence_clipping_v1",
+      "profile_steps_per_arm": 5,
+      "budget": {
+        "profile_cpu_hours": 2,
+        "gpu_hours": 0,
+        "full": "Measuredrelease afterprofile"
+      },
+      "primary": "Equal-person nativeTop1 retained-minus-unclippedfull on same246futurequeries; residual-minus-full separately",
+      "fit": "Reuse12native retainedsourcebest;24newsourcefits fromseed33 initializer; samenative max40epochs/patience5 sourceVALtop5/OneCycle40epochhorizon; no adaptation ornewselection",
+      "representation": "Full defined afterexactnativefloat32sourceRobuststandardization; widenfloat64, K=clip20,R=full−K; prequantizationjoint recoversfull andaliasesfullfit. Separatelycastcomponents numericalerror reported.",
+      "limits": [
+        "Weakcrossperson sourcecontent anchor; noabsenceofcalibration/neuralinformation claim.",
+        "Residualpredictiveness canreflectartifacts orusefulinformation; not signal/noisefraction.",
+        "Selectionopportunities match; actualepochs/updates maydiffer and are reported, notdosematchedtraining.",
+        "Samequerylocalfilteringandpurgedidentities asADD04; doesnotmeasureallupstreampreprocessingloss.",
+        "Recordwide-vsTRAINnormalization scope is stillopen; thisbranch fixes sourceTRAINRobustScaler.",
+        "PreviouslyexaminedTEST exploratory, onefrozenseed,noadditionalCI."
+      ]
+    },
+    "runtime": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.7.1",
+      "braindecode": "1.8.1",
+      "threadpoolctl": "3.7.0"
+    }
+  },
+  "person": "Hollenstein2018Zuco/ZAB",
+  "native_validation": {
+    "top1": 0.015232292003929615,
+    "top5": 0.09786748141050339,
+    "loss": 4.2165952576813766,
+    "n": 2626
+  },
+  "runtime": {
+    "python": {
+      "path": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+      "bytes": 30975640
+    },
+    "python_version": "3.12.15",
+    "packages": {
+      "numpy": {
+        "version": "2.3.5",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy/__init__.py"
+      },
+      "scipy": {
+        "version": "1.18.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy/__init__.py"
+      },
+      "sklearn": {
+        "version": "1.9.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/sklearn/__init__.py"
+      },
+      "torch": {
+        "version": "2.7.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/__init__.py"
+      },
+      "braindecode": {
+        "version": "1.8.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/__init__.py"
+      }
+    },
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "version": null
+      }
+    ],
+    "libraries": [
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "bytes": 25034001
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "bytes": 253289
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "bytes": 25094609
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "bytes": 254273
+      }
+    ]
+  },
+  "native_retained_loader_parity": true,
+  "initializer_parity": true,
+  "steps_per_engineering_arm": 5,
+  "engineering_fits_discarded": 2,
+  "step_seconds": [
+    1.29112494783476,
+    1.085012646857649,
+    1.102661268087104,
+    1.079591040033847,
+    1.1114270179532468,
+    0.653546464862302,
+    0.6562955030240119,
+    0.6571135809645057,
+    0.6582443139050156,
+    0.6464237670879811
+  ],
+  "source_validation_seconds": 12.468923698877916,
+  "projected_full_cpu_seconds_2x": 485813.71488928795,
+  "worst_case_source_updates": 178400,
+  "diagnostics": {
+    "full": {
+      "values_checked": 17694720,
+      "nonzero_residual_values": 0,
+      "residual_nonzero_fraction": 0.0,
+      "separately_quantized_joint_max_relative_error": 0.0,
+      "prequantization_joint_recovers_native_standardized_float32": true
+    },
+    "residual": {
+      "values_checked": 17694720,
+      "nonzero_residual_values": 0,
+      "residual_nonzero_fraction": 0.0,
+      "separately_quantized_joint_max_relative_error": 0.0,
+      "prequantization_joint_recovers_native_standardized_float32": true
+    }
+  }
+}

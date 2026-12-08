@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "metric": "BERTScore_recall_unrescaled",
+    "direction": "higher_is_better",
+    "independent_unit": "participant",
+    "participants": 3,
+    "shared_test_stories": 1,
+    "uncertainty": "Descriptive only. No confidence interval; overlapping windows are not independent people or stories.",
+    "interpretation": [
+      "All plotted conditions use training-set word-rate timing and the test-run duration; no response values supply this timing.",
+      "Prior keeps the same language model, vocabulary filters, beam width and self-generated history but omits the recording semantic score.",
+      "High unrescaled similarity without the recording is not a fraction of content supplied by the prior."
+    ],
+    "aggregation": "Saved group summaries; mean and intervals copied without recomputation.",
+    "value_scale": "All probabilities, error rates, accuracies and their differences are fractions unless a field explicitly says percent or percentage_points. Multiply by 100 for percent display. CLIP cosine, BERTScore and log-loss retain native units."
+  },
+  "rows": [
+    {
+      "id": "prior_train_timing",
+      "label": "Language model only",
+      "mean": 0.779444802364984,
+      "selection": "absolute_by_person: condition=prior_train_timing; metrics/native20s/bert_recall; mean_absolute/native20s/prior_train_timing/bert_recall"
+    },
+    {
+      "id": "shifted_train_timing",
+      "label": "Time-shifted recording",
+      "mean": 0.7912712287380542,
+      "selection": "absolute_by_person: condition=shifted_train_timing; metrics/native20s/bert_recall; mean_absolute/native20s/shifted_train_timing/bert_recall"
+    },
+    {
+      "id": "aligned_train_timing",
+      "label": "Correctly paired recording",
+      "mean": 0.8076263305137256,
+      "selection": "absolute_by_person: condition=aligned_train_timing; metrics/native20s/bert_recall; mean_absolute/native20s/aligned_train_timing/bert_recall"
+    }
+  ]
+}

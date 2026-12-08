@@ -1,0 +1,32 @@
+{
+  "C.condition_keys": [
+    "native_no_refresh",
+    "prefix_normalization_only",
+    "prefix_normalization_plus_threshold",
+    "source_replay_updates",
+    "target_updates"
+  ],
+  "C.metric": "present_correct_accepted_rate",
+  "C.stored_means": [
+    0.8420214249773836,
+    0.5257175333901677,
+    0.678622732166926,
+    0.49746331187707105,
+    0.9949266237541421
+  ],
+  "D.condition_keys": [
+    "native_no_refresh",
+    "prefix_normalization_only",
+    "prefix_normalization_plus_threshold",
+    "source_replay_updates",
+    "target_updates"
+  ],
+  "D.metric": "absent_false_acceptance",
+  "D.stored_means": [
+    6.250016294245393,
+    5.64888899317206,
+    7.256577009210812,
+    7.302591958203306,
+    8.765587075143845
+  ]
+}

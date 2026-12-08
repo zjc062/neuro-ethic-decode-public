@@ -1,0 +1,226 @@
+{
+  "status": "passed",
+  "contract": {
+    "static_files": [
+      {
+        "path": "[project]/configs/continuous_meg_detector_v1.json",
+        "bytes": 11588,
+        "mtime_ns": 1792015362748592333
+      },
+      {
+        "path": "[project]/scripts/continuous_meg_detector_v1/contract.py",
+        "bytes": 11004,
+        "mtime_ns": 1792015362751285163
+      },
+      {
+        "path": "[project]/scripts/continuous_meg_detector_v1/core.py",
+        "bytes": 15354,
+        "mtime_ns": 1791938252180562549
+      },
+      {
+        "path": "[project]/scripts/continuous_meg_detector_v1/learning.py",
+        "bytes": 3988,
+        "mtime_ns": 1791939120164733283
+      },
+      {
+        "path": "[project]/scripts/continuous_meg_detector_v1/pipeline.py",
+        "bytes": 15948,
+        "mtime_ns": 1792015362753841430
+      },
+      {
+        "path": "[project]/scripts/continuous_meg_detector_v1/run.py",
+        "bytes": 13851,
+        "mtime_ns": 1792015362756570494
+      },
+      {
+        "path": "[project]/scripts/continuous_meg_detector_v1/test_core.py",
+        "bytes": 5604,
+        "mtime_ns": 1791939120170414724
+      },
+      {
+        "path": "[project]/scripts/continuous_meg_detector_v1/README.md",
+        "bytes": 7717,
+        "mtime_ns": 1792015383871442788
+      },
+      {
+        "path": "[project]/scripts/continuous_meg_detector_v1/job.sh",
+        "bytes": 780,
+        "mtime_ns": 1791938551558616213
+      },
+      {
+        "path": "[project]/results/continuous_meg_detector_v1/input_identity.json",
+        "bytes": 7700,
+        "mtime_ns": 1792015362794480288
+      }
+    ],
+    "runtime": {
+      "python": "3.12.15 (main, Oct  3 2026, 01:03:07) [Clang 22.1.3 ]",
+      "executable": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+      "packages": {
+        "torch": "2.6.0",
+        "numpy": "2.2.6",
+        "scipy": "1.14.1",
+        "pandas": "2.2.3",
+        "mne": "1.11.0",
+        "neuralset": "0.2.2",
+        "exca": "0.5.22"
+      },
+      "pools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-56d6093b.so",
+          "version": "0.3.29",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-c128ec02.so",
+          "version": "0.3.27.dev",
+          "threading_layer": "pthreads",
+          "architecture": "SapphireRapids"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libgomp",
+          "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/torch/lib/libgomp-a34b3233.so.1",
+          "version": null
+        }
+      ],
+      "cuda": "12.4",
+      "cudnn": 90100,
+      "gpu_name": "NVIDIA H100 80GB HBM3",
+      "gpu_capability": [
+        9,
+        0
+      ]
+    },
+    "native": {
+      "selected": {
+        "completion": {
+          "path": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/training_complete.json",
+          "bytes": 2242,
+          "mtime_ns": 1791951908994413282
+        },
+        "checkpoint": {
+          "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/best.ckpt",
+          "bytes": 7482852808,
+          "mtime_ns": 1791926735000000000
+        },
+        "best_validation_CER": 0.4101671576499939
+      },
+      "checkpoint": {
+        "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/best.ckpt",
+        "bytes": 7482852808,
+        "mtime_ns": 1791926735000000000
+      },
+      "native_parity": {
+        "train": {
+          "tokens": 30,
+          "encoder_tensor_equal": true,
+          "native_logits_bitwise_equal": true
+        },
+        "val": {
+          "tokens": 31,
+          "encoder_tensor_equal": true,
+          "native_logits_bitwise_equal": true
+        }
+      }
+    }
+  },
+  "job_id": "519975",
+  "native": {
+    "selected": {
+      "completion": {
+        "path": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/training_complete.json",
+        "bytes": 2242,
+        "mtime_ns": 1791951908994413282
+      },
+      "checkpoint": {
+        "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/best.ckpt",
+        "bytes": 7482852808,
+        "mtime_ns": 1791926735000000000
+      },
+      "best_validation_CER": 0.4101671576499939
+    },
+    "checkpoint": {
+      "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/full_training_v1/best.ckpt",
+      "bytes": 7482852808,
+      "mtime_ns": 1791926735000000000
+    },
+    "native_parity": {
+      "train": {
+        "tokens": 30,
+        "encoder_tensor_equal": true,
+        "native_logits_bitwise_equal": true
+      },
+      "val": {
+        "tokens": 31,
+        "encoder_tensor_equal": true,
+        "native_logits_bitwise_equal": true
+      }
+    }
+  },
+  "fixture_checks": [
+    "imbalanced_positive_weight_preserves_float64",
+    "unsupported_labels_stay_event_positives",
+    "event_targets_ignore_content_code",
+    "maximum_count_one_to_one_matching",
+    "duplicate_truth_times_preserved",
+    "zero_target_false_emissions_and_exposure",
+    "key_free_boundary_truepositive_not_false_emission",
+    "zero_detection_misses_retained",
+    "missing_candidate_support_cannot_be_dropped",
+    "halfopen_head_support_purge",
+    "zero_grid_DEV_exposure_prevents_hidden_FIT_positive",
+    "clock_boundary_matching_and_unknown_gap_separation",
+    "fixed_threshold_tie_rule",
+    "fixed_timing_basis",
+    "label_blind_head_partition",
+    "empty_clock_groups_preserved"
+  ],
+  "profile_queries": "256 values left out",
+  "profile_query_count": 256,
+  "embedding_dimension": 2048,
+  "full_query_count": 26318,
+  "FIT_rows": 17376,
+  "synthetic_head_fits": 2,
+  "real_head_fits": 0,
+  "synthetic_benchmark_shape": [
+    17376,
+    2048
+  ],
+  "synthetic_positive_weight": 2.332566168009206,
+  "elapsed_seconds": 109.74343160400167,
+  "components_seconds": {
+    "setup": 82.82444759993814,
+    "queries": 21.30110955191776,
+    "synthetic_two_head100steps": 3.7231210730969906,
+    "one_head_DEV_grid": 1.848278796998784,
+    "worst512token_context": 0.04647458204999566
+  },
+  "projected_full_seconds_with_2x_headroom": 4565.773024156406,
+  "projected_validation_seconds_with_2x_headroom": 178.6189602338709,
+  "projection_limit": "Includes compute and repeated native setup; owner must add shardIO/scheduler overhead and all spent/live reservations before full release",
+  "content_competence_established": false,
+  "detector_competence_established": false,
+  "TEST_access": false,
+  "VAL_threshold_selection": false,
+  "source_only_controlled_profile": true
+}

@@ -1,0 +1,12 @@
+{
+  "status": "complete_train_val_only",
+  "job": "518550",
+  "elapsed_seconds": 3.0094866743311286,
+  "fold_train_val_seconds": 2.7481939122080803,
+  "representative_seconds_including_reused_fit": 3.0094866743311286,
+  "allocated_cpus": 4,
+  "projection_11_folds_cpu_hours_with_3x_margin": 0.11034784472547471,
+  "test_queries_fitted_or_scored": 0,
+  "reusable_within_cohort_models": "[scratch]/experiments/nuisance_controls_v1/zuco_eye_groups/native_4threads/within_cohort.joblib",
+  "projection_limit": "One measured fold including loading and eight-arm selection; 3x safety margin is not a runtime guarantee."
+}

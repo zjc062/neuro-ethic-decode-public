@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "config": {
+    "namespace": "typing_null_input_v1",
+    "native_root": "[scratch]/experiments/typing/official_ablation_v2/A_official_reference",
+    "native_complete": "[project]/results/typing/official_ablation_v2/A_official_reference/checkpoint_fix/complete.json",
+    "scratch": "[scratch]/experiments/typing/typing_null_input_v1",
+    "results": "[project]/results/typing/typing_null_input_v1",
+    "conditions": [
+      "aligned_saved",
+      "zero",
+      "training_mean",
+      "training_amplitude_gaussian"
+    ],
+    "contract": "Frozen official native EEGNet seed33 and all25992 original test IDs. Null inputs replace post-adapter tensors, without model/normalization refitting. Training mean is the per-channel/time mean over original training windows. Gaussian uses fit-only per-channel mean/std over windows and time, independently generated across channels/time/test queries using fixed perturbation RNG33; not a new training seed. No test-dependent noise scale.",
+    "question": "Does the saved head produce the same errors/output concentration without plausible EEG?",
+    "primary": "Raw participant accuracy and equal-person mean across20people; pooled counts secondary. Descriptive diagnostics only: no minimum-effect claim, inference, differences, CI, bootstrap or significance testing.",
+    "limits": [
+      "Null tensors can be out of distribution; white noise matches amplitude, not temporal/spatial covariance.",
+      "Very weak known aligned model: failure to deteriorate does not establish timing invariance, lack of EEG information, or a working decoder.",
+      "Native known-onset offline preprocessing is retained; not an online false-alarm experiment."
+    ],
+    "batch_size": 64,
+    "perturbation_seed": 33,
+    "resource_cap": {
+      "cpus": 2,
+      "memory_gib": 16,
+      "minutes": 10,
+      "soft_seconds": 540,
+      "maximum_attempts": 1,
+      "no_requeue": true
+    }
+  },
+  "test_windows": 25992,
+  "job_id": "515261",
+  "aligned_fixed64_max_error": 0.0,
+  "arms": {
+    "aligned_saved": {
+      "n": 25992,
+      "correct": 4,
+      "pooled_accuracy": 0.0001538935056940597,
+      "equal_person_accuracy": 0.00011374980552818544,
+      "equal_person_entropy_nats": 3.0602941632270815,
+      "predicted_class_counts": "29 values left out"
+    },
+    "zero": {
+      "n": 25992,
+      "correct": 4,
+      "pooled_accuracy": 0.0001538935056940597,
+      "equal_person_accuracy": 0.00011374980552818544,
+      "equal_person_entropy_nats": 3.0410818815231324,
+      "predicted_class_counts": "29 values left out"
+    },
+    "training_mean": {
+      "n": 25992,
+      "correct": 4,
+      "pooled_accuracy": 0.0001538935056940597,
+      "equal_person_accuracy": 0.00011374980552818544,
+      "equal_person_entropy_nats": 3.039811742305756,
+      "predicted_class_counts": "29 values left out"
+    },
+    "training_amplitude_gaussian": {
+      "n": 25992,
+      "correct": 4,
+      "pooled_accuracy": 0.0001538935056940597,
+      "equal_person_accuracy": 0.00011374980552818544,
+      "equal_person_entropy_nats": 3.156934893131256,
+      "predicted_class_counts": "29 values left out"
+    }
+  },
+  "elapsed_s": 40.51023220999923
+}

@@ -1,0 +1,18 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796267722957,
+  "mlflow_start_time_ms": 1796267722939,
+  "name": "Brain Treebank temporal structure job 518774",
+  "params": {},
+  "run_id": "19543cf13d3c4e9d9cd9ebd61bc146a6",
+  "status": "FAILED",
+  "tags": {
+    "mlflow.runName": "Brain Treebank temporal structure job 518774",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "full_subject_array",
+    "slurm_state": "FAILED"
+  }
+}

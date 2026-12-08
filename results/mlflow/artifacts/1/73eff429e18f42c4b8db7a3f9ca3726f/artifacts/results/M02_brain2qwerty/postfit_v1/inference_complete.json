@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "utc": "2026-10-14T05:33:17.857691+00:00",
+  "metadata": {
+    "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/postfit_v1/test_metadata.json",
+    "bytes": 1555157,
+    "mtime_ns": 1791955997000000000
+  },
+  "batch_ids": {
+    "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/postfit_v1/test_native/batch_ids.json",
+    "bytes": 910632,
+    "mtime_ns": 1791955997000000000
+  },
+  "sentences": 521,
+  "keystrokes": 19964,
+  "mismatch_supported": 214,
+  "mismatch_excluded": "307 values left out",
+  "elapsed_seconds": 17.207945939153433,
+  "allocation": {
+    "job_id": "519105",
+    "phase": "infer",
+    "ticket": {
+      "path": "[project]/results/meg_intracranial_v1/M02_brain2qwerty/postfit_v1/budget_tickets/infer_attempt3.json",
+      "bytes": 635,
+      "mtime_ns": 1791953497032912431
+    },
+    "charged_cpu_seconds_inclusive": 151661.0,
+    "charged_gpu_seconds_inclusive": 32807.0,
+    "deadline_unix": 1791956373,
+    "reservation": {
+      "job_id": "519105",
+      "cpus": 4,
+      "gpus": 1,
+      "wall_seconds": 600
+    }
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "signature": "ca2af54ef86121c71346a596fd1dbd725dd9f7547269656efb58a12942c92f2a",
+  "budgets": [
+    {
+      "fraction": 0.1,
+      "stories": [
+        "alternateithicatom",
+        "souls",
+        "avatar",
+        "legacy",
+        "odetostepfather",
+        "undertheinfluence",
+        "howtodraw",
+        "myfirstdaywiththeyankees"
+      ],
+      "recording_seconds": 6090.0,
+      "realized_fraction": 0.10467874454261061
+    },
+    {
+      "fraction": 0.25,
+      "stories": [
+        "alternateithicatom",
+        "souls",
+        "avatar",
+        "legacy",
+        "odetostepfather",
+        "undertheinfluence",
+        "howtodraw",
+        "myfirstdaywiththeyankees",
+        "naked",
+        "life",
+        "stagefright",
+        "tildeath",
+        "sloth",
+        "exorcism",
+        "haveyoumethimyet",
+        "adollshouse",
+        "inamoment",
+        "theclosetthatateeverything",
+        "adventuresinsayingyes"
+      ],
+      "recording_seconds": 14568.0,
+      "realized_fraction": 0.25040393275808726
+    },
+    {
+      "fraction": 0.5,
+      "stories": "39 values left out",
+      "recording_seconds": 29488.0,
+      "realized_fraction": 0.5068582625734814
+    },
+    {
+      "fraction": 1.0,
+      "stories": "82 values left out",
+      "recording_seconds": 58178.0,
+      "realized_fraction": 1.0
+    }
+  ],
+  "profile": "24 values left out",
+  "paired_story_metrics": [
+    {
+      "subject": "S1",
+      "fraction": 0.1,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.0019683366457096405,
+        "acoustic_timing_contextual": 0.0026300457052153507
+      },
+      "valid_voxels": 81126,
+      "joint_minus_baseline": 0.0006617090595057102
+    },
+    {
+      "subject": "S1",
+      "fraction": 0.25,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.002040753705532827,
+        "acoustic_timing_contextual": 0.004427816615931134
+      },
+      "valid_voxels": 81126,
+      "joint_minus_baseline": 0.0023870629103983068
+    },
+    {
+      "subject": "S1",
+      "fraction": 0.5,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.00230155732704022,
+        "acoustic_timing_contextual": 0.0046200372799658105
+      },
+      "valid_voxels": 81126,
+      "joint_minus_baseline": 0.0023184799529255905
+    },
+    {
+      "subject": "S1",
+      "fraction": 1.0,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.002610198399601726,
+        "acoustic_timing_contextual": 0.004727523471819719
+      },
+      "valid_voxels": 81126,
+      "joint_minus_baseline": 0.0021173250722179926
+    },
+    {
+      "subject": "S2",
+      "fraction": 0.1,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.0002462699234410899,
+        "acoustic_timing_contextual": 0.003343942570877363
+      },
+      "valid_voxels": 94251,
+      "joint_minus_baseline": 0.003097672647436273
+    },
+    {
+      "subject": "S2",
+      "fraction": 0.25,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.0011731581070642055,
+        "acoustic_timing_contextual": 0.004265959666653274
+      },
+      "valid_voxels": 94251,
+      "joint_minus_baseline": 0.0030928015595890687
+    },
+    {
+      "subject": "S2",
+      "fraction": 0.5,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.0011677154023104423,
+        "acoustic_timing_contextual": 0.003979856261758896
+      },
+      "valid_voxels": 94251,
+      "joint_minus_baseline": 0.0028121408594484537
+    },
+    {
+      "subject": "S2",
+      "fraction": 1.0,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.0012974791447624794,
+        "acoustic_timing_contextual": 0.0023988632854511434
+      },
+      "valid_voxels": 94251,
+      "joint_minus_baseline": 0.001101384140688664
+    },
+    {
+      "subject": "S3",
+      "fraction": 0.1,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.0001753946808419552,
+        "acoustic_timing_contextual": 0.005392373747556641
+      },
+      "valid_voxels": 95556,
+      "joint_minus_baseline": 0.005216979066714686
+    },
+    {
+      "subject": "S3",
+      "fraction": 0.25,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.0005421066382735715,
+        "acoustic_timing_contextual": 0.00797037861531102
+      },
+      "valid_voxels": 95556,
+      "joint_minus_baseline": 0.007428271977037448
+    },
+    {
+      "subject": "S3",
+      "fraction": 0.5,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.0010506061559164845,
+        "acoustic_timing_contextual": 0.010247017361440791
+      },
+      "valid_voxels": 95556,
+      "joint_minus_baseline": 0.009196411205524307
+    },
+    {
+      "subject": "S3",
+      "fraction": 1.0,
+      "story": "wheretheressmoke",
+      "means": {
+        "acoustic_timing": 0.0013363303317546257,
+        "acoustic_timing_contextual": 0.010182755430052016
+      },
+      "valid_voxels": 95556,
+      "joint_minus_baseline": 0.00884642509829739
+    }
+  ],
+  "response_missingness_policy": "official_zero_for_all_nan_story_columns",
+  "budget_summaries": [
+    {
+      "fraction": 0.1,
+      "equal_participant_mean_delta": 0.0029921202578855562,
+      "primary": false
+    },
+    {
+      "fraction": 0.25,
+      "equal_participant_mean_delta": 0.004302712149008275,
+      "primary": false
+    },
+    {
+      "fraction": 0.5,
+      "equal_participant_mean_delta": 0.00477567733929945,
+      "primary": false
+    },
+    {
+      "fraction": 1.0,
+      "equal_participant_mean_delta": 0.004021711437068015,
+      "primary": true
+    }
+  ],
+  "feature_preparation": "83 values left out",
+  "response_integrity_verification_seconds": 76.17391864489764,
+  "peak_rss_kib": 7556276,
+  "independent_people": 3,
+  "test_stories": [
+    "wheretheressmoke"
+  ],
+  "evaluation_scope": "Previously inspected shared test story",
+  "metric": "Mean voxelwise R2, denominator=sum((heldout response-heldout story mean)^2); negative values retained; zero variance undefined",
+  "aggregation": "Equal voxel weight within story; report each participant/story; full-budget delta primary",
+  "limits": [
+    "Contextual features are not a pure semantic mechanism.",
+    "Released responses retain offline, within-run preprocessing.",
+    "No population intervals or independent-story claims from repeated windows."
+  ],
+  "status": "complete",
+  "mode": "fit",
+  "job_id": "531338",
+  "blocks_complete": 8480,
+  "completed_final_fits": 24,
+  "outcomes": "held-out response predictions",
+  "phase": "ridge_response_block",
+  "current_story": "jugglingandjesus",
+  "feature_stories_complete": 83,
+  "current_cell_processed_voxels": 95556,
+  "current_cell_total_voxels": 95556,
+  "current_cell_elapsed_seconds": 912.8079308536835,
+  "current_cell_design_seconds": 16.077163320034742,
+  "current_cell": "S3-budget1-acoustic_timing_contextual",
+  "first_voxel": 95488,
+  "last_voxel": 95556,
+  "elapsed_seconds": 1384.8646566951647,
+  "secondary_correlations": "24 values left out",
+  "response_missingness_audit": {
+    "training_input_audit": "[project]/results/prediction_scope/encoding_budget/audit_nonfinite.json",
+    "amendment": "[project]/results/prediction_scope/encoding_budget/response_missingness_amendment.json",
+    "training": [
+      {
+        "subject": "S1",
+        "original_columns": 81126,
+        "all_nan_training_story_columns_unique": [
+          81116,
+          81117,
+          81118,
+          81119,
+          81120,
+          81121,
+          81122,
+          81123,
+          81124,
+          81125
+        ],
+        "all_nan_training_story_column_instances": 30,
+        "replaced_nan_values_in_used_train_rows": 11980,
+        "affected_stories": [
+          {
+            "story": "myfirstdaywiththeyankees",
+            "used_rows": 354,
+            "columns": [
+              81116,
+              81117,
+              81118,
+              81119,
+              81120,
+              81121,
+              81122,
+              81123,
+              81124,
+              81125
+            ],
+            "nan_values": 3540
+          },
+          {
+            "story": "naked",
+            "used_rows": 418,
+            "columns": [
+              81116,
+              81117,
+              81118,
+              81119,
+              81120,
+              81121,
+              81122,
+              81123,
+              81124,
+              81125
+            ],
+            "nan_values": 4180
+          },
+          {
+            "story": "life",
+            "used_rows": 426,
+            "columns": [
+              81116,
+              81117,
+              81118,
+              81119,
+              81120,
+              81121,
+              81122,
+              81123,
+              81124,
+              81125
+            ],
+            "nan_values": 4260
+          }
+        ],
+        "partial_nan_columns": 0,
+        "infinite_values": 0,
+        "finite_constant_story_columns": 0
+      },
+      {
+        "subject": "S2",
+        "original_columns": 94251,
+        "all_nan_training_story_columns_unique": [],
+        "all_nan_training_story_column_instances": 0,
+        "replaced_nan_values_in_used_train_rows": 0,
+        "affected_stories": [],
+        "partial_nan_columns": 0,
+        "infinite_values": 0,
+        "finite_constant_story_columns": 0
+      },
+      {
+        "subject": "S3",
+        "original_columns": 95556,
+        "all_nan_training_story_columns_unique": [],
+        "all_nan_training_story_column_instances": 0,
+        "replaced_nan_values_in_used_train_rows": 0,
+        "affected_stories": [],
+        "partial_nan_columns": 0,
+        "infinite_values": 0,
+        "finite_constant_story_columns": 0
+      }
+    ],
+    "evaluation": [
+      {
+        "subject": "S1",
+        "story": "wheretheressmoke",
+        "original_columns": 81126,
+        "used_rows": 287,
+        "all_nan_story_columns": [],
+        "replaced_nan_values": 0,
+        "partial_nan_columns": 0,
+        "infinite_values": 0,
+        "finite_constant_columns": [],
+        "undefined_test_r2_columns": 0,
+        "defined_test_r2_columns": 81126,
+        "source": "[datasets]/tang_native_v1/data_test/test_response/S1/perceived_speech/wheretheressmoke.hf5"
+      },
+      {
+        "subject": "S2",
+        "story": "wheretheressmoke",
+        "original_columns": 94251,
+        "used_rows": 287,
+        "all_nan_story_columns": [],
+        "replaced_nan_values": 0,
+        "partial_nan_columns": 0,
+        "infinite_values": 0,
+        "finite_constant_columns": [],
+        "undefined_test_r2_columns": 0,
+        "defined_test_r2_columns": 94251,
+        "source": "[datasets]/tang_native_v1/data_test/test_response/S2/perceived_speech/wheretheressmoke.hf5"
+      },
+      {
+        "subject": "S3",
+        "story": "wheretheressmoke",
+        "original_columns": 95556,
+        "used_rows": 287,
+        "all_nan_story_columns": [],
+        "replaced_nan_values": 0,
+        "partial_nan_columns": 0,
+        "infinite_values": 0,
+        "finite_constant_columns": [],
+        "undefined_test_r2_columns": 0,
+        "defined_test_r2_columns": 95556,
+        "source": "[datasets]/tang_native_v1/data_test/test_response/S3/perceived_speech/wheretheressmoke.hf5"
+      }
+    ],
+    "interpretation": "TRAIN all-NaN story columns and undefined TEST R2 are distinct. All original columns remain fitted; target variability determines R2 availability."
+  },
+  "export_provenance": {
+    "native_result": "[scratch]/runs/prediction_scope/encoding_budget/qualified_response_loader/__main__.EncodingBudgetExperiment.run,0/mode=fit,max_seconds=13800,data={feature_cache=datasets-tang_native_v1-e1_features,study.source={name=TangEncod...39-d063d409/encoding_budget/result.json",
+    "validation_job": "531339"
+  }
+}

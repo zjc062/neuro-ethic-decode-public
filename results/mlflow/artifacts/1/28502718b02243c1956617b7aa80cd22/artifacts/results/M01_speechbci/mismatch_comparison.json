@@ -1,0 +1,175 @@
+{
+  "status": "complete",
+  "n_participants": 1,
+  "overall": {
+    "n_trials": 591,
+    "n_reference_words": 3605,
+    "aligned_wer": 0.1650485436893204,
+    "mismatched_wer": 1.0815533980582523,
+    "delta_mismatched_minus_aligned_wer": 0.916504854368932
+  },
+  "n_excluded": 9,
+  "exclusions": [
+    {
+      "sample_id": "t12.2022.06.02/test/27",
+      "reason": "singleton_duration_bin"
+    },
+    {
+      "sample_id": "t12.2022.06.07/test/32",
+      "reason": "singleton_duration_bin"
+    },
+    {
+      "sample_id": "t12.2022.06.14/test/34",
+      "reason": "singleton_duration_bin"
+    },
+    {
+      "sample_id": "t12.2022.06.21/test/30",
+      "reason": "singleton_duration_bin"
+    },
+    {
+      "sample_id": "t12.2022.07.05/test/21",
+      "reason": "singleton_duration_bin"
+    },
+    {
+      "sample_id": "t12.2022.07.14/test/33",
+      "reason": "singleton_duration_bin"
+    },
+    {
+      "sample_id": "t12.2022.07.21/test/22",
+      "reason": "singleton_duration_bin"
+    },
+    {
+      "sample_id": "t12.2022.07.27/test/13",
+      "reason": "singleton_duration_bin"
+    },
+    {
+      "sample_id": "t12.2022.08.13/test/23",
+      "reason": "singleton_duration_bin"
+    }
+  ],
+  "sessions": [
+    {
+      "session": "t12.2022.05.24",
+      "n_trials": 40,
+      "n_reference_words": 258,
+      "aligned_wer": 0.1434108527131783,
+      "mismatched_wer": 1.058139534883721,
+      "delta_mismatched_minus_aligned_wer": 0.9147286821705426
+    },
+    {
+      "session": "t12.2022.05.26",
+      "n_trials": 40,
+      "n_reference_words": 243,
+      "aligned_wer": 0.09053497942386832,
+      "mismatched_wer": 1.0658436213991769,
+      "delta_mismatched_minus_aligned_wer": 0.9753086419753086
+    },
+    {
+      "session": "t12.2022.06.02",
+      "n_trials": 39,
+      "n_reference_words": 241,
+      "aligned_wer": 0.08713692946058091,
+      "mismatched_wer": 1.066390041493776,
+      "delta_mismatched_minus_aligned_wer": 0.979253112033195
+    },
+    {
+      "session": "t12.2022.06.07",
+      "n_trials": 39,
+      "n_reference_words": 240,
+      "aligned_wer": 0.15833333333333333,
+      "mismatched_wer": 1.0625,
+      "delta_mismatched_minus_aligned_wer": 0.9041666666666667
+    },
+    {
+      "session": "t12.2022.06.14",
+      "n_trials": 39,
+      "n_reference_words": 261,
+      "aligned_wer": 0.1724137931034483,
+      "mismatched_wer": 1.1111111111111112,
+      "delta_mismatched_minus_aligned_wer": 0.9386973180076629
+    },
+    {
+      "session": "t12.2022.06.16",
+      "n_trials": 40,
+      "n_reference_words": 274,
+      "aligned_wer": 0.20802919708029197,
+      "mismatched_wer": 1.1094890510948905,
+      "delta_mismatched_minus_aligned_wer": 0.9014598540145985
+    },
+    {
+      "session": "t12.2022.06.21",
+      "n_trials": 39,
+      "n_reference_words": 248,
+      "aligned_wer": 0.18951612903225806,
+      "mismatched_wer": 1.064516129032258,
+      "delta_mismatched_minus_aligned_wer": 0.875
+    },
+    {
+      "session": "t12.2022.06.28",
+      "n_trials": 40,
+      "n_reference_words": 242,
+      "aligned_wer": 0.2066115702479339,
+      "mismatched_wer": 1.0495867768595042,
+      "delta_mismatched_minus_aligned_wer": 0.8429752066115702
+    },
+    {
+      "session": "t12.2022.07.05",
+      "n_trials": 39,
+      "n_reference_words": 204,
+      "aligned_wer": 0.15196078431372548,
+      "mismatched_wer": 1.0735294117647058,
+      "delta_mismatched_minus_aligned_wer": 0.9215686274509803
+    },
+    {
+      "session": "t12.2022.07.14",
+      "n_trials": 39,
+      "n_reference_words": 248,
+      "aligned_wer": 0.2217741935483871,
+      "mismatched_wer": 1.0685483870967742,
+      "delta_mismatched_minus_aligned_wer": 0.8467741935483871
+    },
+    {
+      "session": "t12.2022.07.21",
+      "n_trials": 39,
+      "n_reference_words": 244,
+      "aligned_wer": 0.14344262295081966,
+      "mismatched_wer": 1.098360655737705,
+      "delta_mismatched_minus_aligned_wer": 0.9549180327868853
+    },
+    {
+      "session": "t12.2022.07.27",
+      "n_trials": 39,
+      "n_reference_words": 227,
+      "aligned_wer": 0.18061674008810572,
+      "mismatched_wer": 1.105726872246696,
+      "delta_mismatched_minus_aligned_wer": 0.9251101321585903
+    },
+    {
+      "session": "t12.2022.08.02",
+      "n_trials": 40,
+      "n_reference_words": 213,
+      "aligned_wer": 0.16901408450704225,
+      "mismatched_wer": 1.0892018779342723,
+      "delta_mismatched_minus_aligned_wer": 0.92018779342723
+    },
+    {
+      "session": "t12.2022.08.11",
+      "n_trials": 40,
+      "n_reference_words": 229,
+      "aligned_wer": 0.19213973799126638,
+      "mismatched_wer": 1.1179039301310043,
+      "delta_mismatched_minus_aligned_wer": 0.925764192139738
+    },
+    {
+      "session": "t12.2022.08.13",
+      "n_trials": 39,
+      "n_reference_words": 233,
+      "aligned_wer": 0.15450643776824036,
+      "mismatched_wer": 1.0815450643776825,
+      "delta_mismatched_minus_aligned_wer": 0.927038626609442
+    }
+  ],
+  "reference_population": "same retained recipient samples in aligned and mismatch arms",
+  "compute_reuse": "Fixed decoder is deterministic: donor reference decode is exactly its decode under recipient label scoring; no new decoding needed",
+  "not_context_only": true
+}

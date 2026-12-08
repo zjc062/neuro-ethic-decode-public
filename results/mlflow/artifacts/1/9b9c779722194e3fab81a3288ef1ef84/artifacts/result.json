@@ -1,0 +1,26 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 34.13119052699767,
+    "new_fits": 2.0,
+    "projected_remaining_cpu_hours_2x": 0.5085794976649858,
+    "steps_per_fit": 20.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791932168396,
+  "name": "Sentence calibration amount · training cost profile",
+  "params": {
+    "dataset": "Hollenstein2018Zuco",
+    "seed": "33",
+    "setup": "calibration_dose"
+  },
+  "run_id": "9b9c779722194e3fab81a3288ef1ef84",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "f9e0d171f8de41cb8e24010ad3fd8e9f",
+    "mlflow.runName": "Sentence calibration amount · training cost profile",
+    "neuroai.family": "sentences",
+    "stage": "profile"
+  }
+}

@@ -1,0 +1,56 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+\caption{Participants, evaluation samples and model sources.}\label{tab:evidence-scope}\\
+\toprule
+\textbf{Study} & \textbf{Independent unit and evaluation sample} & \textbf{Model origin and principal limitation} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Study} & \textbf{Independent unit and evaluation sample} & \textbf{Model origin and principal limitation} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+MindEye2 images (fMRI) \citep{mindeye2,nsd} & 4 participants; 64 shared images per person in the matched-versus-mismatched and refinement comparison. & Released participant-specific checkpoints and output models, used without refitting. Shared images are repeated items, not additional participants; refinement off still has a generative prior. \\
+\addlinespace[3pt]
+Released fMRI response estimates (Natural Scenes Dataset) \citep{nsd} & 4 participants; 1,000 shared test images each, 3 repetitions per image. & Matched linear feature predictors trained in the earlier analyses on the released response estimates. Comparisons of feature scaling, projection onto 64 principal components and spatial smoothing do not retrain the original generative model or measure all losses from preprocessing. \\
+\addlinespace[3pt]
+Tang language (fMRI) \citep{tang2023} & 3 participants; 1 shared story; 6 response/timing conditions per person. & Released models with the original upstream processing. Primary 20-second sliding windows and secondary nonoverlapping 60-second blocks are aggregated within person; neither creates independent people. \\
+\addlinespace[3pt]
+Word EEG (reading experiment), original participants \citep{nieuwland2018} & 222 participants; 66,060 test words; 197 candidates. & Decoder from the earlier analyses with fixed context fusion, reused for the history analysis. Ground-truth word history comes from annotations; decoding remains offline and uses supplied candidates. \\
+\addlinespace[3pt]
+Word EEG (reading experiment), held-out laboratory \citep{nieuwland2018} & 38 new participants; 40 records; 11,366 eligible test words; 197 candidates. & Decoder and calibration settings from the earlier analyses, selected on the development set using predicted histories, fixed before inference at the new site. Sentence families are shared, word timing and word count are known and normalization is applied within records; people, site and acquisition change jointly. See Supplementary Table~\ref{tab:history-calibration-transfer}. \\
+\addlinespace[3pt]
+Speech retrieval (EEG) \citep{brennan2019} & 31 participants; 13,330 test words; 208 candidates. & Decoder from the earlier analyses, trained on the converted subset of the publicly archived naturalistic-listening recordings. This analyzes the retained subset rather than replicating the full original cohort; acoustic candidates are supplied. \\
+\addlinespace[3pt]
+ZuCo sentences (EEG) \citep{zuco2018} & 12 participants; 5,767 test windows for sentence retrieval. Prefix-adaptation comparisons retain 246 later test windows. The eye-feature comparison uses 10 participants and 471 three-second test windows. & Decoders from the earlier analyses, separate models fitted for matched adaptation comparisons and ridge-regression models fitted with and without gaze and other eye measurements (Supplementary Tables~\ref{tab:zuco-absolute}--\ref{tab:zuco-increments}). The adaptation analysis uses a smaller sample in a separate experiment; its development data selected a weight of zero for the EEG, which does not show that EEG cannot help. \\
+\addlinespace[3pt]
+Gifford image EEG (THINGS-EEG2) \citep{gifford2022} & 10 participants, each also represented in the training data; 200 shared test images per person; 2,137 edited images in the original-versus-edited comparison; 800 single-trial and 200 four-trial test predictions per participant in the matched CBraMod comparison. Selected transfer studies use 3 held-out participants. & Ridge-regression, EEGNet \citep{eegnet2018} and contrastive EEG decoders trained in the earlier analyses with matched training compositions; CBraMod \citep{cbramod2025} trained from random or pretrained initialization with one shared training seed (a setting that fixes the random choices made during training). Repetition, calibration and training-participant comparisons use different evaluation samples; transfer participants share pooled models. \\
+\addlinespace[3pt]
+Brain Treebank (depth-electrode recordings) \citep{braintreebank,neuroprobe} & 6 participants; 2 movie directions/folds per person; 14,811 part-of-speech test rows. & Logistic-regression readouts and context combination trained in the earlier analyses under the original protocol. Contacts are selected and onset is known; movie and recording shift together. Depth-electrode recordings (stereo-electroencephalography) are not electrocorticography from electrodes on the brain surface. \\
+\addlinespace[3pt]
+Kunz verbal behaviors, earlier timing analysis (intracortical) \citep{kunz2025} & 4 participants; 1,421 trials; 10 native stratified folds within person. & Diagonal classifiers fitted to released binned features under the original protocol. Comparisons of observation duration retain known go-cue timing and a fixed vocabulary; upstream latency is unresolved. \\
+\addlinespace[3pt]
+SpeechBCI speech neuroprosthesis (intracortical) \citep{willett2023} & 1 participant; 591 utterances and 3,605 reference words in the matched-versus-mismatched comparison; 600 utterances with matched recordings; 15 repeated sessions. & Released neural predictions and candidate sentences, rescored with OPT; no neural model was fitted in this project. The released labeled test set also served for validation in the original training workflow, so it is not a blind held-out test; there is no recording-free baseline. \\
+\addlinespace[3pt]
+Brain2Qwerty, public version (MEG) \citep{brain2qwerty,farmako2026} & 19 participants; 190 of 521 sentences in the primary matched sample; 331 sentences without an eligible mismatched partner excluded. & Predictions of the public version, decoded with fixed language-model settings. No neural model was trained for this analysis; the public version was developed using the same test data. \\
+\addlinespace[3pt]
+Stieger motor imagery (EEG) \citep{stieger2021} & 13 held-out participants; 25,178 of 25,340 test trials; 162 excluded in 2 infeasible records. & Predictions from the previously project-trained EEGNet \citep{eegnet2018}, reused without new inference. The mismatched control uses target labels to select predictions from a different class; restricting the evaluation sample does not correct the mismatch in the full sample. \\
+\addlinespace[3pt]
+Key-press event and count diagnostic (MEG typing) \citep{brain2qwerty} & 1 participant and recording; 12 validation groups after boundary exclusions and 142 observed presses. & Detector trained in this project with a fixed content decoder, evaluated only on validation data used for checkpoint selection. This is neither an untouched test set, a cohort result nor a matched test of a rule that decides when the decoder is allowed to produce an output. \\
+\addlinespace[3pt]
+Published EEG benchmark scores \citep{neuralbench} & 36 tasks; 14 models (6 foundation, 8 classic); 33 tasks with the baseline required for normalization. & Released aggregate task/model scores; tasks may share datasets. Architecture and training are unmatched; individual participant and seed predictions are unavailable. \\
+\addlinespace[3pt]
+\end{longtable}
+\noindent\parbox{\linewidth}{%
+\begin{tablenote}
+Unless stated otherwise, participant studies average each person's results with equal weight. Some cohorts overlap and their counts must not be added. Model sources distinguish prior project training from reused external models. New response-encoding fits, instruction-transfer classifiers and repetition inference are listed separately in Supplementary Table~\ref{tab:scope-model-sources}. No new inferential intervals were introduced. MEG transfer to later calendar dates, electrocorticography from electrodes on the brain surface, new video experiments and matched tests of a rule that decides when the decoder is allowed to produce an output are not included, and no human ratings of output quality were collected.
+\end{tablenote}}
+\par\endgroup

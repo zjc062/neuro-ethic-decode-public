@@ -1,0 +1,26 @@
+{
+  "job_id": "520142",
+  "stage": "train",
+  "subject": null,
+  "started_unix": 1792045139.2995677,
+  "deadline": 1792046787.0,
+  "work": "[scratch]/experiments/fmri_processing_spatial_cpu_v1",
+  "config": {
+    "path": "[project]/configs/fmri_processing_spatial_cpu_v1/study.json",
+    "bytes": 9618
+  },
+  "ticket": {
+    "path": "[project]/results/fmri_processing_spatial_cpu_v1/tickets/520142.json",
+    "bytes": 11985
+  },
+  "cpus": 2,
+  "gpus": 0,
+  "reconciled_budget": {
+    "actual_CPU_seconds": 11183,
+    "actual_GPU_seconds": 0,
+    "active_reserved_CPU_seconds": 3480,
+    "active_reserved_GPU_seconds": 0
+  },
+  "status": "complete",
+  "elapsed_seconds": 646.8685693740845
+}

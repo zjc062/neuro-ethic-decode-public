@@ -1,0 +1,31 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "decoder_train_key_count": 33.0,
+    "full_decode_seconds": 0.5065629628952593,
+    "native_decode_seconds": 0.056332650827243924,
+    "native_inference_seconds": 5.195817060070112,
+    "prior_decode_seconds": 0.49559211707673967,
+    "profile_key_count": 2048.0,
+    "setup_and_parity_seconds": 90.67166352109052
+  },
+  "mlflow_end_time_ms": 1791952149000,
+  "mlflow_start_time_ms": 1791952047000,
+  "name": "Decoder controls · Brain2Qwerty · inference runtime profile",
+  "params": {
+    "profile_split": "val"
+  },
+  "run_id": "fac3abb0e8444716a626800a78b7b2b5",
+  "source_end_time_ms": 1791952149000,
+  "source_start_time_ms": 1791952047000,
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "profile",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · Brain2Qwerty · inference runtime profile",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791952149000",
+    "neuroai.source_start_time_ms": "1791952047000"
+  }
+}

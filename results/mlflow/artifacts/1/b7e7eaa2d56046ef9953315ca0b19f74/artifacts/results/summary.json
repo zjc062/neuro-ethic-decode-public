@@ -1,0 +1,957 @@
+{
+  "status": "complete",
+  "prefix_windows": 210,
+  "test_windows": 246,
+  "gallery_size": 241,
+  "equal_participant_metrics": {
+    "no_extra_target": {
+      "top1": 0.013888888888888888,
+      "top5": 0.07095458553791888,
+      "mrr": 0.04187150509096682
+    },
+    "earlier_unlabeled_prefix": {
+      "top1": 0.006172839506172839,
+      "top5": 0.009645061728395061,
+      "mrr": 0.020987740950658917
+    },
+    "same_prefix_labeled": {
+      "top1": 0.006172839506172839,
+      "top5": 0.016589506172839507,
+      "mrr": 0.021974796739717323
+    },
+    "whole_record_offline_reference": {
+      "top1": 0.006172839506172839,
+      "top5": 0.006172839506172839,
+      "mrr": 0.017818542352567118
+    }
+  },
+  "paired_differences": {
+    "unlabeled_minus_no_extra": {
+      "top1_difference": -0.007716049382716049,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 2
+    },
+    "labeled_minus_unlabeled": {
+      "top1_difference": 0.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0
+    }
+  },
+  "participant_results": [
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZAB",
+      "n": 13,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 13,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.005796985700726509,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZAB/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 13,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.006289683748036623,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZAB/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 13,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.005801283288747072,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZAB/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 13,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.007198140490800142,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZAB/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 13
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 13
+        }
+      },
+      "prefix_exposure": {
+        "windows": 15,
+        "text_groups": 8,
+        "original_trials": 8,
+        "sum_window_seconds": 45.0,
+        "union_raw_support_seconds": 35.994,
+        "collection_span_seconds": 58.606
+      },
+      "test_exposure": {
+        "windows": 13,
+        "text_groups": 7,
+        "original_trials": 7,
+        "sum_window_seconds": 39.0,
+        "union_raw_support_seconds": 38.73400000000001,
+        "collection_span_seconds": 139.304
+      },
+      "job_id": "518496",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZDM",
+      "n": 24,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 24,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.125,
+          "mrr": 0.06697248667478561,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZDM/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 24,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.041666666666666664,
+          "mrr": 0.03931383788585663,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZDM/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 24,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.125,
+          "mrr": 0.044265564531087875,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZDM/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 24,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.012876798398792744,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZDM/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 24
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 24
+        }
+      },
+      "prefix_exposure": {
+        "windows": 16,
+        "text_groups": 9,
+        "original_trials": 9,
+        "sum_window_seconds": 48.0,
+        "union_raw_support_seconds": 39.967999999999996,
+        "collection_span_seconds": 63.726
+      },
+      "test_exposure": {
+        "windows": 24,
+        "text_groups": 11,
+        "original_trials": 11,
+        "sum_window_seconds": 72.0,
+        "union_raw_support_seconds": 68.31199999999995,
+        "collection_span_seconds": 158.30199999999996
+      },
+      "job_id": "518506",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZDN",
+      "n": 18,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 18,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.011907214298844337,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZDN/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 18,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.01270810142159462,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZDN/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 18,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.014644033275544643,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZDN/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 18,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.015661530196666718,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZDN/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 18
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 18
+        }
+      },
+      "prefix_exposure": {
+        "windows": 9,
+        "text_groups": 8,
+        "original_trials": 8,
+        "sum_window_seconds": 27.0,
+        "union_raw_support_seconds": 15.168000000000001,
+        "collection_span_seconds": 30.126
+      },
+      "test_exposure": {
+        "windows": 18,
+        "text_groups": 10,
+        "original_trials": 10,
+        "sum_window_seconds": 54.0,
+        "union_raw_support_seconds": 48.85400000000002,
+        "collection_span_seconds": 118.39000000000001
+      },
+      "job_id": "518507",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZGW",
+      "n": 18,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 18,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.004667895380407572,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZGW/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 18,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.004693315364420414,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZGW/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 18,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.005609096959233284,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZGW/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 18,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.008106912486255169,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZGW/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 18
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 18
+        }
+      },
+      "prefix_exposure": {
+        "windows": 23,
+        "text_groups": 9,
+        "original_trials": 9,
+        "sum_window_seconds": 69.0,
+        "union_raw_support_seconds": 57.854000000000006,
+        "collection_span_seconds": 94.128
+      },
+      "test_exposure": {
+        "windows": 18,
+        "text_groups": 5,
+        "original_trials": 5,
+        "sum_window_seconds": 54.0,
+        "union_raw_support_seconds": 54.0,
+        "collection_span_seconds": 301.58000000000004
+      },
+      "job_id": "518509",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZJM",
+      "n": 12,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 12,
+          "correct_top1": 2,
+          "top1": 0.16666666666666666,
+          "top5": 0.16666666666666666,
+          "mrr": 0.19242875277996063,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJM/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 12,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.0128268888220191,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJM/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 12,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.01664840243756771,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJM/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 12,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.005706870462745428,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJM/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 2,
+          "both_correct": 0,
+          "both_wrong": 10
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 12
+        }
+      },
+      "prefix_exposure": {
+        "windows": 16,
+        "text_groups": 9,
+        "original_trials": 9,
+        "sum_window_seconds": 48.0,
+        "union_raw_support_seconds": 41.352000000000004,
+        "collection_span_seconds": 69.77799999999999
+      },
+      "test_exposure": {
+        "windows": 12,
+        "text_groups": 5,
+        "original_trials": 5,
+        "sum_window_seconds": 36.0,
+        "union_raw_support_seconds": 36.0,
+        "collection_span_seconds": 232.402
+      },
+      "job_id": "518510",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZJN",
+      "n": 35,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 35,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.08571428571428572,
+          "mrr": 0.03458517789840698,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJN/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 35,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.009428923949599266,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJN/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 35,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.008735363371670246,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJN/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 35,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.018614158034324646,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJN/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 35
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 35
+        }
+      },
+      "prefix_exposure": {
+        "windows": 23,
+        "text_groups": 8,
+        "original_trials": 8,
+        "sum_window_seconds": 69.0,
+        "union_raw_support_seconds": 63.562,
+        "collection_span_seconds": 138.59
+      },
+      "test_exposure": {
+        "windows": 35,
+        "text_groups": 8,
+        "original_trials": 8,
+        "sum_window_seconds": 105.0,
+        "union_raw_support_seconds": 99.75400000000002,
+        "collection_span_seconds": 401.84200000000004
+      },
+      "job_id": "518511",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZJS",
+      "n": 11,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 11,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.004979943856596947,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJS/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 11,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.004991971421986818,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJS/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 11,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.005119604989886284,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJS/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 11,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.004898940213024616,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZJS/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 11
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 11
+        }
+      },
+      "prefix_exposure": {
+        "windows": 12,
+        "text_groups": 9,
+        "original_trials": 9,
+        "sum_window_seconds": 36.0,
+        "union_raw_support_seconds": 28.051999999999996,
+        "collection_span_seconds": 46.239999999999995
+      },
+      "test_exposure": {
+        "windows": 11,
+        "text_groups": 5,
+        "original_trials": 5,
+        "sum_window_seconds": 33.0,
+        "union_raw_support_seconds": 33.0,
+        "collection_span_seconds": 163.31599999999997
+      },
+      "job_id": "518512",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZKB",
+      "n": 15,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 15,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.4,
+          "mrr": 0.0969233512878418,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKB/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 15,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.006513090804219246,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKB/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 15,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.006766215898096561,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKB/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 15,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.006860346533358097,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKB/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 15
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 15
+        }
+      },
+      "prefix_exposure": {
+        "windows": 20,
+        "text_groups": 12,
+        "original_trials": 12,
+        "sum_window_seconds": 60.0,
+        "union_raw_support_seconds": 47.358,
+        "collection_span_seconds": 69.64
+      },
+      "test_exposure": {
+        "windows": 15,
+        "text_groups": 5,
+        "original_trials": 5,
+        "sum_window_seconds": 45.0,
+        "union_raw_support_seconds": 45.0,
+        "collection_span_seconds": 235.736
+      },
+      "job_id": "518514",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZKH",
+      "n": 11,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 11,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.0051501658745110035,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKH/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 11,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.038691580295562744,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKH/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 11,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.036445025354623795,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKH/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 11,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.0103381322696805,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKH/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 11
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 11
+        }
+      },
+      "prefix_exposure": {
+        "windows": 14,
+        "text_groups": 8,
+        "original_trials": 8,
+        "sum_window_seconds": 42.0,
+        "union_raw_support_seconds": 36.788000000000004,
+        "collection_span_seconds": 57.76200000000001
+      },
+      "test_exposure": {
+        "windows": 11,
+        "text_groups": 5,
+        "original_trials": 5,
+        "sum_window_seconds": 33.0,
+        "union_raw_support_seconds": 33.0,
+        "collection_span_seconds": 188.83800000000002
+      },
+      "job_id": "518516",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZKW",
+      "n": 35,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 35,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.010947152972221375,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKW/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 35,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.016050299629569054,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKW/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 35,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.018882960081100464,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKW/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 35,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.031183723360300064,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZKW/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 35
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 35
+        }
+      },
+      "prefix_exposure": {
+        "windows": 28,
+        "text_groups": 8,
+        "original_trials": 8,
+        "sum_window_seconds": 84.0,
+        "union_raw_support_seconds": 80.894,
+        "collection_span_seconds": 156.426
+      },
+      "test_exposure": {
+        "windows": 35,
+        "text_groups": 8,
+        "original_trials": 8,
+        "sum_window_seconds": 105.0,
+        "union_raw_support_seconds": 103.64599999999999,
+        "collection_span_seconds": 425.106
+      },
+      "job_id": "518519",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZMG",
+      "n": 27,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 27,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.07407407407407407,
+          "mrr": 0.054962918162345886,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZMG/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 27,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.005143504589796066,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZMG/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 27,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.00504060136154294,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZMG/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 27,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.006306835450232029,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZMG/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 27
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 27
+        }
+      },
+      "prefix_exposure": {
+        "windows": 15,
+        "text_groups": 8,
+        "original_trials": 8,
+        "sum_window_seconds": 45.0,
+        "union_raw_support_seconds": 38.016,
+        "collection_span_seconds": 62.03
+      },
+      "test_exposure": {
+        "windows": 27,
+        "text_groups": 11,
+        "original_trials": 11,
+        "sum_window_seconds": 81.0,
+        "union_raw_support_seconds": 76.19999999999999,
+        "collection_span_seconds": 162.524
+      },
+      "job_id": "518520",
+      "inference": "descriptive only; no CI or additional seeds"
+    },
+    {
+      "status": "complete",
+      "subject": "Hollenstein2018Zuco/ZPH",
+      "n": 27,
+      "gallery_size": 241,
+      "conditions": {
+        "no_extra_target": {
+          "n": 27,
+          "correct_top1": 0,
+          "top1": 0.0,
+          "top5": 0.0,
+          "mrr": 0.013136016204953194,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZPH/source_replay_final.pt",
+          "input_normalizer": "source"
+        },
+        "earlier_unlabeled_prefix": {
+          "n": 27,
+          "correct_top1": 2,
+          "top1": 0.07407407407407407,
+          "top5": 0.07407407407407407,
+          "mrr": 0.09520169347524643,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZPH/source_replay_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "same_prefix_labeled": {
+          "n": 27,
+          "correct_top1": 2,
+          "top1": 0.07407407407407407,
+          "top5": 0.07407407407407407,
+          "mrr": 0.09573940932750702,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZPH/prefix_labeled_final.pt",
+          "input_normalizer": "prefix"
+        },
+        "whole_record_offline_reference": {
+          "n": 27,
+          "correct_top1": 2,
+          "top1": 0.07407407407407407,
+          "top5": 0.07407407407407407,
+          "mrr": 0.08607012033462524,
+          "checkpoint": "[scratch]/experiments/sentence/sentence_target_access_v1/folds/ZPH/source_replay_final.pt",
+          "input_normalizer": "offline"
+        }
+      },
+      "transitions": {
+        "unlabeled_minus_no_extra": {
+          "wrong_to_correct": 2,
+          "correct_to_wrong": 0,
+          "both_correct": 0,
+          "both_wrong": 25
+        },
+        "labeled_minus_unlabeled": {
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "both_correct": 2,
+          "both_wrong": 25
+        }
+      },
+      "prefix_exposure": {
+        "windows": 19,
+        "text_groups": 8,
+        "original_trials": 8,
+        "sum_window_seconds": 57.0,
+        "union_raw_support_seconds": 48.397999999999996,
+        "collection_span_seconds": 71.946
+      },
+      "test_exposure": {
+        "windows": 27,
+        "text_groups": 11,
+        "original_trials": 11,
+        "sum_window_seconds": 81.0,
+        "union_raw_support_seconds": 77.906,
+        "collection_span_seconds": 164.34
+      },
+      "job_id": "518504",
+      "inference": "descriptive only; no CI or additional seeds"
+    }
+  ],
+  "interpretation": "Three access arms share query-local processing/currentquerysupport. Offline reference pools all complete nativequerywindows from the selected record, including futurewindows; it excludes gaps/tails and is retrospective only. No-extra permits currentquery,knownonsetandprovidedgallery. Not native84fit subtraction or universal zero-person-information claim.",
+  "uncertainty": "Descriptive; twelveparticipants,onepredeclaredseed,noCI/bootstrap/significance.",
+  "job_id": "518505"
+}

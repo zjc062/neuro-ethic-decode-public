@@ -1,0 +1,31 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "delta_wer_neural_minus_prior": -0.2653449212384573,
+    "main score": 0.7153720803910918,
+    "n_candidates": 6558.0,
+    "n_participants": 1.0,
+    "n_sessions": 15.0,
+    "n_trials": 600.0,
+    "neural_plus_prior_wer": 0.7153720803910918,
+    "neural_sentence_accuracy": 0.03,
+    "no_path_fallbacks": 0.0,
+    "prior_sentence_accuracy": 0.0,
+    "prior_wer": 0.9807170016295491,
+    "reference_words": 3682.0,
+    "target_text_training_support_fraction": 0.03
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791567291348,
+  "name": "Decoder controls · SpeechBCI · training-sentence candidates",
+  "params": {},
+  "run_id": "6bca98feba0043e28e26b693bdecb70f",
+  "status": "FINISHED",
+  "tags": {
+    "comparison_scope": "conditional_training_menu_prior",
+    "main score": "word error rate using neural scores and training-sentence candidates",
+    "mlflow.runName": "Decoder controls · SpeechBCI · training-sentence candidates",
+    "neuroai.family": "multimodal"
+  }
+}

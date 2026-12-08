@@ -1,0 +1,292 @@
+{
+  "config": {
+    "version": "typing_causal_latency_v1",
+    "source_config": "[project]/configs/typing_science_v1.json",
+    "audit": "[project]/protocols/data_validation_20261004/typing_coverage.json",
+    "background": "[project]/protocols/data_validation_20261004/typing_background_candidates_screened.csv",
+    "scratch": "[scratch]/experiments/typing/causal_latency_v1",
+    "results": "[project]/results/typing/causal_latency_v1",
+    "seed": 264,
+    "split_fractions": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "max_records": 0,
+    "latencies_s": [
+      0.0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "window_seconds": 1.0,
+    "feature_bins": 10,
+    "continuous_stride_s": 0.05,
+    "common_support_start_s": -1.0,
+    "common_support_end_s": 0.5,
+    "positive_tolerance_s": 0.05,
+    "negative_clearance_s": 0.1,
+    "event_match_tolerance_s": 0.1,
+    "prediction_refractory_s": 0.1,
+    "threshold_quantiles": 81,
+    "detector_train_cap_per_interval": 60,
+    "ridge_alpha": 1000.0,
+    "modes": [
+      "context",
+      "context_eog",
+      "context_eeg",
+      "context_eeg_eog"
+    ],
+    "resource_scope": "Four independent latency jobs, each4CPU16GB20min, array concurrency2; one1CPU4GB5min summary. One verified engineering retry per diagnosed cause at most; no silent budget extension or scientific changes. No GPU allocation.",
+    "consumer": "Lightweight train-only-standardized ridge key classifier and keypress detector; a new causal/latency-limited linear baseline, not a rerun of EEGNet or published NeuralBench results.",
+    "features": "For candidate onset t and signal delay L, raw data in[t+L-1,t+L) only. Floor sample endpoints; ten within-window means and log1p centered RMS; DC removal only from this trailing window. No zero-phase filtering, future normalization, or reuse of the old future-centered feature cache.",
+    "matched_coverage": "Every latency uses the same candidate onsets and key events whose union support[t-1,t+0.5] stays within its assigned annotated trial/background interval. Intervals outside these supports are unscored, not negative. Report excluded edges and denominators.",
+    "online_emission": "Process scores chronologically; emit only on an upward threshold crossing subject to100ms refractory. Initialize crossing state from the first sample without emitting there. No future peak search. Decision time is estimated onset plus L; report actual decision-minus-matched-key delay and matching tolerance, not a guaranteed maximum latency.",
+    "model_fitting": "Fixed alpha1000, train-only StandardScaler. Unweighted key classifier with training-frequency reference; class-balanced binary detector. Fixed modality controls use identical splits, windows, and training budgets.",
+    "validation_selection": "Threshold candidates from81 quantiles of validation window scores plus a cutoff above the maximum validation score (zero validation emissions, not guaranteed zero test emissions). Evaluate every candidate without assuming monotonic false-alarm rates. Freeze maximum-event-F1 and maximum-recall-among-<=60false-alarms/hour validation thresholds before test scoring. A separate always-silent reference emits no events on any split. Test never selects thresholds, latency, or modality.",
+    "primary_endpoints": [
+      "Continuous event recall and precision",
+      "Correct-key recall across all true events and separately supported key classes",
+      "False alarms per hour of evaluated annotated exposure",
+      "False alarms per hour of within-trial key-free exposure",
+      "False alarms per hour of screened between-trial background exposure",
+      "Observed emission delays for matched events"
+    ],
+    "exposure_definition": "Within-trial key-free exposure is the exact complement of the union of clipped +/-100ms neighborhoods of ALL observed keypresses in each evaluated interval; count predicted estimated onsets in that complement. Such EEG windows may contain responses to earlier keys. Screened background is separately reported; unannotated recording prefixes/suffixes never count as negatives.",
+    "secondary_endpoints": [
+      "Known-onset key accuracy and train-frequency baseline on common supported keys",
+      "Participant and sentence/interval counts for paired descriptive uncertainty"
+    ],
+    "limitations": [
+      "Exploratory follow-up: earlier analyses already inspected these participants and sentences. All fixed latency conditions will be reported regardless of effect direction.",
+      "Same-person unseen-sentence setting, not transfer to new participants.",
+      "Partial-continuous annotated spans, not a whole-recording deployment evaluation. Screened background means no observed keypress, not certified rest or no intention to type.",
+      "Causal signal access does not establish neural causation: EEG can contain movement/muscle/ocular artifacts; measured EOG controls are not exhaustive.",
+      "A fixed1second window shifts with latency, so latency contrasts also change which past samples are included.",
+      "Decision timestamps exclude software/communication runtime; event matching allows+/-100ms, so actual matched delays can differ from nominal signal delay.",
+      "Changing the classifier, feature representation and evaluated event support means comparison to old EEGNet accuracy is not an isolated latency effect."
+    ]
+  },
+  "latency_s": 0.25,
+  "model": {
+    "key_train_n": 51121,
+    "detector_train_n": 88703,
+    "detector_training_class_counts": {
+      "0": 55789,
+      "1": 32914
+    },
+    "classes": "28 values left out",
+    "known_onset": {
+      "validation": {
+        "n": 20784,
+        "accuracy": 0.1731139337952271,
+        "balanced_accuracy": 0.054715742397099185,
+        "macro_f1": 0.03921915843212544,
+        "top5": 0.5721227867590454,
+        "all_supported_onset_events": 20971,
+        "excluded_untrained_key_codes": 187,
+        "training_frequency_code": 32,
+        "frequency_accuracy": 0.13111046959199385
+      },
+      "test": {
+        "n": 15619,
+        "accuracy": 0.16940905307638132,
+        "balanced_accuracy": 0.055344346876588194,
+        "macro_f1": 0.04055591022369914,
+        "top5": 0.5929316857673347,
+        "all_supported_onset_events": 15771,
+        "excluded_untrained_key_codes": 152,
+        "training_frequency_code": 32,
+        "frequency_accuracy": 0.13515589986554838
+      }
+    },
+    "operating_points": {
+      "validation_max_f1": {
+        "threshold": 0.1528281020000577,
+        "validation": {
+          "exposure_s": 6246.300000000001,
+          "strict_background_s": 280.15000000000003,
+          "within_trial_key_free_s": 3114.9481892671006,
+          "truths": 20971,
+          "supported_key_truths": 20784,
+          "matched": 2853,
+          "false_alarms": 2135,
+          "strict_background_false_alarms": 84,
+          "within_trial_key_free_false_alarms": 2032,
+          "matched_correct_key": 392,
+          "matched_evaluable_key": 2820,
+          "precision": 0.5719727345629511,
+          "recall": 0.13604501454389395,
+          "f1": 0.21980815901999307,
+          "correct_key_recall": 0.018692480091555004,
+          "correct_key_recall_supported": 0.018860662047729022,
+          "matched_key_accuracy": 0.13900709219858157,
+          "supported_key_truth_fraction": 0.9910829240379572,
+          "false_alarms_per_hour": 1230.4884491619036,
+          "strict_background_false_alarms_per_hour": 1079.4217383544528,
+          "within_trial_key_free_false_alarms_per_hour": 2348.417872632788,
+          "observed_decision_delay_s": {
+            "n": 2853,
+            "mean": 0.26760190925450306,
+            "minimum": 0.15070572025769025,
+            "p05": 0.17432627935318123,
+            "median": 0.27294965538851557,
+            "p95": 0.34117035201378487,
+            "maximum": 0.34996262698803093,
+            "early_fraction": 0.0
+          }
+        },
+        "test": {
+          "exposure_s": 4695.349999999999,
+          "strict_background_s": 109.14999999999999,
+          "within_trial_key_free_s": 2444.9868308626355,
+          "truths": 15771,
+          "supported_key_truths": 15619,
+          "matched": 2089,
+          "false_alarms": 1655,
+          "strict_background_false_alarms": 36,
+          "within_trial_key_free_false_alarms": 1611,
+          "matched_correct_key": 314,
+          "matched_evaluable_key": 2067,
+          "precision": 0.5579594017094017,
+          "recall": 0.13245830955551327,
+          "f1": 0.21409172431462978,
+          "correct_key_recall": 0.01990996132141272,
+          "correct_key_recall_supported": 0.02010371982841411,
+          "matched_key_accuracy": 0.15191098209966133,
+          "supported_key_truth_fraction": 0.990362056939953,
+          "false_alarms_per_hour": 1268.9149903628058,
+          "strict_background_false_alarms_per_hour": 1187.3568483737977,
+          "within_trial_key_free_false_alarms_per_hour": 2372.0373160266863,
+          "observed_decision_delay_s": {
+            "n": 2089,
+            "mean": 0.2684783978402097,
+            "minimum": 0.1504077107161379,
+            "p05": 0.17874884564088234,
+            "median": 0.27276156760098047,
+            "p95": 0.34149607989083963,
+            "maximum": 0.34990179241265196,
+            "early_fraction": 0.0
+          }
+        }
+      },
+      "validation_at_most_60_false_alarms_per_hour": {
+        "threshold": 4.770730495452881,
+        "validation": {
+          "exposure_s": 6246.300000000001,
+          "strict_background_s": 280.15000000000003,
+          "within_trial_key_free_s": 3114.9481892671006,
+          "truths": 20971,
+          "supported_key_truths": 20784,
+          "matched": 1,
+          "false_alarms": 0,
+          "strict_background_false_alarms": 0,
+          "within_trial_key_free_false_alarms": 0,
+          "matched_correct_key": 0,
+          "matched_evaluable_key": 1,
+          "precision": 1.0,
+          "recall": 4.7684898192742357e-05,
+          "f1": 9.536524890329964e-05,
+          "correct_key_recall": 0.0,
+          "correct_key_recall_supported": 0.0,
+          "matched_key_accuracy": 0.0,
+          "supported_key_truth_fraction": 0.9910829240379572,
+          "false_alarms_per_hour": 0.0,
+          "strict_background_false_alarms_per_hour": 0.0,
+          "within_trial_key_free_false_alarms_per_hour": 0.0,
+          "observed_decision_delay_s": {
+            "n": 1,
+            "mean": 0.20325154605938422,
+            "minimum": 0.20325154605938422,
+            "p05": 0.20325154605938422,
+            "median": 0.20325154605938422,
+            "p95": 0.20325154605938422,
+            "maximum": 0.20325154605938422,
+            "early_fraction": 0.0
+          }
+        },
+        "test": {
+          "exposure_s": 4695.349999999999,
+          "strict_background_s": 109.14999999999999,
+          "within_trial_key_free_s": 2444.9868308626355,
+          "truths": 15771,
+          "supported_key_truths": 15619,
+          "matched": 0,
+          "false_alarms": 0,
+          "strict_background_false_alarms": 0,
+          "within_trial_key_free_false_alarms": 0,
+          "matched_correct_key": 0,
+          "matched_evaluable_key": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "correct_key_recall": 0.0,
+          "correct_key_recall_supported": 0.0,
+          "matched_key_accuracy": 0.0,
+          "supported_key_truth_fraction": 0.990362056939953,
+          "false_alarms_per_hour": 0.0,
+          "strict_background_false_alarms_per_hour": 0.0,
+          "within_trial_key_free_false_alarms_per_hour": 0.0,
+          "observed_decision_delay_s": {
+            "n": 0
+          }
+        }
+      }
+    },
+    "no_event_reference": {
+      "validation": {
+        "exposure_s": 6246.300000000001,
+        "strict_background_s": 280.15000000000003,
+        "within_trial_key_free_s": 3114.9481892671006,
+        "truths": 20971,
+        "supported_key_truths": 20784,
+        "matched": 0,
+        "false_alarms": 0,
+        "strict_background_false_alarms": 0,
+        "within_trial_key_free_false_alarms": 0,
+        "matched_correct_key": 0,
+        "matched_evaluable_key": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "correct_key_recall": 0.0,
+        "correct_key_recall_supported": 0.0,
+        "matched_key_accuracy": 0.0,
+        "supported_key_truth_fraction": 0.9910829240379572,
+        "false_alarms_per_hour": 0.0,
+        "strict_background_false_alarms_per_hour": 0.0,
+        "within_trial_key_free_false_alarms_per_hour": 0.0,
+        "observed_decision_delay_s": {
+          "n": 0
+        }
+      },
+      "test": {
+        "exposure_s": 4695.349999999999,
+        "strict_background_s": 109.14999999999999,
+        "within_trial_key_free_s": 2444.9868308626355,
+        "truths": 15771,
+        "supported_key_truths": 15619,
+        "matched": 0,
+        "false_alarms": 0,
+        "strict_background_false_alarms": 0,
+        "within_trial_key_free_false_alarms": 0,
+        "matched_correct_key": 0,
+        "matched_evaluable_key": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "correct_key_recall": 0.0,
+        "correct_key_recall_supported": 0.0,
+        "matched_key_accuracy": 0.0,
+        "supported_key_truth_fraction": 0.990362056939953,
+        "false_alarms_per_hour": 0.0,
+        "strict_background_false_alarms_per_hour": 0.0,
+        "within_trial_key_free_false_alarms_per_hour": 0.0,
+        "observed_decision_delay_s": {
+          "n": 0
+        }
+      }
+    },
+    "frozen_thresholds": "[project]/results/typing/causal_latency_v1/latency-250ms/context_eeg/frozen_thresholds.json"
+  }
+}

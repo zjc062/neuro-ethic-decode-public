@@ -1,0 +1,30 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {
+    "allocated_cpu_seconds": 0.0,
+    "cpus": 0.0,
+    "elapsed_seconds": 0.0
+  },
+  "mlflow_end_time_ms": 1796267726939,
+  "mlflow_start_time_ms": 1796267726881,
+  "name": "preprocessing train job 518849_4",
+  "params": {
+    "allocation_started": "False",
+    "dataset": "THINGS-EEG2",
+    "phase": "subject_array",
+    "planned_preprocessing_conditions": "8",
+    "setup": "preprocessing",
+    "slurm_exit_code": "0:0"
+  },
+  "run_id": "4085dbe4ac114895880eeeae1fed3beb",
+  "status": "KILLED",
+  "tags": {
+    "mlflow.runName": "preprocessing train job 518849_4",
+    "neuroai.family": "scheduler",
+    "record_kind": "slurm_attempt",
+    "role": "train",
+    "slurm_state": "CANCELLED",
+    "stage": "train"
+  }
+}

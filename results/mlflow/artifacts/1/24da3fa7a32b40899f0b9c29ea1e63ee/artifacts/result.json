@@ -1,0 +1,33 @@
+{
+  "family": "prediction_scope",
+  "history": {},
+  "metrics": {
+    "model_checkpoints": 86.0,
+    "trials": 1421.0
+  },
+  "mlflow_end_time_ms": 1793130296000,
+  "mlflow_start_time_ms": 1793130293000,
+  "name": "Instructed condition transfer · independent score validation",
+  "params": {
+    "all_primary_metrics_independently_recomputed": "True",
+    "all_saved_predictions_reconciled": "True",
+    "destination_tests_identical": "True",
+    "held_words_excluded_from_secondary_training": "True",
+    "no_new_intervals": "True",
+    "no_new_model_fits": "True",
+    "primary_blocks_disjoint": "True",
+    "primary_training_counts_matched": "True"
+  },
+  "run_id": "24da3fa7a32b40899f0b9c29ea1e63ee",
+  "source_end_time_ms": 1793130296000,
+  "source_start_time_ms": 1793130293000,
+  "status": "FINISHED",
+  "tags": {
+    "kind": "validation",
+    "mlflow.parentRunId": "e34464af81704715bb9f6c673559f3cc",
+    "mlflow.runName": "Instructed condition transfer · independent score validation",
+    "neuroai.family": "prediction_scope",
+    "neuroai.source_end_time_ms": "1793130296000",
+    "neuroai.source_start_time_ms": "1793130293000"
+  }
+}

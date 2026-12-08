@@ -1,0 +1,41 @@
+{
+  "family": "images",
+  "history": {},
+  "metrics": {
+    "main score": 6.06,
+    "reported/fraction_0.1/correct_accepted_percent": 0.17,
+    "reported/fraction_0.1/detail_preference_percent": 56.91,
+    "reported/fraction_0.1/r4_top1_percent": 1.72,
+    "reported/fraction_0.1/test_far_percent": 3.11,
+    "reported/fraction_0.3/correct_accepted_percent": 0.33,
+    "reported/fraction_0.3/detail_preference_percent": 59.31,
+    "reported/fraction_0.3/r4_top1_percent": 3.11,
+    "reported/fraction_0.3/test_far_percent": 3.94,
+    "reported/fraction_1.0/correct_accepted_percent": 1.33,
+    "reported/fraction_1.0/detail_preference_percent": 59.13,
+    "reported/fraction_1.0/r4_top1_percent": 6.06,
+    "reported/fraction_1.0/test_far_percent": 7.89
+  },
+  "mlflow_end_time_ms": 1791180884000,
+  "mlflow_start_time_ms": 1791180854000,
+  "name": "Training data summary · cohort summary",
+  "params": {
+    "completed_cells": "27",
+    "dataset": "THINGS-EEG2",
+    "participant_count": "3",
+    "setup": "learning_curve"
+  },
+  "run_id": "955e16d19194408d8c4140e07cb77be5",
+  "source_end_time_ms": 1791180884000,
+  "source_start_time_ms": 1791180854000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "test top-1 accuracy with all training data, four repetitions averaged",
+    "mlflow.runName": "Training data summary · cohort summary",
+    "neuroai.family": "images",
+    "neuroai.source_end_time_ms": "1791180884000",
+    "neuroai.source_start_time_ms": "1791180854000",
+    "protocol_track": "image_learning_curve_v1",
+    "reported_precision": "0.01 percentage point"
+  }
+}

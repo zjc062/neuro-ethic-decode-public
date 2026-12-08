@@ -1,0 +1,25 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791544010000,
+  "name": "Image reconstruction search · final selection with 20 training neighbours",
+  "params": {
+    "documented_date": "2026-10-09",
+    "documented_episodes": "20",
+    "historical_group": "confirmation",
+    "version": "v02conf"
+  },
+  "run_id": "6aa21366862843a0a28f50f037dfb242",
+  "status": "FINISHED",
+  "tags": {
+    "evidence_scope": "dated_public_batch_completion_and_named_outcome",
+    "mlflow.parentRunId": "615a93803c1a41869a8e609db8fc7c9e",
+    "mlflow.runName": "Image reconstruction search · final selection with 20 training neighbours",
+    "neuroai.family": "reconstruction",
+    "provenance_scope": "earlier_reference",
+    "record_kind": "documented_batch",
+    "stage": "evaluation"
+  }
+}

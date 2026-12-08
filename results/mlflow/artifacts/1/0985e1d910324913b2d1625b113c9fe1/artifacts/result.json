@@ -1,0 +1,31 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 109.74343160400167,
+    "embedding_dimension": 2048.0,
+    "profile_query_count": 256.0,
+    "real_head_fits": 0.0,
+    "synthetic_head_fits": 2.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1792015938809,
+  "name": "MEG keypress detection · synthetic detector profile",
+  "params": {
+    "dataset": "Pinet2024Meg",
+    "modality": "MEG",
+    "setting/contract/runtime/cuda": "12.4",
+    "setting/contract/runtime/cudnn": "90100",
+    "setting/contract/runtime/gpu_capability": "9, 0",
+    "setting/contract/runtime/gpu_name": "NVIDIA H100 80GB HBM3",
+    "setting/contract/runtime/python": "3.12.15 (main, Oct  3 2026, 01:03:07) [Clang 22.1.3 ]"
+  },
+  "run_id": "0985e1d910324913b2d1625b113c9fe1",
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "synthetic_profile",
+    "mlflow.parentRunId": "7e750e8d92024565a63a6cae4d01fcce",
+    "mlflow.runName": "MEG keypress detection · synthetic detector profile",
+    "neuroai.family": "typing"
+  }
+}

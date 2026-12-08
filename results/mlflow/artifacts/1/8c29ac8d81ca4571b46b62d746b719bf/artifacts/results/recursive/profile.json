@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "base_contract": "f876d1e903818bcef7a23b6bffd06b526f3531d1f4f6f4bce847aa4915d2b370",
+  "implementation": {
+    "path": "[project]/scripts/history_calibration_v1/recursive.py",
+    "bytes": 18874
+  },
+  "profile_temperature": 2.0,
+  "weights": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "selection": {
+    "path": "[project]/results/history_calibration_v1/profile_selection.json",
+    "bytes": 177228
+  },
+  "queries_per_trajectory": 327,
+  "max_LM_seconds": 0.02584016602486372,
+  "mean_LM_seconds": 0.02181780773142709,
+  "cache_misses": 1108,
+  "cache_hits": 2816,
+  "elapsed_seconds": 35.73940891213715,
+  "parity": {
+    "cached_full_max_errors": [
+      9.012222290039062e-05,
+      0.00012230873107910156
+    ],
+    "atol": 0.0002,
+    "rtol": 2e-05,
+    "prefixes_tokens": [
+      0,
+      64
+    ]
+  },
+  "backend": {
+    "path": "[project]/results/history_calibration_v1/recursive/backend.json",
+    "bytes": 5961
+  },
+  "labels_read": false,
+  "TEST_inference": false,
+  "replay_exact": true,
+  "forecasts_are_not_runtime_guarantees": true
+}

@@ -1,0 +1,20 @@
+{
+  "family": "controls",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1791935437000,
+  "mlflow_start_time_ms": 1791935417000,
+  "name": "Clipping learner checks · failed profiling import",
+  "params": {},
+  "run_id": "1b5637d7b0124ccd88867e04f23100bd",
+  "source_end_time_ms": 1791935437000,
+  "source_start_time_ms": 1791935417000,
+  "status": "FAILED",
+  "tags": {
+    "mlflow.runName": "Clipping learner checks · failed profiling import",
+    "neuroai.family": "controls",
+    "neuroai.source_end_time_ms": "1791935437000",
+    "neuroai.source_start_time_ms": "1791935417000",
+    "stage": "profile"
+  }
+}

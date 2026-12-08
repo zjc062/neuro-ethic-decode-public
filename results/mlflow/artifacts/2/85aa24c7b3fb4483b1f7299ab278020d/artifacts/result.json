@@ -1,0 +1,29 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/518486",
+  "metrics": {
+    "sacct_attempt_count": 1.0,
+    "sacct_requeued_attempts": 0.0,
+    "slurm_restarts": 0.0
+  },
+  "mlflow_end_time_ms": 1791917003000,
+  "mlflow_start_time_ms": 1791916983000,
+  "name": "slurm/marlowe/518486",
+  "params": {},
+  "run_id": "85aa24c7b3fb4483b1f7299ab278020d",
+  "source_end_time_ms": 1791917003000,
+  "source_start_time_ms": 1791916983000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/518486",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791917003000",
+    "neuroai.source_start_time_ms": "1791916983000",
+    "record_kind": "slurm_attempt",
+    "role": "profiling",
+    "roles": "profiling | target_access",
+    "slurm_exit_code": "0:0",
+    "slurm_state": "COMPLETED"
+  }
+}

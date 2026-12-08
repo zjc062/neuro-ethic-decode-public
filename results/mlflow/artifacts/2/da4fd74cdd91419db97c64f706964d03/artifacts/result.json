@@ -1,0 +1,25 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796268192161,
+  "mlflow_start_time_ms": 1796268192137,
+  "name": "Delta / sentence / EEGNet/REVE seed-33 P01 / 22552526",
+  "params": {
+    "task": "sentence"
+  },
+  "run_id": "da4fd74cdd91419db97c64f706964d03",
+  "status": "KILLED",
+  "tags": {
+    "completion_source_scope": "workspace",
+    "framework": "neuralbench",
+    "mlflow.runName": "Delta / sentence / EEGNet/REVE seed-33 P01 / 22552526",
+    "neuroai.family": "scheduler",
+    "phase": "seed",
+    "protocol": "protocols/history/neuralbench_early/manifests/NEURALBENCH_SENTENCE_P01_2026-09-29.md",
+    "provenance_scope": "earlier_reference",
+    "record_kind": "slurm_attempt",
+    "role": "seed",
+    "slurm_state": "CANCELLED"
+  }
+}

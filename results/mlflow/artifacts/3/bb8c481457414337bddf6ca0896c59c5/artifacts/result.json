@@ -1,0 +1,35 @@
+{
+  "family": "images",
+  "history": {},
+  "key": "native/image/da52558569db5c778da8e2de4a95d5fe",
+  "metrics": {
+    "main score": 0.14702293276786804,
+    "test/full_retrieval/top10_acc": 0.5210798978805542,
+    "test/full_retrieval/top1_acc": 0.14702293276786804,
+    "test/full_retrieval/top5_acc": 0.37992480397224426,
+    "test/loss": 2.8316774368286133
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1790741823000,
+  "name": "Decoder benchmark checks · REVE · full evaluation · seed 33",
+  "params": {
+    "model": "NtReve",
+    "seed": "33",
+    "task": "image"
+  },
+  "run_id": "bb8c481457414337bddf6ca0896c59c5",
+  "status": "FINISHED",
+  "tags": {
+    "framework": "neuralbench",
+    "main score": "test top-1 image retrieval accuracy",
+    "mlflow.parentRunId": "cdf8ab3b5924455db4d71c1f65c88d4f",
+    "mlflow.runName": "Decoder benchmark checks · REVE · full evaluation · seed 33",
+    "native.completion_scope": "aggregate_test_evaluation",
+    "native.phase": "test",
+    "neuroai.family": "images",
+    "protocol": "protocols/history/neuralbench_early/manifests/NEURALBENCH_IMAGE_P01_2026-09-29.md",
+    "provenance_scope": "earlier_reference",
+    "record_kind": "experiment",
+    "stage": "production"
+  }
+}

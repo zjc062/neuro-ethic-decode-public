@@ -1,0 +1,26 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "fixed_TEST_operator_identity": 1.0,
+    "full_equals_clipped.fixed_test_queries": 1.0,
+    "full_equals_clipped.source_train": 0.0,
+    "full_equals_clipped.source_validation": 0.0,
+    "matched_TRAIN_VAL_input_identity": 0.0,
+    "model_fits": 0.0,
+    "model_predictions": 0.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791934786031,
+  "name": "Signal clipping checks for ZuCo sentence retrieval",
+  "params": {
+    "dataset": "Hollenstein2018Zuco",
+    "setup": "clipping/operator_identity"
+  },
+  "run_id": "f4ae6b66fb3c4b4585f48945c50879b9",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Signal clipping checks for ZuCo sentence retrieval",
+    "neuroai.family": "sentences"
+  }
+}

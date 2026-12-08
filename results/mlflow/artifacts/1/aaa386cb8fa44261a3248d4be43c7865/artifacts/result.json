@@ -1,0 +1,27 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "elapsed_process_seconds": 102.06451036200451,
+    "native_batch_size": 64.0,
+    "optimizer_steps": 0.0
+  },
+  "mlflow_end_time_ms": 1791275103000,
+  "mlflow_start_time_ms": 1791274997000,
+  "name": "Word decoding reference · cache timing comparison",
+  "params": {
+    "seed": "33"
+  },
+  "run_id": "aaa386cb8fa44261a3248d4be43c7865",
+  "source_end_time_ms": 1791275103000,
+  "source_start_time_ms": 1791274997000,
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "f35dce47f3624484813dfa994dfffe0d",
+    "mlflow.runName": "Word decoding reference · cache timing comparison",
+    "neuroai.family": "words",
+    "neuroai.source_end_time_ms": "1791275103000",
+    "neuroai.source_start_time_ms": "1791274997000",
+    "run_kind": "profile"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "aligned_mean_target_cosine": 0.25728015903826035,
+    "aligned_mean_target_rank": 133.52631578947367,
+    "aligned_minus_mismatch": 0.24111349177820704,
+    "aligned_top1": 0.14473684210526316,
+    "aligned_top5": 0.32894736842105265,
+    "ci95_lower": 0.1468976007701664,
+    "ci95_upper": 0.342705614948807,
+    "main score": 0.24111349177820704,
+    "mismatched_mean_target_cosine": 0.01616666726005338,
+    "two_sided_exact_sign_flip_p": 1.1444091796875e-05,
+    "zero_mean_target_cosine": 0.012564807398163286
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1790501490000,
+  "name": "MindEye2 recording contribution · pilot comparison · 1 training session · sub-01",
+  "params": {
+    "dataset": "NSD",
+    "draws_per_target": "4",
+    "metric_encoder": "DINOv2-base",
+    "model": "MindEye2",
+    "participants": "1",
+    "target_images": "19",
+    "training_sessions": "1"
+  },
+  "run_id": "d31f7ce9a7be4165a3e2aadbfa7abf8b",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "DINOv2 image-feature cosine gain from matched recordings",
+    "mlflow.parentRunId": "79595f69077b48568be9bb6a781580a0",
+    "mlflow.runName": "MindEye2 recording contribution · pilot comparison · 1 training session · sub-01",
+    "neuroai.family": "reconstruction"
+  }
+}

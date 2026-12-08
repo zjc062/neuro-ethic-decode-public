@@ -1,0 +1,19 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": 1796268191686,
+  "mlflow_start_time_ms": 1796268191671,
+  "name": "Delta / gpt2-prefetch / 22552520",
+  "params": {},
+  "run_id": "4369abb070d0499899dc91280936d3ee",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Delta / gpt2-prefetch / 22552520",
+    "neuroai.family": "scheduler",
+    "phase": "prefetch",
+    "record_kind": "slurm_attempt",
+    "role": "prefetch",
+    "slurm_state": "COMPLETED"
+  }
+}

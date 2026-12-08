@@ -1,0 +1,353 @@
+{
+  "status": "completed",
+  "condition": "A_matched_offline",
+  "seed": 33,
+  "config": {
+    "version": "typing_official_ablation_v2_single_seed",
+    "proposal": "[project]/protocols/typing_official_ablation_v2_proposal.json",
+    "scratch": "[scratch]/experiments/typing/official_ablation_v2",
+    "results": "[project]/results/typing/official_ablation_v2",
+    "data_root": "[datasets]/neuralbench/Levy2026NoninvasiveEeg",
+    "seed": 33,
+    "data_seed": 33,
+    "num_workers": 0,
+    "training": {
+      "batch_size": 64,
+      "max_epochs": 40,
+      "patience": 5,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "label_smoothing": 0.1,
+      "gradient_clip": 1.0,
+      "onecycle_pct_start": 0.1,
+      "checkpoint_every_steps": 250,
+      "soft_time_limit_seconds": 3480
+    },
+    "conditions": [
+      "A_matched_offline",
+      "B_eeg_full",
+      "C_eeg_000",
+      "C_eog_000",
+      "C_eeg_eog_000",
+      "C_eeg_800",
+      "C_eog_800",
+      "C_eeg_eog_800"
+    ],
+    "deferred_by_user": [
+      "Additional model seeds34/35",
+      "Participant confidence intervals and bootstrap analyses"
+    ],
+    "analysis_scope": "Single-seed descriptive point estimates only; preserve event and participant identities without treating keys or seeds as independent participants. No significance claims.",
+    "scientific_limits": [
+      "Exploratory follow-up after earlier results on this dataset were inspected.",
+      "Native official anchor is reported separately from support-matched offline/causal ablations.",
+      "The matched offline anchor uses the same prepared-array trainer and ordering as causal arms; native official loader order is not claimed bitwise identical.",
+      "EEG+EOG versus EOG estimates predictive value of EEG electrodes, not a uniquely cortical mechanism.",
+      "Zero post-onset signal access is not zero end-to-end hardware/software latency."
+    ]
+  },
+  "frozen": {
+    "config": {
+      "version": "typing_official_ablation_v2_single_seed",
+      "proposal": "[project]/protocols/typing_official_ablation_v2_proposal.json",
+      "scratch": "[scratch]/experiments/typing/official_ablation_v2",
+      "results": "[project]/results/typing/official_ablation_v2",
+      "data_root": "[datasets]/neuralbench/Levy2026NoninvasiveEeg",
+      "seed": 33,
+      "data_seed": 33,
+      "num_workers": 0,
+      "training": {
+        "batch_size": 64,
+        "max_epochs": 40,
+        "patience": 5,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.05,
+        "label_smoothing": 0.1,
+        "gradient_clip": 1.0,
+        "onecycle_pct_start": 0.1,
+        "checkpoint_every_steps": 250,
+        "soft_time_limit_seconds": 3480
+      },
+      "conditions": [
+        "A_matched_offline",
+        "B_eeg_full",
+        "C_eeg_000",
+        "C_eog_000",
+        "C_eeg_eog_000",
+        "C_eeg_800",
+        "C_eog_800",
+        "C_eeg_eog_800"
+      ],
+      "deferred_by_user": [
+        "Additional model seeds34/35",
+        "Participant confidence intervals and bootstrap analyses"
+      ],
+      "analysis_scope": "Single-seed descriptive point estimates only; preserve event and participant identities without treating keys or seeds as independent participants. No significance claims.",
+      "scientific_limits": [
+        "Exploratory follow-up after earlier results on this dataset were inspected.",
+        "Native official anchor is reported separately from support-matched offline/causal ablations.",
+        "The matched offline anchor uses the same prepared-array trainer and ordering as causal arms; native official loader order is not claimed bitwise identical.",
+        "EEG+EOG versus EOG estimates predictive value of EEG electrodes, not a uniquely cortical mechanism.",
+        "Zero post-onset signal access is not zero end-to-end hardware/software latency."
+      ]
+    },
+    "condition": "A_matched_offline",
+    "seed": 33
+  },
+  "training": {
+    "completed_epochs": 8,
+    "global_steps": 10800,
+    "steps_per_epoch": 1350,
+    "scheduled_max_steps": 54000,
+    "best_epoch": 3,
+    "best_val_bal_acc": 0.03448275849223137,
+    "stop_reason": "validation_patience5",
+    "history": [
+      {
+        "epoch": 1,
+        "global_steps": 1350,
+        "training_loss": 8.79015047875905,
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.01281536608714449,
+          "official_bal_acc": 0.030468758195638657,
+          "balanced_accuracy_29": 0.030468759640214685,
+          "supported_class_balanced_accuracy": 0.030468759640214685,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out",
+          "loss_batch_weighted_mean": 8.59895963262121
+        },
+        "learning_rate": 1.8063812313097097e-05,
+        "elapsed_this_allocation_s": 182.17633140800172
+      },
+      {
+        "epoch": 2,
+        "global_steps": 2700,
+        "training_loss": 8.407044150893705,
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.00018528240125992033,
+          "official_bal_acc": 0.024302136152982712,
+          "balanced_accuracy_29": 0.02430213464696223,
+          "supported_class_balanced_accuracy": 0.02430213464696223,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out",
+          "loss_batch_weighted_mean": 8.037911081786756
+        },
+        "learning_rate": 5.201396521997081e-05,
+        "elapsed_this_allocation_s": 220.63107907400263
+      },
+      {
+        "epoch": 3,
+        "global_steps": 4050,
+        "training_loss": 7.766691417555372,
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.00021616280146990704,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out",
+          "loss_batch_weighted_mean": 7.612749593134141
+        },
+        "learning_rate": 8.595593461715367e-05,
+        "elapsed_this_allocation_s": 259.69333897400065
+      },
+      {
+        "epoch": 4,
+        "global_steps": 5400,
+        "training_loss": 7.6746585396390135,
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.00021616280146990704,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out",
+          "loss_batch_weighted_mean": 7.5870610228640025
+        },
+        "learning_rate": 9.999999989553629e-05,
+        "elapsed_this_allocation_s": 298.43319412100027
+      },
+      {
+        "epoch": 5,
+        "global_steps": 6750,
+        "training_loss": 7.650199577841183,
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.00021616280146990704,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out",
+          "loss_batch_weighted_mean": 7.576658175158957
+        },
+        "learning_rate": 9.980945386739863e-05,
+        "elapsed_this_allocation_s": 336.7481938480014
+      },
+      {
+        "epoch": 6,
+        "global_steps": 8100,
+        "training_loss": 7.620311410495459,
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.00021616280146990704,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out",
+          "loss_batch_weighted_mean": 7.567739732895037
+        },
+        "learning_rate": 9.92398293416803e-05,
+        "elapsed_this_allocation_s": 375.5757709970021
+      },
+      {
+        "epoch": 7,
+        "global_steps": 9450,
+        "training_loss": 7.597593207873327,
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.00021616280146990704,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out",
+          "loss_batch_weighted_mean": 7.5601769492002076
+        },
+        "learning_rate": 9.829546150497067e-05,
+        "elapsed_this_allocation_s": 414.0845275890024
+      },
+      {
+        "epoch": 8,
+        "global_steps": 10800,
+        "training_loss": 7.61880138912511,
+        "validation": {
+          "n": 32383,
+          "accuracy": 0.00021616280146990704,
+          "official_bal_acc": 0.03448275849223137,
+          "balanced_accuracy_29": 0.034482758620689655,
+          "supported_class_balanced_accuracy": 0.034482758620689655,
+          "per_class_recall": "29 values left out",
+          "class_support": "29 values left out",
+          "confusion_matrix": "29 values left out",
+          "loss_batch_weighted_mean": 7.554309916651625
+        },
+        "learning_rate": 9.698353756673203e-05,
+        "elapsed_this_allocation_s": 453.2117417619993
+      }
+    ],
+    "class_weights": "29 values left out",
+    "training_class_counts": "29 values left out",
+    "trained_parameters": 3501,
+    "resume": {
+      "epoch": 0,
+      "next_batch": 0,
+      "global_steps": 0
+    },
+    "initial_state": "[scratch]/experiments/typing/official_ablation_v2/seed-33/A_matched_offline/initial_state.pt",
+    "actual_steps_not_identical_across_early_stopped_arms": true
+  },
+  "validation": {
+    "n": 32383,
+    "accuracy": 0.00021616280146990704,
+    "official_bal_acc": 0.03448275849223137,
+    "balanced_accuracy_29": 0.034482758620689655,
+    "supported_class_balanced_accuracy": 0.034482758620689655,
+    "per_class_recall": "29 values left out",
+    "class_support": "29 values left out",
+    "confusion_matrix": "29 values left out",
+    "loss_batch_weighted_mean": 7.612749593134141
+  },
+  "test": {
+    "n": 25567,
+    "accuracy": 0.00015645167598857902,
+    "official_bal_acc": 0.03448275849223137,
+    "balanced_accuracy_29": 0.034482758620689655,
+    "supported_class_balanced_accuracy": 0.034482758620689655,
+    "per_class_recall": "29 values left out",
+    "class_support": "29 values left out",
+    "confusion_matrix": "29 values left out",
+    "loss_batch_weighted_mean": 7.380719634688082
+  },
+  "frequency_baseline": {
+    "validation": {
+      "n": 32383,
+      "accuracy": 0.1332489269060927,
+      "official_bal_acc": 0.03448275849223137,
+      "balanced_accuracy_29": 0.034482758620689655,
+      "supported_class_balanced_accuracy": 0.034482758620689655,
+      "per_class_recall": "29 values left out",
+      "class_support": "29 values left out",
+      "confusion_matrix": "29 values left out"
+    },
+    "test": {
+      "n": 25567,
+      "accuracy": 0.13411819924120938,
+      "official_bal_acc": 0.03448275849223137,
+      "balanced_accuracy_29": 0.034482758620689655,
+      "supported_class_balanced_accuracy": 0.034482758620689655,
+      "per_class_recall": "29 values left out",
+      "class_support": "29 values left out",
+      "confusion_matrix": "29 values left out"
+    },
+    "training_frequency_class": 8
+  },
+  "coverage": {
+    "n_events": 144298,
+    "split_counts": {
+      "train": 86348,
+      "validation": 32383,
+      "test": 25567
+    },
+    "n_participants": 20
+  },
+  "execution": {
+    "policy": "largest_verified_owned_NUMA_intersection",
+    "original_allowed_cpu_ids": [
+      32,
+      33,
+      34,
+      35,
+      40,
+      41,
+      42,
+      43
+    ],
+    "selected_numa_node": 0,
+    "selected_cpu_ids": [
+      32,
+      33,
+      34,
+      35,
+      40,
+      41,
+      42,
+      43
+    ],
+    "torch_threads": 8,
+    "allocated_cpus": 8,
+    "job_id": "514998",
+    "scientific_configuration_changed": false
+  },
+  "elapsed_s": 461.1646031880009,
+  "peak_rss_kib": 4953860,
+  "limitations": [
+    "Single seed33; repeated seeds, participant differences and confidence intervals explicitly deferred",
+    "Harmonized A_matched/B/C sample order, not bitwise native NeuralBench runner reproduction",
+    "Same-person held-out sentences; exploratory follow-up after earlier test inspection",
+    "Equal C parameter shapes do not imply equal effective capacity under masks",
+    "EEG versus EOG information differences do not establish cortical causation"
+  ]
+}

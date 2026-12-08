@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    "2 people\n2 trials",
+    "4 people\n1 trial",
+    "4 people\n2 trials"
+  ],
+  "mean_top1_percent": [
+    1.5,
+    1.1666666666666667,
+    1.5
+  ],
+  "pooled_correct_counts": [
+    9,
+    7,
+    9
+  ],
+  "pooled_denominator": 600
+}

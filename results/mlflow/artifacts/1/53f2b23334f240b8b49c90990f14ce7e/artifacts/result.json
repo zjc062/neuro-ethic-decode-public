@@ -1,0 +1,36 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "CN_top1_percent": 0.0,
+    "C_top1_percent": 0.0,
+    "N_top1_percent": 0.6389760758023858,
+    "P_top1_percent": 0.1728809167138065,
+    "damages": 0.0,
+    "log_loss_gain_nats": 0.022780849966215138,
+    "main score": 0.0,
+    "mismatch_gain_percentage_points": 0.0,
+    "primary_CN_minus_C_percentage_points": 0.0,
+    "repairs": 0.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791873788624,
+  "name": "Context and EEG · ZuCo sentences · supplied transcript history",
+  "params": {
+    "context": "oracle_past_transcript",
+    "gallery": "241",
+    "participants": "12",
+    "rows": "5767",
+    "task": "sentence",
+    "temperature": "2.0",
+    "weight": "0.5"
+  },
+  "run_id": "53f2b23334f240b8b49c90990f14ce7e",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "top-1 accuracy gain from adding EEG, percentage points",
+    "mlflow.parentRunId": "647b1127ca2f49ada9b42132d990e46b",
+    "mlflow.runName": "Context and EEG · ZuCo sentences · supplied transcript history",
+    "neuroai.family": "multimodal"
+  }
+}

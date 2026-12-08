@@ -1,0 +1,29 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{llr>{\raggedleft\arraybackslash}p{2.7cm}>{\raggedleft\arraybackslash}p{2.7cm}}
+\caption{EEG-EditBench gain in original-image selection rate from matched over mismatched EEG, by type of image change.}\label{tab:edit-deltas}\\
+\toprule
+Trials averaged & Image change & Concepts & Difference (percentage points) & 95\% interval (percentage points) \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Trials averaged & Image change & Concepts & Difference (percentage points) & 95\% interval (percentage points) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Single trial & Overall & 200 & 12.19 & [9.67, 14.96] \\
+Single trial & Attribute & 200 & 7.26 & [4.23, 10.37] \\
+Single trial & Background & 199 & 9.01 & [4.97, 12.94] \\
+Single trial & Removal & 179 & 17.53 & [13.25, 21.76] \\
+Single trial & Replacement & 198 & 17.79 & [14.40, 20.98] \\
+Four-trial average & Overall & 200 & 14.27 & [10.74, 17.87] \\
+Four-trial average & Attribute & 200 & 7.87 & [3.74, 12.05] \\
+Four-trial average & Background & 199 & 13.02 & [7.84, 18.34] \\
+Four-trial average & Removal & 179 & 20.17 & [14.02, 26.31] \\
+Four-trial average & Replacement & 198 & 21.33 & [16.59, 25.88] \\
+\end{longtable}
+\begin{tablenote}
+Recordings and edited-image sources: THINGS-EEG2 \citep{gifford2022} and EEG-EditBench \citep{eegeditbench}. Single-trial rows score each of the four repeated trials separately; four-trial-average rows score their average. Image-change labels denote altered attributes, changed backgrounds, object removal and object replacement. Intervals use a crossed participant/shared-concept bootstrap computed in the earlier analysis, forming paired differences before resampling. The earlier analysis also compared the matched EEG with the mean-embedding baseline and with the true-category comparison, which is given the true image category. Resampling treats the ten participants and shared concepts as separate sampling dimensions; edits within a concept are kept together.
+\end{tablenote}
+\endgroup

@@ -1,0 +1,21 @@
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.36\linewidth}rrr@{}}
+\caption{Instruction pairs, primary block folds and secondary condition classification.}\label{tab:condition-classification}\\
+\toprule Person & Instructed conditions & Trials & \shortstack{Primary\\folds} & \shortstack{Held-word condition\\accuracy (\%)}\\ \midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule Person & Instructed conditions & Trials & \shortstack{Primary\\folds} & \shortstack{Held-word condition\\accuracy (\%)}\\ \midrule
+\endhead
+\midrule\multicolumn{5}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+T12 & imagined / attempted & 280 & 10 & 97.50\\
+T15 & imagined listening / attempted & 462 & 5 & 89.77\\
+T16 & imagined / mimed & 280 & 10 & 84.29\\
+T17 & imagined listening / attempted & 399 & 4 & 75.94\\
+\end{longtable}
+\begin{tablenote}
+The primary word-transfer folds hold out whole recording blocks. The secondary binary classifier instead leaves out each of seven words in turn and predicts the instructed condition of that word; its balanced accuracy is 86.87\% after giving participants equal weight. The secondary split does not hold out blocks or remove cue/task-condition confounds. All features use a 500-ms prefix after the supplied go cue. There are 58 primary word-model fits and 28 secondary binary-model fits; eight separate training-only profiling fits are not evaluation results.
+\end{tablenote}
+\par\endgroup

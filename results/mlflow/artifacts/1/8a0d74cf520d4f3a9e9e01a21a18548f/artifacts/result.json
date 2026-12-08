@@ -1,0 +1,35 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "main score": 0.7565272261434559,
+    "mean_image_cosine": 0.7565272261434559,
+    "top1": 0.057
+  },
+  "mlflow_end_time_ms": 1792046628000,
+  "mlflow_start_time_ms": 1792046462000,
+  "name": "fMRI processing · standardized responses · test · matched training · sub-02",
+  "params": {
+    "alignment": "aligned",
+    "alpha": "1.0",
+    "dataset": "NSD",
+    "model": "Ridge",
+    "participant_unit": "unit-B",
+    "split": "test",
+    "transform": "train_standardized"
+  },
+  "run_id": "8a0d74cf520d4f3a9e9e01a21a18548f",
+  "source_end_time_ms": 1792046628000,
+  "source_start_time_ms": 1792046462000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "test image-feature cosine, three repetitions averaged",
+    "mlflow.parentRunId": "1fbd7a3c28314f159193ee11b8c2137b",
+    "mlflow.runName": "fMRI processing · standardized responses · test · matched training · sub-02",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1792046628000",
+    "neuroai.source_start_time_ms": "1792046462000",
+    "run_kind": "condition_evaluation",
+    "tracking_detail": "published_figure_endpoints"
+  }
+}

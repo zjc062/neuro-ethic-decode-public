@@ -1,0 +1,22 @@
+{
+  "speech.arms": [
+    "full",
+    "lower_half",
+    "upper_half"
+  ],
+  "speech.saved_equal_participant_mean_auroc": [
+    0.9075892826174217,
+    0.8944596339792633,
+    0.8633716211699841
+  ],
+  "word_part_speech.arms": [
+    "full",
+    "lower_half",
+    "upper_half"
+  ],
+  "word_part_speech.saved_equal_participant_mean_auroc": [
+    0.6121552326587101,
+    0.5891452432098917,
+    0.57496451027566
+  ]
+}

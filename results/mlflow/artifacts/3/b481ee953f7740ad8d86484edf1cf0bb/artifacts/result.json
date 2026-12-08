@@ -1,0 +1,23 @@
+{
+  "family": "engineering_profiles",
+  "history": {},
+  "metrics": {
+    "seconds": 284.57474377402104,
+    "setup_seconds_from_script_entry": 88.94068334298208
+  },
+  "mlflow_end_time_ms": 1792009971000,
+  "mlflow_start_time_ms": 1792009680000,
+  "name": "Clipping training throughput · training and validation timing",
+  "params": {},
+  "run_id": "b481ee953f7740ad8d86484edf1cf0bb",
+  "source_end_time_ms": 1792009971000,
+  "source_start_time_ms": 1792009680000,
+  "status": "FINISHED",
+  "tags": {
+    "kind": "profile",
+    "mlflow.runName": "Clipping training throughput · training and validation timing",
+    "neuroai.family": "engineering_profiles",
+    "neuroai.source_end_time_ms": "1792009971000",
+    "neuroai.source_start_time_ms": "1792009680000"
+  }
+}

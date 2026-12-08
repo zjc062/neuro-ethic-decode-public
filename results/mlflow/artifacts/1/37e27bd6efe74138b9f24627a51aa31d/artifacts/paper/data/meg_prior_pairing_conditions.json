@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "metric": "character_error_rate",
+    "direction": "lower_is_better",
+    "independent_unit": "participant",
+    "participants": 19,
+    "sentences": 190,
+    "interpretation": [
+      "Prior contrast measures gain beyond this specified language model given supplied output length.",
+      "Reassigned contrast measures dependence on pairing; these two contrasts are not interchangeable.",
+      "Known keystroke times, sentence grouping and output length are supplied; target is the cued sentence, not spontaneous intention.",
+      "331 sentences lacking a reassignment partner are excluded from every arm."
+    ],
+    "aggregation": "Saved group summaries; mean and intervals copied without recomputation.",
+    "value_scale": "All probabilities, error rates, accuracies and their differences are fractions unless a field explicitly says percent or percentage_points. Multiply by 100 for percent display. CLIP cosine, BERTScore and log-loss retain native units."
+  },
+  "rows": [
+    {
+      "id": "prior_on",
+      "label": "Language model; output length supplied",
+      "mean": 0.8127959991192888
+    },
+    {
+      "id": "permuted_on",
+      "label": "Reassigned recording",
+      "mean": 0.7447664802766257
+    },
+    {
+      "id": "aligned_on",
+      "label": "Correctly paired recording",
+      "mean": 0.2887045214981536
+    }
+  ]
+}

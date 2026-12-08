@@ -1,0 +1,41 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}rrrr@{}}
+\caption{Calibration using predicted histories and evaluation at a held-out laboratory: results averaged equally across participants, using all eligible test words in each cohort.}\label{tab:history-calibration-transfer}\\
+\toprule
+Cohort / history & Condition & Top-1 (\%) & $L$ (nats) & $\Delta$ Top-1 (percentage points) & $\Delta L$ \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Cohort / history & Condition & Top-1 (\%) & $L$ (nats) & $\Delta$ Top-1 (percentage points) & $\Delta L$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Original cohort (222 people) / shared decoded word history & Without the current EEG-derived score & 2.634 & 5.43672 & --- & --- \\
+ & With the current EEG-derived score & 3.311 & 5.38725 & +0.677 & -0.04947 \\
+\addlinespace[3pt]
+Original cohort (222 people) / model-generated word history & Language-model-only system & 3.020 & 6.22894 & --- & --- \\
+ & With the current EEG-derived score, development-selected settings & 2.804 & 5.82344 & -0.216 & -0.40551 \\
+ & With the current EEG-derived score, original settings & 2.804 & 5.82344 & --- & --- \\
+\addlinespace[3pt]
+Held-out laboratory (38 people) / shared decoded word history & Without the current EEG-derived score & 2.225 & 5.47256 & --- & --- \\
+ & With the current EEG-derived score & 2.332 & 5.49115 & +0.107 & +0.01859 \\
+\addlinespace[3pt]
+Held-out laboratory (38 people) / model-generated word history & Language-model-only system & 3.009 & 6.23148 & --- & --- \\
+ & With the current EEG-derived score, development-selected settings & 2.524 & 5.98199 & -0.486 & -0.24949 \\
+ & With the current EEG-derived score, original settings & 2.524 & 5.98199 & --- & --- \\
+\end{longtable}
+\begin{tablenote}
+Recordings: word-by-word reading experiment \citep{nieuwland2018}; language model: GPT-2 \citep{gpt2}. Rows for the original cohort come from the calibration follow-up with predicted histories, which evaluates 66,060 test words from 222 people. Rows for the held-out laboratory come from the held-out laboratory evaluation, which covers all 11,366 planned test words from 38 new people across 40 records, with no missing outputs. Both use 197 candidates. Each metric is first averaged within person and then equally across people; $L$ is log loss over the specified candidate list (lower is better). Displayed differences are paired: the condition with the current EEG-derived score minus the corresponding condition or system without it, so a negative $\Delta L$ denotes improvement. All comparisons are descriptive; no confidence intervals or significance tests are supplied.
+
+\smallskip
+In the calibration follow-up with predicted histories, calibration with shared decoded word histories and calibration with model-generated word histories both selected temperature $\tau=2$ and fusion weight $\lambda=0.5$ on 57,592 development words (222 people; 168 candidates), the same settings as the original calibration. The prespecified primary difference between the development-selected and original settings with model-generated word history is therefore exactly zero in both the calibration follow-up and the held-out laboratory evaluation; identical settings reuse the same prediction sequences. This is not an equivalence test. Recalibration also leaves the shared-history results unchanged in the calibration follow-up. Decoder and language-model weights were not updated.
+
+\smallskip
+With shared decoded word history, the conditions without and with the current EEG-derived score receive the same earlier predictions decoded from EEG; the condition without the current score therefore still contains information from earlier recordings and is not recording-free. With model-generated word history, the language-model-only system and the system with the current EEG-derived score each generate their own histories, so their contrast compares whole systems. The calibration follow-up retains previously inspected test data and the original overlap between raw recording windows. The held-out laboratory evaluation fixes parameters before inference at the new site. Participants, site and acquisition change together, while sentence families and vocabulary remain shared. Thus it neither tests independent stimuli nor isolates a site effect. Word timing and word count are known, offline windows span $-0.5$ to $+2.5$\,s, and the original record-wise preprocessing is retained; at the held-out laboratory, the fixed 74-channel order has 34 present channels and 40 missing-channel positions, filled with zeros by the original procedure. Repeated test words and records are not additional independent participants.
+\end{tablenote}
+\endgroup

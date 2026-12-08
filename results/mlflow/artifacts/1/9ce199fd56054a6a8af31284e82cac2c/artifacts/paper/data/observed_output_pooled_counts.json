@@ -1,0 +1,128 @@
+{
+  "metadata": {
+    "participants": 10,
+    "units": "Counts and fractions; saved ratios unchanged.",
+    "thresholds": "Each participant/repetition/control CAL absent higher q95; strict greater than. Nominal CAL criterion, not guaranteed TEST FAR.",
+    "limitations": [
+      "Exploratory reuse of previously inspected TEST support and R1/R4 endpoints.",
+      "No population uncertainty or significance test; no new independent people.",
+      "Target absent means removed from a fixed 199-item candidate menu, not absence of intent.",
+      "RSVP responses can contain neighboring-stimulus information; pairing control is evaluation-only.",
+      "R2 uses the same original four trials, grouped into two cross-session pairs; no new acquisition."
+    ],
+    "new_training": false,
+    "seed": 33,
+    "aggregation": "Ratio of pooled counts, not mean participant precision.",
+    "condition": "aligned"
+  },
+  "rows": [
+    {
+      "panel": "I",
+      "numerator": "closed_top1_correct_n",
+      "denominator": "n",
+      "repeats": 1,
+      "pooled_numerator": 404,
+      "pooled_denominator": 8000,
+      "pooled_ratio": 0.0505
+    },
+    {
+      "panel": "I",
+      "numerator": "closed_top1_correct_n",
+      "denominator": "n",
+      "repeats": 2,
+      "pooled_numerator": 253,
+      "pooled_denominator": 4000,
+      "pooled_ratio": 0.06325
+    },
+    {
+      "panel": "I",
+      "numerator": "closed_top1_correct_n",
+      "denominator": "n",
+      "repeats": 4,
+      "pooled_numerator": 145,
+      "pooled_denominator": 2000,
+      "pooled_ratio": 0.0725
+    },
+    {
+      "panel": "J",
+      "numerator": "present_correct_accepted_n",
+      "denominator": "n",
+      "repeats": 1,
+      "pooled_numerator": 52,
+      "pooled_denominator": 8000,
+      "pooled_ratio": 0.0065
+    },
+    {
+      "panel": "J",
+      "numerator": "present_correct_accepted_n",
+      "denominator": "n",
+      "repeats": 2,
+      "pooled_numerator": 32,
+      "pooled_denominator": 4000,
+      "pooled_ratio": 0.008
+    },
+    {
+      "panel": "J",
+      "numerator": "present_correct_accepted_n",
+      "denominator": "n",
+      "repeats": 4,
+      "pooled_numerator": 19,
+      "pooled_denominator": 2000,
+      "pooled_ratio": 0.0095
+    },
+    {
+      "panel": "K",
+      "numerator": "present_correct_accepted_n",
+      "denominator": "present_accepted_n",
+      "repeats": 1,
+      "pooled_numerator": 52,
+      "pooled_denominator": 533,
+      "pooled_ratio": 0.0975609756097561
+    },
+    {
+      "panel": "K",
+      "numerator": "present_correct_accepted_n",
+      "denominator": "present_accepted_n",
+      "repeats": 2,
+      "pooled_numerator": 32,
+      "pooled_denominator": 325,
+      "pooled_ratio": 0.09846153846153846
+    },
+    {
+      "panel": "K",
+      "numerator": "present_correct_accepted_n",
+      "denominator": "present_accepted_n",
+      "repeats": 4,
+      "pooled_numerator": 19,
+      "pooled_denominator": 213,
+      "pooled_ratio": 0.0892018779342723
+    },
+    {
+      "panel": "L",
+      "numerator": "absent_accepted_n",
+      "denominator": "n",
+      "repeats": 1,
+      "pooled_numerator": 508,
+      "pooled_denominator": 8000,
+      "pooled_ratio": 0.0635
+    },
+    {
+      "panel": "L",
+      "numerator": "absent_accepted_n",
+      "denominator": "n",
+      "repeats": 2,
+      "pooled_numerator": 308,
+      "pooled_denominator": 4000,
+      "pooled_ratio": 0.077
+    },
+    {
+      "panel": "L",
+      "numerator": "absent_accepted_n",
+      "denominator": "n",
+      "repeats": 4,
+      "pooled_numerator": 204,
+      "pooled_denominator": 2000,
+      "pooled_ratio": 0.102
+    }
+  ]
+}

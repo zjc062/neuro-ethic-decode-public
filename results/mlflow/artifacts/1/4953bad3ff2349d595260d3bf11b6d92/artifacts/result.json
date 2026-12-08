@@ -1,0 +1,30 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "clip_cosine_alignment_off": 0.28320353711023927,
+    "clip_cosine_alignment_on": 0.28493818873539567,
+    "clip_cosine_interaction": 0.0017346516251564026,
+    "main score": 0.0017346516251564026
+  },
+  "mlflow_end_time_ms": 1791951850000,
+  "mlflow_start_time_ms": 1791951746000,
+  "name": "MindEye2 image refinement · sub-05",
+  "params": {
+    "paired_images": "64"
+  },
+  "run_id": "4953bad3ff2349d595260d3bf11b6d92",
+  "source_end_time_ms": 1791951850000,
+  "source_start_time_ms": 1791951746000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "change in matched-recording CLIP cosine gain with refinement",
+    "mlflow.parentRunId": "db12fb5e8bbd4499ad162e3b5a9f85e7",
+    "mlflow.runName": "MindEye2 image refinement · sub-05",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1791951850000",
+    "neuroai.source_start_time_ms": "1791951746000",
+    "run_kind": "participant_evaluation",
+    "stage": "score"
+  }
+}

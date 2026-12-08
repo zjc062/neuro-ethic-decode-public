@@ -1,0 +1,27 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "child runs/main score highest": 2.0505417213790063,
+    "child runs/main score lowest": -0.6451612903225805,
+    "child runs/main score mean": 0.35134510776410643,
+    "child runs/with a main score": 4.0
+  },
+  "mlflow_end_time_ms": 1791873720000,
+  "mlflow_start_time_ms": 1791872694000,
+  "name": "EEG contributions beyond supplied language context",
+  "params": {},
+  "run_id": "647b1127ca2f49ada9b42132d990e46b",
+  "source_end_time_ms": 1791873720000,
+  "source_start_time_ms": 1791872694000,
+  "status": "FINISHED",
+  "tags": {
+    "child runs/main score": "top-1 accuracy gain from adding EEG, percentage points",
+    "mlflow.runName": "EEG contributions beyond supplied language context",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791873720000",
+    "neuroai.source_start_time_ms": "1791872694000",
+    "paper_figures": "Figure S1; Figure S2",
+    "record_kind": "study"
+  }
+}

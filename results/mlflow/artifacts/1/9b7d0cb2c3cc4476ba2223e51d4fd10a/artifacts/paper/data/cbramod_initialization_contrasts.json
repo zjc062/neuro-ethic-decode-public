@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "metric": "Top-1_accuracy",
+    "direction": "higher_is_better",
+    "participants": 10,
+    "candidates": 200,
+    "uncertainty": "No inferential intervals supplied by fine-tuned cohort. All 10 paired participants displayed; one seed, fixed shared 200 images. No trial-independent CI or p value manufactured.",
+    "interpretation": [
+      "Same architecture, personal training data, 50-epoch budget and checkpoint-selection rule; evaluated epochs may differ.",
+      "Same-person test after fine-tuning; not a test of reduced personal data, new-person transfer or cheaper reuse.",
+      "Four-trial averages reuse the same trials as single-trial evaluation."
+    ],
+    "seeds": 1,
+    "seed_id": 33,
+    "chance": 0.005,
+    "aggregation": "Saved group summaries; mean and intervals copied without recomputation.",
+    "value_scale": "All probabilities, error rates, accuracies and their differences are fractions unless a field explicitly says percent or percentage_points. Multiply by 100 for percent display. CLIP cosine, BERTScore and log-loss retain native units."
+  },
+  "rows": [
+    {
+      "id": "pretrained-minus-random",
+      "mean": 0.019,
+      "ci95": null,
+      "repeats": 1,
+      "selection": "metric=closed_top1, repeats=1"
+    },
+    {
+      "id": "pretrained-minus-random",
+      "mean": 0.015,
+      "ci95": null,
+      "repeats": 4,
+      "selection": "metric=closed_top1, repeats=4"
+    }
+  ]
+}

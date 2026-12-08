@@ -1,0 +1,42 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "main score": 0.01243255831269534,
+    "mean_accuracy_difference": 0.01243255831269534,
+    "percentile_95_high": 0.01654402179374294,
+    "percentile_95_low": 0.008650150966034349,
+    "subjects": 18.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791143574661,
+  "name": "Typing controls · EEGNet · exact versus perturbed onset times",
+  "params": {
+    "setting/continuous_stride_s": "0.05",
+    "setting/detection_negative_clearance_s": "0.1",
+    "setting/detection_positive_tolerance_s": "0.05",
+    "setting/epoch_end_s": "0.8",
+    "setting/epoch_hz": "100",
+    "setting/epoch_start_s": "-0.2",
+    "setting/event_match_tolerance_s": "0.1",
+    "setting/gpu_batch_size": "256",
+    "setting/gpu_epochs": "15",
+    "setting/gpu_learning_rate": "0.001",
+    "setting/jitter_s": "0.0, 0.1, 0.25, 0.5",
+    "setting/max_detector_train_windows_per_interval": "60",
+    "setting/max_records": "0",
+    "setting/prediction_refractory_s": "0.1",
+    "setting/ridge_alpha": "1000.0",
+    "setting/seed": "264",
+    "setting/split_fractions": "0.6, 0.2, 0.2"
+  },
+  "run_id": "dddb61542966483394a4753c25d6099c",
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "paired_contrast",
+    "main score": "mean key accuracy gain from exact over perturbed onset times",
+    "mlflow.parentRunId": "ea61dd444f794455bf08255898cd1a5a",
+    "mlflow.runName": "Typing controls · EEGNet · exact versus perturbed onset times",
+    "neuroai.family": "typing"
+  }
+}

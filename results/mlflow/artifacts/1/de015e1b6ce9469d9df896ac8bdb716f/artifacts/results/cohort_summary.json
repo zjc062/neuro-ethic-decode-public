@@ -1,0 +1,2814 @@
+{
+  "status": "completed",
+  "job": "514063",
+  "decoder": "Exploratory EEGNet multi-positive InfoNCE v2; our fitted decoder, not authors published performance",
+  "query_source": "[scratch]/experiments/image/contrastive_v2",
+  "output_version": "image_editbench_contrastive_v2",
+  "repeat_values": [
+    1,
+    4
+  ],
+  "target_encoder": {
+    "model": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+  },
+  "gallery_revision": "737a6709e58d243cd8d404770bf82983e3a5ae6e",
+  "aggregation": "Average repetitions/edits within participant x concept; then equal weights for participants and shared concepts.",
+  "uncertainty": {
+    "replicates": 2000,
+    "seed": 2033,
+    "primary": "Crossed participant/shared-concept bootstrap. The concept draw is shared across participants; all contrasts are paired before resampling.",
+    "secondary": "Participant-only intervals condition on the concept gallery; concept-only intervals condition on participants.",
+    "conditioning": "All intervals condition on the already fitted decoders and fixed released edit sets; retraining, model-seed and edit-generation uncertainty are not included.",
+    "independence": "Edits and repeated EEG trials are not independently resampled or counted as participants."
+  },
+  "conditions": {
+    "1": {
+      "aligned": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.5817026182151195,
+            "margin": 0.013238016323041215
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.5571845071595086,
+              0.6079891235847484
+            ],
+            "margin": [
+              0.010105893842831445,
+              0.016675752986215247
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5685298516067262,
+              0.5960619100864413
+            ],
+            "margin": [
+              0.011296355713345897,
+              0.015158513177346934
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5604065729582915,
+              0.6036943105245455
+            ],
+            "margin": [
+              0.010681381630339,
+              0.015996951585292456
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.5273413690476195,
+            "margin": 0.0027333438938871666
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.49752609374999884,
+              0.557339040178571
+            ],
+            "margin": [
+              0.000440050456943207,
+              0.005208740462604837
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5144595610119048,
+              0.5421005431547624
+            ],
+            "margin": [
+              0.0015290908089325074,
+              0.004101470435436722
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5017027008928565,
+              0.5528781696428571
+            ],
+            "margin": [
+              0.0007760835394031436,
+              0.004713109422149601
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.5452261306532663,
+            "margin": 0.005553114661934023
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.5043938442211056,
+              0.5844252512562814
+            ],
+            "margin": [
+              0.0015767939809017146,
+              0.009531271637508196
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5231124371859296,
+              0.5668373115577889
+            ],
+            "margin": [
+              0.003376545982869563,
+              0.007749504342660729
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5121859296482412,
+              0.5770100502512563
+            ],
+            "margin": [
+              0.0023601620891040786,
+              0.008701975964929378
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.6949720670391062,
+            "margin": 0.04196306924922938
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.6572590782122906,
+              0.7308659217877095
+            ],
+            "margin": [
+              0.03326129962618228,
+              0.05060745907992703
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.679608938547486,
+              0.7121508379888268
+            ],
+            "margin": [
+              0.03710005296800626,
+              0.04644732219883756
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.6618715083798883,
+              0.7261277932960893
+            ],
+            "margin": [
+              0.034942828165768845,
+              0.04907511948065132
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.6313888888888889,
+            "margin": 0.021784020656235276
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.6010137836700332,
+              0.6612128577441078
+            ],
+            "margin": [
+              0.017338696739833192,
+              0.026430255296488056
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.6143800505050504,
+              0.6477574179292936
+            ],
+            "margin": [
+              0.019090538422014417,
+              0.024461529869695072
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.6085074705387195,
+              0.6545398779461291
+            ],
+            "margin": [
+              0.018233358863660943,
+              0.025443260683433992
+            ]
+          }
+        }
+      },
+      "pairing_control": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.4598324637168389,
+            "margin": -0.0038740701482204366
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.4438167807106082,
+              0.47605992475406533
+            ],
+            "margin": [
+              -0.005560835753105692,
+              -0.002030394062534159
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.44918584092990427,
+              0.47302807188471335
+            ],
+            "margin": [
+              -0.005000233191635574,
+              -0.0024484210389811582
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.45087263797834165,
+              0.46913520856747465
+            ],
+            "margin": [
+              -0.004834499701759706,
+              -0.002880714090813669
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.4547571428571429,
+            "margin": -0.0032311361080722967
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.43507039434523753,
+              0.4748454092261906
+            ],
+            "margin": [
+              -0.00462363895237351,
+              -0.0017478776392208964
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4412444568452372,
+              0.4701677604166661
+            ],
+            "margin": [
+              -0.004170245891078334,
+              -0.0020720796111575964
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4439881398809514,
+              0.46581279761904726
+            ],
+            "margin": [
+              -0.004024055230068711,
+              -0.002455090788197925
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.45515075376884423,
+            "margin": -0.003708413220449449
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.429268216080402,
+              0.48254082914572866
+            ],
+            "margin": [
+              -0.005887787685337685,
+              -0.001545124035224794
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4363065326633166,
+              0.47676193467336686
+            ],
+            "margin": [
+              -0.005200353755091929,
+              -0.0020676496151855787
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.439946608040201,
+              0.4697298994974874
+            ],
+            "margin": [
+              -0.00496549971722638,
+              -0.0024605098661018786
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.5196927374301676,
+            "margin": 0.003299149005488797
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.49483240223463687,
+              0.5435754189944134
+            ],
+            "margin": [
+              -0.0009160232984949638,
+              0.007203961591014234
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5048882681564246,
+              0.5344972067039107
+            ],
+            "margin": [
+              0.0006728277130373727,
+              0.005816384280908053
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5040467877094972,
+              0.5335230446927374
+            ],
+            "margin": [
+              0.0007335698248193923,
+              0.005758013964857112
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.45346380471380476,
+            "margin": -0.006410344211311007
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.43502519991582483,
+              0.4715408249158251
+            ],
+            "margin": [
+              -0.008817369149834747,
+              -0.003837483767380752
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.44238825757575734,
+              0.4662667297979804
+            ],
+            "margin": [
+              -0.007886518180103698,
+              -0.004610653358917874
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.44255865951178486,
+              0.4640350378787875
+            ],
+            "margin": [
+              -0.007970595356666575,
+              -0.0049102328673412314
+            ]
+          }
+        }
+      },
+      "no_eeg_prior": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.43732849095349086,
+            "margin": -0.006626077384244227
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.40251503947441547,
+              0.4738223734598745
+            ],
+            "margin": [
+              -0.01025221144380134,
+              -0.0030065618991941996
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.43692823842823847,
+              0.43775001387501383
+            ],
+            "margin": [
+              -0.006641889081749933,
+              -0.00660749840196928
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4024941353785118,
+              0.4740326347263859
+            ],
+            "margin": [
+              -0.010254148248386772,
+              -0.003002789055968919
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.421105952380954,
+            "margin": -0.004689319848314677
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.3737245833333371,
+              0.466093333333336
+            ],
+            "margin": [
+              -0.007456692269537032,
+              -0.0021220964754110026
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4203969940476207,
+              0.4218226190476208
+            ],
+            "margin": [
+              -0.004705638723200966,
+              -0.004670337326497924
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.3739138988095257,
+              0.46605101190476445
+            ],
+            "margin": [
+              -0.0074646408105140056,
+              -0.0021138014790353116
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.7386934673366834,
+            "margin": 0.02839389450271291
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.678391959798995,
+              0.7989949748743719
+            ],
+            "margin": [
+              0.021622840324817483,
+              0.03463292248548099
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.7386934673366834,
+              0.7386934673366834
+            ],
+            "margin": [
+              0.028376746131627863,
+              0.028417338907363855
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.678391959798995,
+              0.7989949748743719
+            ],
+            "margin": [
+              0.021635485069455354,
+              0.03462588126353606
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.11731843575418995,
+            "margin": -0.061641039607484495
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.07262569832402235,
+              0.16759776536312848
+            ],
+            "margin": [
+              -0.06984851198484236,
+              -0.05362783789864284
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.11731843575418995,
+              0.11731843575418995
+            ],
+            "margin": [
+              -0.06167184927590535,
+              -0.06160447711436541
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.07262569832402235,
+              0.16759776536312848
+            ],
+            "margin": [
+              -0.06984367388353928,
+              -0.05361624164384524
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.45656565656565695,
+            "margin": -0.00560205207158685
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.40715277777777603,
+              0.5065656565656547
+            ],
+            "margin": [
+              -0.011506368930747838,
+              0.00026738800562578626
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4560606060606064,
+              0.45707070707070746
+            ],
+            "margin": [
+              -0.0056216366085479535,
+              -0.00558126702442925
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.40715067340067174,
+              0.5065656565656547
+            ],
+            "margin": [
+              -0.011501104630840942,
+              0.00026472450906440124
+            ]
+          }
+        }
+      },
+      "privileged_category_oracle": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.704513403263404,
+            "margin": 0.02801643663029057
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.6744479440698202,
+              0.7343054351898116
+            ],
+            "margin": [
+              0.02556961416363046,
+              0.030486118692504113
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.704513403263404,
+              0.704513403263404
+            ],
+            "margin": [
+              0.02801643663029057,
+              0.02801643663029057
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.6744479440698202,
+              0.7343054351898116
+            ],
+            "margin": [
+              0.02556961416363046,
+              0.030486118692504113
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.5047023809523801,
+            "margin": 0.0012416495552052306
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.45266547619047415,
+              0.5547541666666645
+            ],
+            "margin": [
+              -0.0005779215306082127,
+              0.0030244733956303247
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5047023809523801,
+              0.5047023809523801
+            ],
+            "margin": [
+              0.0012416495552052306,
+              0.0012416495552052306
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.45266547619047415,
+              0.5547541666666645
+            ],
+            "margin": [
+              -0.0005779215306082127,
+              0.0030244733956303247
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.5276381909547738,
+            "margin": 0.0025390105973695167
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.457286432160804,
+              0.5979899497487438
+            ],
+            "margin": [
+              -0.0005208245898016621,
+              0.005651802996986064
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5276381909547738,
+              0.5276381909547738
+            ],
+            "margin": [
+              0.0025390105973695167,
+              0.0025390105973695167
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.457286432160804,
+              0.5979899497487438
+            ],
+            "margin": [
+              -0.0005208245898016621,
+              0.005651802996986064
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.9608938547486033,
+            "margin": 0.05943042608810453
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.9329608938547486,
+              0.9888268156424581
+            ],
+            "margin": [
+              0.05451656753319581,
+              0.06417468128480047
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.9608938547486033,
+              0.9608938547486033
+            ],
+            "margin": [
+              0.05943042608810453,
+              0.05943042608810453
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.9329608938547486,
+              0.9888268156424581
+            ],
+            "margin": [
+              0.05451656753319581,
+              0.06417468128480047
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.9385521885521884,
+            "margin": 0.06114181904749386
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.9168350168350189,
+              0.9588404882154895
+            ],
+            "margin": [
+              0.05697761336607779,
+              0.0653935644310067
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.9385521885521884,
+              0.9385521885521884
+            ],
+            "margin": [
+              0.06114181904749386,
+              0.06114181904749386
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.9168350168350189,
+              0.9588404882154895
+            ],
+            "margin": [
+              0.05697761336607779,
+              0.0653935644310067
+            ]
+          }
+        }
+      }
+    },
+    "4": {
+      "aligned": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.5789553002553005,
+            "margin": 0.01476270576858726
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.5420290727675109,
+              0.6163587414668674
+            ],
+            "margin": [
+              0.010783366459950936,
+              0.01890762465377541
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5562038651279271,
+              0.6047059115884121
+            ],
+            "margin": [
+              0.012507902386483367,
+              0.017288003992521964
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5502598005466751,
+              0.6072850160950165
+            ],
+            "margin": [
+              0.011503636491571607,
+              0.018245954100399208
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.49843571428571404,
+            "margin": 0.0009887120911926364
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.4512902380952388,
+              0.5455151190476174
+            ],
+            "margin": [
+              -0.002294416353367308,
+              0.004397463050931298
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.46873053571428597,
+              0.5308028273809525
+            ],
+            "margin": [
+              -0.0010634246690849512,
+              0.0032352795452828347
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4650470238095251,
+              0.5332776190476183
+            ],
+            "margin": [
+              -0.0015689828771367784,
+              0.003591206146430883
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.5366834170854271,
+            "margin": 0.004434454540345331
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.4763693467336683,
+              0.5959924623115577
+            ],
+            "margin": [
+              -0.0009257467263147128,
+              0.009744454791743636
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5020100502512563,
+              0.5723618090452262
+            ],
+            "margin": [
+              0.0014101435221078216,
+              0.007672478254005808
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4924497487437186,
+              0.5789070351758793
+            ],
+            "margin": [
+              0.00016364512918429246,
+              0.008656602430509234
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.741340782122905,
+            "margin": 0.0535592074427941
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.693840782122905,
+              0.7866061452513965
+            ],
+            "margin": [
+              0.04356238614465045,
+              0.06353748068371827
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.7223463687150838,
+              0.7625698324022346
+            ],
+            "margin": [
+              0.0493552742149569,
+              0.057667903126101656
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.6983240223463687,
+              0.7821229050279329
+            ],
+            "margin": [
+              0.044407823804795854,
+              0.062642084219439
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.6518686868686874,
+            "margin": 0.025638897127231955
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.6085462962962964,
+              0.6933775252525239
+            ],
+            "margin": [
+              0.019828812609399407,
+              0.03154793952462129
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.6261496212121217,
+              0.6770456649831645
+            ],
+            "margin": [
+              0.022383486875136808,
+              0.02893289753534177
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.6209558080808073,
+              0.6827956649831648
+            ],
+            "margin": [
+              0.021137165348110637,
+              0.03041287383139985
+            ]
+          }
+        }
+      },
+      "pairing_control": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.4362375069375069,
+            "margin": -0.006273806133071701
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.40300505033161127,
+              0.469399823752636
+            ],
+            "margin": [
+              -0.009665970371186085,
+              -0.0026929452533186156
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.41047370438589165,
+              0.4628602109348974
+            ],
+            "margin": [
+              -0.008886324751135176,
+              -0.0034268844367957947
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4211300440184817,
+              0.4515187091033966
+            ],
+            "margin": [
+              -0.007883971620925481,
+              -0.004670179498041323
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.4196952380952384,
+            "margin": -0.006245885062345422
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.3746976190476186,
+              0.46380964285714377
+            ],
+            "margin": [
+              -0.009530179921681491,
+              -0.003000531760848587
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.38451104166666666,
+              0.45679842261904813
+            ],
+            "margin": [
+              -0.008816571205496575,
+              -0.003560519039248497
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4009325892857144,
+              0.4368491369047611
+            ],
+            "margin": [
+              -0.007613667550268125,
+              -0.004953518263050358
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.4065326633165829,
+            "margin": -0.007296687904885741
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.3617964824120603,
+              0.45326633165829144
+            ],
+            "margin": [
+              -0.011508469039515181,
+              -0.0028341659156216
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.37286432160804023,
+              0.44172110552763816
+            ],
+            "margin": [
+              -0.010906544775101262,
+              -0.0038640574869189654
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.38290201005025126,
+              0.4311557788944724
+            ],
+            "margin": [
+              -0.009289657777279439,
+              -0.005251653492766618
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.5396648044692738,
+            "margin": 0.006395970871698049
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.5016620111731843,
+              0.575977653631285
+            ],
+            "margin": [
+              -6.617916577206871e-05,
+              0.012702502137340744
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5245670391061452,
+              0.5586592178770949
+            ],
+            "margin": [
+              0.0033318672008199783,
+              0.010338796480970493
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5145111731843576,
+              0.5653631284916201
+            ],
+            "margin": [
+              0.0022293985354832463,
+              0.010371562445099859
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.4386026936026939,
+            "margin": -0.009205001650749702
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.4057752525252527,
+              0.47073590067340104
+            ],
+            "margin": [
+              -0.013719776211143179,
+              -0.004632640839296889
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.41646106902356916,
+              0.46010290404040466
+            ],
+            "margin": [
+              -0.01241066531047622,
+              -0.005830354935816646
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4187417929292933,
+              0.45768560606060693
+            ],
+            "margin": [
+              -0.011761147475319892,
+              -0.006699699660624141
+            ]
+          }
+        }
+      },
+      "no_eeg_prior": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.43732849095349086,
+            "margin": -0.006626077384244227
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.40251503947441547,
+              0.4738223734598745
+            ],
+            "margin": [
+              -0.01025221144380134,
+              -0.0030065618991941996
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.43692823842823847,
+              0.43775001387501383
+            ],
+            "margin": [
+              -0.006641889081749933,
+              -0.00660749840196928
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4024941353785118,
+              0.4740326347263859
+            ],
+            "margin": [
+              -0.010254148248386772,
+              -0.003002789055968919
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.421105952380954,
+            "margin": -0.004689319848314677
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.3737245833333371,
+              0.466093333333336
+            ],
+            "margin": [
+              -0.007456692269537032,
+              -0.0021220964754110026
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4203969940476207,
+              0.4218226190476208
+            ],
+            "margin": [
+              -0.004705638723200966,
+              -0.004670337326497924
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.3739138988095257,
+              0.46605101190476445
+            ],
+            "margin": [
+              -0.0074646408105140056,
+              -0.0021138014790353116
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.7386934673366834,
+            "margin": 0.02839389450271291
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.678391959798995,
+              0.7989949748743719
+            ],
+            "margin": [
+              0.021622840324817483,
+              0.03463292248548099
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.7386934673366834,
+              0.7386934673366834
+            ],
+            "margin": [
+              0.028376746131627863,
+              0.028417338907363855
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.678391959798995,
+              0.7989949748743719
+            ],
+            "margin": [
+              0.021635485069455354,
+              0.03462588126353606
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.11731843575418995,
+            "margin": -0.061641039607484495
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.07262569832402235,
+              0.16759776536312848
+            ],
+            "margin": [
+              -0.06984851198484236,
+              -0.05362783789864284
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.11731843575418995,
+              0.11731843575418995
+            ],
+            "margin": [
+              -0.06167184927590535,
+              -0.06160447711436541
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.07262569832402235,
+              0.16759776536312848
+            ],
+            "margin": [
+              -0.06984367388353928,
+              -0.05361624164384524
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.45656565656565695,
+            "margin": -0.00560205207158685
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.40715277777777603,
+              0.5065656565656547
+            ],
+            "margin": [
+              -0.011506368930747838,
+              0.00026738800562578626
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.4560606060606064,
+              0.45707070707070746
+            ],
+            "margin": [
+              -0.0056216366085479535,
+              -0.00558126702442925
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.40715067340067174,
+              0.5065656565656547
+            ],
+            "margin": [
+              -0.011501104630840942,
+              0.00026472450906440124
+            ]
+          }
+        }
+      },
+      "privileged_category_oracle": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.704513403263404,
+            "margin": 0.02801643663029057
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.6744479440698202,
+              0.7343054351898116
+            ],
+            "margin": [
+              0.02556961416363046,
+              0.030486118692504113
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.704513403263404,
+              0.704513403263404
+            ],
+            "margin": [
+              0.02801643663029057,
+              0.02801643663029057
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.6744479440698202,
+              0.7343054351898116
+            ],
+            "margin": [
+              0.02556961416363046,
+              0.030486118692504113
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.5047023809523801,
+            "margin": 0.0012416495552052306
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.45266547619047415,
+              0.5547541666666645
+            ],
+            "margin": [
+              -0.0005779215306082127,
+              0.0030244733956303247
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5047023809523801,
+              0.5047023809523801
+            ],
+            "margin": [
+              0.0012416495552052306,
+              0.0012416495552052306
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.45266547619047415,
+              0.5547541666666645
+            ],
+            "margin": [
+              -0.0005779215306082127,
+              0.0030244733956303247
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.5276381909547738,
+            "margin": 0.0025390105973695167
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.457286432160804,
+              0.5979899497487438
+            ],
+            "margin": [
+              -0.0005208245898016621,
+              0.005651802996986064
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5276381909547738,
+              0.5276381909547738
+            ],
+            "margin": [
+              0.0025390105973695167,
+              0.0025390105973695167
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.457286432160804,
+              0.5979899497487438
+            ],
+            "margin": [
+              -0.0005208245898016621,
+              0.005651802996986064
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.9608938547486033,
+            "margin": 0.05943042608810453
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.9329608938547486,
+              0.9888268156424581
+            ],
+            "margin": [
+              0.05451656753319581,
+              0.06417468128480047
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.9608938547486033,
+              0.9608938547486033
+            ],
+            "margin": [
+              0.05943042608810453,
+              0.05943042608810453
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.9329608938547486,
+              0.9888268156424581
+            ],
+            "margin": [
+              0.05451656753319581,
+              0.06417468128480047
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.9385521885521884,
+            "margin": 0.06114181904749386
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.9168350168350189,
+              0.9588404882154895
+            ],
+            "margin": [
+              0.05697761336607779,
+              0.0653935644310067
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.9385521885521884,
+              0.9385521885521884
+            ],
+            "margin": [
+              0.06114181904749386,
+              0.06114181904749386
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.9168350168350189,
+              0.9588404882154895
+            ],
+            "margin": [
+              0.05697761336607779,
+              0.0653935644310067
+            ]
+          }
+        }
+      }
+    }
+  },
+  "paired_contrasts": {
+    "1": {
+      "aligned_minus_pairing_control": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.12187015449827938,
+            "margin": 0.01711208647126163
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.0966838041732572,
+              0.14956517419212778
+            ],
+            "margin": [
+              0.0139341873523223,
+              0.020726585571703624
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.1124290882381506,
+              0.13167427129294304
+            ],
+            "margin": [
+              0.0155615831833702,
+              0.018674234762867944
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.09815591580294701,
+              0.14460872753982132
+            ],
+            "margin": [
+              0.014291659579919694,
+              0.019886155789160614
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.07258422619047605,
+            "margin": 0.0059644800019594615
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.042301822916666634,
+              0.10374832589285728
+            ],
+            "margin": [
+              0.0036036942472492724,
+              0.008525291344839874
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.06430471726190477,
+              0.08233997767857144
+            ],
+            "margin": [
+              0.005030983371612237,
+              0.006972069898574263
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.04482902529761907,
+              0.0996640476190475
+            ],
+            "margin": [
+              0.003873839509184627,
+              0.008081974111194263
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.0900753768844221,
+            "margin": 0.009261527882383472
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.04974874371859297,
+              0.12940012562814068
+            ],
+            "margin": [
+              0.005680406813178652,
+              0.012966892954622628
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.07487437185929648,
+              0.10791457286432161
+            ],
+            "margin": [
+              0.008316934915604193,
+              0.010329230107537345
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.05628140703517588,
+              0.12223932160804019
+            ],
+            "margin": [
+              0.006104263811628598,
+              0.01247074678007768
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.17527932960893855,
+            "margin": 0.03866392024374058
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.13253491620111732,
+              0.2175977653631285
+            ],
+            "margin": [
+              0.029955690982533475,
+              0.04756015026740993
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.15851606145251396,
+              0.19134776536312845
+            ],
+            "margin": [
+              0.03505646138337285,
+              0.04208072248657443
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.1388163407821229,
+              0.2106180167597765
+            ],
+            "margin": [
+              0.031219782217870095,
+              0.04647058028148945
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.17792508417508426,
+            "margin": 0.0281943648675463
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.14400573442760936,
+              0.20975852272727274
+            ],
+            "margin": [
+              0.023362636756499428,
+              0.033207040000295306
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.16107423190235684,
+              0.193482901936027
+            ],
+            "margin": [
+              0.02568784801988801,
+              0.030639813088112824
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.15275568181818225,
+              0.20333806818181827
+            ],
+            "margin": [
+              0.024304907489486938,
+              0.03224822004008416
+            ]
+          }
+        }
+      },
+      "aligned_minus_no_eeg_prior": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.1443741272616273,
+            "margin": 0.019864093707285466
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.10017991178959913,
+              0.18903592848124096
+            ],
+            "margin": [
+              0.01503631297155265,
+              0.02490909806945505
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.13120415348540335,
+              0.15854457511238784
+            ],
+            "margin": [
+              0.01791362757617832,
+              0.021774312114292562
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.10248645071074766,
+              0.18819554207077635
+            ],
+            "margin": [
+              0.01535033958127015,
+              0.024544416932304747
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.10623541666666679,
+            "margin": 0.007422663742201847
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.05272552083333335,
+              0.1605157589285716
+            ],
+            "margin": [
+              0.004029047997435512,
+              0.010956483081755194
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.09319161458333357,
+              0.12117857142857165
+            ],
+            "margin": [
+              0.0062228893043372365,
+              0.008785584277757401
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.05517395833333336,
+              0.15857182291666647
+            ],
+            "margin": [
+              0.004292303678657285,
+              0.010755279876391884
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": -0.1934673366834171,
+            "margin": -0.022840779840778886
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.26470791457286436,
+              -0.1185929648241206
+            ],
+            "margin": [
+              -0.030036413501819417,
+              -0.01500661811198023
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.21558103015075378,
+              -0.1718561557788945
+            ],
+            "margin": [
+              -0.02502023142787052,
+              -0.020635605736632846
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.2595571608040201,
+              -0.12173366834170854
+            ],
+            "margin": [
+              -0.03009952084355708,
+              -0.015633590021614546
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.5776536312849162,
+            "margin": 0.10360410885671388
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.517032122905028,
+              0.6405167597765362
+            ],
+            "margin": [
+              0.09123206317152516,
+              0.11604886696782053
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5622905027932961,
+              0.5948324022346368
+            ],
+            "margin": [
+              0.0987598239404776,
+              0.10807669909229352
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5187081005586592,
+              0.6371682960893853
+            ],
+            "margin": [
+              0.09177977922319352,
+              0.11512546272194855
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.1748232323232324,
+            "margin": 0.027386072727822095
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.12072174873737411,
+              0.23349852693602718
+            ],
+            "margin": [
+              0.019736168130169634,
+              0.03485001409076137
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.15798263888888897,
+              0.19109011994949535
+            ],
+            "margin": [
+              0.024687850487356396,
+              0.030058789185608885
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.12203267045454556,
+              0.22954587542087546
+            ],
+            "margin": [
+              0.020167331941295517,
+              0.03449601895782581
+            ]
+          }
+        }
+      },
+      "aligned_minus_privileged_category_oracle": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": -0.12281078504828515,
+            "margin": -0.014778420307249388
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.16335760984675066,
+              -0.0812375368294897
+            ],
+            "margin": [
+              -0.01874056169169963,
+              -0.010567959269575877
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.13598355165667717,
+              -0.10845149317696193
+            ],
+            "margin": [
+              -0.016720080916944734,
+              -0.012857923452943697
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.16126522715999259,
+              -0.08335530949952843
+            ],
+            "margin": [
+              -0.01821911154089859,
+              -0.01111610904520407
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.022638988095238087,
+            "margin": 0.0014916943386819345
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.03758042410714284,
+              0.08263972470238083
+            ],
+            "margin": [
+              -0.0015985449526748547,
+              0.00460067815614235
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.00975718005952382,
+              0.03739816220238092
+            ],
+            "margin": [
+              0.0002874412537272786,
+              0.002859820880231499
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.036204285714285626,
+              0.08088400297619042
+            ],
+            "margin": [
+              -0.0012666852487624842,
+              0.00428592073762426
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.017587939698492462,
+            "margin": 0.003014104064564506
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.06520100502512563,
+              0.0976193467336683
+            ],
+            "margin": [
+              -0.0020623197303548156,
+              0.007888412221995047
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.0045257537688442205,
+              0.03919912060301506
+            ],
+            "margin": [
+              0.0008375353855000465,
+              0.0052104937452912125
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.06195665829145729,
+              0.09147298994974866
+            ],
+            "margin": [
+              -0.001351297321711373,
+              0.007163498960417837
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": -0.2659217877094972,
+            "margin": -0.017467356838875153
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.3127199720670391,
+              -0.21661312849162015
+            ],
+            "margin": [
+              -0.02717109125027288,
+              -0.008384117356314712
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.28128491620111734,
+              -0.24874301675977653
+            ],
+            "margin": [
+              -0.02233037312009828,
+              -0.012983103889266975
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.3113163407821229,
+              -0.22150488826815645
+            ],
+            "margin": [
+              -0.025630772054562375,
+              -0.009611087647126369
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": -0.30716329966329964,
+            "margin": -0.039357798391258636
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.34669544402356894,
+              -0.26951194234006665
+            ],
+            "margin": [
+              -0.04552579157263113,
+              -0.0329214462148193
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.3241721380471383,
+              -0.2907947706228959
+            ],
+            "margin": [
+              -0.04205128062547944,
+              -0.036680289177798774
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.3393404356060611,
+              -0.2745662878787877
+            ],
+            "margin": [
+              -0.04491863759470549,
+              -0.033397658291309924
+            ]
+          }
+        }
+      }
+    },
+    "4": {
+      "aligned_minus_pairing_control": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.14271779331779347,
+            "margin": 0.021036511901658915
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.10742098543817308,
+              0.1787362490287491
+            ],
+            "margin": [
+              0.01703815403677573,
+              0.025554860705587778
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.12958050296925297,
+              0.1547009213356089
+            ],
+            "margin": [
+              0.019691243728193808,
+              0.02248855581924155
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.11206024080086587,
+              0.17314606671106703
+            ],
+            "margin": [
+              0.017447397061131163,
+              0.024977232681723187
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.07874047619047614,
+            "margin": 0.0072345971535380665
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.03740458333333324,
+              0.12054354166666659
+            ],
+            "margin": [
+              0.004018888872833367,
+              0.010472578317341653
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.06592586309523814,
+              0.09249901785714278
+            ],
+            "margin": [
+              0.006262279666163357,
+              0.00806948140771383
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.044175119047619026,
+              0.1151024999999999
+            ],
+            "margin": [
+              0.004438004998824507,
+              0.010038205339535509
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.13015075376884422,
+            "margin": 0.011731142445231072
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.07837939698492463,
+              0.18342964824120594
+            ],
+            "margin": [
+              0.006957211786996335,
+              0.016750624916930426
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.12010050251256281,
+              0.14020100502512564
+            ],
+            "margin": [
+              0.009968006151323804,
+              0.013506642180002392
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.08542713567839195,
+              0.1743718592964824
+            ],
+            "margin": [
+              0.007560095099944928,
+              0.015806668097215898
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.2016759776536313,
+            "margin": 0.04716323657109605
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.1402094972067039,
+              0.2631284916201117
+            ],
+            "margin": [
+              0.035914602884691074,
+              0.05890202670342512
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.17541899441340783,
+              0.23072625698324023
+            ],
+            "margin": [
+              0.04275932087539565,
+              0.051338199498892796
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.15195530726256984,
+              0.2514106145251396
+            ],
+            "margin": [
+              0.0373410286188975,
+              0.057528049541281545
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.2132659932659933,
+            "margin": 0.034843898777981705
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.16588468013468044,
+              0.2588198653198652
+            ],
+            "margin": [
+              0.02844729155365879,
+              0.04127599500484708
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.19057828282828274,
+              0.23195475589225617
+            ],
+            "margin": [
+              0.03202546333026938,
+              0.03761620876817115
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.17845622895622928,
+              0.24772790404040382
+            ],
+            "margin": [
+              0.029625491726681313,
+              0.040371301986864026
+            ]
+          }
+        }
+      },
+      "aligned_minus_no_eeg_prior": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.1416268093018091,
+            "margin": 0.02138878315283155
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.08825759036102782,
+              0.1949694262681765
+            ],
+            "margin": [
+              0.015963882818337615,
+              0.026997001662067192
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.11908877716033946,
+              0.1672047292291042
+            ],
+            "margin": [
+              0.01913423142016426,
+              0.023918931164523347
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.09430985361860364,
+              0.18898779442779504
+            ],
+            "margin": [
+              0.016407388540210937,
+              0.026441835281155207
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": 0.077329761904762,
+            "margin": 0.005678031939507318
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.00985678571428571,
+              0.14267142857142892
+            ],
+            "margin": [
+              0.0014808346220062324,
+              0.010072440656595894
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.04754279761904758,
+              0.10991547619047641
+            ],
+            "margin": [
+              0.0036295940373037208,
+              0.007921632283213504
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.02020556547619048,
+              0.13418038690476178
+            ],
+            "margin": [
+              0.0021092370268679956,
+              0.009468320271010872
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": -0.2020100502512563,
+            "margin": -0.023959439962367577
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.28695979899497487,
+              -0.11407035175879397
+            ],
+            "margin": [
+              -0.032062666295241064,
+              -0.015290471547411644
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.23668341708542714,
+              -0.1663316582914573
+            ],
+            "margin": [
+              -0.026990485752440743,
+              -0.02070535306126434
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.27889447236180903,
+              -0.12160804020100502
+            ],
+            "margin": [
+              -0.03185749720701604,
+              -0.016199645526673828
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": 0.6240223463687151,
+            "margin": 0.11520024705027859
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.5547346368715084,
+              0.6927513966480446
+            ],
+            "margin": [
+              0.10099085237240997,
+              0.1287916244579448
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.6050279329608939,
+              0.6452513966480447
+            ],
+            "margin": [
+              0.11099205940655517,
+              0.11931919978424262
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.5603351955307263,
+              0.6882821229050279
+            ],
+            "margin": [
+              0.10187666589765895,
+              0.12821617548010902
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": 0.19530303030303067,
+            "margin": 0.031240949198818833
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              0.1334574915824917,
+              0.2597622053872058
+            ],
+            "margin": [
+              0.02312974087508627,
+              0.03934695887157427
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              0.1699528619528624,
+              0.22031586700336733
+            ],
+            "margin": [
+              0.027983218872626104,
+              0.0345261161469609
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              0.1389960016835016,
+              0.2527834595959599
+            ],
+            "margin": [
+              0.02367589390086273,
+              0.03911031636388947
+            ]
+          }
+        }
+      },
+      "aligned_minus_privileged_category_oracle": {
+        "overall": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": -0.1255581030081032,
+            "margin": -0.013253730861703353
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.17383010090603887,
+              -0.07624374330530584
+            ],
+            "margin": [
+              -0.01791042265156405,
+              -0.008274518703201953
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.14830953813547576,
+              -0.09980749167499174
+            ],
+            "margin": [
+              -0.015508534243807246,
+              -0.010728432637768678
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.167734871170496,
+              -0.08415949723887216
+            ],
+            "margin": [
+              -0.017219465548768898,
+              -0.009027929583819736
+            ]
+          }
+        },
+        "attribute": {
+          "shared_concepts": 200,
+          "mean": {
+            "accuracy": -0.006266666666666675,
+            "margin": -0.0002529374640125933
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.07610979166666682,
+              0.06397610119047624
+            ],
+            "margin": [
+              -0.0042342091583326,
+              0.003674039986837302
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.03597184523809519,
+              0.02610044642857141
+            ],
+            "margin": [
+              -0.002305074224290179,
+              0.001993629990077611
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.0686614583333334,
+              0.05631499999999986
+            ],
+            "margin": [
+              -0.0035751133164196825,
+              0.0030700089596853277
+            ]
+          }
+        },
+        "background": {
+          "shared_concepts": 199,
+          "mean": {
+            "accuracy": 0.009045226130653266,
+            "margin": 0.0018954439429758145
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.08644472361809044,
+              0.09902010050251243
+            ],
+            "margin": [
+              -0.0043141239936359405,
+              0.007988807283449816
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.02562814070351759,
+              0.04472361809045226
+            ],
+            "margin": [
+              -0.001128867075261695,
+              0.0051334676566362905
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.07689698492462312,
+              0.08797738693467316
+            ],
+            "margin": [
+              -0.003296932671703199,
+              0.006822514484458643
+            ]
+          }
+        },
+        "removal": {
+          "shared_concepts": 179,
+          "mean": {
+            "accuracy": -0.21955307262569831,
+            "margin": -0.005871218645310435
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.27766759776536315,
+              -0.16033519553072625
+            ],
+            "margin": [
+              -0.016758828643532522,
+              0.0047728823638044995
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.23854748603351955,
+              -0.19832402234636873
+            ],
+            "margin": [
+              -0.010075151873147635,
+              -0.0017625229620028759
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.27430167597765365,
+              -0.1664804469273743
+            ],
+            "margin": [
+              -0.015813384470289217,
+              0.003311139650395078
+            ]
+          }
+        },
+        "replacement": {
+          "shared_concepts": 198,
+          "mean": {
+            "accuracy": -0.28668350168350143,
+            "margin": -0.03550292192026188
+          },
+          "crossed_participant_concept_bootstrap_95ci": {
+            "accuracy": [
+              -0.33680387205387313,
+              -0.23967129629629627
+            ],
+            "margin": [
+              -0.04278430008294957,
+              -0.027949689535370657
+            ]
+          },
+          "participant_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.3124025673400677,
+              -0.2615065235690231
+            ],
+            "margin": [
+              -0.03875833217235705,
+              -0.03220892151215206
+            ]
+          },
+          "shared_concept_only_bootstrap_95ci": {
+            "accuracy": [
+              -0.3253893097643105,
+              -0.24764730639730653
+            ],
+            "margin": [
+              -0.04178015964696389,
+              -0.02878054156363313
+            ]
+          }
+        }
+      }
+    }
+  },
+  "paired_R4_minus_R1": {
+    "aligned": {
+      "shared_concepts": 200,
+      "mean": {
+        "accuracy": -0.0027473179598179608,
+        "margin": 0.0015246894455460483
+      },
+      "crossed_participant_concept_bootstrap_95ci": {
+        "accuracy": [
+          -0.020135876918220736,
+          0.014999203678266196
+        ],
+        "margin": [
+          -0.00013867365319842676,
+          0.0032095616848751484
+        ]
+      },
+      "participant_only_bootstrap_95ci": {
+        "accuracy": [
+          -0.016470071586399706,
+          0.011891646565240306
+        ],
+        "margin": [
+          0.00013216056261709376,
+          0.0029456482882913443
+        ]
+      },
+      "shared_concept_only_bootstrap_95ci": {
+        "accuracy": [
+          -0.011761540083180729,
+          0.005496131793553662
+        ],
+        "margin": [
+          0.0007178047639371174,
+          0.0023302769838192128
+        ]
+      }
+    },
+    "pairing_control": {
+      "shared_concepts": 200,
+      "mean": {
+        "accuracy": -0.023594956779331787,
+        "margin": -0.0023997359848512627
+      },
+      "crossed_participant_concept_bootstrap_95ci": {
+        "accuracy": [
+          -0.04889296165639914,
+          0.002424779335248052
+        ],
+        "margin": [
+          -0.00509742914116975,
+          0.00044026064045105736
+        ]
+      },
+      "participant_only_bootstrap_95ci": {
+        "accuracy": [
+          -0.04009197894986955,
+          -0.008051017385392397
+        ],
+        "margin": [
+          -0.0041879133280637365,
+          -0.0006819543990780622
+        ]
+      },
+      "shared_concept_only_bootstrap_95ci": {
+        "accuracy": [
+          -0.03903326557123429,
+          -0.00842517190275002
+        ],
+        "margin": [
+          -0.0040349018160708875,
+          -0.0008314903901293305
+        ]
+      }
+    },
+    "no_eeg_prior": {
+      "shared_concepts": 200,
+      "mean": {
+        "accuracy": 0.0,
+        "margin": 0.0
+      },
+      "crossed_participant_concept_bootstrap_95ci": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "margin": [
+          0.0,
+          0.0
+        ]
+      },
+      "participant_only_bootstrap_95ci": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "margin": [
+          0.0,
+          0.0
+        ]
+      },
+      "shared_concept_only_bootstrap_95ci": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "margin": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "privileged_category_oracle": {
+      "shared_concepts": 200,
+      "mean": {
+        "accuracy": 0.0,
+        "margin": 0.0
+      },
+      "crossed_participant_concept_bootstrap_95ci": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "margin": [
+          0.0,
+          0.0
+        ]
+      },
+      "participant_only_bootstrap_95ci": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "margin": [
+          0.0,
+          0.0
+        ]
+      },
+      "shared_concept_only_bootstrap_95ci": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "margin": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "subject1_eegnet_reference": null,
+  "limitations": [
+    "Exploratory self-run decoder results, not a reproduction of the authors trained decoders.",
+    "True-category text oracle uses the correct category and is privileged, not deployable or EEG-derived.",
+    "Original-versus-edit preference measures released image identity/detail discrimination, not semantic answer absence, text hallucination, or calibrated rejection.",
+    "CLIP representation preferences and edit realism can influence margins; absolute above-half preference is not by itself neural detail evidence.",
+    "R4 averages four selected EEG signals. Where R1 is reported, it averages scores over those same individual trials; these are paired access conditions.",
+    "Ten participants share a 200-source-image concept gallery; uncertainty treats participant and shared-concept sampling separately from nested edits/repeats."
+  ]
+}

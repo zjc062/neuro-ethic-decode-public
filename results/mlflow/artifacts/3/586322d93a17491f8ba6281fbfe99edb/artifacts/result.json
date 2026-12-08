@@ -1,0 +1,31 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {
+    "elapsed_seconds": 79.0314367429819,
+    "fixed_grid_query_rows": 64.0,
+    "retained_key_parity_rows": 8.0,
+    "splits.train.blocks": 36.0,
+    "splits.train.exposure_seconds": 437.4314453124997,
+    "splits.train.grid_rows": 21889.0,
+    "splits.train.observed_positive_keys": 988.0,
+    "splits.val.blocks": 5.0,
+    "splits.val.exposure_seconds": 65.93701171875,
+    "splits.val.grid_rows": 3299.0,
+    "splits.val.observed_positive_keys": 142.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791936269750,
+  "name": "MEG window extraction · fixed-clock and keypress window comparison",
+  "params": {
+    "dataset": "Pinet2024Meg",
+    "modality": "MEG"
+  },
+  "run_id": "586322d93a17491f8ba6281fbfe99edb",
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "data_profile",
+    "mlflow.runName": "MEG window extraction · fixed-clock and keypress window comparison",
+    "neuroai.family": "typing"
+  }
+}

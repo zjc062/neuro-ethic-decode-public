@@ -1,0 +1,30 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}rr>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedleft\arraybackslash}p{1.5cm}>{\raggedleft\arraybackslash}p{1.5cm}}
+\caption{MEG model versions and evaluation samples. Comparisons across versions do not identify causal effects.}\label{tab:meg-versions}\\
+\toprule
+Model & Sentences & People & Condition & Target text & Character error rate (\%) & Word error rate (\%) \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\small\tablename\ \thetable\ (continued)}\\
+\toprule
+Model & Sentences & People & Condition & Target text & Character error rate (\%) & Word error rate (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Public version & 190 & 19 & Matched recording, language-model score off & Cued sentences & 31.81 & 71.39 \\
+Public version & 190 & 19 & Matched recording, language-model score on & Cued sentences & 28.87 & 54.33 \\
+Public version & 190 & 19 & Mismatched recording, language-model score off & Cued sentences & 74.29 & 105.62 \\
+Public version & 190 & 19 & Mismatched recording, language-model score on & Cued sentences & 74.48 & 105.26 \\
+Public version & 190 & 19 & Language-model-only baseline: language model and output length, no neural predictions & Cued sentences & 81.28 & 100.19 \\
+Project model & 521 & 19 & Matched recording, search over the five highest-scoring characters, adapted language model & Typed characters & 39.08 & -- \\
+Project model & 521 & 19 & Matched recording, neural predictions only, no external language model & Typed characters & 41.81 & -- \\
+Project model & 521 & 19 & Matched recording, all 29 character classes, adapted language model & Typed characters & 39.95 & -- \\
+Project model & 521 & 19 & Language-model-only baseline: adapted language model and output length, all 29 character classes, no neural predictions & Typed characters & 81.20 & -- \\
+Project model & 214 & 19 & Matched recording, all 29 character classes, adapted language model & Typed characters & 38.68 & -- \\
+Project model & 214 & 19 & Mismatched recording, all 29 character classes, adapted language model & Typed characters & 73.20 & -- \\
+\end{longtable}
+\begin{tablenote}
+Public version denotes the predictions of a publicly available version of the decoder~\citep{farmako2026}; its comparison of all combinations of matched or mismatched recording and language-model score retains 190 of 521 sentences, excluding from every condition the same 331 sentences without an eligible mismatched partner. Mismatched predictions come from another sentence of the same participant, recording and output length. The project model was trained in the earlier analyses using the released Brain2Qwerty code \citep{brain2qwerty}, with seed 33, for 120 epochs, and selected on the validation set. It has 521 sentences overall and a separate 214-sentence subset that permits a mismatched comparison. Its adapted language model is a language model over sequences of up to five characters, fitted only on the training set; its vocabulary, language model, target text normalization and evaluation sample differ from those of the public version. The search over the five highest-scoring characters excludes the number class; the conditions with all 29 character classes include the number and special-character classes. Output length and sentence grouping are supplied in every condition, and neural predictions are computed at known keystroke times. Displayed rates give each participant equal weight. Word error rates for the project model are omitted because the available table records only differences in word error rate, not both absolute values.
+\end{tablenote}
+\endgroup

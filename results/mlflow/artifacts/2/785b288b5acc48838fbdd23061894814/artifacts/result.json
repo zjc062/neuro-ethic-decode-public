@@ -1,0 +1,37 @@
+{
+  "family": "scheduler",
+  "history": {},
+  "key": "slurm/marlowe/515001_2",
+  "metrics": {
+    "best_binary_validation_balanced_accuracy": 0.7485262751579285,
+    "best_epoch": 13.0,
+    "completed_epochs": 15.0,
+    "next_batch_zero_based": 2579.0,
+    "peak_rss_kib": 6306384.0,
+    "sacct_attempt_count": 2.0,
+    "sacct_requeued_attempts": 1.0,
+    "slurm_restarts": 1.0,
+    "steps": 74984.0
+  },
+  "mlflow_end_time_ms": 1791236884000,
+  "mlflow_start_time_ms": 1791233302000,
+  "name": "slurm/marlowe/515001_2",
+  "params": {
+    "training_done": "False"
+  },
+  "run_id": "785b288b5acc48838fbdd23061894814",
+  "source_end_time_ms": 1791236884000,
+  "source_start_time_ms": 1791233302000,
+  "status": "FAILED",
+  "tags": {
+    "mlflow.runName": "slurm/marlowe/515001_2",
+    "modality": "eeg_eog",
+    "neuroai.family": "scheduler",
+    "neuroai.source_end_time_ms": "1791236884000",
+    "neuroai.source_start_time_ms": "1791233302000",
+    "record_kind": "slurm_attempt",
+    "role": "continuous_detection_three_modalities",
+    "slurm_exit_code": "75:0",
+    "slurm_state": "FAILED"
+  }
+}

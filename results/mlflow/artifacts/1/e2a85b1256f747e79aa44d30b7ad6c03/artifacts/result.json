@@ -1,0 +1,37 @@
+{
+  "family": "multimodal",
+  "history": {},
+  "metrics": {
+    "arm_cer": 0.40556868733324225,
+    "cer_gain": 0.030135512281486535,
+    "comparator_cer": 0.4357041996147288,
+    "edit_improved": 0.5832270672314668,
+    "edit_worsened": 0.2760818375222807,
+    "exact_damage": 0.0,
+    "exact_repair": 0.0020242914979757085,
+    "main score": 0.40556868733324225,
+    "wer_gain": 0.07626662242186928
+  },
+  "mlflow_end_time_ms": 1791957489000,
+  "mlflow_start_time_ms": 1791956945000,
+  "name": "Decoder controls · cued text · five choices versus no language-model score",
+  "params": {
+    "arm": "native_top5_adapted_lm",
+    "comparator": "neural_no_external_lm",
+    "n_people": "19",
+    "n_sentences": "521",
+    "target": "cue"
+  },
+  "run_id": "e2a85b1256f747e79aa44d30b7ad6c03",
+  "source_end_time_ms": 1791957489000,
+  "source_start_time_ms": 1791956945000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "character error rate for the typing decoder",
+    "mlflow.parentRunId": "2955df936c79492d9fc55a0e48c3f47d",
+    "mlflow.runName": "Decoder controls · cued text · five choices versus no language-model score",
+    "neuroai.family": "multimodal",
+    "neuroai.source_end_time_ms": "1791957489000",
+    "neuroai.source_start_time_ms": "1791956945000"
+  }
+}

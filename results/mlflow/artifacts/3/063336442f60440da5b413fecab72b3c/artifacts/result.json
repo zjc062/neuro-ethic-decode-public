@@ -1,0 +1,412 @@
+{
+  "family": "typing",
+  "history": {
+    "epoch.detector.training_loss": [
+      [
+        1,
+        0.6193201112943135
+      ],
+      [
+        2,
+        0.5373515688331348
+      ],
+      [
+        3,
+        0.5063841853533079
+      ],
+      [
+        4,
+        0.48999539918738694
+      ],
+      [
+        5,
+        0.4797976118736014
+      ],
+      [
+        6,
+        0.4693395921224113
+      ],
+      [
+        7,
+        0.462813612262102
+      ],
+      [
+        8,
+        0.4577357898502018
+      ],
+      [
+        9,
+        0.45407678942358465
+      ],
+      [
+        10,
+        0.4506262060102236
+      ],
+      [
+        11,
+        0.44711661654558976
+      ],
+      [
+        12,
+        0.44471686211684397
+      ],
+      [
+        13,
+        0.44150714261885843
+      ],
+      [
+        14,
+        0.4377546445568894
+      ],
+      [
+        15,
+        0.4356813352519885
+      ]
+    ],
+    "epoch.detector.validation.balanced_cross_entropy": [
+      [
+        1,
+        0.6015028059482574
+      ],
+      [
+        2,
+        0.5754572451114655
+      ],
+      [
+        3,
+        0.5649441778659821
+      ],
+      [
+        4,
+        0.5680481046438217
+      ],
+      [
+        5,
+        0.5594485104084015
+      ],
+      [
+        6,
+        0.5663381367921829
+      ],
+      [
+        7,
+        0.558684229850769
+      ],
+      [
+        8,
+        0.557961642742157
+      ],
+      [
+        9,
+        0.551859974861145
+      ],
+      [
+        10,
+        0.5675734579563141
+      ],
+      [
+        11,
+        0.5621053278446198
+      ],
+      [
+        12,
+        0.5675628334283829
+      ],
+      [
+        13,
+        0.5572258830070496
+      ],
+      [
+        14,
+        0.5598546713590622
+      ],
+      [
+        15,
+        0.5613127499818802
+      ]
+    ],
+    "epoch.key.training_loss": [
+      [
+        1,
+        2.887654427209209
+      ],
+      [
+        2,
+        2.7371029289220083
+      ],
+      [
+        3,
+        2.7092954335046957
+      ],
+      [
+        4,
+        2.6815066930215656
+      ],
+      [
+        5,
+        2.6687288279544674
+      ],
+      [
+        6,
+        2.656471376545363
+      ],
+      [
+        7,
+        2.6523122574199602
+      ],
+      [
+        8,
+        2.6474339188886
+      ],
+      [
+        9,
+        2.6444749307148343
+      ],
+      [
+        10,
+        2.640148318058024
+      ],
+      [
+        11,
+        2.6365318812711336
+      ],
+      [
+        12,
+        2.6361019475828353
+      ],
+      [
+        13,
+        2.634227791600369
+      ],
+      [
+        14,
+        2.631464844431289
+      ],
+      [
+        15,
+        2.6276421445171723
+      ]
+    ],
+    "epoch.key.validation.accuracy": [
+      [
+        1,
+        0.13010007698229406
+      ],
+      [
+        2,
+        0.14159930715935334
+      ],
+      [
+        3,
+        0.15511932255581215
+      ],
+      [
+        4,
+        0.15444572748267898
+      ],
+      [
+        5,
+        0.16161470361816782
+      ],
+      [
+        6,
+        0.15805427251732102
+      ],
+      [
+        7,
+        0.15906466512702078
+      ],
+      [
+        8,
+        0.16469399538106236
+      ],
+      [
+        9,
+        0.16074865280985373
+      ],
+      [
+        10,
+        0.15993071593533487
+      ],
+      [
+        11,
+        0.16397228637413394
+      ],
+      [
+        12,
+        0.16469399538106236
+      ],
+      [
+        13,
+        0.16416474210931487
+      ],
+      [
+        14,
+        0.16377983063895304
+      ],
+      [
+        15,
+        0.1686874518860662
+      ]
+    ]
+  },
+  "metrics": {
+    "fitted_model_count": 2.0,
+    "known_onset.test.accuracy": 0.16460720916832064,
+    "known_onset.test.balanced_accuracy": 0.05344729697437215,
+    "known_onset.test.frequency_accuracy": 0.13515589986554838,
+    "known_onset.test.macro_f1": 0.036920412921801704,
+    "known_onset.test.n": 15619.0,
+    "known_onset.test.top5": 0.6003585376784686,
+    "known_onset.validation.accuracy": 0.1686874518860662,
+    "known_onset.validation.balanced_accuracy": 0.05351918982877124,
+    "known_onset.validation.frequency_accuracy": 0.13111046959199385,
+    "known_onset.validation.macro_f1": 0.03674910664718041,
+    "known_onset.validation.n": 20784.0,
+    "known_onset.validation.top5": 0.5848729792147807,
+    "main score": 0.16460720916832064,
+    "validation_at_most_60_false_alarms_per_hour.test.correct_key_recall": 0.004121488808572697,
+    "validation_at_most_60_false_alarms_per_hour.test.correct_key_recall_supported": 0.004161598053652602,
+    "validation_at_most_60_false_alarms_per_hour.test.delay_s.median": 0.1373598633621782,
+    "validation_at_most_60_false_alarms_per_hour.test.delay_s.p95": 0.19341140788164918,
+    "validation_at_most_60_false_alarms_per_hour.test.exposure_s": 4695.349999999999,
+    "validation_at_most_60_false_alarms_per_hour.test.f1": 0.058628725622470255,
+    "validation_at_most_60_false_alarms_per_hour.test.false_alarms": 57.0,
+    "validation_at_most_60_false_alarms_per_hour.test.false_alarms_per_hour": 43.70281235690631,
+    "validation_at_most_60_false_alarms_per_hour.test.matched": 478.0,
+    "validation_at_most_60_false_alarms_per_hour.test.matched_correct_key": 65.0,
+    "validation_at_most_60_false_alarms_per_hour.test.matched_evaluable_key": 475.0,
+    "validation_at_most_60_false_alarms_per_hour.test.matched_key_accuracy": 0.1368421052631579,
+    "validation_at_most_60_false_alarms_per_hour.test.precision": 0.8934579439252337,
+    "validation_at_most_60_false_alarms_per_hour.test.predictions": 535.0,
+    "validation_at_most_60_false_alarms_per_hour.test.recall": 0.03030879462304229,
+    "validation_at_most_60_false_alarms_per_hour.test.strict_background_false_alarms": 4.0,
+    "validation_at_most_60_false_alarms_per_hour.test.strict_background_false_alarms_per_hour": 131.92853870819974,
+    "validation_at_most_60_false_alarms_per_hour.test.strict_background_s": 109.14999999999999,
+    "validation_at_most_60_false_alarms_per_hour.test.supported_key_truths": 15619.0,
+    "validation_at_most_60_false_alarms_per_hour.test.truths": 15771.0,
+    "validation_at_most_60_false_alarms_per_hour.threshold": 2.372147351503372,
+    "validation_at_most_60_false_alarms_per_hour.validation.correct_key_recall": 0.003290257975299223,
+    "validation_at_most_60_false_alarms_per_hour.validation.correct_key_recall_supported": 0.0033198614318706698,
+    "validation_at_most_60_false_alarms_per_hour.validation.delay_s.median": 0.13463108498883614,
+    "validation_at_most_60_false_alarms_per_hour.validation.delay_s.p95": 0.1931977912173295,
+    "validation_at_most_60_false_alarms_per_hour.validation.exposure_s": 6246.300000000001,
+    "validation_at_most_60_false_alarms_per_hour.validation.f1": 0.06109398721074665,
+    "validation_at_most_60_false_alarms_per_hour.validation.false_alarms": 102.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.false_alarms_per_hour": 58.78680178665769,
+    "validation_at_most_60_false_alarms_per_hour.validation.matched": 664.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.matched_correct_key": 69.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.matched_evaluable_key": 658.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.matched_key_accuracy": 0.10486322188449848,
+    "validation_at_most_60_false_alarms_per_hour.validation.precision": 0.8668407310704961,
+    "validation_at_most_60_false_alarms_per_hour.validation.predictions": 766.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.recall": 0.03166277239998093,
+    "validation_at_most_60_false_alarms_per_hour.validation.strict_background_false_alarms": 11.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.strict_background_false_alarms_per_hour": 141.35284668927358,
+    "validation_at_most_60_false_alarms_per_hour.validation.strict_background_s": 280.15000000000003,
+    "validation_at_most_60_false_alarms_per_hour.validation.supported_key_truths": 20784.0,
+    "validation_at_most_60_false_alarms_per_hour.validation.truths": 20971.0,
+    "validation_max_f1.test.correct_key_recall": 0.019719738761017055,
+    "validation_max_f1.test.correct_key_recall_supported": 0.019911646072091685,
+    "validation_max_f1.test.delay_s.median": 0.12575215290257802,
+    "validation_max_f1.test.delay_s.p95": 0.19334314909484362,
+    "validation_max_f1.test.exposure_s": 4695.349999999999,
+    "validation_max_f1.test.f1": 0.2167343623070674,
+    "validation_max_f1.test.false_alarms": 693.0,
+    "validation_max_f1.test.false_alarms_per_hour": 531.3341923392293,
+    "validation_max_f1.test.matched": 2001.0,
+    "validation_max_f1.test.matched_correct_key": 311.0,
+    "validation_max_f1.test.matched_evaluable_key": 1976.0,
+    "validation_max_f1.test.matched_key_accuracy": 0.15738866396761134,
+    "validation_max_f1.test.precision": 0.7427616926503341,
+    "validation_max_f1.test.predictions": 2694.0,
+    "validation_max_f1.test.recall": 0.12687844778390717,
+    "validation_max_f1.test.strict_background_false_alarms": 21.0,
+    "validation_max_f1.test.strict_background_false_alarms_per_hour": 692.6248282180486,
+    "validation_max_f1.test.strict_background_s": 109.14999999999999,
+    "validation_max_f1.test.supported_key_truths": 15619.0,
+    "validation_max_f1.test.truths": 15771.0,
+    "validation_max_f1.threshold": 1.0897663533687592,
+    "validation_max_f1.validation.correct_key_recall": 0.017452672738543704,
+    "validation_max_f1.validation.correct_key_recall_supported": 0.01760969976905312,
+    "validation_max_f1.validation.delay_s.median": 0.12863186399636106,
+    "validation_max_f1.validation.delay_s.p95": 0.1924882158561445,
+    "validation_max_f1.validation.exposure_s": 6246.300000000001,
+    "validation_max_f1.validation.f1": 0.21404165310771234,
+    "validation_max_f1.validation.false_alarms": 982.0,
+    "validation_max_f1.validation.false_alarms_per_hour": 565.967052495077,
+    "validation_max_f1.validation.matched": 2631.0,
+    "validation_max_f1.validation.matched_correct_key": 366.0,
+    "validation_max_f1.validation.matched_evaluable_key": 2607.0,
+    "validation_max_f1.validation.matched_key_accuracy": 0.14039125431530494,
+    "validation_max_f1.validation.precision": 0.7282037088292278,
+    "validation_max_f1.validation.predictions": 3613.0,
+    "validation_max_f1.validation.recall": 0.12545896714510515,
+    "validation_max_f1.validation.strict_background_false_alarms": 108.0,
+    "validation_max_f1.validation.strict_background_false_alarms_per_hour": 1387.827949312868,
+    "validation_max_f1.validation.strict_background_s": 280.15000000000003,
+    "validation_max_f1.validation.supported_key_truths": 20784.0,
+    "validation_max_f1.validation.truths": 20971.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791184853173,
+  "name": "Typing controls · EEGNet evaluation · EEG and eye signals · 100 milliseconds",
+  "params": {
+    "latency_ms": "100",
+    "modality": "eeg_eog",
+    "model": "eegnet",
+    "setting/batch_size": "256",
+    "setting/epochs": "15",
+    "setting/feature_batch_size": "256",
+    "setting/gradient_clip": "5.0",
+    "setting/latencies_s": "0.0, 0.1, 0.25, 0.5",
+    "setting/learning_rate": "0.001",
+    "setting/modalities": "eeg, eog, eeg_eog",
+    "setting/pilot/latency_s": "0.0",
+    "setting/pilot/modality": "eeg",
+    "setting/precision": "float32 for waveforms and models; no autocast",
+    "setting/seed": "264",
+    "setting/threshold_quantiles": "81",
+    "setting/training/detector/best_epoch": "9",
+    "setting/training/detector/best_metric": "0.551859974861145",
+    "setting/training/detector/elapsed_s": "506.2652142047882",
+    "setting/training/detector/epochs": "15",
+    "setting/training/detector/execution_cpu_threads": "8",
+    "setting/training/detector/job_id": "514428",
+    "setting/training/detector/latency_s": "0.1",
+    "setting/training/detector/modality": "eeg_eog",
+    "setting/training/detector/resumed_from_epoch": "1",
+    "setting/training/detector/role": "detector",
+    "setting/training/detector/test_scored": "False",
+    "setting/training/detector/trained_parameters": "1994",
+    "setting/training/detector/training_counts": "55789, 32914",
+    "setting/training/detector/training_n": "88703",
+    "setting/training/detector/validation_n": "124926",
+    "setting/training/key/best_epoch": "15",
+    "setting/training/key/best_metric": "0.1686874518860662",
+    "setting/training/key/elapsed_s": "957.7789537906647",
+    "setting/training/key/epochs": "15",
+    "setting/training/key/execution_cpu_threads": "1",
+    "setting/training/key/job_id": "514370",
+    "setting/training/key/latency_s": "0.1",
+    "setting/training/key/modality": "eeg_eog",
+    "setting/training/key/resumed_from_epoch": "0",
+    "setting/training/key/role": "key",
+    "setting/training/key/test_scored": "False",
+    "setting/training/key/trained_parameters": "4516",
+    "setting/training/key/training_n": "51121",
+    "setting/training/key/validation_n": "20784",
+    "setting/waveform_bins": "100",
+    "setting/weight_decay": "0.0001",
+    "setting/window_seconds": "1.0"
+  },
+  "run_id": "063336442f60440da5b413fecab72b3c",
+  "status": "FINISHED",
+  "tags": {
+    "analysis_kind": "joint_evaluation",
+    "main score": "test key accuracy with supplied onset times",
+    "mlflow.parentRunId": "aa9f8053d05d485cbfe92900f1db4cb6",
+    "mlflow.runName": "Typing controls · EEGNet evaluation · EEG and eye signals · 100 milliseconds",
+    "neuroai.family": "typing"
+  }
+}

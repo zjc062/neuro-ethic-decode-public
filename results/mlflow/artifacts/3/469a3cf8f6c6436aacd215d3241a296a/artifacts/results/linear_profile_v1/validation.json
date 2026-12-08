@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "validated_utc": "2026-10-14T22:35:52.994860+00:00",
+  "job_id": "520022",
+  "method": "Stdlib JSON coverage and file integrity checks; no numerical arrays loaded or new scoring performed on login. Numerical fixtures and all numerical diagnostics ran in job 520022.",
+  "coverage": {
+    "TRAIN_images": 128,
+    "DEV_images": 32,
+    "TRAIN_rows": 384,
+    "DEV_rows": 96,
+    "arms": 3,
+    "alpha_fits": 9,
+    "all_native_joins_verified": true,
+    "all_repeats_grouped": true,
+    "TEST_access": false
+  },
+  "artifacts": {
+    "[scratch]/experiments/fmri_processing_v1/linear_profile_v1/centered_released_beta_fits.npz": {
+      "size_bytes": 5126680
+    },
+    "[scratch]/experiments/fmri_processing_v1/linear_profile_v1/train_standardized_fits.npz": {
+      "size_bytes": 5126680
+    },
+    "[scratch]/experiments/fmri_processing_v1/linear_profile_v1/train_standardized_pca64_fits.npz": {
+      "size_bytes": 5126680
+    },
+    "[scratch]/experiments/fmri_processing_v1/linear_profile_v1/targets.npy": {
+      "size_bytes": 327808
+    },
+    "[scratch]/experiments/fmri_processing_v1/linear_profile_v1/targets.json": {
+      "size_bytes": 2630
+    },
+    "[scratch]/experiments/fmri_processing_v1/linear_profile_v1/train_transform_parameters.npz": {
+      "size_bytes": 8303026
+    }
+  },
+  "slurm": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 51,
+    "allocated_cpu_seconds": 51,
+    "max_rss_kib": 2336848
+  },
+  "scope": "Implementation/resource profile only. DEV selection diagnostics do not complete a held-out F-SCALE-PCA study."
+}

@@ -1,0 +1,16 @@
+{
+  "family": "typing",
+  "history": {},
+  "metrics": {},
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791936268227,
+  "name": "Chronological split and loader checks for MEG typing",
+  "params": {},
+  "run_id": "32543187ee804943832a7b5e1916f7b1",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.runName": "Chronological split and loader checks for MEG typing",
+    "neuroai.family": "typing",
+    "record_kind": "study"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "signature": {},
+  "queries": 606,
+  "conditions": 5,
+  "new_fits": 6,
+  "primary_target_minus_source_replay_equal_person": 0.00497463311877071,
+  "equal_person": {
+    "native_no_refresh": {
+      "operating": {
+        "present_correct_accepted_rate": 0.008420214249773836,
+        "absent_false_acceptance": 0.06250016294245393,
+        "present_acceptance": 0.0692863902641232
+      },
+      "closed": {
+        "top1": 0.026862367071546076,
+        "top5": 0.09959759731575119,
+        "mean_rank": 54.01308656024569
+      }
+    },
+    "prefix_normalization_only": {
+      "operating": {
+        "present_correct_accepted_rate": 0.0052571753339016765,
+        "absent_false_acceptance": 0.0564888899317206,
+        "present_acceptance": 0.060112078337517694
+      },
+      "closed": {
+        "top1": 0.025260642749321507,
+        "top5": 0.09750346089772167,
+        "mean_rank": 53.9970839818443
+      }
+    },
+    "prefix_normalization_plus_threshold": {
+      "operating": {
+        "present_correct_accepted_rate": 0.00678622732166926,
+        "absent_false_acceptance": 0.07256577009210811,
+        "present_acceptance": 0.0777180104856728
+      },
+      "closed": {
+        "top1": 0.025260642749321507,
+        "top5": 0.09750346089772167,
+        "mean_rank": 53.9970839818443
+      }
+    },
+    "target_updates": {
+      "operating": {
+        "present_correct_accepted_rate": 0.00994926623754142,
+        "absent_false_acceptance": 0.08765587075143845,
+        "present_acceptance": 0.09444209807310772
+      },
+      "closed": {
+        "top1": 0.023134243725411983,
+        "top5": 0.09676076919266578,
+        "mean_rank": 54.929711839529055
+      }
+    },
+    "source_replay_updates": {
+      "operating": {
+        "present_correct_accepted_rate": 0.00497463311877071,
+        "absent_false_acceptance": 0.07302591958203306,
+        "present_acceptance": 0.0763665657726992
+      },
+      "closed": {
+        "top1": 0.01865202270244622,
+        "top5": 0.10186934100857468,
+        "mean_rank": 53.66847500202048
+      }
+    }
+  },
+  "limitations": [
+    "Exploratory three-person extension on previously examined TEST support; no new seeds or CI campaign.",
+    "Earlier/later denotes dataset session order, not independently verified physical days.",
+    "Entire session3 training record is collected prefix; hash-based offline retained-trial selection is not a within-record online-access claim.",
+    "Same prefix acquisition exposure, distinct eligible label subsets for threshold and decoder; label counts and support-union durations are separate.",
+    "Native100Hz box average, per-epoch baseline, RSVP neighboring-event contamination and native candidate construction remain.",
+    "All refresh arms share prefix normalization; source replay matches optimizer exposure but trains on source rather than target inputs."
+  ]
+}

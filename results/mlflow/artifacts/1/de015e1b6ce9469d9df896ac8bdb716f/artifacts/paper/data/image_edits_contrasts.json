@@ -1,0 +1,364 @@
+{
+  "metadata": {
+    "metric": "frequency_original_preferred_over_edited_image",
+    "direction": "higher_is_better",
+    "independent_units": "participant and shared image concept, paired before the existing crossed bootstrap",
+    "participants": 10,
+    "uncertainty": {
+      "replicates": 2000,
+      "seed": 2033,
+      "primary": "Crossed participant/shared-concept bootstrap. The concept draw is shared across participants; all contrasts are paired before resampling.",
+      "secondary": "Participant-only intervals condition on the concept gallery; concept-only intervals condition on participants.",
+      "conditioning": "All intervals condition on the already fitted decoders and fixed released edit sets; retraining, model-seed and edit-generation uncertainty are not included.",
+      "independence": "Edits and repeated EEG trials are not independently resampled or counted as participants."
+    },
+    "interpretation": [
+      "This measures a preference between supplied original/altered images; it does not count errors in generated images.",
+      "The no-recording control is a particular fixed training-image reference, not an exhaustive image prior.",
+      "Differences among edit categories do not isolate decodability of each content type.",
+      "Existing intervals condition on fitted decoder, fixed pairing map and released edit gallery."
+    ],
+    "condition_definitions": {
+      "aligned": "Correctly paired EEG scores.",
+      "pairing_control": "Each participant recording reassigned to another source image.",
+      "no_eeg_prior": "One fixed vector per participant: the unit-normalized mean CLIP embedding across fitting-trial target images, repeated for every test query.",
+      "privileged_category_oracle": "CLIP text embedding supplied with the true image category; a privileged reference, not an upper bound."
+    },
+    "aggregation": "Saved group summaries; mean and intervals copied without recomputation.",
+    "value_scale": "All probabilities, error rates, accuracies and their differences are fractions unless a field explicitly says percent or percentage_points. Multiply by 100 for percent display. CLIP cosine, BERTScore and log-loss retain native units.",
+    "support_by_category": {
+      "overall": {
+        "participants": 10,
+        "source_images": 200,
+        "concepts": 200,
+        "unique_edits": 2137
+      },
+      "attribute": {
+        "participants": 10,
+        "source_images": 200,
+        "concepts": 200,
+        "unique_edits": 979
+      },
+      "background": {
+        "participants": 10,
+        "source_images": 199,
+        "concepts": 199,
+        "unique_edits": 199
+      },
+      "removal": {
+        "participants": 10,
+        "source_images": 179,
+        "concepts": 179,
+        "unique_edits": 179
+      },
+      "replacement": {
+        "participants": 10,
+        "source_images": 198,
+        "concepts": 198,
+        "unique_edits": 780
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.12187015449827938,
+      "ci95": [
+        0.0966838041732572,
+        0.14956517419212778
+      ],
+      "repeats": 1,
+      "category": "overall"
+    },
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.07258422619047605,
+      "ci95": [
+        0.042301822916666634,
+        0.10374832589285728
+      ],
+      "repeats": 1,
+      "category": "attribute"
+    },
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.0900753768844221,
+      "ci95": [
+        0.04974874371859297,
+        0.12940012562814068
+      ],
+      "repeats": 1,
+      "category": "background"
+    },
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.17527932960893855,
+      "ci95": [
+        0.13253491620111732,
+        0.2175977653631285
+      ],
+      "repeats": 1,
+      "category": "removal"
+    },
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.17792508417508426,
+      "ci95": [
+        0.14400573442760936,
+        0.20975852272727274
+      ],
+      "repeats": 1,
+      "category": "replacement"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": 0.1443741272616273,
+      "ci95": [
+        0.10017991178959913,
+        0.18903592848124096
+      ],
+      "repeats": 1,
+      "category": "overall"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": 0.10623541666666679,
+      "ci95": [
+        0.05272552083333335,
+        0.1605157589285716
+      ],
+      "repeats": 1,
+      "category": "attribute"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": -0.1934673366834171,
+      "ci95": [
+        -0.26470791457286436,
+        -0.1185929648241206
+      ],
+      "repeats": 1,
+      "category": "background"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": 0.5776536312849162,
+      "ci95": [
+        0.517032122905028,
+        0.6405167597765362
+      ],
+      "repeats": 1,
+      "category": "removal"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": 0.1748232323232324,
+      "ci95": [
+        0.12072174873737411,
+        0.23349852693602718
+      ],
+      "repeats": 1,
+      "category": "replacement"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": -0.12281078504828515,
+      "ci95": [
+        -0.16335760984675066,
+        -0.0812375368294897
+      ],
+      "repeats": 1,
+      "category": "overall"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": 0.022638988095238087,
+      "ci95": [
+        -0.03758042410714284,
+        0.08263972470238083
+      ],
+      "repeats": 1,
+      "category": "attribute"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": 0.017587939698492462,
+      "ci95": [
+        -0.06520100502512563,
+        0.0976193467336683
+      ],
+      "repeats": 1,
+      "category": "background"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": -0.2659217877094972,
+      "ci95": [
+        -0.3127199720670391,
+        -0.21661312849162015
+      ],
+      "repeats": 1,
+      "category": "removal"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": -0.30716329966329964,
+      "ci95": [
+        -0.34669544402356894,
+        -0.26951194234006665
+      ],
+      "repeats": 1,
+      "category": "replacement"
+    },
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.14271779331779347,
+      "ci95": [
+        0.10742098543817308,
+        0.1787362490287491
+      ],
+      "repeats": 4,
+      "category": "overall"
+    },
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.07874047619047614,
+      "ci95": [
+        0.03740458333333324,
+        0.12054354166666659
+      ],
+      "repeats": 4,
+      "category": "attribute"
+    },
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.13015075376884422,
+      "ci95": [
+        0.07837939698492463,
+        0.18342964824120594
+      ],
+      "repeats": 4,
+      "category": "background"
+    },
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.2016759776536313,
+      "ci95": [
+        0.1402094972067039,
+        0.2631284916201117
+      ],
+      "repeats": 4,
+      "category": "removal"
+    },
+    {
+      "id": "aligned_minus_pairing_control",
+      "mean": 0.2132659932659933,
+      "ci95": [
+        0.16588468013468044,
+        0.2588198653198652
+      ],
+      "repeats": 4,
+      "category": "replacement"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": 0.1416268093018091,
+      "ci95": [
+        0.08825759036102782,
+        0.1949694262681765
+      ],
+      "repeats": 4,
+      "category": "overall"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": 0.077329761904762,
+      "ci95": [
+        0.00985678571428571,
+        0.14267142857142892
+      ],
+      "repeats": 4,
+      "category": "attribute"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": -0.2020100502512563,
+      "ci95": [
+        -0.28695979899497487,
+        -0.11407035175879397
+      ],
+      "repeats": 4,
+      "category": "background"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": 0.6240223463687151,
+      "ci95": [
+        0.5547346368715084,
+        0.6927513966480446
+      ],
+      "repeats": 4,
+      "category": "removal"
+    },
+    {
+      "id": "aligned_minus_no_eeg_prior",
+      "mean": 0.19530303030303067,
+      "ci95": [
+        0.1334574915824917,
+        0.2597622053872058
+      ],
+      "repeats": 4,
+      "category": "replacement"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": -0.1255581030081032,
+      "ci95": [
+        -0.17383010090603887,
+        -0.07624374330530584
+      ],
+      "repeats": 4,
+      "category": "overall"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": -0.006266666666666675,
+      "ci95": [
+        -0.07610979166666682,
+        0.06397610119047624
+      ],
+      "repeats": 4,
+      "category": "attribute"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": 0.009045226130653266,
+      "ci95": [
+        -0.08644472361809044,
+        0.09902010050251243
+      ],
+      "repeats": 4,
+      "category": "background"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": -0.21955307262569831,
+      "ci95": [
+        -0.27766759776536315,
+        -0.16033519553072625
+      ],
+      "repeats": 4,
+      "category": "removal"
+    },
+    {
+      "id": "aligned_minus_privileged_category_oracle",
+      "mean": -0.28668350168350143,
+      "ci95": [
+        -0.33680387205387313,
+        -0.23967129629629627
+      ],
+      "repeats": 4,
+      "category": "replacement"
+    }
+  ]
+}

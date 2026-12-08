@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "elapsed_seconds": 79.0314367429819,
+  "metadata_loader_seconds": 77.01019582501613,
+  "raw_alignment_support_seconds": 1.7898449369240552,
+  "query_and_export_seconds": 0.23139747488312423,
+  "retained_key_parity_rows": 8,
+  "fixed_grid_query_rows": 64,
+  "splits": {
+    "train": {
+      "blocks": 36,
+      "grid_rows": 21889,
+      "observed_positive_keys": 988,
+      "exposure_seconds": 437.4314453124997
+    },
+    "val": {
+      "blocks": 5,
+      "grid_rows": 3299,
+      "observed_positive_keys": 142,
+      "exposure_seconds": 65.93701171875
+    }
+  },
+  "tensor": {
+    "path": "[scratch]/experiments/continuous_meg_grid_v1/job_518919/profile_grid_windows.npz",
+    "bytes": 1792221,
+    "mtime_ns": 1791936268000000000
+  },
+  "neural_model_constructed": false,
+  "TEST_tensor_queries": false,
+  "detector_or_content_fit": false,
+  "job_id": "518919",
+  "static_files": [
+    {
+      "path": "[project]/configs/continuous_meg_grid_v1.json",
+      "bytes": 3477,
+      "mtime_ns": 1791936023339646495
+    },
+    {
+      "path": "[project]/scripts/continuous_meg_grid_v1/run.py",
+      "bytes": 14239,
+      "mtime_ns": 1791936023183554135
+    },
+    {
+      "path": "[project]/scripts/continuous_meg_grid_v1/core.py",
+      "bytes": 6770,
+      "mtime_ns": 1791936110829135440
+    },
+    {
+      "path": "[project]/scripts/continuous_meg_grid_v1/job.sbatch",
+      "bytes": 886,
+      "mtime_ns": 1791935925666640895
+    },
+    {
+      "path": "[project]/results/continuous_meg_grid_v1/input_identity.json",
+      "bytes": 35698,
+      "mtime_ns": 1791936023347523282
+    }
+  ],
+  "runtime": {
+    "python": "3.12.15",
+    "executable": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.14.1",
+      "pandas": "2.2.3",
+      "torch": "2.6.0",
+      "mne": "1.11.0",
+      "neuralset": "0.2.2",
+      "exca": "0.5.22"
+    },
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-56d6093b.so",
+        "version": "0.3.29",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-c128ec02.so",
+        "version": "0.3.27.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SapphireRapids"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/brain2qwerty_v1/lib/python3.12/site-packages/torch/lib/libgomp-a34b3233.so.1",
+        "version": null
+      }
+    ]
+  },
+  "allocation": {
+    "JobId": "518919",
+    "JobState": "RUNNING",
+    "Reason": "None",
+    "Restarts": "0",
+    "ExitCode": "0:0",
+    "RunTime": "00:00:02",
+    "TimeLimit": "00:15:00",
+    "StartTime": "2026-10-13T17:02:51",
+    "EndTime": "2026-10-13T17:17:51",
+    "Partition": "preempt",
+    "NumNodes": "1",
+    "NumCPUs": "1",
+    "NumTasks": "1",
+    "ReqTRES": "cpu=1,mem=32G,node=1,billing=1",
+    "AllocTRES": "cpu=1,mem=32G,node=1,billing=1"
+  },
+  "next_stage": "Independent design/review required for full adapter, detector and grid readout"
+}

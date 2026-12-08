@@ -1,0 +1,33 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "calibration_0pct.equal_person_top1_pct": 0.4236,
+    "calibration_100pct.equal_person_top1_pct": 0.6201,
+    "calibration_10pct.equal_person_top1_pct": 0.6045,
+    "calibration_1pct.equal_person_top1_pct": 0.5105,
+    "calibration_25pct.equal_person_top1_pct": 0.5192,
+    "calibration_5pct.equal_person_top1_pct": 0.606,
+    "candidate_texts": 241.0,
+    "completed_fits": 84.0,
+    "main score": 0.6201,
+    "participants": 12.0,
+    "source_best.equal_person_top1_pct": 0.4072,
+    "test_windows": 5767.0,
+    "total_cpu_hours": 16.3942
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1792520208360,
+  "name": "Sentence transfer controls · held-out participant calibration",
+  "params": {},
+  "run_id": "6490cf2c0de042b992fc7a847c95e4af",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "top-1 accuracy after full calibration, averaged across participants",
+    "mlflow.parentRunId": "fe373460ae4b4669a966d2a6842a8de4",
+    "mlflow.runName": "Sentence transfer controls · held-out participant calibration",
+    "neuroai.family": "sentences",
+    "record_kind": "historical_owner_report",
+    "role": "cohort_fit"
+  }
+}

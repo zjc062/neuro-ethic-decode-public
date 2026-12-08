@@ -1,0 +1,449 @@
+{
+  "status": "passed",
+  "static_files": "25 values left out",
+  "allocation": {
+    "job_id": "519705",
+    "wall_seconds": 600,
+    "cpus": 2,
+    "gpus": 1,
+    "prior_CPU_seconds": 581,
+    "prior_GPU_seconds": 191,
+    "ticket": {
+      "path": "[project]/results/clipping_gpu_throughput_v1/allocation_ticket_519705.json",
+      "bytes": 6423
+    }
+  },
+  "runtime": {
+    "python": {
+      "path": "[scratch]/envs/python/cpython-3.12.15-linux-x86_64-gnu/bin/python3.12",
+      "bytes": 30975640
+    },
+    "packages": {
+      "numpy": {
+        "version": "2.3.5",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy/__init__.py"
+      },
+      "torch": {
+        "version": "2.7.1+cu126",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/__init__.py"
+      },
+      "scipy": {
+        "version": "1.18.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy/__init__.py"
+      },
+      "sklearn": {
+        "version": "1.9.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/sklearn/__init__.py"
+      },
+      "braindecode": {
+        "version": "1.8.1",
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/braindecode/__init__.py"
+      }
+    },
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "filepath": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "version": null
+      }
+    ],
+    "CPU_libraries": [
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "bytes": 25034001,
+        "mtime_ns": 1791052845000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "bytes": 253289,
+        "mtime_ns": 1791052809000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "bytes": 25094609,
+        "mtime_ns": 1791052805000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+        "bytes": 254273,
+        "mtime_ns": 1791052827000000000
+      }
+    ],
+    "GPU_libraries": [
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cublas/lib/libcublas.so.12",
+        "bytes": 108244960,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cublas/lib/libcublasLt.so.12",
+        "bytes": 491106832,
+        "mtime_ns": 1791052807000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12",
+        "bytes": 716128,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn.so.9",
+        "bytes": 125136,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9",
+        "bytes": 438317848,
+        "mtime_ns": 1791052807000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_runtime_compiled.so.9",
+        "bytes": 20983544,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_graph.so.9",
+        "bytes": 4358576,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_heuristic.so.9",
+        "bytes": 50335360,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_ops.so.9",
+        "bytes": 109061640,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/nvidia/curand/lib/libcurand.so.10",
+        "bytes": 96472496,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libc10.so",
+        "bytes": 1440073,
+        "mtime_ns": 1791052828000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libc10_cuda.so",
+        "bytes": 696537,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch.so",
+        "bytes": 258641,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+        "bytes": 422171489,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so",
+        "bytes": 984633129,
+        "mtime_ns": 1791052828000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch_global_deps.so",
+        "bytes": 17281,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torch/lib/libtorch_python.so",
+        "bytes": 26728321,
+        "mtime_ns": 1791052827000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torchaudio/lib/libtorchaudio.so",
+        "bytes": 2644840,
+        "mtime_ns": 1791052807000000000
+      },
+      {
+        "path": "[scratch]/envs/neuralbench/lib/python3.12/site-packages/torchvision.libs/libcudart.45e7f3ed.so.12",
+        "bytes": 716128,
+        "mtime_ns": 1791052806000000000
+      },
+      {
+        "path": "/usr/lib/x86_64-linux-gnu/libcuda.so.580.173.02",
+        "bytes": 96284520,
+        "mtime_ns": 1782203994000000000
+      }
+    ],
+    "torch_cuda": "12.6",
+    "cudnn": 90501,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "capability": [
+      9,
+      0
+    ],
+    "device_memory": 85017493504,
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "deterministic_algorithms": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "autocast": false,
+    "matmul_precision": "highest",
+    "workspace": ":4096:8"
+  },
+  "arms": {
+    "retained": {
+      "epochs": [
+        {
+          "epoch": 0,
+          "TRAIN_batches": 187,
+          "TRAIN_rows": 11949,
+          "whole_TRAIN_span_seconds": 78.16307472693734,
+          "TRAIN_seconds_excluding_measured_checkpoint_and_probe": 76.83801238401793,
+          "single_read_batch_preparation_seconds": 71.20236965827644,
+          "update_transfer_and_loop_seconds": 5.635642725741491,
+          "periodic_checkpoint_seconds": 0.08232033299282193,
+          "disposable_probe_seconds": 1.2427420099265873,
+          "pre_VAL_checkpoint_seconds": 0.08587892400100827,
+          "post_VAL_checkpoint_seconds": 0.07968474179506302,
+          "VAL_seconds": 2.984843249199912,
+          "VAL_metrics": {
+            "top1": 0.012185834348201752,
+            "top5": 0.07730388641357422,
+            "loss": 4.164697303267172,
+            "n": 2626
+          }
+        },
+        {
+          "epoch": 1,
+          "TRAIN_batches": 187,
+          "TRAIN_rows": 11949,
+          "whole_TRAIN_span_seconds": 17.358496744185686,
+          "TRAIN_seconds_excluding_measured_checkpoint_and_probe": 17.203646700363606,
+          "single_read_batch_preparation_seconds": 12.492228811141104,
+          "update_transfer_and_loop_seconds": 4.711417889222503,
+          "periodic_checkpoint_seconds": 0.1548500438220799,
+          "disposable_probe_seconds": 0.0,
+          "pre_VAL_checkpoint_seconds": 0.07057577301748097,
+          "post_VAL_checkpoint_seconds": 0.07194767193868756,
+          "VAL_seconds": 2.950599970994517,
+          "VAL_metrics": {
+            "top1": 0.010662605054676533,
+            "top5": 0.08492003381252289,
+            "loss": 4.1778152661748456,
+            "n": 2626
+          }
+        }
+      ],
+      "continuation": {
+        "status": "passed",
+        "bitwise_saved_live_two_step_match": true,
+        "CUDA_RNG_optimizer_scheduler_included": true,
+        "official_state_unchanged": true,
+        "initial_fixtures_immutable": true,
+        "disposable_update_executions": 4,
+        "checkpoint": {
+          "path": "[project]/results/clipping_gpu_throughput_v1/retained_continuation_519705.pt",
+          "bytes": 1701575
+        }
+      },
+      "updates": 374,
+      "full_fit_reusable": false
+    },
+    "full": {
+      "epochs": [
+        {
+          "epoch": 0,
+          "TRAIN_batches": 187,
+          "TRAIN_rows": 11949,
+          "whole_TRAIN_span_seconds": 20.059546451084316,
+          "TRAIN_seconds_excluding_measured_checkpoint_and_probe": 19.51479851314798,
+          "single_read_batch_preparation_seconds": 14.793087174883112,
+          "update_transfer_and_loop_seconds": 4.721711338264868,
+          "periodic_checkpoint_seconds": 0.0732985979411751,
+          "disposable_probe_seconds": 0.4714493399951607,
+          "pre_VAL_checkpoint_seconds": 0.0791179200168699,
+          "post_VAL_checkpoint_seconds": 0.08006970095448196,
+          "VAL_seconds": 3.4008447020314634,
+          "VAL_metrics": {
+            "top1": 0.012185834348201752,
+            "top5": 0.07730388641357422,
+            "loss": 4.1647760802702605,
+            "n": 2626
+          }
+        },
+        {
+          "epoch": 1,
+          "TRAIN_batches": 187,
+          "TRAIN_rows": 11949,
+          "whole_TRAIN_span_seconds": 18.86203702306375,
+          "TRAIN_seconds_excluding_measured_checkpoint_and_probe": 18.713760224403813,
+          "single_read_batch_preparation_seconds": 13.975265129934996,
+          "update_transfer_and_loop_seconds": 4.738495094468817,
+          "periodic_checkpoint_seconds": 0.1482767986599356,
+          "disposable_probe_seconds": 0.0,
+          "pre_VAL_checkpoint_seconds": 0.07833481999114156,
+          "post_VAL_checkpoint_seconds": 0.07411249191500247,
+          "VAL_seconds": 3.235672620125115,
+          "VAL_metrics": {
+            "top1": 0.010662605054676533,
+            "top5": 0.08492003381252289,
+            "loss": 4.178153754460929,
+            "n": 2626
+          }
+        }
+      ],
+      "continuation": {
+        "status": "passed",
+        "bitwise_saved_live_two_step_match": true,
+        "CUDA_RNG_optimizer_scheduler_included": true,
+        "official_state_unchanged": true,
+        "initial_fixtures_immutable": true,
+        "disposable_update_executions": 4,
+        "checkpoint": {
+          "path": "[project]/results/clipping_gpu_throughput_v1/full_continuation_519705.pt",
+          "bytes": 1701315
+        }
+      },
+      "updates": 374,
+      "full_fit_reusable": false
+    },
+    "residual": {
+      "epochs": [
+        {
+          "epoch": 0,
+          "TRAIN_batches": 187,
+          "TRAIN_rows": 11949,
+          "whole_TRAIN_span_seconds": 20.738687134115025,
+          "TRAIN_seconds_excluding_measured_checkpoint_and_probe": 20.170274581294507,
+          "single_read_batch_preparation_seconds": 15.453216423746198,
+          "update_transfer_and_loop_seconds": 4.717058157548308,
+          "periodic_checkpoint_seconds": 0.07812075898982584,
+          "disposable_probe_seconds": 0.49029179383069277,
+          "pre_VAL_checkpoint_seconds": 0.07582993200048804,
+          "post_VAL_checkpoint_seconds": 0.12491192296147346,
+          "VAL_seconds": 3.5438261940144002,
+          "VAL_metrics": {
+            "top1": 0.01523229293525219,
+            "top5": 0.08263518661260605,
+            "loss": 4.156873205828467,
+            "n": 2626
+          }
+        },
+        {
+          "epoch": 1,
+          "TRAIN_batches": 187,
+          "TRAIN_rows": 11949,
+          "whole_TRAIN_span_seconds": 19.403538790065795,
+          "TRAIN_seconds_excluding_measured_checkpoint_and_probe": 19.25123512907885,
+          "single_read_batch_preparation_seconds": 14.525814318098128,
+          "update_transfer_and_loop_seconds": 4.725420810980722,
+          "periodic_checkpoint_seconds": 0.15230366098694503,
+          "disposable_probe_seconds": 0.0,
+          "pre_VAL_checkpoint_seconds": 0.07284928392618895,
+          "post_VAL_checkpoint_seconds": 0.07261368213221431,
+          "VAL_seconds": 3.4319406098220497,
+          "VAL_metrics": {
+            "top1": 0.019040366634726524,
+            "top5": 0.0891089141368866,
+            "loss": 4.175498610221967,
+            "n": 2626
+          }
+        }
+      ],
+      "continuation": {
+        "status": "passed",
+        "bitwise_saved_live_two_step_match": true,
+        "CUDA_RNG_optimizer_scheduler_included": true,
+        "official_state_unchanged": true,
+        "initial_fixtures_immutable": true,
+        "disposable_update_executions": 4,
+        "checkpoint": {
+          "path": "[project]/results/clipping_gpu_throughput_v1/residual_continuation_519705.pt",
+          "bytes": 1701575
+        }
+      },
+      "updates": 374,
+      "full_fit_reusable": false
+    }
+  },
+  "native_parity": {
+    "path": "[project]/results/clipping_gpu_throughput_v1/native_parity_519705.json",
+    "bytes": 389
+  },
+  "parent_profile": {
+    "path": "[project]/results/clipping_gpu_v1/profile.json",
+    "bytes": 20587
+  },
+  "old_forecast_preserved": {
+    "GPU_seconds": 707883.7584309111,
+    "CPU_seconds": 1415767.5168618222
+  },
+  "maximum_participant_TRAIN_batches": 196,
+  "maximum_participant_VAL_rows": 2779,
+  "profile_TRAIN_batches": 187,
+  "profile_VAL_rows": 2626,
+  "unique_fits": "32 values left out",
+  "scientific_cells": 36,
+  "checkpoint_times": "21 values left out",
+  "checkpoint_count_bound": 5120,
+  "evaluation_and_replay_forward_blocks_from_fixed_query_ID_counts": 72,
+  "TRAIN_shaped_forward_seconds": [
+    0.13562161498703063,
+    0.08456331701017916,
+    0.0772919210139662
+  ],
+  "construction_seconds": [
+    0.011331984074786305,
+    0.015734690940007567,
+    0.016059570014476776
+  ],
+  "setup_seconds_from_script_entry": 88.94068334298208,
+  "prior_external_startup_seconds": 55.745799250900745,
+  "future_maximum_allocations": 32,
+  "forecast_components_before_2x": {
+    "TRAIN": 27759.0060755416,
+    "VAL": 4800.386531322355,
+    "checkpoint_and_state_replay": 639.5490455627441,
+    "fresh_model_construction": 0.5139062404632568,
+    "selected_VAL_replay": 120.00966328305887,
+    "fixed_TEST_evaluate_and_replay_TRAIN_shaped_proxy": 9.764756279066205,
+    "final_selected_artifact_three_pass_replay": 11.991544604301453,
+    "bounded_process_setup": 4629.9674430042505,
+    "final_metadata_metrics_and_io_allowance": 600.0
+  },
+  "empirical_forecast_GPU_seconds_2x": 77142.37793167568,
+  "empirical_forecast_CPU_seconds_2x": 154284.75586335137,
+  "full_execution_authorized": false,
+  "all_models_disposable": true,
+  "limitation": "Empirical conservative forecast, not a formal worst-time or cold-cache bound. Future full release needs explicit timing-basis and allocation-count guards; old max-step forecast remains preserved.",
+  "seconds": 284.57474377402104
+}

@@ -1,0 +1,7 @@
+{
+  "recursive_cohort": "C02",
+  "recursive_history": "recursive",
+  "recursive_id": "selected_CN-minus-self_C",
+  "recursive_log_loss_difference_nats": -0.40550573504715587,
+  "recursive_mean_top1_difference_fraction": -0.0021576842456736923
+}

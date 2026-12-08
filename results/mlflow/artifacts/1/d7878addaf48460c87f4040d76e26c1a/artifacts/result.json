@@ -1,0 +1,52 @@
+{
+  "family": "reconstruction",
+  "history": {},
+  "metrics": {
+    "calibration_refined.clip_cosine_mean_delta": 0.12444963026046753,
+    "calibration_refined.pixel_correlation_mean_delta": 0.10389544457767624,
+    "calibration_refined.ssim_mean_delta": 0.027392689848318694,
+    "forty_sessions_refined.clip_cosine": 0.6942891253232956,
+    "forty_sessions_refined.pixel_correlation": 0.24317527522030286,
+    "forty_sessions_refined.ssim": 0.21271251625567675,
+    "forty_sessions_unrefined.clip_cosine": 0.7137371254265308,
+    "forty_sessions_unrefined.pixel_correlation": 0.23758752663375343,
+    "forty_sessions_unrefined.ssim": 0.18291519354376942,
+    "main score": 0.6942891253232956,
+    "one_session_refined.clip_cosine": 0.569839495062828,
+    "one_session_refined.pixel_correlation": 0.1392798306426266,
+    "one_session_refined.ssim": 0.18531982640735806,
+    "refinement_40_sessions.clip_cosine_mean_delta": -0.019448000103235243,
+    "refinement_40_sessions.pixel_correlation_mean_delta": 0.005587748586549424,
+    "refinement_40_sessions.ssim_mean_delta": 0.029797322711907326
+  },
+  "mlflow_end_time_ms": 1791145355000,
+  "mlflow_start_time_ms": 1791145227000,
+  "name": "MindEye2 personal training · sub-07",
+  "params": {
+    "conditions": "3",
+    "dataset": "NSD",
+    "images_per_condition": "1000",
+    "local_model_fit": "False",
+    "model": "MindEye2",
+    "model_origin": "external_release",
+    "release_revision": "26421f100e4c6012a35ecadb272a0ec1d999202d",
+    "scorer": "openai/clip-vit-base-patch32",
+    "scorer_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "scoring_resolution": "224x224",
+    "scoring_unit": "released reconstruction"
+  },
+  "run_id": "d7878addaf48460c87f4040d76e26c1a",
+  "source_end_time_ms": 1791145355000,
+  "source_start_time_ms": 1791145227000,
+  "status": "FINISHED",
+  "tags": {
+    "main score": "CLIP image-feature cosine, forty training sessions with refinement",
+    "mlflow.parentRunId": "52a98c1ea2694650b8adc09bbe640970",
+    "mlflow.runName": "MindEye2 personal training · sub-07",
+    "neuroai.family": "reconstruction",
+    "neuroai.source_end_time_ms": "1791145355000",
+    "neuroai.source_start_time_ms": "1791145227000",
+    "role": "scoring",
+    "run_kind": "evaluation"
+  }
+}

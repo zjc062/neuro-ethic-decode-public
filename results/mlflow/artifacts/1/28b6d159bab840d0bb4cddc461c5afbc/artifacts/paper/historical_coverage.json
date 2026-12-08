@@ -1,0 +1,70 @@
+{
+  "coverage": [
+    {
+      "evidence": "protocols/history/additional_comparisons.json:111 records completed evaluation in ten participants; 12 scheduler records are retained. Independent cohort-level retrieval scores have not been located.",
+      "item": "Early frozen CBraMod reference",
+      "manuscript_impact": "Figures 4 and 5 use the later personal fine-tuning and repetition results. Their EEG repetition metrics are indexed separately.",
+      "status": "owner_report_and_scheduler_only"
+    },
+    {
+      "evidence": "protocols/history/initial_execution_wave.json:18 records two completed jobs (518482, 518484), ten participants and 120 protocol cells. Independent cohort scores for this specific comparison have not been located.",
+      "item": "ADD01 repeat and session composition",
+      "manuscript_impact": "The fixed pairings used for Figures 4 and 5 do not establish ADD01’s within- versus cross-session contrast or its waveform- versus prediction-averaging contrast.",
+      "status": "owner_report_and_scheduler_only"
+    },
+    {
+      "evidence": "protocols/history/execution_roadmap.json:342 reports completion of the projection, block-centering and smoothing comparison. The named independent run receipt and scores have not been located.",
+      "item": "M04 offline intracortical projection",
+      "manuscript_impact": "The four-person instructed-condition transfer in Figure 3 has its own scored run. The authors describe its training-only standardization in paper/manuscript/sections/supplement.tex:80.",
+      "status": "reported_in_plan"
+    },
+    {
+      "evidence": "94 bare Marlowe array identifiers in the coverage report match 586 named child tasks in results/experiments/speech/tang_native/run_record.json and the paper-slurm-accounting.tsv export. All 586 are recorded as COMPLETED; no independent terminal receipt for the bare identifiers.",
+      "item": "Tang native speech array identifiers",
+      "manuscript_impact": "The Tang producer logged all 18 formal scored outputs; the final cohort summary is saved:results/experiments/speech/tang_native/final_report.json.",
+      "status": "children_accounted_parent_terminal_unverified"
+    },
+    {
+      "evidence": "protocols/history/initial_execution_wave.json:66 and :241 specify array tasks 0–5 for 518490 and 518525. All 12 child tasks have COMPLETED/0:0 accounting and FINISHED MLflow runs.",
+      "item": "Movie context and preprocessing array identifiers",
+      "manuscript_impact": "Supplementary Figures S2 (context) and S16 (preprocessing) use the scored six-participant study summaries. Neither bare identifier is an additional scientific fit.",
+      "status": "children_accounted_parent_terminal_unverified"
+    },
+    {
+      "evidence": "results/experiments/reconstruction/nsd_neural_contribution/pilot_run_summary.json names 45484332 and reports the completed 19-image pilot, with two checkpoint conditions. Its stand-alone scheduler-exit record has not been located.",
+      "item": "Sherlock NSD pilot 45484332",
+      "manuscript_impact": "Both pilot-condition results are already recorded. Figure 5 uses a distinct MindEye comparison.",
+      "status": "scientific_completion_documented_scheduler_terminal_unverified"
+    },
+    {
+      "evidence": ".maintenance/operations/execution/sheet_completion.json:68 and :97 provide cohort and profile reports for 84 fits, 12 people, 5,767 windows and 241 sentence candidates, five controls and three timing medians. Individual scores and the named original reports have not been located.",
+      "item": "Historical sentence transfer, controls and CPU profile",
+      "manuscript_impact": "The paper’s Figure 3 history results use a separate 197-word candidate task. The later sentence calibration-dose report has 246 test queries and different interventions.",
+      "status": "owner_reported_cohort_only"
+    },
+    {
+      "evidence": "results/experiments/reconstruction/full_processing/final_report.md summarizes eight baseline and four further spatial contrasts. Owner runs are the cpu_training and spatial_cpu_training evaluation/complete.json reports.",
+      "item": "S14 fMRI processing completion",
+      "manuscript_impact": "Supplementary Figure S14 reuses both evaluations. Its 24 full-processing scheduling records do not imply another independent fit or evaluation.",
+      "status": "existing_evaluations_reused"
+    },
+    {
+      "evidence": "MLflow coverage.json records five publicly enumerable groups, 136 directory entries and 132 distinct opaque cell IDs. Two entries are in failure-labelled groups. Independent job identities and terminal outcomes are unverified.",
+      "item": "Archived PFSA pilot",
+      "manuscript_impact": "The current manuscript’s figure guides and active text do not cite this archive group by name.",
+      "status": "no_terminal_evidence"
+    },
+    {
+      "evidence": "MLflow coverage.json records a formal bundle directory containing a schema and a prompt; no independently identified job, terminal outcome or cohort score is available from approved records.",
+      "item": "Brain-map / LLM historical bundle",
+      "manuscript_impact": "The current manuscript’s figure guides and active text do not cite this archive group by name.",
+      "status": "no_terminal_evidence"
+    },
+    {
+      "evidence": "results/experiments/controls/public_controls/summary.json records the 77-metric project analysis of 607 published task-model means covering 36 tasks. Original external fits and individual training histories were not executed here.",
+      "item": "NeuralBench published benchmark comparison",
+      "manuscript_impact": "Figures S18 and S19 report this reanalysis; the linked published score means are its input.",
+      "status": "published_score_reanalysis_only"
+    }
+  ]
+}

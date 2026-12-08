@@ -1,0 +1,440 @@
+{
+  "status": "matched_cohort_complete",
+  "phase": "complete_results_figures_and_accounting",
+  "job_id": "517109",
+  "started_utc": "2026-10-09T17:30:13+00:00",
+  "data": "[datasets]/braintreebank",
+  "command": "M03_SUBJECTS=1,2,3,4,7,10 M03_MAX_SECONDS=6600 sbatch --export=ALL --time=02:00:00 [project]/scripts/meg_intracranial_v1/m03_matched.sbatch",
+  "allocation": {
+    "cpus": 2,
+    "memory_gib": 64,
+    "wall_minutes": 120,
+    "gpus": 0
+  },
+  "monitor_status": "ended_all_M03_jobs_terminal_no_blocker",
+  "active_job_id": null,
+  "allocated_cpu_hours_completed": 4.330555555555556,
+  "allocated_cpu_seconds_completed": 15590,
+  "gpu_hours_used": 0,
+  "jobs": [
+    {
+      "job_id": "517129",
+      "stage": "final_figure_layout_only",
+      "state": "COMPLETED",
+      "elapsed_seconds": 3,
+      "allocated_cpu_seconds": 3,
+      "max_rss_kib": 101968,
+      "exit_code": "0:0",
+      "allocated_cpus": 1,
+      "memory_gib": 4,
+      "wall_minutes": 3,
+      "gpus": 0,
+      "script": "[project]/scripts/meg_intracranial_v1/m03_figures.py",
+      "argument": "--version-suffix _v2",
+      "log": "[project]/logs/mi-m03-finalfig-517129.log",
+      "completion": "Saved participant metrics only. Reposition S10 label and shorten caption; no statistics, fitting, selection or new experiment. Preserve original n6 renders."
+    },
+    {
+      "job_id": "517109",
+      "stage": "matched_native_normalization_context_continuation",
+      "state": "COMPLETED",
+      "elapsed_seconds": 3875,
+      "allocated_cpu_seconds": 7750,
+      "max_rss_kib": 31541756,
+      "exit_code": "0:0",
+      "allocated_cpus": 2,
+      "memory_gib": 64,
+      "wall_minutes": 120,
+      "gpus": 0,
+      "subjects_requested": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        10
+      ],
+      "already_completed_subjects_skipped": [
+        1,
+        2
+      ],
+      "script": "[project]/scripts/meg_intracranial_v1/m03_matched.sbatch",
+      "config": "[project]/configs/meg_intracranial_v1/m03_matched_v1.json",
+      "log": "[project]/logs/mi-m03-matched-517109.log",
+      "recovery_attempts": 0,
+      "max_diagnosed_recoveries": 2,
+      "completion": "Manual continuation completed all remaining 24 fold-task cells; total 36/36 with 96 converged classifiers and all 36 test-prediction artifacts. Rendered saved participant evidence at n2 and n6 in this allocation. No failed fits, recovery attempts or scientific-setting changes."
+    },
+    {
+      "job_id": "517093",
+      "stage": "matched_native_normalization_context",
+      "state": "COMPLETED",
+      "elapsed_seconds": 2660,
+      "allocated_cpu_seconds": 5320,
+      "max_rss_kib": 40946192,
+      "exit_code": "0:0",
+      "allocated_cpus": 2,
+      "memory_gib": 64,
+      "wall_minutes": 60,
+      "gpus": 0,
+      "subjects_requested": [
+        1,
+        2
+      ],
+      "script": "[project]/scripts/meg_intracranial_v1/m03_matched.sbatch",
+      "config": "[project]/configs/meg_intracranial_v1/m03_matched_v1.json",
+      "log": "[project]/logs/mi-m03-matched-517093.log",
+      "recovery_attempts": 0,
+      "max_diagnosed_recoveries": 2,
+      "completion": "All12fold-tasks for subjects1and2 complete, all designated normalization/context arms saved, exact prior-native parity passed. Full36fold-task campaign remains incomplete."
+    },
+    {
+      "job_id": "516672",
+      "stage": "full_lite_cohort_acquisition",
+      "state": "COMPLETED",
+      "elapsed_seconds": 1373,
+      "allocated_cpus": 1,
+      "allocated_cpu_seconds": 1373,
+      "max_rss_kib": 15911584,
+      "gpus": 0,
+      "continuation_index": 1,
+      "completion": "All 12 official Lite neural archives and matching extracted HDF5 sizes present; 6 people, 2 sessions each. Acquisition only, no new training/evaluation.",
+      "log": "[project]/logs/mi-m03-lite-download-516672.log"
+    },
+    {
+      "job_id": "516657",
+      "stage": "full_lite_cohort_acquisition",
+      "state": "PREEMPTED",
+      "elapsed_seconds": 438,
+      "allocated_cpus": 1,
+      "allocated_cpu_seconds": 438,
+      "max_rss_kib": 15905168,
+      "gpus": 0,
+      "continuation_index": 0,
+      "completion": "Two missing subject2 archives downloaded; trial0 extracted; trial4 extraction interrupted. Source archives and partial extraction retained.",
+      "log": "[project]/logs/mi-m03-lite-download-516657.log"
+    },
+    {
+      "job_id": "516442",
+      "stage": "acquire_and_train_smoke",
+      "state": "COMPLETED",
+      "elapsed_seconds": 386,
+      "allocated_cpus": 1,
+      "allocated_cpu_seconds": 386
+    },
+    {
+      "job_id": "516446",
+      "stage": "native_reference_subject1_pos",
+      "state": "COMPLETED",
+      "elapsed_seconds": 160,
+      "allocated_cpu_seconds": 320,
+      "max_rss_kib": 27922800,
+      "allocated_cpus": 2,
+      "memory_gib": 64,
+      "wall_minutes": 60,
+      "gpus": 0,
+      "script": "[project]/scripts/meg_intracranial_v1/m03_native_reference.sbatch",
+      "completion": "valid native POS metrics JSON with expected subject1/trial2 CrossSession fold and finite held-out AUROC; not all6people or ablations"
+    }
+  ],
+  "approved_track_cap": {
+    "gpu_hours": 4,
+    "allocated_cpu_hours": 48
+  },
+  "current_scope": "Complete: 6 participants x 2 official CrossSession folds x 3 tasks = 36/36 fold-task cells, 96 converged classifiers, 36 saved prediction artifacts. POS prior, oracle past-transcript and same-context plus fixed A-neural arms complete. Both final source-backed figures rendered and visually inspected. All jobs terminal, CPU slot B free, no M03 blocker. No new seeds, confidence intervals or test-based model retuning. Root messaging and attempted independent reviewer spawn reported agent thread limit reached; no independent review is claimed. Final handoff is through the agent final response.",
+  "science_completed_utc": "2026-10-09T18:34:41.345150+00:00",
+  "matched_result_summary": {
+    "independent_participants": 6,
+    "completed_fold_tasks": 36,
+    "expected_fold_tasks": 36,
+    "converged_classifiers": 96,
+    "prediction_artifacts": 36,
+    "aggregation": "Average two folds within each participant, then equal-person mean; no CI or hypothesis-test campaign.",
+    "native_anchor_parity": "S1 test trial 2 POS AUROC matches existing upstream reference 0.6038525639788164 exactly. Only this upstream anchor was independently available.",
+    "pos_auroc": {
+      "A_train_fit_normalization": 0.6121552326587102,
+      "B_within_window_normalization": 0.5353531916714762,
+      "training_class_prior": 0.5,
+      "oracle_past_context_only": 0.8834650536501041,
+      "same_context_plus_fixed_A_neural": 0.6128882688827518,
+      "B_minus_A": -0.07680204098723387,
+      "joint_minus_context": -0.2705767847673522
+    },
+    "pos_accuracy": {
+      "A_train_fit_normalization": 0.5744193778382108,
+      "oracle_past_context_only": 0.7911290507197218,
+      "same_context_plus_fixed_A_neural": 0.5751617096656968
+    },
+    "surprisal_auroc": {
+      "A": 0.5962363126954396,
+      "B": 0.5392867195992421
+    },
+    "speech_positive_control_auroc": {
+      "A": 0.9075892826174217,
+      "B": 0.7585846386927466
+    },
+    "interpretation_boundary": "The fixed high-dimensional native linear concatenation underperforms oracle past text; this is not evidence that neural recordings contain no conditional information. No fusion retuning on observed test data. Three-task Lite study, not all 15 tasks or online speech production. Normalization result is specific to the prespecified joint time/frequency axes within each window/contact, not all normalization methods."
+  },
+  "updated_utc": "2026-10-09T18:38:33+00:00",
+  "native_reference_result": {
+    "file": "[project]/results/meg_intracranial_v1/M03_neuroprobe/native_reference/linear_laplacian-stft_abs_nperseg512_poverlap0.75_maxfreq150/population_btbank1_2_word_part_speech.json",
+    "subject": 1,
+    "test_trial": 2,
+    "split": "CrossSession",
+    "folds_completed": 1,
+    "target": "VERB versus NOUN",
+    "window_seconds": [
+      0,
+      1
+    ],
+    "test_roc_auc": 0.6038525639788164,
+    "test_accuracy": 0.5623318385650224,
+    "train_roc_auc": 1.0,
+    "train_accuracy": 1.0,
+    "independent_participants": 1,
+    "claim_limit": "Native one-person reference only, not cohort evidence or matched normalization/context effect."
+  },
+  "source_revision": "b282acd497134bf0454cd36e14fb03bf0fa91c42",
+  "repository": "[project]/repo/neuroprobe",
+  "current_file": "sub_1_trial002.h5.zip",
+  "source_url": "https://braintreebank.dev/data/subject_data/sub_1/trial002/sub_1_trial002.h5.zip",
+  "completed_files": [
+    "localization.zip",
+    "subject_timings.zip",
+    "subject_metadata.zip",
+    "electrode_labels.zip",
+    "transcripts.zip",
+    "corrupted_elec.json",
+    "sub_1_trial001.h5.zip",
+    "sub_1_trial002.h5.zip"
+  ],
+  "elapsed_process_seconds": 383.03991114400014,
+  "full_cohort_acquisition": {
+    "status": "complete",
+    "phase": "full_lite_cohort_downloaded_and_extracted",
+    "job_id": "516672",
+    "started_utc": "2026-10-07T23:03:05.076667+00:00",
+    "config": "[project]/configs/meg_intracranial_v1/m03_complete_download.json",
+    "command": "[scratch]/envs/neuralbench/bin/python [project]/scripts/meg_intracranial_v1/m03_complete_download.py",
+    "allocation": {
+      "cpus": 1,
+      "gpus": 0,
+      "memory_gib": 16,
+      "wall_minutes": 60
+    },
+    "source_revision": "b282acd497134bf0454cd36e14fb03bf0fa91c42",
+    "scope": "All 6 approved Neuroprobe-Lite participants, two official sessions each; acquisition only, no other subjects/movie media/training/evaluation.",
+    "cohort": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        1
+      ]
+    ],
+    "files": [
+      {
+        "subject": 1,
+        "trial": 1,
+        "name": "sub_1_trial001.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_1/trial001/sub_1_trial001.h5.zip",
+        "size_bytes": 6993438576,
+        "archive": "[datasets]/braintreebank/archives/sub_1_trial001.h5.zip",
+        "archive_reused": true,
+        "extracted_bytes": 7147372682,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 1,
+        "trial": 2,
+        "name": "sub_1_trial002.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_1/trial002/sub_1_trial002.h5.zip",
+        "size_bytes": 5045465387,
+        "archive": "[datasets]/braintreebank/archives/sub_1_trial002.h5.zip",
+        "archive_reused": true,
+        "extracted_bytes": 5151122817,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 2,
+        "trial": 0,
+        "name": "sub_2_trial000.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_2/trial000/sub_2_trial000.h5.zip",
+        "size_bytes": 6809469330,
+        "archive": "[datasets]/braintreebank/archives/sub_2_trial000.h5.zip",
+        "archive_reused": true,
+        "extracted_bytes": 6934383977,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 2,
+        "trial": 4,
+        "name": "sub_2_trial004.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_2/trial004/sub_2_trial004.h5.zip",
+        "size_bytes": 9134321958,
+        "archive": "[datasets]/braintreebank/archives/sub_2_trial004.h5.zip",
+        "archive_reused": true,
+        "extracted_bytes": 9330390508,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 3,
+        "trial": 0,
+        "name": "sub_3_trial000.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_3/trial000/sub_3_trial000.h5.zip",
+        "size_bytes": 3634231966,
+        "archive": "[datasets]/braintreebank/archives/sub_3_trial000.h5.zip",
+        "archive_reused": false,
+        "extracted_bytes": 3717521503,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 3,
+        "trial": 1,
+        "name": "sub_3_trial001.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_3/trial001/sub_3_trial001.h5.zip",
+        "size_bytes": 5744202504,
+        "archive": "[datasets]/braintreebank/archives/sub_3_trial001.h5.zip",
+        "archive_reused": false,
+        "extracted_bytes": 5872351679,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 4,
+        "trial": 0,
+        "name": "sub_4_trial000.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_4/trial000/sub_4_trial000.h5.zip",
+        "size_bytes": 5617483250,
+        "archive": "[datasets]/braintreebank/archives/sub_4_trial000.h5.zip",
+        "archive_reused": false,
+        "extracted_bytes": 5724232935,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 4,
+        "trial": 1,
+        "name": "sub_4_trial001.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_4/trial001/sub_4_trial001.h5.zip",
+        "size_bytes": 5407543633,
+        "archive": "[datasets]/braintreebank/archives/sub_4_trial001.h5.zip",
+        "archive_reused": false,
+        "extracted_bytes": 5501002882,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 7,
+        "trial": 0,
+        "name": "sub_7_trial000.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_7/trial000/sub_7_trial000.h5.zip",
+        "size_bytes": 6399771772,
+        "archive": "[datasets]/braintreebank/archives/sub_7_trial000.h5.zip",
+        "archive_reused": false,
+        "extracted_bytes": 6530792836,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 7,
+        "trial": 1,
+        "name": "sub_7_trial001.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_7/trial001/sub_7_trial001.h5.zip",
+        "size_bytes": 6953050732,
+        "archive": "[datasets]/braintreebank/archives/sub_7_trial001.h5.zip",
+        "archive_reused": false,
+        "extracted_bytes": 7067420436,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 10,
+        "trial": 0,
+        "name": "sub_10_trial000.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_10/trial000/sub_10_trial000.h5.zip",
+        "size_bytes": 5271394298,
+        "archive": "[datasets]/braintreebank/archives/sub_10_trial000.h5.zip",
+        "archive_reused": false,
+        "extracted_bytes": 5390643308,
+        "status": "downloaded_and_extracted"
+      },
+      {
+        "subject": 10,
+        "trial": 1,
+        "name": "sub_10_trial001.h5.zip",
+        "url": "https://braintreebank.dev/data/subject_data/sub_10/trial001/sub_10_trial001.h5.zip",
+        "size_bytes": 7992762324,
+        "archive": "[datasets]/braintreebank/archives/sub_10_trial001.h5.zip",
+        "archive_reused": false,
+        "extracted_bytes": 8173638782,
+        "status": "downloaded_and_extracted"
+      }
+    ],
+    "completed_files": [
+      "sub_1_trial001.h5.zip",
+      "sub_1_trial002.h5.zip",
+      "sub_2_trial000.h5.zip",
+      "sub_2_trial004.h5.zip",
+      "sub_3_trial000.h5.zip",
+      "sub_3_trial001.h5.zip",
+      "sub_4_trial000.h5.zip",
+      "sub_4_trial001.h5.zip",
+      "sub_7_trial000.h5.zip",
+      "sub_7_trial001.h5.zip",
+      "sub_10_trial000.h5.zip",
+      "sub_10_trial001.h5.zip"
+    ],
+    "reused_archive_bytes": 27982695251,
+    "new_archive_bytes": 47020440479,
+    "free_bytes_before": 8362118873088,
+    "planned_archive_bytes": 75003135730,
+    "automatic_retries": 0,
+    "training_or_evaluation_started": false,
+    "continuation_index": 1,
+    "current_file": "sub_10_trial001.h5.zip",
+    "finished_utc": "2026-10-07T23:25:55.552877+00:00",
+    "elapsed_process_seconds": 1370.4762274010573,
+    "completed_sessions": 12,
+    "completed_participants": 6,
+    "free_bytes_after": 8266564501504,
+    "completion_scope": "All 12 official Lite neural archives and matching HDF5 sizes present; prior metadata reused. Acquisition only, not completed cohort experiments."
+  }
+}

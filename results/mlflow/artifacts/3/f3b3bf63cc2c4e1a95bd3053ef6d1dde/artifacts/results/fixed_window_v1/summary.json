@@ -1,0 +1,138 @@
+{
+  "complete": true,
+  "jobs": {
+    "within_cohort": "513989",
+    "leave_person_out": "513992"
+  },
+  "same_test_queries_and_fixed_60_sentence_gallery": true,
+  "coverage": {
+    "original_full_window_cases": 2744,
+    "retained_fixed_window_cases": 2420,
+    "excluded": 324,
+    "exclusion_reasons": {
+      "display_does_not_fully_cover_3s_window": 324
+    },
+    "retained_by_split": {
+      "test": 471,
+      "train": 1700,
+      "valid": 249
+    },
+    "retained_unique_sentences_by_split": {
+      "train": 209,
+      "valid": 30,
+      "test": 59
+    },
+    "test_sentences_retained_in_all_participants": 16,
+    "same_cases_for_every_arm": true,
+    "display_duration_used_only_for_eligibility": true
+  },
+  "mean_percentile_rank": {
+    "within_cohort": {
+      "context": 0.5246320486523445,
+      "context_eyes": 0.5612652488394688,
+      "context_eeg": 0.558242470042103,
+      "context_eyes_eeg": 0.5880024470114074
+    },
+    "leave_person_out": {
+      "context": 0.5535643599985606,
+      "context_eyes": 0.5485983662600309,
+      "context_eeg": 0.5074309978768577,
+      "context_eyes_eeg": 0.5447839073014502
+    }
+  },
+  "fusion_primary_and_shuffle_effects": {
+    "within_cohort": {
+      "eeg_increment": {
+        "trial_weighted_delta": 0.026737198171938533,
+        "sentence_weighted_delta": 0.016110814717536923,
+        "sentence_cluster_bootstrap_95ci": [
+          -0.01768075733118106,
+          0.0468062936895528
+        ],
+        "uncertainty_scope": "Paired sentence resampling conditional on these participants/folds; not participant-population inference"
+      },
+      "aligned_minus_shuffle": {
+        "trial_weighted_delta": 0.013537730756774261,
+        "sentence_weighted_delta": 0.006985586152492212,
+        "sentence_cluster_bootstrap_95ci": [
+          -0.01645552842414377,
+          0.03010509432155511
+        ],
+        "uncertainty_scope": "Paired sentence resampling conditional on these participants/folds; not participant-population inference"
+      }
+    },
+    "leave_person_out": {
+      "eeg_increment": {
+        "trial_weighted_delta": -0.0038144589585807345,
+        "sentence_weighted_delta": 0.0024347592144202284,
+        "sentence_cluster_bootstrap_95ci": [
+          -0.01606138823910298,
+          0.019860697870070172
+        ],
+        "uncertainty_scope": "Paired sentence resampling conditional on these participants/folds; not participant-population inference"
+      },
+      "aligned_minus_shuffle": {
+        "trial_weighted_delta": -0.0013674475511893207,
+        "sentence_weighted_delta": 0.0018480823335750044,
+        "sentence_cluster_bootstrap_95ci": [
+          -0.0167408972973466,
+          0.020451813814676475
+        ],
+        "uncertainty_scope": "Paired sentence resampling conditional on these participants/folds; not participant-population inference"
+      }
+    }
+  },
+  "fully_shared_test_content": {
+    "sentences": 16,
+    "queries": 160,
+    "sentence_keys": [
+      "although adams lost in both the popular and electoral votes in the presidential election of 1824 none of the candidates were able to secure a majority of the electoral vote thereby putting the outcome in the hands of the house of representatives which to the surprise of many elected adams over rival andrew jackson",
+      "band mate billy mumy will robinson on the t v classic lost in space cast miguel as a drummer in his first television role in the series sunshine",
+      "despite excelling in the mathematics and science portion his failure of the liberal arts portion of the eidgenoessische technische hochschule eth swiss federal institute of technology in zurich entrance exam the following year was a setback his family sent him to aarau switzerland to finish secondary school where he received his diploma in september 1896",
+      "he acquired his early education in europe at venerable institutions such as the university of leiden while accompanying his father while the elder adams was serving as an american envoy to france and later the netherlands during the revolutionary war",
+      "he graduated in 1937 from the university of california berkeley with a degree in economics and philosophy and earned a master s degree from the harvard graduate school of business administration in 1939",
+      "he served as the governor of california from january 2 1939 until january 4 1943 and was the only democrat elected to that office between 1898 and 1954",
+      "his grandfather nils samuel von koch 1801 1881 was the attorney general justitiekansler of sweden",
+      "keynes pronounced canes was born in london the eldest son of geoffrey keynes and thus the nephew of the economist john maynard keynes and geoffrey keynes wife elizabeth nee darwin the grand daughter of charles darwin and thus the great grandson of charles darwin see darwin wedgwood family",
+      "matthew was sent in 1522 to corpus christi college cambridge where he is said to have been contemporary with william cecil but cecil was only two years old at the time",
+      "miguel was close friends with actress dominique dunne and in 1982 served as a pallbearer in her funeral",
+      "on may 14 1904 the couple s first son hans albert einstein was born",
+      "raymond arrieta born march 26 1965 in san juan puerto rico is considered by many to be one of puerto rico s greatest comedians",
+      "she later moved yet further from her boston based persecutors to what is now the bronx in northern new york city",
+      "the family was jewish non observant albert attended a catholic elementary school and at the insistence of his mother was given violin lessons",
+      "wells began his television career as a writer on that was the week that was the 1960s weekly satire show that launched the careers of david frost and millicent martin among others",
+      "while serving as secretary of state under president james monroe adams negotiated the adams onis treaty with spain and devised the monroe doctrine both of which were of long lasting importance"
+    ],
+    "mean_percentile_rank": {
+      "within_cohort": {
+        "context": 0.5013771186440679,
+        "context_eyes": 0.5481991525423728,
+        "context_eeg": 0.5708686440677966,
+        "context_eyes_eeg": 0.5869703389830508
+      },
+      "leave_person_out": {
+        "context": 0.6841101694915255,
+        "context_eyes": 0.5664194915254237,
+        "context_eeg": 0.5134533898305085,
+        "context_eyes_eeg": 0.5329449152542373
+      }
+    },
+    "caveat": "Descriptive restriction to sentences retained in all ten participants; gallery remains all60 original test candidates."
+  },
+  "fusion_leave_person_out_minus_within_cohort": {
+    "trial_weighted_delta": -0.043218539709957184,
+    "sentence_weighted_delta": -0.032738836222030714,
+    "sentence_bootstrap_95ci": [
+      -0.06196407481885794,
+      -0.0021303487640388368
+    ]
+  },
+  "limitations": [
+    "Exploratory analyses: original N01 test results were inspected before these follow-ups.",
+    "Fixed3s windows remove full-duration predictors but eligibility still conditions on display lasting at least3s.",
+    "Earlier full-window results also differ in EEG features and final-fit policy; comparison to them is not a pure duration-only ablation.",
+    "Leave-person-out excludes all held-person training/calibration and test content from other people; it also has fewer training people/trials than the within-cohort fit.",
+    "Bootstrap intervals condition on the observed participant/fold set; no population-level claims or independent-replication claim.",
+    "These are fixed-feature ridge retrieval baselines, not EEGNet, an EEG foundation model, open-ended reconstruction, or neural-origin identification."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "utc": "2026-10-13T06:42:00.234759+00:00",
+  "job_id": "518414",
+  "scope": "Post-evaluation exact-text match diagnostic on saved predictions, query-weighted; no inference or retuning",
+  "queries": 5767,
+  "nonempty_history_queries": 5267,
+  "top1_equals_history_queries": 5208,
+  "top1_equals_history_fraction_among_nonempty": 0.9887981773305486,
+  "current_target_equals_history_queries": 0,
+  "interpretation": "Tests repetition of the available preceding sentence; does not establish a causal mechanism or propose a replacement decoder"
+}

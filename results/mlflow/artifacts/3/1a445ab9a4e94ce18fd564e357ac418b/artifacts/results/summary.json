@@ -1,0 +1,2322 @@
+{
+  "status": "completed",
+  "completed_at": "2026-10-05T18:09:31.042725-07:00",
+  "config": {
+    "version": "image_repeat_scaling_v1",
+    "question": "For the existing frozen contrastive EEGNet, how does averaging 1, 2 or 4 genuine repeats before versus after decoding affect retrieval and correct accepted answers?",
+    "source_config": "[project]/configs/image_science_contrastive_v2.json",
+    "base_config": "[project]/configs/image_science_v1.json",
+    "source": "[scratch]/experiments/image/contrastive_v2",
+    "epochs_source": "[scratch]/experiments/image/d05_v1",
+    "scratch": "[scratch]/experiments/image/repeat_scaling_v1",
+    "results": "[project]/results/image_repeat_scaling_v1",
+    "seed": 33,
+    "repeat_values": [
+      1,
+      2,
+      4
+    ],
+    "methods": [
+      "eeg_mean",
+      "prediction_mean"
+    ],
+    "variants": [
+      "aligned",
+      "pairing_control",
+      "no_eeg_prior"
+    ],
+    "repeat_support": "The same four genuine calibration and session-matched test trials already selected in D05; R1 uses four singletons, R2 two disjoint cross-session pairs [0,2] and [1,3], R4 all four. The original selected order has sessions [a,a,b,b]. Test has 80 available repeats but calibration only four; R8/80 are not calibration-matched and are excluded.",
+    "prediction_average": "Arithmetic mean of saved L2-normalized single-trial predicted embeddings, then L2 normalization before cosine scoring; not mean probabilities or raw network outputs.",
+    "fixed_factors": "Same subject-specific frozen seed33 checkpoint, fit-only normalization, selected EEG trials, image gallery identities/order, D05 foil omission, calibration supports and 5% nominal false-acceptance selection rule. No fitting, new seeds, test-based threshold selection or confidence intervals.",
+    "primary_metric": "present_correct_accepted_rate",
+    "comparison_reporting": "Report raw per-participant outcomes and equal-participant means for each arm. No new participant-difference analyses, confidence intervals, significance tests or repeated model seeds.",
+    "secondary_metrics": [
+      "absent_false_acceptance",
+      "present_acceptance",
+      "present_wrong_accepted_rate",
+      "present_forced_accuracy",
+      "closed_top1",
+      "closed_top5"
+    ],
+    "closed_gallery_size": 200,
+    "d05_candidate_count": 199,
+    "calibration_absent_far": 0.05,
+    "threshold_rule": "Strict maximum cosine > calibration absent-score 95th percentile (higher quantile), selected separately per participant/method/repeat/control; freeze all calibration thresholds before reading/scoring test arrays.",
+    "aggregation": "Equal participant weight; equal image weight within participant. R1 four and R2 two queries per image have equal within-image weight. Repetitions are not independent people.",
+    "interpretation": "Exploratory secondary analysis of previously examined test outputs. Same-person unseen-concept association, not neural-only causation; RSVP and existing preprocessing limitations remain.",
+    "resources": {
+      "partition": "preempt",
+      "cpus": 4,
+      "memory_gb": 12,
+      "walltime_minutes": 15,
+      "gpus": 0
+    },
+    "recovery": "No automatic requeue. Preserve completed subject artifacts; at most one verified implementation repair per cause within the original aggregate 15-minute allocation budget, and only after the original writer has stopped.",
+    "completion": "All ten subjects, six method/repeat arms and three variants; per-subject query/scores/threshold artifacts plus aggregate summary; no missing conditions accepted as completion."
+  },
+  "job": "515135",
+  "shared_test_images": 200,
+  "condition_count": 18,
+  "metric_units": "Fractions; multiply by 100 for percentages and differences in percentage points.",
+  "aggregation": "Equal participant weight; equal image weight within participant. R1 four and R2 two queries per image have equal within-image weight. Repetitions are not independent people.",
+  "uncertainty": "Not estimated; no CIs or repeated model seeds requested.",
+  "conditions": {
+    "eeg_mean_R1_aligned": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.007375000000000001,
+        "absent_false_acceptance": 0.068875,
+        "present_acceptance": 0.07325000000000001,
+        "present_wrong_accepted_rate": 0.065875,
+        "present_forced_accuracy": 0.040249999999999994,
+        "closed_top1": 0.04,
+        "closed_top5": 0.157375
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.08625,
+          "present_acceptance": 0.0925,
+          "present_wrong_accepted_rate": 0.085,
+          "present_forced_accuracy": 0.03625,
+          "closed_top1": 0.03625,
+          "closed_top5": 0.1475
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.00375,
+          "absent_false_acceptance": 0.0375,
+          "present_acceptance": 0.04,
+          "present_wrong_accepted_rate": 0.03625,
+          "present_forced_accuracy": 0.025,
+          "closed_top1": 0.025,
+          "closed_top5": 0.12875
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.00625,
+          "absent_false_acceptance": 0.07875,
+          "present_acceptance": 0.0825,
+          "present_wrong_accepted_rate": 0.07625,
+          "present_forced_accuracy": 0.02375,
+          "closed_top1": 0.02375,
+          "closed_top5": 0.14125
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.0125,
+          "absent_false_acceptance": 0.0775,
+          "present_acceptance": 0.085,
+          "present_wrong_accepted_rate": 0.0725,
+          "present_forced_accuracy": 0.06375,
+          "closed_top1": 0.06375,
+          "closed_top5": 0.1825
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.08375,
+          "present_acceptance": 0.09,
+          "present_wrong_accepted_rate": 0.0825,
+          "present_forced_accuracy": 0.03125,
+          "closed_top1": 0.03,
+          "closed_top5": 0.12625
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.00875,
+          "absent_false_acceptance": 0.10875,
+          "present_acceptance": 0.1125,
+          "present_wrong_accepted_rate": 0.10375,
+          "present_forced_accuracy": 0.0325,
+          "closed_top1": 0.0325,
+          "closed_top5": 0.16125
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.00375,
+          "absent_false_acceptance": 0.04875,
+          "present_acceptance": 0.05125,
+          "present_wrong_accepted_rate": 0.0475,
+          "present_forced_accuracy": 0.04125,
+          "closed_top1": 0.04125,
+          "closed_top5": 0.16625
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.015,
+          "absent_false_acceptance": 0.0775,
+          "present_acceptance": 0.085,
+          "present_wrong_accepted_rate": 0.07,
+          "present_forced_accuracy": 0.05875,
+          "closed_top1": 0.05875,
+          "closed_top5": 0.20375
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.00125,
+          "absent_false_acceptance": 0.035,
+          "present_acceptance": 0.03625,
+          "present_wrong_accepted_rate": 0.035,
+          "present_forced_accuracy": 0.03125,
+          "closed_top1": 0.03,
+          "closed_top5": 0.1175
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.055,
+          "present_acceptance": 0.0575,
+          "present_wrong_accepted_rate": 0.05,
+          "present_forced_accuracy": 0.05875,
+          "closed_top1": 0.05875,
+          "closed_top5": 0.19875
+        }
+      ],
+      "calibration_thresholds": [
+        0.20897945761680603,
+        0.22249522805213928,
+        0.21944600343704224,
+        0.23553843796253204,
+        0.22010256350040436,
+        0.21771320700645447,
+        0.22915181517601013,
+        0.24660414457321167,
+        0.20389601588249207,
+        0.2508515417575836
+      ]
+    },
+    "eeg_mean_R1_pairing_control": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.000375,
+        "absent_false_acceptance": 0.07012499999999999,
+        "present_acceptance": 0.07012499999999999,
+        "present_wrong_accepted_rate": 0.06975,
+        "present_forced_accuracy": 0.005,
+        "closed_top1": 0.005,
+        "closed_top5": 0.023375
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.09,
+          "present_acceptance": 0.08875,
+          "present_wrong_accepted_rate": 0.08875,
+          "present_forced_accuracy": 0.0025,
+          "closed_top1": 0.0025,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.03875,
+          "present_acceptance": 0.03875,
+          "present_wrong_accepted_rate": 0.03875,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.02375
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.08125,
+          "present_acceptance": 0.08125,
+          "present_wrong_accepted_rate": 0.08125,
+          "present_forced_accuracy": 0.0075,
+          "closed_top1": 0.0075,
+          "closed_top5": 0.0275
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.00125,
+          "absent_false_acceptance": 0.0825,
+          "present_acceptance": 0.08375,
+          "present_wrong_accepted_rate": 0.0825,
+          "present_forced_accuracy": 0.0075,
+          "closed_top1": 0.0075,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.07875,
+          "present_acceptance": 0.0775,
+          "present_wrong_accepted_rate": 0.0775,
+          "present_forced_accuracy": 0.00625,
+          "closed_top1": 0.00625,
+          "closed_top5": 0.02125
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.00125,
+          "absent_false_acceptance": 0.11,
+          "present_acceptance": 0.11125,
+          "present_wrong_accepted_rate": 0.11,
+          "present_forced_accuracy": 0.0075,
+          "closed_top1": 0.0075,
+          "closed_top5": 0.0225
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.04875,
+          "present_acceptance": 0.04875,
+          "present_wrong_accepted_rate": 0.04875,
+          "present_forced_accuracy": 0.0025,
+          "closed_top1": 0.0025,
+          "closed_top5": 0.01625
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.00125,
+          "absent_false_acceptance": 0.08125,
+          "present_acceptance": 0.08125,
+          "present_wrong_accepted_rate": 0.08,
+          "present_forced_accuracy": 0.00375,
+          "closed_top1": 0.00375,
+          "closed_top5": 0.02875
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.03625,
+          "present_acceptance": 0.03625,
+          "present_wrong_accepted_rate": 0.03625,
+          "present_forced_accuracy": 0.00375,
+          "closed_top1": 0.00375,
+          "closed_top5": 0.03
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.05375,
+          "present_acceptance": 0.05375,
+          "present_wrong_accepted_rate": 0.05375,
+          "present_forced_accuracy": 0.00375,
+          "closed_top1": 0.00375,
+          "closed_top5": 0.02375
+        }
+      ],
+      "calibration_thresholds": [
+        0.2098534256219864,
+        0.22426553070545197,
+        0.2199476659297943,
+        0.2366141378879547,
+        0.22205844521522522,
+        0.21798178553581238,
+        0.2312009185552597,
+        0.24863123893737793,
+        0.20453161001205444,
+        0.25341981649398804
+      ]
+    },
+    "eeg_mean_R1_no_eeg_prior": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.004999999999999999,
+        "absent_false_acceptance": 1.0,
+        "present_acceptance": 1.0,
+        "present_wrong_accepted_rate": 0.9949999999999999,
+        "present_forced_accuracy": 0.004999999999999999,
+        "closed_top1": 0.004999999999999999,
+        "closed_top5": 0.025
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        }
+      ],
+      "calibration_thresholds": [
+        0.8304048180580139,
+        0.8301743865013123,
+        0.8302921056747437,
+        0.8302873969078064,
+        0.8301828503608704,
+        0.8303753137588501,
+        0.8303719162940979,
+        0.8304027915000916,
+        0.8301967978477478,
+        0.8302870392799377
+      ]
+    },
+    "eeg_mean_R2_aligned": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.01175,
+        "absent_false_acceptance": 0.082,
+        "present_acceptance": 0.088,
+        "present_wrong_accepted_rate": 0.07625000000000001,
+        "present_forced_accuracy": 0.05725,
+        "closed_top1": 0.05725,
+        "closed_top5": 0.20400000000000001
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.0725,
+          "present_acceptance": 0.075,
+          "present_wrong_accepted_rate": 0.0675,
+          "present_forced_accuracy": 0.04,
+          "closed_top1": 0.04,
+          "closed_top5": 0.19
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.03,
+          "present_acceptance": 0.035,
+          "present_wrong_accepted_rate": 0.0275,
+          "present_forced_accuracy": 0.055,
+          "closed_top1": 0.055,
+          "closed_top5": 0.1775
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.0175,
+          "absent_false_acceptance": 0.125,
+          "present_acceptance": 0.1325,
+          "present_wrong_accepted_rate": 0.115,
+          "present_forced_accuracy": 0.0425,
+          "closed_top1": 0.0425,
+          "closed_top5": 0.2075
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.01,
+          "absent_false_acceptance": 0.11,
+          "present_acceptance": 0.1175,
+          "present_wrong_accepted_rate": 0.1075,
+          "present_forced_accuracy": 0.065,
+          "closed_top1": 0.065,
+          "closed_top5": 0.2525
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.015,
+          "absent_false_acceptance": 0.085,
+          "present_acceptance": 0.095,
+          "present_wrong_accepted_rate": 0.08,
+          "present_forced_accuracy": 0.0575,
+          "closed_top1": 0.0575,
+          "closed_top5": 0.1675
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.0175,
+          "absent_false_acceptance": 0.115,
+          "present_acceptance": 0.1225,
+          "present_wrong_accepted_rate": 0.105,
+          "present_forced_accuracy": 0.04,
+          "closed_top1": 0.04,
+          "closed_top5": 0.2025
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.04,
+          "present_acceptance": 0.0475,
+          "present_wrong_accepted_rate": 0.04,
+          "present_forced_accuracy": 0.055,
+          "closed_top1": 0.055,
+          "closed_top5": 0.205
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.0175,
+          "absent_false_acceptance": 0.1075,
+          "present_acceptance": 0.115,
+          "present_wrong_accepted_rate": 0.0975,
+          "present_forced_accuracy": 0.0775,
+          "closed_top1": 0.0775,
+          "closed_top5": 0.2275
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0325,
+          "present_acceptance": 0.03,
+          "present_wrong_accepted_rate": 0.03,
+          "present_forced_accuracy": 0.05,
+          "closed_top1": 0.05,
+          "closed_top5": 0.1575
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.0175,
+          "absent_false_acceptance": 0.1025,
+          "present_acceptance": 0.11,
+          "present_wrong_accepted_rate": 0.0925,
+          "present_forced_accuracy": 0.09,
+          "closed_top1": 0.09,
+          "closed_top5": 0.2525
+        }
+      ],
+      "calibration_thresholds": [
+        0.20674389600753784,
+        0.22631028294563293,
+        0.2128118872642517,
+        0.23106911778450012,
+        0.2155141681432724,
+        0.21312381327152252,
+        0.22757211327552795,
+        0.24202579259872437,
+        0.2019701898097992,
+        0.23975646495819092
+      ]
+    },
+    "eeg_mean_R2_pairing_control": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.00025,
+        "absent_false_acceptance": 0.07675,
+        "present_acceptance": 0.07625,
+        "present_wrong_accepted_rate": 0.07599999999999998,
+        "present_forced_accuracy": 0.00575,
+        "closed_top1": 0.00575,
+        "closed_top5": 0.020749999999999998
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0625,
+          "present_acceptance": 0.0625,
+          "present_wrong_accepted_rate": 0.0625,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0325,
+          "present_acceptance": 0.0325,
+          "present_wrong_accepted_rate": 0.0325,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.0225
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.13,
+          "present_acceptance": 0.13,
+          "present_wrong_accepted_rate": 0.13,
+          "present_forced_accuracy": 0.0025,
+          "closed_top1": 0.0025,
+          "closed_top5": 0.0225
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.105,
+          "present_acceptance": 0.105,
+          "present_wrong_accepted_rate": 0.105,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.015
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.08,
+          "present_acceptance": 0.08,
+          "present_wrong_accepted_rate": 0.08,
+          "present_forced_accuracy": 0.0,
+          "closed_top1": 0.0,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.0025,
+          "absent_false_acceptance": 0.105,
+          "present_acceptance": 0.105,
+          "present_wrong_accepted_rate": 0.1025,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.0175
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.045,
+          "present_acceptance": 0.045,
+          "present_wrong_accepted_rate": 0.045,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.0225
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.1025,
+          "present_acceptance": 0.1025,
+          "present_wrong_accepted_rate": 0.1025,
+          "present_forced_accuracy": 0.0075,
+          "closed_top1": 0.0075,
+          "closed_top5": 0.0225
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0175,
+          "present_acceptance": 0.0175,
+          "present_wrong_accepted_rate": 0.0175,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.0275
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0875,
+          "present_acceptance": 0.0825,
+          "present_wrong_accepted_rate": 0.0825,
+          "present_forced_accuracy": 0.0025,
+          "closed_top1": 0.0025,
+          "closed_top5": 0.0125
+        }
+      ],
+      "calibration_thresholds": [
+        0.21232788264751434,
+        0.2291291058063507,
+        0.21446862816810608,
+        0.23472188413143158,
+        0.2176039218902588,
+        0.2161329984664917,
+        0.23068492114543915,
+        0.2485123872756958,
+        0.20465350151062012,
+        0.2457106113433838
+      ]
+    },
+    "eeg_mean_R2_no_eeg_prior": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.004999999999999999,
+        "absent_false_acceptance": 1.0,
+        "present_acceptance": 1.0,
+        "present_wrong_accepted_rate": 0.9949999999999999,
+        "present_forced_accuracy": 0.004999999999999999,
+        "closed_top1": 0.004999999999999999,
+        "closed_top5": 0.025
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        }
+      ],
+      "calibration_thresholds": [
+        0.8304048180580139,
+        0.8301743865013123,
+        0.8302921056747437,
+        0.8302873969078064,
+        0.8301828503608704,
+        0.8303753137588501,
+        0.8303719162940979,
+        0.8304027915000916,
+        0.8301967978477478,
+        0.8302870392799377
+      ]
+    },
+    "eeg_mean_R4_aligned": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.013500000000000002,
+        "absent_false_acceptance": 0.091,
+        "present_acceptance": 0.0985,
+        "present_wrong_accepted_rate": 0.08499999999999999,
+        "present_forced_accuracy": 0.0725,
+        "closed_top1": 0.072,
+        "closed_top5": 0.251
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.015,
+          "absent_false_acceptance": 0.065,
+          "present_acceptance": 0.075,
+          "present_wrong_accepted_rate": 0.06,
+          "present_forced_accuracy": 0.055,
+          "closed_top1": 0.055,
+          "closed_top5": 0.245
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 0.035,
+          "present_acceptance": 0.035,
+          "present_wrong_accepted_rate": 0.03,
+          "present_forced_accuracy": 0.06,
+          "closed_top1": 0.06,
+          "closed_top5": 0.24
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.025,
+          "absent_false_acceptance": 0.15,
+          "present_acceptance": 0.16,
+          "present_wrong_accepted_rate": 0.135,
+          "present_forced_accuracy": 0.07,
+          "closed_top1": 0.07,
+          "closed_top5": 0.27
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.02,
+          "absent_false_acceptance": 0.14,
+          "present_acceptance": 0.15,
+          "present_wrong_accepted_rate": 0.13,
+          "present_forced_accuracy": 0.115,
+          "closed_top1": 0.115,
+          "closed_top5": 0.32
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.01,
+          "absent_false_acceptance": 0.1,
+          "present_acceptance": 0.11,
+          "present_wrong_accepted_rate": 0.1,
+          "present_forced_accuracy": 0.045,
+          "closed_top1": 0.045,
+          "closed_top5": 0.17
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.02,
+          "absent_false_acceptance": 0.125,
+          "present_acceptance": 0.13,
+          "present_wrong_accepted_rate": 0.11,
+          "present_forced_accuracy": 0.065,
+          "closed_top1": 0.065,
+          "closed_top5": 0.265
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.01,
+          "absent_false_acceptance": 0.055,
+          "present_acceptance": 0.065,
+          "present_wrong_accepted_rate": 0.055,
+          "present_forced_accuracy": 0.065,
+          "closed_top1": 0.065,
+          "closed_top5": 0.25
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.015,
+          "absent_false_acceptance": 0.11,
+          "present_acceptance": 0.12,
+          "present_wrong_accepted_rate": 0.105,
+          "present_forced_accuracy": 0.115,
+          "closed_top1": 0.115,
+          "closed_top5": 0.265
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.045,
+          "present_acceptance": 0.045,
+          "present_wrong_accepted_rate": 0.045,
+          "present_forced_accuracy": 0.035,
+          "closed_top1": 0.035,
+          "closed_top5": 0.185
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.015,
+          "absent_false_acceptance": 0.085,
+          "present_acceptance": 0.095,
+          "present_wrong_accepted_rate": 0.08,
+          "present_forced_accuracy": 0.1,
+          "closed_top1": 0.095,
+          "closed_top5": 0.3
+        }
+      ],
+      "calibration_thresholds": [
+        0.20914620161056519,
+        0.22855207324028015,
+        0.2150668054819107,
+        0.22863200306892395,
+        0.2145857810974121,
+        0.21427732706069946,
+        0.2249160259962082,
+        0.24820846319198608,
+        0.19899149239063263,
+        0.24162381887435913
+      ]
+    },
+    "eeg_mean_R4_pairing_control": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.001,
+        "absent_false_acceptance": 0.08499999999999999,
+        "present_acceptance": 0.08549999999999999,
+        "present_wrong_accepted_rate": 0.08449999999999999,
+        "present_forced_accuracy": 0.006500000000000001,
+        "closed_top1": 0.006500000000000001,
+        "closed_top5": 0.022500000000000003
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.065,
+          "present_acceptance": 0.065,
+          "present_wrong_accepted_rate": 0.065,
+          "present_forced_accuracy": 0.0,
+          "closed_top1": 0.0,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.03,
+          "present_acceptance": 0.03,
+          "present_wrong_accepted_rate": 0.03,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.035
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.11,
+          "present_acceptance": 0.11,
+          "present_wrong_accepted_rate": 0.11,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.15,
+          "present_acceptance": 0.15,
+          "present_wrong_accepted_rate": 0.15,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.015
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.105,
+          "present_acceptance": 0.105,
+          "present_wrong_accepted_rate": 0.105,
+          "present_forced_accuracy": 0.015,
+          "closed_top1": 0.015,
+          "closed_top5": 0.035
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 0.12,
+          "present_acceptance": 0.12,
+          "present_wrong_accepted_rate": 0.115,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.01
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.06,
+          "present_acceptance": 0.06,
+          "present_wrong_accepted_rate": 0.06,
+          "present_forced_accuracy": 0.0,
+          "closed_top1": 0.0,
+          "closed_top5": 0.015
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.11,
+          "present_acceptance": 0.11,
+          "present_wrong_accepted_rate": 0.11,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.01
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.025,
+          "present_acceptance": 0.025,
+          "present_wrong_accepted_rate": 0.025,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 0.075,
+          "present_acceptance": 0.08,
+          "present_wrong_accepted_rate": 0.075,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.04
+        }
+      ],
+      "calibration_thresholds": [
+        0.21190786361694336,
+        0.23269164562225342,
+        0.22120678424835205,
+        0.23028190433979034,
+        0.21642068028450012,
+        0.21610234677791595,
+        0.22947904467582703,
+        0.254886656999588,
+        0.2033713459968567,
+        0.24361324310302734
+      ]
+    },
+    "eeg_mean_R4_no_eeg_prior": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.004999999999999999,
+        "absent_false_acceptance": 1.0,
+        "present_acceptance": 1.0,
+        "present_wrong_accepted_rate": 0.9949999999999999,
+        "present_forced_accuracy": 0.004999999999999999,
+        "closed_top1": 0.004999999999999999,
+        "closed_top5": 0.025
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        }
+      ],
+      "calibration_thresholds": [
+        0.8304048180580139,
+        0.8301743865013123,
+        0.8302921056747437,
+        0.8302873969078064,
+        0.8301828503608704,
+        0.8303753137588501,
+        0.8303719162940979,
+        0.8304027915000916,
+        0.8301967978477478,
+        0.8302870392799377
+      ]
+    },
+    "prediction_mean_R1_aligned": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.007375000000000001,
+        "absent_false_acceptance": 0.068875,
+        "present_acceptance": 0.07325000000000001,
+        "present_wrong_accepted_rate": 0.065875,
+        "present_forced_accuracy": 0.040249999999999994,
+        "closed_top1": 0.04,
+        "closed_top5": 0.157375
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.08625,
+          "present_acceptance": 0.0925,
+          "present_wrong_accepted_rate": 0.085,
+          "present_forced_accuracy": 0.03625,
+          "closed_top1": 0.03625,
+          "closed_top5": 0.1475
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.00375,
+          "absent_false_acceptance": 0.0375,
+          "present_acceptance": 0.04,
+          "present_wrong_accepted_rate": 0.03625,
+          "present_forced_accuracy": 0.025,
+          "closed_top1": 0.025,
+          "closed_top5": 0.12875
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.00625,
+          "absent_false_acceptance": 0.07875,
+          "present_acceptance": 0.0825,
+          "present_wrong_accepted_rate": 0.07625,
+          "present_forced_accuracy": 0.02375,
+          "closed_top1": 0.02375,
+          "closed_top5": 0.14125
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.0125,
+          "absent_false_acceptance": 0.0775,
+          "present_acceptance": 0.085,
+          "present_wrong_accepted_rate": 0.0725,
+          "present_forced_accuracy": 0.06375,
+          "closed_top1": 0.06375,
+          "closed_top5": 0.1825
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.08375,
+          "present_acceptance": 0.09,
+          "present_wrong_accepted_rate": 0.0825,
+          "present_forced_accuracy": 0.03125,
+          "closed_top1": 0.03,
+          "closed_top5": 0.12625
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.00875,
+          "absent_false_acceptance": 0.10875,
+          "present_acceptance": 0.1125,
+          "present_wrong_accepted_rate": 0.10375,
+          "present_forced_accuracy": 0.0325,
+          "closed_top1": 0.0325,
+          "closed_top5": 0.16125
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.00375,
+          "absent_false_acceptance": 0.04875,
+          "present_acceptance": 0.05125,
+          "present_wrong_accepted_rate": 0.0475,
+          "present_forced_accuracy": 0.04125,
+          "closed_top1": 0.04125,
+          "closed_top5": 0.16625
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.015,
+          "absent_false_acceptance": 0.0775,
+          "present_acceptance": 0.085,
+          "present_wrong_accepted_rate": 0.07,
+          "present_forced_accuracy": 0.05875,
+          "closed_top1": 0.05875,
+          "closed_top5": 0.20375
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.00125,
+          "absent_false_acceptance": 0.035,
+          "present_acceptance": 0.03625,
+          "present_wrong_accepted_rate": 0.035,
+          "present_forced_accuracy": 0.03125,
+          "closed_top1": 0.03,
+          "closed_top5": 0.1175
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.055,
+          "present_acceptance": 0.0575,
+          "present_wrong_accepted_rate": 0.05,
+          "present_forced_accuracy": 0.05875,
+          "closed_top1": 0.05875,
+          "closed_top5": 0.19875
+        }
+      ],
+      "calibration_thresholds": [
+        0.20897945761680603,
+        0.22249522805213928,
+        0.21944600343704224,
+        0.23553843796253204,
+        0.22010256350040436,
+        0.21771320700645447,
+        0.22915181517601013,
+        0.24660414457321167,
+        0.20389601588249207,
+        0.2508515417575836
+      ]
+    },
+    "prediction_mean_R1_pairing_control": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.000375,
+        "absent_false_acceptance": 0.07012499999999999,
+        "present_acceptance": 0.07012499999999999,
+        "present_wrong_accepted_rate": 0.06975,
+        "present_forced_accuracy": 0.005,
+        "closed_top1": 0.005,
+        "closed_top5": 0.023375
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.09,
+          "present_acceptance": 0.08875,
+          "present_wrong_accepted_rate": 0.08875,
+          "present_forced_accuracy": 0.0025,
+          "closed_top1": 0.0025,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.03875,
+          "present_acceptance": 0.03875,
+          "present_wrong_accepted_rate": 0.03875,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.02375
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.08125,
+          "present_acceptance": 0.08125,
+          "present_wrong_accepted_rate": 0.08125,
+          "present_forced_accuracy": 0.0075,
+          "closed_top1": 0.0075,
+          "closed_top5": 0.0275
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.00125,
+          "absent_false_acceptance": 0.0825,
+          "present_acceptance": 0.08375,
+          "present_wrong_accepted_rate": 0.0825,
+          "present_forced_accuracy": 0.0075,
+          "closed_top1": 0.0075,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.07875,
+          "present_acceptance": 0.0775,
+          "present_wrong_accepted_rate": 0.0775,
+          "present_forced_accuracy": 0.00625,
+          "closed_top1": 0.00625,
+          "closed_top5": 0.02125
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.00125,
+          "absent_false_acceptance": 0.11,
+          "present_acceptance": 0.11125,
+          "present_wrong_accepted_rate": 0.11,
+          "present_forced_accuracy": 0.0075,
+          "closed_top1": 0.0075,
+          "closed_top5": 0.0225
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.04875,
+          "present_acceptance": 0.04875,
+          "present_wrong_accepted_rate": 0.04875,
+          "present_forced_accuracy": 0.0025,
+          "closed_top1": 0.0025,
+          "closed_top5": 0.01625
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.00125,
+          "absent_false_acceptance": 0.08125,
+          "present_acceptance": 0.08125,
+          "present_wrong_accepted_rate": 0.08,
+          "present_forced_accuracy": 0.00375,
+          "closed_top1": 0.00375,
+          "closed_top5": 0.02875
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.03625,
+          "present_acceptance": 0.03625,
+          "present_wrong_accepted_rate": 0.03625,
+          "present_forced_accuracy": 0.00375,
+          "closed_top1": 0.00375,
+          "closed_top5": 0.03
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.05375,
+          "present_acceptance": 0.05375,
+          "present_wrong_accepted_rate": 0.05375,
+          "present_forced_accuracy": 0.00375,
+          "closed_top1": 0.00375,
+          "closed_top5": 0.02375
+        }
+      ],
+      "calibration_thresholds": [
+        0.2098534256219864,
+        0.22426553070545197,
+        0.2199476659297943,
+        0.2366141378879547,
+        0.22205844521522522,
+        0.21798178553581238,
+        0.2312009185552597,
+        0.24863123893737793,
+        0.20453161001205444,
+        0.25341981649398804
+      ]
+    },
+    "prediction_mean_R1_no_eeg_prior": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.004999999999999999,
+        "absent_false_acceptance": 1.0,
+        "present_acceptance": 1.0,
+        "present_wrong_accepted_rate": 0.9949999999999999,
+        "present_forced_accuracy": 0.004999999999999999,
+        "closed_top1": 0.004999999999999999,
+        "closed_top5": 0.025
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        }
+      ],
+      "calibration_thresholds": [
+        0.8304048180580139,
+        0.8301743865013123,
+        0.8302921056747437,
+        0.8302873969078064,
+        0.8301828503608704,
+        0.8303753137588501,
+        0.8303719162940979,
+        0.8304027915000916,
+        0.8301967978477478,
+        0.8302870392799377
+      ]
+    },
+    "prediction_mean_R2_aligned": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.01175,
+        "absent_false_acceptance": 0.08175,
+        "present_acceptance": 0.08725000000000001,
+        "present_wrong_accepted_rate": 0.0755,
+        "present_forced_accuracy": 0.05575,
+        "closed_top1": 0.05525,
+        "closed_top5": 0.21000000000000002
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.01,
+          "absent_false_acceptance": 0.095,
+          "present_acceptance": 0.1,
+          "present_wrong_accepted_rate": 0.09,
+          "present_forced_accuracy": 0.0425,
+          "closed_top1": 0.0425,
+          "closed_top5": 0.1925
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.025,
+          "present_acceptance": 0.03,
+          "present_wrong_accepted_rate": 0.0225,
+          "present_forced_accuracy": 0.045,
+          "closed_top1": 0.0425,
+          "closed_top5": 0.1825
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.02,
+          "absent_false_acceptance": 0.1275,
+          "present_acceptance": 0.1325,
+          "present_wrong_accepted_rate": 0.1125,
+          "present_forced_accuracy": 0.055,
+          "closed_top1": 0.055,
+          "closed_top5": 0.205
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.01,
+          "absent_false_acceptance": 0.095,
+          "present_acceptance": 0.1025,
+          "present_wrong_accepted_rate": 0.0925,
+          "present_forced_accuracy": 0.0725,
+          "closed_top1": 0.0725,
+          "closed_top5": 0.25
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.0125,
+          "absent_false_acceptance": 0.0825,
+          "present_acceptance": 0.0925,
+          "present_wrong_accepted_rate": 0.08,
+          "present_forced_accuracy": 0.0375,
+          "closed_top1": 0.035,
+          "closed_top5": 0.17
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.015,
+          "absent_false_acceptance": 0.12,
+          "present_acceptance": 0.125,
+          "present_wrong_accepted_rate": 0.11,
+          "present_forced_accuracy": 0.0475,
+          "closed_top1": 0.0475,
+          "closed_top5": 0.215
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.0075,
+          "absent_false_acceptance": 0.0375,
+          "present_acceptance": 0.0425,
+          "present_wrong_accepted_rate": 0.035,
+          "present_forced_accuracy": 0.055,
+          "closed_top1": 0.055,
+          "closed_top5": 0.22
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.0175,
+          "absent_false_acceptance": 0.1125,
+          "present_acceptance": 0.12,
+          "present_wrong_accepted_rate": 0.1025,
+          "present_forced_accuracy": 0.075,
+          "closed_top1": 0.075,
+          "closed_top5": 0.255
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0175,
+          "present_acceptance": 0.015,
+          "present_wrong_accepted_rate": 0.015,
+          "present_forced_accuracy": 0.0425,
+          "closed_top1": 0.0425,
+          "closed_top5": 0.1575
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.0175,
+          "absent_false_acceptance": 0.105,
+          "present_acceptance": 0.1125,
+          "present_wrong_accepted_rate": 0.095,
+          "present_forced_accuracy": 0.085,
+          "closed_top1": 0.085,
+          "closed_top5": 0.2525
+        }
+      ],
+      "calibration_thresholds": [
+        0.21136648952960968,
+        0.2269587516784668,
+        0.21852269768714905,
+        0.23934435844421387,
+        0.22003427147865295,
+        0.2199629545211792,
+        0.23581849038600922,
+        0.24473392963409424,
+        0.20668961107730865,
+        0.24907967448234558
+      ]
+    },
+    "prediction_mean_R2_pairing_control": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.00025,
+        "absent_false_acceptance": 0.07775,
+        "present_acceptance": 0.07699999999999999,
+        "present_wrong_accepted_rate": 0.07675,
+        "present_forced_accuracy": 0.004000000000000001,
+        "closed_top1": 0.004000000000000001,
+        "closed_top5": 0.018250000000000002
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0825,
+          "present_acceptance": 0.0825,
+          "present_wrong_accepted_rate": 0.0825,
+          "present_forced_accuracy": 0.0025,
+          "closed_top1": 0.0025,
+          "closed_top5": 0.0175
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0275,
+          "present_acceptance": 0.0275,
+          "present_wrong_accepted_rate": 0.0275,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.1225,
+          "present_acceptance": 0.12,
+          "present_wrong_accepted_rate": 0.12,
+          "present_forced_accuracy": 0.0,
+          "closed_top1": 0.0,
+          "closed_top5": 0.0275
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0925,
+          "present_acceptance": 0.0925,
+          "present_wrong_accepted_rate": 0.0925,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.01
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0725,
+          "present_acceptance": 0.0725,
+          "present_wrong_accepted_rate": 0.0725,
+          "present_forced_accuracy": 0.0,
+          "closed_top1": 0.0,
+          "closed_top5": 0.0175
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.0025,
+          "absent_false_acceptance": 0.1225,
+          "present_acceptance": 0.1225,
+          "present_wrong_accepted_rate": 0.12,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.015
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0425,
+          "present_acceptance": 0.0425,
+          "present_wrong_accepted_rate": 0.0425,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.0175
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.1125,
+          "present_acceptance": 0.1125,
+          "present_wrong_accepted_rate": 0.1125,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.0175,
+          "present_acceptance": 0.0175,
+          "present_wrong_accepted_rate": 0.0175,
+          "present_forced_accuracy": 0.0025,
+          "closed_top1": 0.0025,
+          "closed_top5": 0.0275
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.085,
+          "present_acceptance": 0.08,
+          "present_wrong_accepted_rate": 0.08,
+          "present_forced_accuracy": 0.0,
+          "closed_top1": 0.0,
+          "closed_top5": 0.005
+        }
+      ],
+      "calibration_thresholds": [
+        0.2150082290172577,
+        0.23227381706237793,
+        0.22040554881095886,
+        0.24211087822914124,
+        0.22629119455814362,
+        0.22019588947296143,
+        0.2369871437549591,
+        0.24996700882911682,
+        0.20863129198551178,
+        0.25417494773864746
+      ]
+    },
+    "prediction_mean_R2_no_eeg_prior": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.004999999999999999,
+        "absent_false_acceptance": 1.0,
+        "present_acceptance": 1.0,
+        "present_wrong_accepted_rate": 0.9949999999999999,
+        "present_forced_accuracy": 0.004999999999999999,
+        "closed_top1": 0.004999999999999999,
+        "closed_top5": 0.025
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        }
+      ],
+      "calibration_thresholds": [
+        0.8304048180580139,
+        0.8301743865013123,
+        0.8302921056747437,
+        0.8302873969078064,
+        0.8301828503608704,
+        0.8303753137588501,
+        0.8303719162940979,
+        0.8304027915000916,
+        0.8301967978477478,
+        0.8302870392799377
+      ]
+    },
+    "prediction_mean_R4_aligned": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.013500000000000002,
+        "absent_false_acceptance": 0.0875,
+        "present_acceptance": 0.0955,
+        "present_wrong_accepted_rate": 0.08199999999999999,
+        "present_forced_accuracy": 0.07949999999999999,
+        "closed_top1": 0.079,
+        "closed_top5": 0.26749999999999996
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.015,
+          "absent_false_acceptance": 0.095,
+          "present_acceptance": 0.11,
+          "present_wrong_accepted_rate": 0.095,
+          "present_forced_accuracy": 0.075,
+          "closed_top1": 0.075,
+          "closed_top5": 0.245
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 0.035,
+          "present_acceptance": 0.035,
+          "present_wrong_accepted_rate": 0.03,
+          "present_forced_accuracy": 0.07,
+          "closed_top1": 0.07,
+          "closed_top5": 0.255
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.025,
+          "absent_false_acceptance": 0.145,
+          "present_acceptance": 0.15,
+          "present_wrong_accepted_rate": 0.125,
+          "present_forced_accuracy": 0.07,
+          "closed_top1": 0.07,
+          "closed_top5": 0.24
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.015,
+          "absent_false_acceptance": 0.11,
+          "present_acceptance": 0.12,
+          "present_wrong_accepted_rate": 0.105,
+          "present_forced_accuracy": 0.105,
+          "closed_top1": 0.105,
+          "closed_top5": 0.345
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.01,
+          "absent_false_acceptance": 0.055,
+          "present_acceptance": 0.065,
+          "present_wrong_accepted_rate": 0.055,
+          "present_forced_accuracy": 0.045,
+          "closed_top1": 0.045,
+          "closed_top5": 0.2
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.01,
+          "absent_false_acceptance": 0.12,
+          "present_acceptance": 0.13,
+          "present_wrong_accepted_rate": 0.12,
+          "present_forced_accuracy": 0.075,
+          "closed_top1": 0.075,
+          "closed_top5": 0.245
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.01,
+          "absent_false_acceptance": 0.09,
+          "present_acceptance": 0.095,
+          "present_wrong_accepted_rate": 0.085,
+          "present_forced_accuracy": 0.06,
+          "closed_top1": 0.06,
+          "closed_top5": 0.27
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.02,
+          "absent_false_acceptance": 0.115,
+          "present_acceptance": 0.125,
+          "present_wrong_accepted_rate": 0.105,
+          "present_forced_accuracy": 0.12,
+          "closed_top1": 0.12,
+          "closed_top5": 0.3
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.015,
+          "present_acceptance": 0.015,
+          "present_wrong_accepted_rate": 0.015,
+          "present_forced_accuracy": 0.06,
+          "closed_top1": 0.055,
+          "closed_top5": 0.235
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.025,
+          "absent_false_acceptance": 0.095,
+          "present_acceptance": 0.11,
+          "present_wrong_accepted_rate": 0.085,
+          "present_forced_accuracy": 0.115,
+          "closed_top1": 0.115,
+          "closed_top5": 0.34
+        }
+      ],
+      "calibration_thresholds": [
+        0.21980789303779602,
+        0.23370361328125,
+        0.2239041030406952,
+        0.24602556228637695,
+        0.23943603038787842,
+        0.22868040204048157,
+        0.22697977721691132,
+        0.25715717673301697,
+        0.21534332633018494,
+        0.2571636438369751
+      ]
+    },
+    "prediction_mean_R4_pairing_control": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.001,
+        "absent_false_acceptance": 0.072,
+        "present_acceptance": 0.073,
+        "present_wrong_accepted_rate": 0.072,
+        "present_forced_accuracy": 0.005,
+        "closed_top1": 0.005,
+        "closed_top5": 0.023
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.065,
+          "present_acceptance": 0.065,
+          "present_wrong_accepted_rate": 0.065,
+          "present_forced_accuracy": 0.0,
+          "closed_top1": 0.0,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.02,
+          "present_acceptance": 0.02,
+          "present_wrong_accepted_rate": 0.02,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.04
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.12,
+          "present_acceptance": 0.12,
+          "present_wrong_accepted_rate": 0.12,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.015
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.085,
+          "present_acceptance": 0.085,
+          "present_wrong_accepted_rate": 0.085,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.015
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.065,
+          "present_acceptance": 0.065,
+          "present_wrong_accepted_rate": 0.065,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.03
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 0.12,
+          "present_acceptance": 0.125,
+          "present_wrong_accepted_rate": 0.12,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.07,
+          "present_acceptance": 0.07,
+          "present_wrong_accepted_rate": 0.07,
+          "present_forced_accuracy": 0.0,
+          "closed_top1": 0.0,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.09,
+          "present_acceptance": 0.09,
+          "present_wrong_accepted_rate": 0.09,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.015
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.0,
+          "absent_false_acceptance": 0.01,
+          "present_acceptance": 0.01,
+          "present_wrong_accepted_rate": 0.01,
+          "present_forced_accuracy": 0.0,
+          "closed_top1": 0.0,
+          "closed_top5": 0.02
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 0.075,
+          "present_acceptance": 0.08,
+          "present_wrong_accepted_rate": 0.075,
+          "present_forced_accuracy": 0.01,
+          "closed_top1": 0.01,
+          "closed_top5": 0.03
+        }
+      ],
+      "calibration_thresholds": [
+        0.22561287879943848,
+        0.24077074229717255,
+        0.231212317943573,
+        0.25582581758499146,
+        0.23943603038787842,
+        0.23120424151420593,
+        0.24150162935256958,
+        0.2624891996383667,
+        0.2171463668346405,
+        0.26397740840911865
+      ]
+    },
+    "prediction_mean_R4_no_eeg_prior": {
+      "participant_mean": {
+        "present_correct_accepted_rate": 0.004999999999999999,
+        "absent_false_acceptance": 1.0,
+        "present_acceptance": 1.0,
+        "present_wrong_accepted_rate": 0.9949999999999999,
+        "present_forced_accuracy": 0.004999999999999999,
+        "closed_top1": 0.004999999999999999,
+        "closed_top5": 0.025
+      },
+      "participant_values": [
+        {
+          "subject": 1,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 2,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 3,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 4,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 5,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 6,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 7,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 8,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 9,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        },
+        {
+          "subject": 10,
+          "present_correct_accepted_rate": 0.005,
+          "absent_false_acceptance": 1.0,
+          "present_acceptance": 1.0,
+          "present_wrong_accepted_rate": 0.995,
+          "present_forced_accuracy": 0.005,
+          "closed_top1": 0.005,
+          "closed_top5": 0.025
+        }
+      ],
+      "calibration_thresholds": [
+        0.8304048180580139,
+        0.8301743865013123,
+        0.8302921056747437,
+        0.8302873969078064,
+        0.8301828503608704,
+        0.8303753137588501,
+        0.8303719162940979,
+        0.8304027915000916,
+        0.8301967978477478,
+        0.8302870392799377
+      ]
+    }
+  },
+  "limitations": [
+    "Exploratory secondary analysis of previously examined test outputs. Same-person unseen-concept association, not neural-only causation; RSVP and existing preprocessing limitations remain.",
+    "The same four genuine calibration and session-matched test trials already selected in D05; R1 uses four singletons, R2 two disjoint cross-session pairs [0,2] and [1,3], R4 all four. The original selected order has sessions [a,a,b,b]. Test has 80 available repeats but calibration only four; R8/80 are not calibration-matched and are excluded.",
+    "Arithmetic mean of saved L2-normalized single-trial predicted embeddings, then L2 normalization before cosine scoring; not mean probabilities or raw network outputs.",
+    "Operating-point thresholds are separately calibrated; a repeat benefit need not imply stable calibration-to-test FAR.",
+    "R1/R4 EEG endpoint scores are reused exactly; only R2 EEG requires frozen-model CPU inference."
+  ]
+}

@@ -56,10 +56,10 @@ If Stieger motor-imagery training has already produced `best.ckpt`, use `--stage
 
 To read the paper’s results after cloning, open the bundled historical database or the three numerical tables. The catalog logs new executions in a separate store. [Paper results and historical MLflow UI](../results/README.md)
 
-After running a workflow in the main environment, start the UI for its local MLflow database from the repository root and open the address it prints.
+A fresh clone has no local run history. Executing your first workflow in the main environment creates `runs/mlflow/tracking.db` and records the workflow there. To inspect that run, start the UI from the repository root and open the address it prints. [Try the bundled EEG example](../README.md#view-your-own-workflow-runs-in-mlflow)
 
 ```bash
-mlflow ui --backend-store-uri sqlite:///runs/mlflow/tracking.db
+mlflow ui --backend-store-uri sqlite:///runs/mlflow/tracking.db --host 127.0.0.1 --port 5001
 ```
 
 In the `paper-experiments` experiment, open the run named for your catalog workflow and expand its child runs. Each child corresponds to one function call and records its arguments, status, duration, console output (`console.log`) and scalar scores returned under `metrics`, `train/`, `val/` or `test/`. A step’s `metrics` setting can select additional scalar fields from a returned report. Other scientific outputs stay in the workflow’s results directory.

@@ -1,0 +1,52 @@
+{
+  "family": "sentences",
+  "history": {},
+  "metrics": {
+    "cohort_failed_jobs": 0.0,
+    "conditions_per_person": 4.0,
+    "equal_participant_metrics.earlier_unlabeled_prefix.mrr": 0.020987740950658917,
+    "equal_participant_metrics.earlier_unlabeled_prefix.top1": 0.006172839506172839,
+    "equal_participant_metrics.earlier_unlabeled_prefix.top5": 0.009645061728395061,
+    "equal_participant_metrics.no_extra_target.mrr": 0.04187150509096682,
+    "equal_participant_metrics.no_extra_target.top1": 0.013888888888888888,
+    "equal_participant_metrics.no_extra_target.top5": 0.07095458553791888,
+    "equal_participant_metrics.same_prefix_labeled.mrr": 0.021974796739717323,
+    "equal_participant_metrics.same_prefix_labeled.top1": 0.006172839506172839,
+    "equal_participant_metrics.same_prefix_labeled.top5": 0.016589506172839507,
+    "equal_participant_metrics.whole_record_offline_reference.mrr": 0.017818542352567118,
+    "equal_participant_metrics.whole_record_offline_reference.top1": 0.006172839506172839,
+    "equal_participant_metrics.whole_record_offline_reference.top5": 0.006172839506172839,
+    "gallery_size": 241.0,
+    "main score": 0.006172839506172839,
+    "missing_conditions": 0.0,
+    "paired_differences.labeled_minus_unlabeled.correct_to_wrong": 0.0,
+    "paired_differences.labeled_minus_unlabeled.top1_difference": 0.0,
+    "paired_differences.labeled_minus_unlabeled.wrong_to_correct": 0.0,
+    "paired_differences.unlabeled_minus_no_extra.correct_to_wrong": 2.0,
+    "paired_differences.unlabeled_minus_no_extra.top1_difference": -0.007716049382716049,
+    "paired_differences.unlabeled_minus_no_extra.wrong_to_correct": 2.0,
+    "participants": 12.0,
+    "prefix_labeled_adaptations": 12.0,
+    "prefix_windows": 210.0,
+    "source_fits": 12.0,
+    "source_replay_adaptations": 12.0,
+    "test_windows": 246.0,
+    "total_fits": 36.0
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791923279981,
+  "name": "Earlier participant recordings for sentence retrieval",
+  "params": {
+    "dataset": "Hollenstein2018Zuco",
+    "profile_seed": "33",
+    "setup": "target_access"
+  },
+  "run_id": "b7e7eaa2d56046ef9953315ca0b19f74",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "top-1 accuracy with labeled earlier recordings, participants equally weighted",
+    "mlflow.runName": "Earlier participant recordings for sentence retrieval",
+    "neuroai.family": "sentences",
+    "paper_figures": "Figure S13"
+  }
+}

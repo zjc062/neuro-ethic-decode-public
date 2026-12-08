@@ -1,0 +1,24 @@
+{
+  "family": "words",
+  "history": {},
+  "metrics": {
+    "cache_hits": 2816.0,
+    "cache_misses": 1108.0,
+    "elapsed_seconds": 35.73940891213715,
+    "max_LM_seconds": 0.02584016602486372,
+    "max_group_seconds_per_query": 0.02992302329900364,
+    "mean_LM_seconds": 0.02181780773142709
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1792446755795,
+  "name": "Word history calibration · model-generated history runtime",
+  "params": {},
+  "run_id": "8c29ac8d81ca4571b46b62d746b719bf",
+  "status": "FINISHED",
+  "tags": {
+    "mlflow.parentRunId": "291f1b5093754828b4d797959aa853a0",
+    "mlflow.runName": "Word history calibration · model-generated history runtime",
+    "neuroai.family": "words",
+    "run_kind": "profile"
+  }
+}

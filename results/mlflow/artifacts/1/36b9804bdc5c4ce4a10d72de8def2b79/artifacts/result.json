@@ -1,0 +1,38 @@
+{
+  "family": "images",
+  "history": {},
+  "metrics": {
+    "closed/mean_rank": 51.99082568807339,
+    "closed/mean_target_score": 0.06810328364372253,
+    "closed/top1": 0.009174311926605505,
+    "closed/top5": 0.08256880733944955,
+    "main score": 0.0045871559633027525,
+    "operating/absent_false_acceptance": 0.08256880733944955,
+    "operating/present_acceptance": 0.0871559633027523,
+    "operating/present_accuracy_if_accepted": 0.05263157894736842,
+    "operating/present_correct_accepted_rate": 0.0045871559633027525,
+    "operating/present_forced_accuracy": 0.013761467889908258,
+    "operating/present_wrong_accepted_rate": 0.08256880733944955,
+    "operating/threshold": 0.20325449109077454
+  },
+  "mlflow_end_time_ms": null,
+  "mlflow_start_time_ms": 1791933450022,
+  "name": "Later session refresh · source-data replay · sub-01",
+  "params": {
+    "dataset": "THINGS-EEG2",
+    "presentations": "16384",
+    "refresh": "source_replay_updates",
+    "setup": "session_refresh",
+    "steps": "64"
+  },
+  "run_id": "36b9804bdc5c4ce4a10d72de8def2b79",
+  "status": "FINISHED",
+  "tags": {
+    "main score": "correct retained rate on later-session recordings",
+    "mlflow.parentRunId": "1c501bc6b94043f2863890a17f2d5a77",
+    "mlflow.runName": "Later session refresh · source-data replay · sub-01",
+    "neuroai.family": "images",
+    "record_type": "training_fit",
+    "stage": "train"
+  }
+}
