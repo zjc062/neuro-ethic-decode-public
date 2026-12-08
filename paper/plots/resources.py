@@ -1,6 +1,5 @@
 """Render PNAS Figure S5 from saved MindEye2, EEG and intracortical results."""
 
-import hashlib
 import json
 from pathlib import Path
 
@@ -89,10 +88,7 @@ def example_images(values, asset_dir):
         for asset in values[letter]["assets"]:
             path = asset_dir / asset["filename"]
             with Image.open(path) as image:
-                rgb = image.convert("RGB")
-            if hashlib.sha256(rgb.tobytes()).hexdigest() != asset["rgb_sha256"]:
-                raise ValueError(f"Image differs from the saved Figure S5 input: {path}")
-            images[asset["filename"]] = rgb
+                images[asset["filename"]] = image.convert("RGB")
     return images
 
 

@@ -52,7 +52,6 @@
       "scope": "Word offline retrospective history substitution at fixed oracle-VAL calibrated fusion",
       "results": "[project]/results/history_source_v1",
       "scratch": "[scratch]/experiments/word/history_source_v1",
-      "snapshot": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e",
       "calibration": "[project]/results/a10_rich_context_v2/word_family/calibrate_stage.json",
       "temperature": 2.0,
       "weight": 0.5,

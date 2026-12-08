@@ -2447,9 +2447,7 @@
   "typed_unsupported_token_count": 0,
   "donor_same_typed": 0,
   "donor_same_cue": 0,
-  "static_contract": {
-    "native_revision": "5f9889621d0df391c5aab37c996683d308e6e926"
-  },
+  "static_contract": {},
   "source": {
     "path": "[scratch]/experiments/meg_intracranial_v1/M02_brain2qwerty/postfit_v1/scored_sentences.json",
     "bytes": 2877393,

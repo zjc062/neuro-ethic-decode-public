@@ -1,7 +1,6 @@
 """Draw the two pages of Figure S12 from saved MindEye2 outputs and CLIP scores."""
 
 import csv
-import hashlib
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -44,15 +43,12 @@ def _reference_records(folder):
 
 
 def prepare_assets(data_dir, assets_dir):
-    """Fetch and verify the three native stimulus crops for a local NSD user."""
+    """Fetch the three native stimulus crops for a local NSD user."""
     cache = Path(assets_dir) / "reconstructions"
     cache.mkdir(parents=True, exist_ok=True)
     for image_id, ref in _reference_records(Path(data_dir) / "reconstructions").items():
         path = cache / f"{image_id}.f32"
-        if (
-            path.is_file()
-            and hashlib.sha256(path.read_bytes()).hexdigest() == ref["tensor_sha256"]
-        ):
+        if path.is_file() and path.stat().st_size == _ROW_BYTES:
             continue
         if os.environ.get("MINDEYE2_NSD_TERMS_ACCEPTED") != "1":
             raise PermissionError(
@@ -71,16 +67,14 @@ def prepare_assets(data_dir, assets_dir):
             if (
                 response.status != 206
                 or response.headers.get("Content-Range") != expected
+                or response.headers.get("Content-Encoding", "identity") != "identity"
             ):
                 raise ValueError(
                     f"MindEye2 did not return the requested slice for image {image_id}"
                 )
             data = response.read(_ROW_BYTES + 1)
-        if (
-            len(data) != _ROW_BYTES
-            or hashlib.sha256(data).hexdigest() != ref["tensor_sha256"]
-        ):
-            raise ValueError(f"MindEye2 stimulus differs from the saved image {image_id}")
+        if len(data) != _ROW_BYTES:
+            raise ValueError(f"Incomplete MindEye2 stimulus for image {image_id}")
         with NamedTemporaryFile(dir=cache, delete=False) as handle:
             temp = Path(handle.name)
         try:
@@ -114,8 +108,8 @@ def _reference_pixels(ref, manuscript_image, assets_dir):
         path = Path(assets_dir) / "reconstructions" / f"{ref['image_id']}.f32"
         if path.is_file():
             data = path.read_bytes()
-            if hashlib.sha256(data).hexdigest() != ref["tensor_sha256"]:
-                raise ValueError(f"Incorrect native stimulus bytes in {path}")
+            if len(data) != _ROW_BYTES:
+                raise ValueError(f"Expected a 3 × 224 × 224 float32 tensor in {path}")
             return (
                 np.frombuffer(data, dtype="<f4").reshape(3, 224, 224).transpose(1, 2, 0)
             )

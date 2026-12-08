@@ -9,7 +9,4 @@ These files hold the numeric observations, displayed means and reported confiden
 
 The JSON files retain the `rendered_evidence.panels` objects from the accepted manuscript records. Participant order, condition order, confidence endpoints and numeric precision follow the archived arrays. Figure S10E–F use the subject order S1, S2, S3 and compare fMRI-derived timing with training-rate timing. Only categorical-axis point offsets are added for readability.
 
-| Manuscript record | Source SHA-256 |
-| --- | --- |
-| `paper/manuscript/figures/supp_fig03_alignment.provenance.json` | `83b3669a7dd892e701d5eb7b8c68e5834898af6ff47e9cc9ba427c080c5c277e` |
-| `paper/manuscript/figures/supp_fig04_output_interaction.provenance.json` | `3577d1bac894800cc48c7203e55d4375b17b46affc8ec7b77e37284ee121f199` |
+Figure S10 uses `paper/manuscript/figures/supp_fig03_alignment.provenance.json`. Figure S11 uses `paper/manuscript/figures/supp_fig04_output_interaction.provenance.json`.

@@ -9,7 +9,4 @@ These two files contain the values drawn by the [processing figure script](../..
 
 The files are extracted from `rendered_evidence.plotted_values` in the accepted manuscript figure records. S19 preserves the participant/arm orders given in the file and the four paired contrasts in display order. S20 preserves the percentage-point series and the four operating-point rows. Reproducing the plots requires only these JSON files.
 
-| Manuscript archive record | SHA-256 |
-| --- | --- |
-| `paper/manuscript/figures/supp_fig08_fmri_processing.provenance.json` | `cf96d28c70eaf4a197eca2336b92eff7fe9f762376c23e5ff59dda0c9cea3408` |
-| `paper/manuscript/figures/supp_fig09_eeg_processing.provenance.json` | `733c668268f85d3363e7ef728a96e4af5e16cbb67e21324e3ddbbbcb984eacd9` |
+The manuscript archive records are `paper/manuscript/figures/supp_fig08_fmri_processing.provenance.json` for S19 and `paper/manuscript/figures/supp_fig09_eeg_processing.provenance.json` for S20.

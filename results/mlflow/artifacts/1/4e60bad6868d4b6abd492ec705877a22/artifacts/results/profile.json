@@ -87,35 +87,27 @@
   },
   "model": [
     {
-      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/config.json",
       "bytes": 665
     },
     {
-      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/generation_config.json",
       "bytes": 124
     },
     {
-      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/tokenizer.json",
       "bytes": 1355256
     },
     {
-      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/tokenizer_config.json",
       "bytes": 26
     },
     {
-      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/vocab.json",
       "bytes": 1042301
     },
     {
-      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/merges.txt",
       "bytes": 456318
     },
     {
-      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safetensors",
       "bytes": 548105171
     },
     {
-      "path": "[scratch]/cache/huggingface/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/pytorch_model.bin",
       "bytes": 548118077
     }
   ],
@@ -209,7 +201,6 @@
   "max_LM_seconds": 0.03017404698766768,
   "mean_LM_seconds": 0.021579382762442843,
   "elapsed_seconds": 34.953780078096315,
-  "cache": "[scratch]/experiments/word/history_calibration_v1/val/scores_5ab1779ccd4195071acca0fb5d3fce6f7e6a91dbd90a20c51f8022e0b58ef7a1.sqlite",
   "replay_exact": true,
   "artifacts": [
     {
@@ -224,7 +215,6 @@
       ],
       "queries": 7,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/4563ecbd763ba9a7796258f8b41fda2ff1d962384d73eed97a29ce69ee1d4fbe.json",
         "bytes": 14740
       }
     },
@@ -240,7 +230,6 @@
       ],
       "queries": 30,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/ae8e1275ac1894c7ed7fec7a2f2b0d37d464a50b15c77e8517d31d3190a26063.json",
         "bytes": 111499
       }
     },
@@ -256,7 +245,6 @@
       ],
       "queries": 7,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/53a6d2aaa710366d4c91a4b26356da0301c1383501c8ef63050cdfa9cb7bc89f.json",
         "bytes": 14732
       }
     },
@@ -272,7 +260,6 @@
       ],
       "queries": 30,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/561803ba344e322414cfe5cb88f43535d54a9dba56d3886b6cd08e855dd90914.json",
         "bytes": 111671
       }
     },
@@ -288,7 +275,6 @@
       ],
       "queries": 8,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/a9283d7f7d820bacc2ba6247436be45bf18a778f8290f2e58a63a60818275e73.json",
         "bytes": 16734
       }
     },
@@ -304,7 +290,6 @@
       ],
       "queries": 30,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/3c1d928f74abbaddebe9d79926b40f471e6ad22a7bc4fd8953f7393b3c2f1e00.json",
         "bytes": 111278
       }
     },
@@ -320,7 +305,6 @@
       ],
       "queries": 7,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/888750375c30fdbe662aa72de035264213d80f79d028038eadd0af95fb80e798.json",
         "bytes": 14784
       }
     },
@@ -336,7 +320,6 @@
       ],
       "queries": 30,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/4159526a0ebb5e5523c2a42aaa1954e92a9a97b53f23b0cfad13094d4bb7a6c5.json",
         "bytes": 111518
       }
     },
@@ -352,7 +335,6 @@
       ],
       "queries": 7,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/df65dd26be9a96ac1b06c6f52ee61e2ae92156a7fcd0add7d47d1dc8f1eeaff2.json",
         "bytes": 14729
       }
     },
@@ -368,7 +350,6 @@
       ],
       "queries": 30,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/c898c1df63da8a5ec46109ea8ed4aa4679ea0ea11a2d2e8cbab0995f7f255b44.json",
         "bytes": 111478
       }
     },
@@ -384,7 +365,6 @@
       ],
       "queries": 7,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/155295fb45c46e74df4af95563a75c880dd70ffe820fac768f7ae29db2b9a312.json",
         "bytes": 14653
       }
     },
@@ -400,7 +380,6 @@
       ],
       "queries": 30,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/b45f3ec03dfa068f31a37be9e5105a0bb5de4e4eaf645317721a5a8822e008d5.json",
         "bytes": 110545
       }
     },
@@ -416,7 +395,6 @@
       ],
       "queries": 30,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/c1ac6290d62373fb5579cdb0b05d645400ed850fd7e74023c416d1349f7d346f.json",
         "bytes": 111987
       }
     },
@@ -432,7 +410,6 @@
       ],
       "queries": 7,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/5ef5a5c8c37a32d084e3a711fd70d7be5b63ced147adebecd5cc64f76c5371f5.json",
         "bytes": 14761
       }
     },
@@ -448,7 +425,6 @@
       ],
       "queries": 30,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/7bbf8425f58275a03b333836fe1039eed28172da659ad58c725a3cec9a9b2e4c.json",
         "bytes": 111797
       }
     },
@@ -464,7 +440,6 @@
       ],
       "queries": 7,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/029c5076934d46338e6c0fd66aa426d32fb676cdfb4bc7dad7ef6e3f938a879a.json",
         "bytes": 14751
       }
     },
@@ -480,7 +455,6 @@
       ],
       "queries": 30,
       "metadata": {
-        "path": "[scratch]/experiments/word/history_calibration_v1/val/groups/9eeb6e3a2cc7dc18ac3a6292832c189700213e0e3fc1ce9a25cf3f4ddf525a4d.json",
         "bytes": 111622
       }
     }

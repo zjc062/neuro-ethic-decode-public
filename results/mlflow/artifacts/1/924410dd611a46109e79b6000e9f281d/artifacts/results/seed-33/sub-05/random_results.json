@@ -44,8 +44,6 @@
       "scratch": "[scratch]/experiments/image_cbramod_finetune_v2",
       "results": "[project]/results/image_cbramod_finetune_v2",
       "cached_epochs_root": "[scratch]/experiments/image_cbramod_v1",
-      "checkpoint_directory": "[scratch]/cache/huggingface/hub/models--braindecode--cbramod-pretrained/snapshots/584cdc415913739a05d84bf0c1cb3db397764507",
-      "checkpoint_revision": "584cdc415913739a05d84bf0c1cb3db397764507",
       "subject": 5,
       "seed": 33,
       "arms": [
@@ -121,8 +119,6 @@
           "scratch": "[scratch]/experiments/image_cbramod_finetune_v2",
           "results": "[project]/results/image_cbramod_finetune_v2",
           "cached_epochs_root": "[scratch]/experiments/image_cbramod_v1",
-          "checkpoint_directory": "[scratch]/cache/huggingface/hub/models--braindecode--cbramod-pretrained/snapshots/584cdc415913739a05d84bf0c1cb3db397764507",
-          "checkpoint_revision": "584cdc415913739a05d84bf0c1cb3db397764507",
           "subject": 5,
           "seed": 33,
           "arms": [
@@ -242,8 +238,6 @@
           "scratch": "[scratch]/experiments/image_cbramod_finetune_v2",
           "results": "[project]/results/image_cbramod_finetune_v2",
           "cached_epochs_root": "[scratch]/experiments/image_cbramod_v1",
-          "checkpoint_directory": "[scratch]/cache/huggingface/hub/models--braindecode--cbramod-pretrained/snapshots/584cdc415913739a05d84bf0c1cb3db397764507",
-          "checkpoint_revision": "584cdc415913739a05d84bf0c1cb3db397764507",
           "subject": 5,
           "seed": 33,
           "arms": [

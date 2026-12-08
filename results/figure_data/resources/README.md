@@ -1,6 +1,6 @@
 # Recording requirements and the outputs obtained (Figure S5)
 
-[panel_values.json](panel_values.json) contains the values used in the manuscript’s Figure S5. The original `fig05_resources.values.json` has SHA-256 `7a8769e551f725ef8b43a6298ddef547bcdbc6252f238d038ff461278c9e354c`. This export retains the numerical results, replaces the twelve machine-specific image paths with filenames and adds hashes of the decoded RGB pixels for image verification. [Plotting code](../../../paper/plots/resources.py)
+[panel_values.json](panel_values.json) contains the values used in the manuscript’s Figure S5. The numerical results come from `fig05_resources.values.json`. Panels A–D identify the twelve images by their NSD image IDs and MindEye2 model conditions. [Plotting code](../../../paper/plots/resources.py)
 
 | Panels | Saved result |
 | --- | --- |
@@ -12,7 +12,7 @@
 
 ## Replot from released model tensors
 
-The manuscript shows the four viewed NSD images alongside the one- and forty-session reconstructions released by Scotti et al. (2024). After accepting the provider’s NSD data terms, run the following from the repository root to regenerate the twelve images from the model tensors. The command reads about 28 MB from the pinned release, verifies the decoded pixels and writes the data plot to `results/data_plots/figure_S05.pdf`. [MindEye2 paper](https://proceedings.mlr.press/v235/scotti24a.html) · [Source release](https://huggingface.co/datasets/pscotti/mindeyev2/tree/26421f100e4c6012a35ecadb272a0ec1d999202d) · [NSD terms](https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions)
+The manuscript shows the four viewed NSD images alongside the one- and forty-session reconstructions released by Scotti et al. (2024). After accepting the provider’s NSD data terms, run the following from the repository root to regenerate the twelve images from the model tensors. The command reads about 28 MB from the pinned release and writes the data plot to `results/data_plots/figure_S05.pdf`. [MindEye2 paper](https://proceedings.mlr.press/v235/scotti24a.html) · [Source release](https://huggingface.co/datasets/pscotti/mindeyev2/tree/26421f100e4c6012a35ecadb272a0ec1d999202d) · [NSD terms](https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions)
 
 ```bash
 MINDEYE2_NSD_TERMS_ACCEPTED=1 python paper/plot_figures.py --from-data --figure S5 --fetch-assets

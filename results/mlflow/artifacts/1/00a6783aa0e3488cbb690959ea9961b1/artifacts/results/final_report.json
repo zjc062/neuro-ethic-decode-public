@@ -546,7 +546,7 @@
       "equal_participant_mean_wer_reduction": -0.005110205873473414
     }
   ],
-  "validation": "All18 artifact hashes, fixed-window coverage, WER edit arithmetic, paired values and descriptive means checked independently. BERTScore numerical path qualified separately onTRAIN; not a second recomputation of allBERTembeddings.",
+  "validation": "Fixed-window coverage, WER edit arithmetic, paired values and descriptive means checked independently. BERTScore numerical path qualified separately onTRAIN; not a second recomputation of allBERTembeddings.",
   "limits": [
     "Descriptive three participants on one shared story; no CI, significance or equivalence claim.",
     "Aligned/shifted response effects are conditional on timing and fixed native decoder; shifts do not isolate physiological noise.",

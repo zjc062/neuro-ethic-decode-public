@@ -12,16 +12,16 @@
 | S4B–C | I, J | Unfiltered retrieval among 200 candidates and correct retained yield among 199 candidates. |
 | S4D | E | One rejected query and its three highest-scoring candidates. |
 
-The speech aggregate covers one participant, 591 utterances and 3,605 reference words. The four trial examples were selected by error type. Within each `aligned` list, reference positions start at zero. The operations are match (`M`), substitution (`S`) and deletion (`D`). A deletion has a null decoded word. Each `reference_sha256` identifies the exact reference phrase encoded as UTF-8 with no trailing newline.
+The speech aggregate covers one participant, 591 utterances and 3,605 reference words. The four trial examples were selected by error type. Within each `aligned` list, reference positions start at zero. The operations are match (`M`), substitution (`S`) and deletion (`D`). A deletion has a null decoded word.
 
-Each of the four selected speech examples has one error-free model output. The renderer checks that output against the saved reference hash and uses the matching words in the reference row.
+In each selected speech example, either the original decoder or the rescored decoder produced the full intended sentence. The reference row shows the output with zero recorded word errors.
 
-The EEG bars use pooled numerators and denominators. Each of the ten points is one participant's ratio, in the same participant order across one, two and four recordings per prediction. The image examples preserve the original stimulus names, dataset-relative `image_key` paths and SHA-256 checksums.
+The EEG bars use pooled numerators and denominators. Each of the ten points is one participant's ratio, in the same participant order across one, two and four recordings per prediction. The image examples preserve the original stimulus names and dataset-relative `image_key` paths.
 
 The data plots read the stimulus photographs for Figure 3F–H and S4D directly from the bundled manuscript PDFs. Labels, scores, candidate ranks, cutoffs and decisions come from `panels.json`. [Figure 3 (PDF)](../../figures/figure_3.pdf) · [Figure S4 (PDF)](../../figures/figure_S04.pdf)
 
-To use the original stimulus JPEGs from the dataset release, run `python paper/plot_figures.py --from-data --figure 3 S4 --fetch-assets`. The command downloads the 8.1 MB Gifford test-image archive and verifies the seven selected photos against their saved hashes. To use photos already on disk, pass `--assets-dir` pointing to the directory that contains `test_images/`, or put that directory under `things_eeg2/` inside the asset directory. [Gifford stimulus release](https://osf.io/y63gw/) · [Image terms](https://osf.io/download/3765v/)
+To use the original stimulus JPEGs from the dataset release, run `python paper/plot_figures.py --from-data --figure 3 S4 --fetch-assets`. The command downloads the 8.1 MB Gifford test-image archive and extracts the seven photos used in these panels. To use photos already on disk, pass `--assets-dir` pointing to the directory that contains `test_images/`, or put that directory under `things_eeg2/` inside the asset directory. [Gifford stimulus release](https://osf.io/y63gw/) · [Image terms](https://osf.io/download/3765v/)
 
 ## Source records
 
-The panel values were exported from the manuscript archive's `paper/manuscript/figures/fig04_observed_outputs.values.json` (SHA-256 `dc143315c1b8cae6ca555da345125ebc4af2a949d2dd217d21296f15ef12c2a3`). The word transitions and four error rates were checked against `paper/manuscript/analysis/core_evidence.json`, under `studies.speechbci.factorial591.overall`. The 120 participant ratios and twelve pooled comparisons were checked against the aligned rows in `archive/results/analyses/prediction_scope/eeg_repetitions/summary.json`.
+The panel values were exported from the manuscript archive's `paper/manuscript/figures/fig04_observed_outputs.values.json`. The word transitions and four error rates were checked against `paper/manuscript/analysis/core_evidence.json`, under `studies.speechbci.factorial591.overall`. The 120 participant ratios and twelve pooled comparisons were checked against the aligned rows in `archive/results/analyses/prediction_scope/eeg_repetitions/summary.json`.

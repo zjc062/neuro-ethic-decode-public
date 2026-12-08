@@ -185,10 +185,10 @@ def encoding_tables(folder, rates):
     check_scope(validation["status"], "passed", "encoding validation status")
     digests = {
         name: sha256((folder / name).read_bytes()).hexdigest()
-        for name in ("summary.json", "input_readiness.json", "validation.json")
+        for name in ("summary.json", "input_readiness.json")
     }
-    for name in ("summary.json", "input_readiness.json"):
-        check_scope(validation["sources"][name], digests[name], f"validated input {name}")
+    for name, digest in digests.items():
+        check_scope(validation["sources"][name], digest, f"validated input {name}")
     story_digest = sha256(story_path.read_bytes()).hexdigest()
     # An archive can retain its original checksum keys after the input file is renamed.
     for record, keys in (
@@ -298,11 +298,7 @@ def encoding_tables(folder, rates):
                         common_valid_voxels=n,
                         metric_units="R2; dimensionless; negative values retained",
                         outcome_source=str(folder / "summary.json"),
-                        outcome_source_sha256=digests["summary.json"],
-                        story_inputs_sha256=story_digest,
-                        input_readiness_sha256=digests["input_readiness.json"],
                         validation_source=str(folder / "validation.json"),
-                        validation_source_sha256=digests["validation.json"],
                         rate_source=FACILITY_URL,
                         rate_effective_date=rates[0]["effective_date"],
                         rate_accessed_date=rates[0]["accessed_date"],

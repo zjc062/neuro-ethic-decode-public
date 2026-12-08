@@ -6,10 +6,8 @@
 
 The JSON files preserve the `rendered_evidence.panels` entries of the manuscript records below. The S8 participant pairs and means were checked against the four arms of the saved candidate-access experiment. The S9 values were checked against the saved story-window and sentence scores, reconstruction rows and rescoring outcomes. The renderer reads the two JSON files without external assets.
 
-| Archive file | SHA-256 |
-| --- | --- |
-| `figures/supp_fig05_history_candidates.provenance.json` | `4c54e38da0ad5d84f94e568174dde80f5aea441c7c8e198f0a22b12b3e9c9449` |
-| `experiments/words/candidate_access/summary.json` | `fd1dcd97360124437244e691f9f3124e99c289bcad9de96068e72be72dde1d34` |
-| `figures/supp_reader_controls.provenance.json` | `c1fdfe34e2667c492481dc0e3ea268a032b985822cc681c4029c19b82ef09d9b` |
-| `analysis/compact_text_panels.json` | `292eb9f93db7722fa4cc4b7e757d5d29f4be935f0775a8a689ca06a93c687ab3` |
-| `analysis/core_evidence.json` | `0b54bfc8eb0ead981f6fcb0e7f1aacb271290217f92c521120913b1af5ebbb0f` |
+- `figures/supp_fig05_history_candidates.provenance.json`
+- `experiments/words/candidate_access/summary.json`
+- `figures/supp_reader_controls.provenance.json`
+- `analysis/compact_text_panels.json`
+- `analysis/core_evidence.json`

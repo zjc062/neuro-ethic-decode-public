@@ -1,4 +1,4 @@
-image_id,gallery_index,tensor_sha256,coco_id,title,creator,photo_url,license,license_url,photo_file,photo_sha256,left,right
-7409,75,71240fc656dc81271f8e6370e80f724ab3646c4ddf866a07ef07fc124dbdc69e,275902,Moose Pass,howderfamily.com,https://www.flickr.com/photos/96225726@N08/8830730952/,CC BY-NC-SA 2.0,https://creativecommons.org/licenses/by-nc-sa/2.0/,photos/275902.jpg,2f50906b709eab01333e6bf70c5cb0925d72da6fe034375c3f4eb4c6b88dcf06,80,560
-38853,512,7506ea514d9350335764f193ce7300d348c9c057c9bb65a6d4228188fef18c06,282631,Dennis the Double Decker #2,kenjonbro,https://www.flickr.com/photos/kenjonbro/9120558339/,CC BY-NC-SA 2.0,https://creativecommons.org/licenses/by-nc-sa/2.0/,photos/282631.jpg,da9d3833b02c337d5c854c5fd0dea02d87aff0a98f274e39b6a22b52dc2e0a1e,80,560
-10507,125,3b64fcb80a9df3d9714061ad233b44ff7c66265ad170e1d7e992f993a3f177dd,547367,Baby broccoli,Magnus Franklin,https://www.flickr.com/photos/adjourned/7728512012/,CC BY-NC 2.0,https://creativecommons.org/licenses/by-nc/2.0/,photos/547367.jpg,f57382cb409d39a218c618b09d2ef47095abbaed7ce502440a5a37d46e3f8b91,106,534
+image_id,gallery_index,coco_id,title,creator,photo_url,license,license_url,photo_file,left,right
+7409,75,275902,Moose Pass,howderfamily.com,https://www.flickr.com/photos/96225726@N08/8830730952/,CC BY-NC-SA 2.0,https://creativecommons.org/licenses/by-nc-sa/2.0/,photos/275902.jpg,80,560
+38853,512,282631,Dennis the Double Decker #2,kenjonbro,https://www.flickr.com/photos/kenjonbro/9120558339/,CC BY-NC-SA 2.0,https://creativecommons.org/licenses/by-nc-sa/2.0/,photos/282631.jpg,80,560
+10507,125,547367,Baby broccoli,Magnus Franklin,https://www.flickr.com/photos/adjourned/7728512012/,CC BY-NC 2.0,https://creativecommons.org/licenses/by-nc/2.0/,photos/547367.jpg,106,534

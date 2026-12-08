@@ -164,7 +164,6 @@
       ],
       "queries": 8,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_f63a4e07f83f5abd05f83658cb1334cc8c77917d66cc0b88f46204a51cda15d0.json",
         "bytes": 10400
       }
     },
@@ -180,7 +179,6 @@
       ],
       "queries": 7,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_7b2920faa04541c80b69061945fef12a2c5eb121ceba9d272faff138614a70ce.json",
         "bytes": 8241
       }
     },
@@ -196,7 +194,6 @@
       ],
       "queries": 10,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_1f5af97d308e21845390ea1c832b82ed9ca441d4b7fa200da7eb9fe1caeace50.json",
         "bytes": 15089
       }
     },
@@ -212,7 +209,6 @@
       ],
       "queries": 15,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_337c3b5e1289c9256a2c22f4c1def74424e07ab2e26084517ac79a56ee35f5c3.json",
         "bytes": 30423
       }
     },
@@ -228,7 +224,6 @@
       ],
       "queries": 9,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_81154638e1649556062928f7e0e0a177af338a3bb09fdd812ac0b5f9c3bfb075.json",
         "bytes": 12572
       }
     },
@@ -244,7 +239,6 @@
       ],
       "queries": 25,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_cdb545f5c7cf812add0fb60d7e66a5f305886fe0f4614b99b7ec9cdeed938465.json",
         "bytes": 77801
       }
     },
@@ -260,7 +254,6 @@
       ],
       "queries": 9,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_30c61855443d2f877eff885b99aa86c3530c0e206045a74d2a6da59f6d1389e1.json",
         "bytes": 12567
       }
     },
@@ -276,7 +269,6 @@
       ],
       "queries": 16,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_5bc8be8775e814b5bdc9d7c5cf96814a3af837e8b42aa13f5bd1e4d6ca148908.json",
         "bytes": 34315
       }
     },
@@ -292,7 +284,6 @@
       ],
       "queries": 9,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_4d128953042757a4b6135c836446ff9742845cde039185345dfdfd9280f1d38b.json",
         "bytes": 12565
       }
     },
@@ -308,7 +299,6 @@
       ],
       "queries": 20,
       "audit": {
-        "path": "[scratch]/experiments/word/history_source_cpu_profile_v2/job_518937/audit_ae1adbbad1cabface412401f4b5152a1b79f517f22c3951813e11824eff04d53.json",
         "bytes": 51430
       }
     }

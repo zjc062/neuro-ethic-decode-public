@@ -68,7 +68,7 @@
       "maximum_verified_cause_specific_repairs": 1,
       "automatic_requeue": false
     },
-    "recovery": "Fold-boundary completed TRAIN/VAL models and TEST outputs reused only with exact config digest. One writer lock. Account all original/retry allocations; no automatic resubmission.",
+    "recovery": "Fold-boundary completed TRAIN/VAL models and TEST outputs reused only with the same configuration. One writer lock. Account all original/retry allocations; no automatic resubmission.",
     "uncertainty": "Descriptive participant values; no new seeds,shuffle seeds,bootstrap,CI or significance tests.",
     "interpretation": [
       "Exploratory because previous TEST results were inspected. Feature groups frozen by signal semantics,not outcome selection.",
@@ -94,7 +94,7 @@
     "sequence_gate": {
       "run_record": "[project]/results/context_increment_v1/M03/run_record.json",
       "validation": "[project]/results/context_increment_v1/M03/validation.json",
-      "requires": "run_record.status=complete and validation.status=passed with identical config_sha256"
+      "requires": "run_record.status=complete and validation.status=passed with matching configurations"
     },
     "numerical_execution": {
       "OPENBLAS_NUM_THREADS": 4,

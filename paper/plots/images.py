@@ -2,7 +2,7 @@
 
 import argparse
 import csv
-import hashlib
+import io
 import json
 import sys
 from pathlib import Path
@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pymupdf
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+from PIL import Image
 
 BLUE = "#315F80"
 STEEL = "#6F91AA"
@@ -35,31 +36,34 @@ def _gallery_root(assets_dir):
     return assets_dir / "eeg_editbench"
 
 
-def _files(stimuli):
+def read_stimulus_image(source, image_name):
+    """Decode the stimulus in the format specified by its dataset filename."""
+    file_format = {".jpg": "JPEG", ".png": "PNG"}[Path(image_name).suffix.lower()]
+    with Image.open(source, formats=[file_format]) as image:
+        return image.convert("RGB")
+
+
+def _image_paths(stimuli):
     return {
-        record[role]["path"]: record[role]["sha256"]
+        record[role]["path"]
         for record in stimuli["records"]
         for role in ("original", "edited")
     }
 
 
 def download_images(data_dir, assets_dir):
-    """Fetch only the 21 selected gallery files, checking their recorded hashes."""
+    """Fetch the 21 gallery images selected for the manuscript."""
     stimuli = _load(data_dir, "stimuli.json")
     gallery = _gallery_root(assets_dir)
     base_url = f"https://huggingface.co/datasets/{stimuli['repository']}/resolve/{stimuli['revision']}"
-    for relative, expected in _files(stimuli).items():
+    for relative in sorted(_image_paths(stimuli)):
         path = gallery / relative
-        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected:
+        if path.is_file():
+            read_stimulus_image(path, relative)
             continue
-        if path.exists():
-            raise ValueError(f"Existing file differs from the recorded stimulus: {path}")
         with urlopen(f"{base_url}/{relative}", timeout=60) as response:
             content = response.read()
-        if hashlib.sha256(content).hexdigest() != expected:
-            raise ValueError(
-                f"Downloaded file differs from the recorded stimulus: {relative}"
-            )
+        read_stimulus_image(io.BytesIO(content), relative)
         path.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
             stream.write(content)

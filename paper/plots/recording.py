@@ -1,18 +1,17 @@
 """Draw the MEG and fMRI recording comparisons in Figure 1 and Figure S1."""
 
 import csv
-import hashlib
 import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pymupdf
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.font_manager import FontProperties
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
+from .recording_sources import load_story_excerpt
 from .recording_sources import prepare_assets as prepare_assets
 
 PRIOR, CONTROL, MATCHED = "#A18470", "#9DAAB4", "#315F80"
@@ -141,30 +140,6 @@ def draw_main(fig, data_dir):
         xlabel="Text similarity (BERTScore recall)",
     )
     _clean(ax, "x")
-
-
-def _story_excerpt(assets_dir, expected_digest):
-    if assets_dir is not None:
-        source = Path(assets_dir) / "recording/reference_texts.json"
-        if source.is_file():
-            excerpt = json.loads(source.read_text(encoding="utf-8")).get(
-                "fmri_story_excerpt"
-            )
-            if excerpt is not None:
-                if hashlib.sha256(excerpt.encode()).hexdigest() != expected_digest:
-                    raise ValueError(
-                        f"{source}: the story text differs from the saved example"
-                    )
-                return excerpt
-
-    # The heard words are a selectable paragraph in the bundled S1 artwork.
-    manuscript = Path(__file__).resolve().parents[2] / "results/figures/figure_S01.pdf"
-    with pymupdf.open(manuscript) as document:
-        for block in document[0].get_text("blocks"):
-            excerpt = " ".join(block[4].split())
-            if hashlib.sha256(excerpt.encode()).hexdigest() == expected_digest:
-                return excerpt
-    raise ValueError(f"No story excerpt matching the saved example in {manuscript}")
 
 
 # Positions in points from the top left of the manuscript S1 page.
@@ -373,7 +348,7 @@ def render_s01(data_dir, output_pdf, assets_dir=None):
     folder = Path(data_dir) / "recording"
     examples = json.loads((folder / "examples.json").read_text(encoding="utf-8"))
     limits = json.loads((folder / "axis_limits.json").read_text(encoding="utf-8"))
-    excerpt = _story_excerpt(assets_dir, examples["fmri"]["reference_sha256"])
+    excerpt = load_story_excerpt(assets_dir)
     with plt.rc_context(
         {
             "font.family": ["Liberation Sans", "DejaVu Sans"],

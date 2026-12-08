@@ -3,7 +3,6 @@
   "task": "word",
   "namespace": "word_family_v1",
   "seed": 33,
-  "upstream_commit": "cde475910dc3b55e0e89286d71c9e1f56bbd3285",
   "completed_epochs": 36,
   "global_step": 228420,
   "early_stopped": true,

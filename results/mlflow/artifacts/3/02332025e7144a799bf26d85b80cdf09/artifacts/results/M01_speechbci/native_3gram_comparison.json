@@ -4,7 +4,7 @@
   "after_arm": "native 5gram recipe, no OPT",
   "config": {
     "scope": "Secondary native 3gram-versus-5gram decoder recipe comparison, not an isolated rescoring or gram-order effect",
-    "source": "speechBCI/AnalysisExamples/rnn_step3_baselineRNNInference.ipynb at 522a9605ccf0818def80b6fd80007598e790408e",
+    "source": "speechBCI/AnalysisExamples/rnn_step3_baselineRNNInference.ipynb",
     "rnn": "Reuse the exact fixed 600 labeled-test emissions; no new training or inference",
     "model_path": "[datasets]/speechbci_willett2023_v4/languageModel",
     "acoustic_scale": 0.8,

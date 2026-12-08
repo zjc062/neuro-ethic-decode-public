@@ -92,7 +92,6 @@
   "independent_unit": "Participant within each dataset; shared stimuli limit cross-stimulus inference",
   "uncertainty": "Descriptive participant effects; no CI, new seeds, or significance test",
   "evidence_status": "Exploratory extension using existing benchmarks",
-  "execution_fingerprint_verified": "[project]/results/a10_rich_context_v2/execution_fingerprint.json",
   "limitations": [
     "Oracle past transcript is annotation-derived and not guaranteed available in deployment.",
     "Existing EEG models retain native offline windows, split support overlap and pre-processing assumptions.",

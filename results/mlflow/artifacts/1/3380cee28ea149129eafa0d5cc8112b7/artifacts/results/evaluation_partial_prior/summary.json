@@ -1,7 +1,6 @@
 {
   "status": "available_two_original_arms_complete_original_comparison_incomplete",
   "contract": {
-    "partial_signature": "2bdda495decc7dd31876cf569850aee92491ecd428f698bfb6f55d14480b5b06",
     "evaluation_sources": [
       {
         "path": "[project]/scripts/motor_native_v1/evaluate_partial_prior.py",
@@ -32,7 +31,6 @@
         "bytes": 38211
       }
     ],
-    "training_signature": "72d662c17d154e35d92d93a1251ba332eeb1446a77dfbacdce746d47261dec56",
     "training_complete": {
       "path": "[project]/results/motor_native_v1/training_complete.json",
       "bytes": 35629

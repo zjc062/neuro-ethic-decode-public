@@ -9,10 +9,8 @@
     4
   ],
   "target_encoder": {
-    "model": "openai/clip-vit-base-patch32",
-    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    "model": "openai/clip-vit-base-patch32"
   },
-  "gallery_revision": "737a6709e58d243cd8d404770bf82983e3a5ae6e",
   "aggregation": "Average repetitions/edits within participant x concept; then equal weights for participants and shared concepts.",
   "uncertainty": {
     "replicates": 2000,

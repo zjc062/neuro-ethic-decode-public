@@ -4,7 +4,7 @@ The Farmako experiments start with released model predictions. The four SpanishB
 
 ## Farmako prediction ensemble
 
-The setup stage downloads five prediction tables, the reference decoder and the Spanish nine-gram language model from the pinned release. The language model is 6.18 GB. The stage checks every file against the release checksums. Use an interpreter with NumPy, pandas, matplotlib, huggingface_hub and KenLM 0.3.0 compiled for order 10. With a C++ toolchain and CMake installed, build the Python reader from source in that environment. Supply the same interpreter when running the catalog.
+The setup stage downloads five prediction tables, the reference decoder and the Spanish nine-gram language model from the pinned release. The language model is 6.18 GB. Use an interpreter with NumPy, pandas, matplotlib, huggingface_hub and KenLM 0.3.0 compiled for order 10. With a C++ toolchain and CMake installed, build the Python reader from source in that environment. Supply the same interpreter when running the catalog.
 
 ```sh
 MAX_ORDER=10 python -m pip install --no-cache-dir --no-binary=kenlm kenlm==0.3.0

@@ -3,7 +3,6 @@
 import csv
 import io
 import json
-from hashlib import sha256
 from pathlib import Path
 
 from .common import finite, read_csv, read_json
@@ -33,14 +32,8 @@ def ledger_rows(directories, profile_path, budgets, linked, resources):
         Each of the nineteen unknown burdens has an empty value.
     """
     rows = []
-    source_hashes = {}
 
     def add(task, component, value, unit, evidence, source, scope):
-        if source not in source_hashes:
-            path = Path(source)
-            source_hashes[source] = (
-                sha256(path.read_bytes()).hexdigest() if path.is_file() else ""
-            )
         rows.append(
             dict(
                 task=task,
@@ -49,7 +42,6 @@ def ledger_rows(directories, profile_path, budgets, linked, resources):
                 unit=unit,
                 evidence=evidence,
                 source=str(source),
-                source_sha256=source_hashes[source],
                 scope=scope,
             )
         )

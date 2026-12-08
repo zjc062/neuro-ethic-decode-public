@@ -50,7 +50,6 @@
     ],
     "queries": 57592,
     "candidates": 168,
-    "base_contract": "f876d1e903818bcef7a23b6bffd06b526f3531d1f4f6f4bce847aa4915d2b370",
     "implementation": {
       "path": "[project]/scripts/history_calibration_v1/recursive.py",
       "bytes": 18874
@@ -68,7 +67,6 @@
     "objective": "equal_participant_conditional_gallery_log_loss",
     "no_decoder_training": true
   },
-  "base_contract": "f876d1e903818bcef7a23b6bffd06b526f3531d1f4f6f4bce847aa4915d2b370",
   "calibration_receipt": {
     "path": "[project]/results/history_calibration_v1/recursive/calibration.json",
     "bytes": 1885

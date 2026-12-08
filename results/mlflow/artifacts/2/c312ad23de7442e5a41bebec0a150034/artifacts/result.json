@@ -15,8 +15,7 @@
     "dataset": "NSD",
     "local_model_fit": "False",
     "model": "MindEye2",
-    "model_origin": "external_release",
-    "release_revision": "26421f100e4c6012a35ecadb272a0ec1d999202d"
+    "model_origin": "external_release"
   },
   "run_id": "c312ad23de7442e5a41bebec0a150034",
   "source_end_time_ms": 1791145228000,

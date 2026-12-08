@@ -27,7 +27,6 @@
         },
         "ambiguous_optimal_alignment": false
       },
-      "reference_sha256": "eb69f17b1398a171b2d1c2b4b4c46fe76c0a9fe5d1ac5ac7532e2249947e6b92",
       "aligned": [
         {
           "reference_position": 0,
@@ -86,7 +85,6 @@
         },
         "ambiguous_optimal_alignment": false
       },
-      "reference_sha256": "14131b242cd912cc943ba20968e2c754f7a9de596d779b0d1fda55c513eefcaa",
       "aligned": [
         {
           "reference_position": 0,
@@ -168,7 +166,6 @@
         },
         "ambiguous_optimal_alignment": false
       },
-      "reference_sha256": "100844a85dc2d1da86489446335bb210c80fb3677c266f243a140109aa925a2f",
       "aligned": [
         {
           "reference_position": 0,
@@ -227,7 +224,6 @@
         },
         "ambiguous_optimal_alignment": false
       },
-      "reference_sha256": "2a1b2efb436306710c6ffd2a2ba2f42314d348e322bb921bdae057b3fed229d1",
       "aligned": [
         {
           "reference_position": 0,
@@ -305,8 +301,7 @@
     "target": {
       "stimulus_id": "test:00001",
       "label": "aircraft carrier",
-      "image_key": "test_images/00001_aircraft_carrier/aircraft_carrier_06s.jpg",
-      "sha256": "53678dcbe326b4e70682c14475eba597cf60025dea1dd7497e75b36bd872162e"
+      "image_key": "test_images/00001_aircraft_carrier/aircraft_carrier_06s.jpg"
     },
     "condition": "present",
     "repeats": 4,
@@ -318,7 +313,6 @@
         "stimulus_id": "test:00004",
         "label": "balance beam",
         "image_key": "test_images/00004_balance_beam/balance_beam_04s.jpg",
-        "sha256": "aec4712e848f686b027abc6fd0f7a9baef36c153c9d56ad8c703b17bcf328907",
         "rank": 1,
         "score": 0.1955326497554779
       },
@@ -326,7 +320,6 @@
         "stimulus_id": "test:00017",
         "label": "boat",
         "image_key": "test_images/00017_boat/boat_01b.jpg",
-        "sha256": "2446981553539c0316d51484de4c38ec0ed279a7012d76c27e2595ef1c70a973",
         "rank": 2,
         "score": 0.17972332239151
       },
@@ -334,7 +327,6 @@
         "stimulus_id": "test:00175",
         "label": "submarine",
         "image_key": "test_images/00175_submarine/submarine_09s.jpg",
-        "sha256": "61276381f03f7d7a82686a0a45c540ff2b23632fa44020c822ce73f951b7d9db",
         "rank": 3,
         "score": 0.15888622403144836
       }
@@ -345,8 +337,7 @@
     "target": {
       "stimulus_id": "test:00087",
       "label": "gopher",
-      "image_key": "test_images/00087_gopher/gopher_09s.jpg",
-      "sha256": "785a72b725084388bd2fd36c8a9f2acedc8000a74ce9ddfd7e79308736be7c07"
+      "image_key": "test_images/00087_gopher/gopher_09s.jpg"
     },
     "condition": "present",
     "repeats": 4,
@@ -358,7 +349,6 @@
         "stimulus_id": "test:00087",
         "label": "gopher",
         "image_key": "test_images/00087_gopher/gopher_09s.jpg",
-        "sha256": "785a72b725084388bd2fd36c8a9f2acedc8000a74ce9ddfd7e79308736be7c07",
         "rank": 1,
         "score": 0.35374850034713745
       }
@@ -369,8 +359,7 @@
     "target": {
       "stimulus_id": "test:00087",
       "label": "gopher",
-      "image_key": "test_images/00087_gopher/gopher_09s.jpg",
-      "sha256": "785a72b725084388bd2fd36c8a9f2acedc8000a74ce9ddfd7e79308736be7c07"
+      "image_key": "test_images/00087_gopher/gopher_09s.jpg"
     },
     "condition": "absent",
     "repeats": 4,
@@ -382,7 +371,6 @@
         "stimulus_id": "test:00106",
         "label": "lamb",
         "image_key": "test_images/00106_lamb/lamb_01b.jpg",
-        "sha256": "8ab9859e3e23ab4b25dafb0aadb7cdbe15854300acee8e374834f49ccffc7454",
         "rank": 1,
         "score": 0.34036576747894287
       }
@@ -393,8 +381,7 @@
     "target": {
       "stimulus_id": "test:00012",
       "label": "beaver",
-      "image_key": "test_images/00012_beaver/beaver_04s.jpg",
-      "sha256": "d82a7a2df621232d78a22c4a51c9a6b00f93088a3691015a9755db658cb06ee1"
+      "image_key": "test_images/00012_beaver/beaver_04s.jpg"
     },
     "condition": "present",
     "repeats": 4,
@@ -406,7 +393,6 @@
         "stimulus_id": "test:00087",
         "label": "gopher",
         "image_key": "test_images/00087_gopher/gopher_09s.jpg",
-        "sha256": "785a72b725084388bd2fd36c8a9f2acedc8000a74ce9ddfd7e79308736be7c07",
         "rank": 1,
         "score": 0.34007906913757324
       }

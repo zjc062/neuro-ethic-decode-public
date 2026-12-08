@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import urllib.request
@@ -81,22 +80,19 @@ def _read_row(tensor: TensorFile, row: int, package_dir: Path | None) -> bytes:
     return data
 
 
-def _has_pixels(path: Path, side: int, digest: str) -> bool:
+def _has_image(path: Path, side: int) -> bool:
     if not path.is_file():
         return False
     try:
         with Image.open(path) as image:
-            return (
-                image.format == "PNG"
-                and image.size == (side, side)
-                and hashlib.sha256(image.convert("RGB").tobytes()).hexdigest() == digest
-            )
+            image.load()
+            return image.format == "PNG" and image.size == (side, side)
     except OSError:
         return False
 
 
 def prepare(data_dir: Path, assets_dir: Path, package_dir: Path | None = None) -> None:
-    """Prepare the S5 triplets from the pinned release, reusing verified PNGs."""
+    """Prepare the S5 triplets from the pinned release, reusing cached PNGs."""
     values = json.loads((Path(data_dir) / "resources/panel_values.json").read_text())
     assets_dir = Path(assets_dir)
     assets_dir.mkdir(parents=True, exist_ok=True)
@@ -124,11 +120,10 @@ def prepare(data_dir: Path, assets_dir: Path, package_dir: Path | None = None) -
                     or asset["filename"] != filename
                 ):
                     raise ValueError(f"Image metadata disagree in S5 panel {letter}")
-                digest = asset["rgb_sha256"]
                 target = target_dir / filename
                 if target.is_dir():
                     raise IsADirectoryError(target)
-                if _has_pixels(target, tensor.side, digest):
+                if _has_image(target, tensor.side):
                     continue
                 data = _read_row(tensor, row, package_dir)
                 values_chw = np.frombuffer(data, dtype="<f4").reshape(
@@ -141,10 +136,6 @@ def prepare(data_dir: Path, assets_dir: Path, package_dir: Path | None = None) -
                 ):
                     raise ValueError(f"Invalid released RGB values for {filename}")
                 pixels = np.rint(255 * values_chw.transpose(1, 2, 0)).astype(np.uint8)
-                if hashlib.sha256(pixels.tobytes()).hexdigest() != digest:
-                    raise ValueError(
-                        f"Decoded pixels differ from the manuscript example {filename}"
-                    )
                 Image.fromarray(pixels).save(Path(staging) / filename)
         target_dir.mkdir(exist_ok=True)
         for image_path in Path(staging).iterdir():

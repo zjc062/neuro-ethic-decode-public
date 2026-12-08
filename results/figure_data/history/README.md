@@ -14,14 +14,14 @@ The plotting script uses the manuscript’s original panel dimensions and positi
 
 ## Source records
 
-The following hashes identify the inputs used to export this directory. The two loss vectors retain their original dtype, order and values.
+The two loss vectors retain their original dtype, order and values.
 
-| Original source | Use | SHA-256 |
-| --- | --- | --- |
-| `paper/manuscript/figures/fig01_conditions.values.json` | Participant accuracies, paired contrasts, reference levels and transfer matrices | `617e06c24bf1b5eb23f02a4c2a49dc4c8acf238a6989429f353f56312f052623` |
-| `paper/manuscript/analysis/word_figure_examples.json` | Example `original_word_sentence_abc3eb2d877f`, four display rows and word-6 prefixes | `e1c72d5d209c45b7ea211361614ab34ffde0d47b6dfdd1ad4d5a35c34af2b4d0` |
-| `experiments/multimodal/context_and_neural_fusion/word_family/test/menu.json` | Candidate order and prefix IDs | `67e3b004a88758696310f321d98cedf4277ef71266564d4e2fc4bfde8aeba165` |
-| `paper/manuscript/analysis/compact_word_panels.npz` | Paired, word-level held-out log losses | `e409ad153f89bffca471e97a8e0a6368dcbbd7729cf6a1254df7abdc90fc6336` |
+| Original source | Use |
+| --- | --- |
+| `paper/manuscript/figures/fig01_conditions.values.json` | Participant accuracies, paired contrasts, reference levels and transfer matrices |
+| `paper/manuscript/analysis/word_figure_examples.json` | Example `original_word_sentence_abc3eb2d877f`, four display rows and word-6 prefixes |
+| `experiments/multimodal/context_and_neural_fusion/word_family/test/menu.json` | Candidate order and prefix IDs |
+| `paper/manuscript/analysis/compact_word_panels.npz` | Paired, word-level held-out log losses |
 
 ## Stimulus credit
 

@@ -447,8 +447,7 @@
     "seed": 33,
     "delete_checkpoints_on_exit": false,
     "dummy": {
-      "protocol": "official_reference_v1",
-      "upstream_commit": "cde475910dc3b55e0e89286d71c9e1f56bbd3285"
+      "protocol": "official_reference_v1"
     },
     "brain_model_name": "EEGNet"
   },

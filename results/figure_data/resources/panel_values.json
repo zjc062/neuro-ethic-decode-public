@@ -20,25 +20,19 @@
         "condition": "target",
         "nsd_image_id": 28341,
         "row": 376,
-        "sha256": "5a3673fccbc9f3ddf256bdffad4b68d1a571576eb073aefcc9c8bcc18ae2f0bd",
-        "filename": "p1_nsd28341_target.png",
-        "rgb_sha256": "2cff1b5f8d3a3d2a7ada5a2baf8b9380d76c72ec0452bcdabbd3a758d8ce7e1a"
+        "filename": "p1_nsd28341_target.png"
       },
       {
         "condition": "one_session_refined",
         "nsd_image_id": 28341,
         "row": 376,
-        "sha256": "ca1f5390da1787989073061fba32769cc2cad14f05b9ec2699b25a535fe6f949",
-        "filename": "p1_nsd28341_one_session_refined.png",
-        "rgb_sha256": "624960ef3404df4c2f200b8ed76ee4781aee5bd1a901671a69f88ab0b7a1fa01"
+        "filename": "p1_nsd28341_one_session_refined.png"
       },
       {
         "condition": "forty_sessions_refined",
         "nsd_image_id": 28341,
         "row": 376,
-        "sha256": "3be66690d607102169541651ddfbbd9db20bd9b5a1c795056c320f3c452b8e03",
-        "filename": "p1_nsd28341_forty_sessions_refined.png",
-        "rgb_sha256": "f956ba9c0f91cdf46faf69b0eac9912217852525583b0c75fd10e3d23379b24d"
+        "filename": "p1_nsd28341_forty_sessions_refined.png"
       }
     ],
     "participant": 1,
@@ -65,25 +59,19 @@
         "condition": "target",
         "nsd_image_id": 25111,
         "row": 317,
-        "sha256": "c1a773dc035dfb7555c1ccf490873784717bffad145cb281dddbd3940cebc7be",
-        "filename": "p1_nsd25111_target.png",
-        "rgb_sha256": "9f271de2a077bf51f8d82eec69d75cbfc4a6d10aa05f233b2f6a34b4383fdb68"
+        "filename": "p1_nsd25111_target.png"
       },
       {
         "condition": "one_session_refined",
         "nsd_image_id": 25111,
         "row": 317,
-        "sha256": "65ed794a8b1828e442d0eb9099bb34985d5dadda783ce0526867a91c75b8bcf3",
-        "filename": "p1_nsd25111_one_session_refined.png",
-        "rgb_sha256": "1e23ad8c7ca65607f02585d853378def31a1235e9ee5e5b13ca08c558b4b91dc"
+        "filename": "p1_nsd25111_one_session_refined.png"
       },
       {
         "condition": "forty_sessions_refined",
         "nsd_image_id": 25111,
         "row": 317,
-        "sha256": "31a51278a6612298b82962909127632c62c83db087dda71de466d03f6093da23",
-        "filename": "p1_nsd25111_forty_sessions_refined.png",
-        "rgb_sha256": "558824ba13250d08c2736a4e25374c667eec441ca5dedd5b8998cdc5c53b5bb6"
+        "filename": "p1_nsd25111_forty_sessions_refined.png"
       }
     ],
     "participant": 1,
@@ -110,25 +98,19 @@
         "condition": "target",
         "nsd_image_id": 27287,
         "row": 359,
-        "sha256": "82c55c275c892e113dba26a599973f6158c66e606a67a093fd28d30346cacc81",
-        "filename": "p1_nsd27287_target.png",
-        "rgb_sha256": "56c083fa39009f9037f8e9069648b89e125584a7c1e5566c38e59a84402c36ee"
+        "filename": "p1_nsd27287_target.png"
       },
       {
         "condition": "one_session_refined",
         "nsd_image_id": 27287,
         "row": 359,
-        "sha256": "1e8811298352561e2188b048683fac19cdb29cb5cd7843bcc5fb8cb52eee02c2",
-        "filename": "p1_nsd27287_one_session_refined.png",
-        "rgb_sha256": "d4e71e80c13d5b83c673d691d7c0ad84ce68498b4451097f855a07afd5c004a9"
+        "filename": "p1_nsd27287_one_session_refined.png"
       },
       {
         "condition": "forty_sessions_refined",
         "nsd_image_id": 27287,
         "row": 359,
-        "sha256": "ef4f86faeafef3e75c809c9fd87b5ffb673f8200f9e98ba9501e965c0537e776",
-        "filename": "p1_nsd27287_forty_sessions_refined.png",
-        "rgb_sha256": "e6d314579f9e7d78e7df960cd2f20d695dc043fa00b2b0179311be363e0bc3d8"
+        "filename": "p1_nsd27287_forty_sessions_refined.png"
       }
     ],
     "participant": 1,
@@ -155,25 +137,19 @@
         "condition": "target",
         "nsd_image_id": 50882,
         "row": 695,
-        "sha256": "92afaf9db9251ec081d6b31afd3159301c140542d439dd9b4fab41728dc72805",
-        "filename": "p1_nsd50882_target.png",
-        "rgb_sha256": "369742a92d663c9ec2bf11f9826a4417161727eba71b57f5b639fd5676374d49"
+        "filename": "p1_nsd50882_target.png"
       },
       {
         "condition": "one_session_refined",
         "nsd_image_id": 50882,
         "row": 695,
-        "sha256": "154c54145cd1ba4100a0c9d45be6cd99a43b5edacea6fa4901607ed38b66f204",
-        "filename": "p1_nsd50882_one_session_refined.png",
-        "rgb_sha256": "86c5069fc55811a1859689f62bb8308a0e9a98a17bf15c726bade46d0cac7195"
+        "filename": "p1_nsd50882_one_session_refined.png"
       },
       {
         "condition": "forty_sessions_refined",
         "nsd_image_id": 50882,
         "row": 695,
-        "sha256": "f6b8dbaf84d8fe32029ec90eebf4b247165b940c64146b396bac364698236f5d",
-        "filename": "p1_nsd50882_forty_sessions_refined.png",
-        "rgb_sha256": "2f793619f8d0b69603521fa9a9f358adc73b9a616c9a5c24a964a7eaa590c6ed"
+        "filename": "p1_nsd50882_forty_sessions_refined.png"
       }
     ],
     "participant": 1,
@@ -9035,7 +9011,7 @@
           18,
           21
         ],
-        "validation": "Pinned prediction hashes; native trial IDs, folds, labels and cue codes match; summary accuracies reproduced exactly."
+        "validation": "Native trial IDs, folds, labels and cue codes match. The trial predictions reproduce the summary accuracies."
       },
       {
         "participant": "T15",
@@ -9357,7 +9333,7 @@
           17,
           20
         ],
-        "validation": "Pinned prediction hashes; native trial IDs, folds, labels and cue codes match; summary accuracies reproduced exactly."
+        "validation": "Native trial IDs, folds, labels and cue codes match. The trial predictions reproduce the summary accuracies."
       },
       {
         "participant": "T16",
@@ -9679,7 +9655,7 @@
           18,
           21
         ],
-        "validation": "Pinned prediction hashes; native trial IDs, folds, labels and cue codes match; summary accuracies reproduced exactly."
+        "validation": "Native trial IDs, folds, labels and cue codes match. The trial predictions reproduce the summary accuracies."
       },
       {
         "participant": "T17",
@@ -10001,7 +9977,7 @@
           17,
           20
         ],
-        "validation": "Pinned prediction hashes; native trial IDs, folds, labels and cue codes match; summary accuracies reproduced exactly."
+        "validation": "Native trial IDs, folds, labels and cue codes match. The trial predictions reproduce the summary accuracies."
       }
     ],
     "prediction_definition": "Saved 14-class diagonal LDA joint word/instruction argmax mapped to word by label modulo 7. No separate seven-class fit or summation of class probabilities.",

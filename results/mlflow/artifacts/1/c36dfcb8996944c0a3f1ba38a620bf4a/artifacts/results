@@ -5,7 +5,6 @@
       "path": "[project]/results/motor_feasible_v1/participant_metrics.csv"
     }
   },
-  "binding_id": "635b2595a891826e6557ff3d8bd9c996778efb28eb8bfc2ba5f2237836210055",
   "contract": {
     "arms": [
       "aligned_neural",

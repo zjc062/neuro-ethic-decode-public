@@ -18,11 +18,7 @@
     "peak_gpu_reserved_bytes": 31146901504,
     "unit_tests_passed": 61
   },
-  "provenance": {
-    "mindeye2_code_revision": "c1847188200e075b960ad6b87333e51ea17be1b1",
-    "mindeye2_data_revision": "26421f100e4c6012a35ecadb272a0ec1d999202d",
-    "openclip_revision": "743c27bd53dfe508a0ade0f50698f99b39d03bec"
-  },
+  "provenance": {},
   "selection": {
     "target_group_id": "mindeye2_test_0039",
     "target_image_index": 4930,
@@ -39,8 +35,7 @@
       "aligned",
       "mismatched_beta_group",
       "zero_beta"
-    ],
-    "paired_noise_id": "146189a6b9ba8f24ec736b8ca695fd389a3db1634dede69eec5a7632e79f3cf3"
+    ]
   },
   "checkpoints": {
     "1sess": {

@@ -194,7 +194,6 @@
     "independent_participants": 1,
     "claim_limit": "Native one-person reference only, not cohort evidence or matched normalization/context effect."
   },
-  "source_revision": "b282acd497134bf0454cd36e14fb03bf0fa91c42",
   "repository": "[project]/repo/neuroprobe",
   "current_file": "sub_1_trial002.h5.zip",
   "source_url": "https://braintreebank.dev/data/subject_data/sub_1/trial002/sub_1_trial002.h5.zip",
@@ -222,7 +221,6 @@
       "memory_gib": 16,
       "wall_minutes": 60
     },
-    "source_revision": "b282acd497134bf0454cd36e14fb03bf0fa91c42",
     "scope": "All 6 approved Neuroprobe-Lite participants, two official sessions each; acquisition only, no other subjects/movie media/training/evaluation.",
     "cohort": [
       [

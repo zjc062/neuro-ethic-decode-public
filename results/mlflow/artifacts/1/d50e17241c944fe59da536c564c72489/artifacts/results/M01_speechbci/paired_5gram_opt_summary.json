@@ -27,7 +27,6 @@
         0
       ]
     },
-    "model_revision": "a45aa65bbeb77c1558bc99bedc6779195462dab0",
     "quantization": "native 8-bit bitsandbytes 0.45.5",
     "backend_note": "H100-compatible backend adaptation; frozen OPT weights, 8-bit recipe and native scorer retained. Numerical identity to the legacy software stack is unverified.",
     "source_progress": "[project]/results/meg_intracranial_v1/M01_speechbci/opt_rescore_progress.json"

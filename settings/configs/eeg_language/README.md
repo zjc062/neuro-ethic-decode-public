@@ -24,7 +24,7 @@ neuralfetch download Nieuwland2018Large --path data
 neuralfetch download Hollenstein2018Zuco --path data
 ```
 
-Sentence and speech target extraction use the Hugging Face cache for their model weights. Fusion and word-history scoring read a local GPT-2 directory with tokenizer and float32-compatible weights. The following command populates the path expected by the JSON recipes at the reference revision. [Sentence and context model](https://huggingface.co/openai-community/gpt2) · [Speech model](https://huggingface.co/facebook/wav2vec2-large-xlsr-53)
+Sentence and speech target extraction use the Hugging Face cache for their model weights. Fusion and word-history scoring read a local GPT-2 directory with tokenizer and float32-compatible weights. The command below downloads the GPT-2 weights and tokenizer used in the study to the directory expected by the recipes. [Sentence and context model](https://huggingface.co/openai-community/gpt2) · [Speech model](https://huggingface.co/facebook/wav2vec2-large-xlsr-53)
 
 ```bash
 hf download openai-community/gpt2 --revision 607a30d783dfa663caf39e06633721c8d4cfcd7e \
@@ -33,4 +33,4 @@ hf download openai-community/gpt2 --revision 607a30d783dfa663caf39e06633721c8d4c
 
 Prepare the word reference before the family split. The files `train_windows.csv`, `val_windows.csv` and `test_windows.csv` identify each EEG window by event, participant and recording time. Fusion pairs these rows with the fitted word-family, sentence and speech predictions in the same order. Candidate access and history analyses use the word-family and fusion outputs. For the London transfer, `word_events.csv` contains the word timings and `targets.csv` contains the answers used for evaluation.
 
-The CPU continuation reads `GPU_prefix_groups.json` to find the predictions already scored on GPU and verify each archive’s checksum. Set the paths to the group list and archives in `history_continuation.json`.
+The CPU continuation reads `GPU_prefix_groups.json` to identify the predictions already scored on GPU. Set the paths to the group list and archives in `history_continuation.json`.

@@ -2,7 +2,6 @@
   "status": "complete",
   "task": "word",
   "seed": 33,
-  "upstream_commit": "cde475910dc3b55e0e89286d71c9e1f56bbd3285",
   "completed_epochs": 40,
   "global_step": 265880,
   "early_stopped": false,

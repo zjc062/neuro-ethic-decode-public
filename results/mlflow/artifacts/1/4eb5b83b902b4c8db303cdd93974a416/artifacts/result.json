@@ -29,9 +29,7 @@
     "local_model_fit": "False",
     "model": "MindEye2",
     "model_origin": "external_release",
-    "release_revision": "26421f100e4c6012a35ecadb272a0ec1d999202d",
     "scorer": "openai/clip-vit-base-patch32",
-    "scorer_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
     "scoring_resolution": "224x224",
     "scoring_unit": "released reconstruction"
   },

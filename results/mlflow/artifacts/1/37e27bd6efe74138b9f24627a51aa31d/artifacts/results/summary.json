@@ -1,5 +1,4 @@
 {
-  "binding_id": "f736fff9d0e8a4fa0a6b6f739353580367c8e3e9ed6d5a72b841061be987e85d",
   "coverage": {
     "excluded_singletons": 331,
     "full_support_rows": 521,
@@ -299,7 +298,6 @@
     },
     "unique_maps": 100
   },
-  "source_binding_id": "16d22ae32dbcec15f6efc5457d4f94c4d1c4b70b33b4b3d5f655a4812954c5d3",
   "status": "complete",
   "target_audit": {
     "full521": {

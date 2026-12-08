@@ -26,7 +26,6 @@
   },
   "primary_endpoint": {
     "encoder": "facebook/dinov2-base",
-    "encoder_revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
     "metric": "aligned minus mismatched target cosine after averaging draws within target",
     "smallest_effect_of_practical_interest": 0.02,
     "bootstrap_replicates": 10000,

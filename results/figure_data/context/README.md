@@ -14,13 +14,13 @@ Panel C uses the 66,060 pairs of held-out word losses, in nats, shared with Figu
 
 ## Source records
 
-The paths below identify the original records in the manuscript archive. Source checksums are SHA-256. The two baseline figure names predate the final PNAS supplementary numbering.
+The paths below identify the original records in the manuscript archive. The two baseline figure names predate the final PNAS supplementary numbering.
 
-| Source in the archive | Columns or fields used | SHA-256 |
-| --- | --- | --- |
-| `paper/manuscript/figures/supp_reader_history.provenance.json` | `rendered_evidence.panels.A`, `B`, `C`, `D` | `394d12f69fd15863717a452c0536b656c8edbd22378e184da6f5377a9f7aedb3` |
-| `paper/manuscript/analysis/figure_revision_evidence.json` | `figures.word_history.contrasts` | `28efa8b1f487f6f45f53ac6167cf9266a8e763663df6ffde53894ebcff38a80d` |
-| `paper/manuscript/figures/supp_fig02_context.provenance.json` | `rendered_evidence.panels.A` through `F` | `be561016213ecf55aff8c5a1e5e69b2a222bbcf830c75f9142dee8b1a80b13bd` |
-| `experiments/multimodal/context_and_neural_fusion/comparison.json` | The three `oracle_past_transcript` cases, accuracy, pooled transitions and cohort means | `0e4d518a321c1ca7e6f08d193262fce0cb938ba5c7dd80bf733586c1c2b112eb` |
-| `experiments/multimodal/context_and_neural_fusion/participant_effects.csv` | `delta_percentage_points` for each participant | `83d35236c468f31a4e60e4fed4a1bb05cd448405b1e170e54ae9e02eaf8aa1dd` |
-| `experiments/movie/context_increment/M03/summary.json` | `full_gain_joint_minus_context.auroc` for each participant and the cohort | `8995e244e06da7602515a632637601e7976d26333caa23f25342ac84484899ea` |
+| Source in the archive | Columns or fields used |
+| --- | --- |
+| `paper/manuscript/figures/supp_reader_history.provenance.json` | `rendered_evidence.panels.A`, `B`, `C`, `D` |
+| `paper/manuscript/analysis/figure_revision_evidence.json` | `figures.word_history.contrasts` |
+| `paper/manuscript/figures/supp_fig02_context.provenance.json` | `rendered_evidence.panels.A` through `F` |
+| `experiments/multimodal/context_and_neural_fusion/comparison.json` | The three `oracle_past_transcript` cases, accuracy, pooled transitions and cohort means |
+| `experiments/multimodal/context_and_neural_fusion/participant_effects.csv` | `delta_percentage_points` for each participant |
+| `experiments/movie/context_increment/M03/summary.json` | `full_gain_joint_minus_context.auroc` for each participant and the cohort |

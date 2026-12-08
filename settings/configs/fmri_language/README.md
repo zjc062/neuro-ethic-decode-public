@@ -28,16 +28,16 @@ The second analysis uses the paths in `paper/word_history.json`. Supply the thre
 | --- | --- |
 | `summary.json` | The original nine-arm CPU-continuation summary, exported as `experiments/words/history_cpu_continuation/summary.json` in the study archive. |
 | `metadata_complete.json` | The word-family raw-window overlap definition and TEST count. |
-| `backend_registry.json` | The 3,494 group entries with backend, event count, NPZ and JSON sizes and SHA-256 digests. |
+| `backend_registry.json` | The original index of 3,494 prediction groups, their GPU or CPU backend, and their event counts. |
 | `groups/` and `cpu_groups/` | The prediction NPZ and history-audit JSON pair for each original GPU or resumed CPU group, using the basename in the registry. |
 | `CPU_anchors.json` and its named NPZ | The CPU-anchor identity record, context scores, empty-prefix prior, query IDs and context lookup. |
 | `profile.json` and `validation_profile/profile_*.npz` | The original 128-query validation profile and its saved generated-history groups. |
 
-The default paper configuration reads `data/nieuwland2018/history/summary.json` from the supplied packet. After explicitly running `eeg/word/history_cpu_continuation`, you can set `original_summary` in `paper/word_history.json` to `results/eeg/word/history_cpu_continuation/summary.json` to compare the recovered values. The analysis checks all 54 arm-by-metric full-support means against the chosen summary. It also requires the original group-level arrays, audit records and seals listed above. The four support subsets reuse saved predictions. Excluding overlapping queries does not regenerate histories or establish an independent confirmatory test.
+The default paper configuration reads `data/nieuwland2018/history/summary.json` from the supplied packet. After explicitly running `eeg/word/history_cpu_continuation`, you can set `original_summary` in `paper/word_history.json` to `results/eeg/word/history_cpu_continuation/summary.json` to compare the recovered values. The analysis checks all 54 arm-by-metric full-support means against the chosen summary. It also requires the original prediction arrays and history records listed above. The four support subsets reuse saved predictions. Excluding overlapping queries does not regenerate histories or establish an independent confirmatory test.
 
 ## Recording-resource ledger
 
-`analysis/recording_resource_ledger` joins original experiment outcomes with their validated input hashes and accounting records. Point its catalog parameters to the following four directories from the same export.
+`analysis/recording_resource_ledger` combines each experiment’s outcomes with its input validation and resource accounting records. Point its catalog parameters to the following four directories from the same export.
 
 | Catalog path | Required records |
 | --- | --- |

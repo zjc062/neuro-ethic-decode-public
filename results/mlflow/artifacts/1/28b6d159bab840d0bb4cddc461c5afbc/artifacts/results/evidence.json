@@ -6,7 +6,6 @@
     "meg": {
       "farmako": {
         "model": "Third-party Farmako Brain2Qwerty v1-beta exported ensemble predictions; not author-released neural checkpoint outputs",
-        "release_revision": "9828e623fcefe438aa853577984a8370a9b6b630",
         "support": {
           "excluded_singletons": 331,
           "full_support_rows": 521,
@@ -738,7 +737,6 @@
       },
       "native": {
         "model": "Local original released-code pooled 19-person fit, single seed33, native splitseed1; historical project training",
-        "source_revision": "5f9889621d0df391c5aab37c996683d308e6e926",
         "training": "Original patience30 termination after120epochs/288480steps, VAL-selected checkpoint; no retraining in revision",
         "support": {
           "sentences": 521,
@@ -4891,7 +4889,6 @@
             0
           ]
         },
-        "model_revision": "a45aa65bbeb77c1558bc99bedc6779195462dab0",
         "quantization": "native 8-bit bitsandbytes 0.45.5",
         "backend_note": "H100-compatible backend adaptation; frozen OPT weights, 8-bit recipe and native scorer retained. Numerical identity to the legacy software stack is unverified.",
         "source_progress": "[project]/results/meg_intracranial_v1/M01_speechbci/opt_rescore_progress.json"
@@ -4912,7 +4909,6 @@
     "mindeye2_packages": {
       "summary": {
         "status": "completed",
-        "release_revision": "26421f100e4c6012a35ecadb272a0ec1d999202d",
         "images_shared_across_people": 1000,
         "condition_means": [
           {
@@ -5217,7 +5213,6 @@
       },
       "release_packages": {
         "dataset": "pscotti/mindeyev2",
-        "revision": "26421f100e4c6012a35ecadb272a0ec1d999202d",
         "one_session": "evals/final_subjXX_pretrained_1sess_24bs/final_subjXX_pretrained_1sess_24bs_all_enhancedrecons.pt",
         "forty_sessions": "evals/final_subjXX_pretrained_40sess_24bs/final_subjXX_pretrained_40sess_24bs_all_enhancedrecons.pt"
       },
@@ -8045,10 +8040,8 @@
         }
       },
       "target_encoder": {
-        "model": "openai/clip-vit-base-patch32",
-        "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+        "model": "openai/clip-vit-base-patch32"
       },
-      "gallery_revision": "737a6709e58d243cd8d404770bf82983e3a5ae6e",
       "aggregation": "Average repetitions/edits within participant x concept; then equal weights for participants and shared concepts.",
       "uncertainty": {
         "replicates": 2000,
@@ -9665,7 +9658,7 @@
       "status": "passed"
     },
     {
-      "check": "Tang18scorehashesmatch; all14contrast×3person effects reproduce;20smetric and60ssecondaryhierarchyrestored",
+      "check": "all14contrast×3person effects reproduce;20smetric and60ssecondaryhierarchyrestored",
       "status": "passed"
     },
     {

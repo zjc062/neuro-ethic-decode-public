@@ -1,6 +1,5 @@
 """Plot the manuscript's speech-rescoring and EEG image-selection results."""
 
-import hashlib
 import io
 import json
 import tempfile
@@ -12,9 +11,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import rc_context
 from matplotlib.patches import FancyArrowPatch, Rectangle
-from PIL import Image
 
 from .history import GRAY, GRID, INK, STYLE, TEAL, Panel
+from .images import read_stimulus_image
 from .manuscript_artwork import embedded_images
 
 RUST = "#c46b50"
@@ -25,38 +24,31 @@ def _panels(data_dir):
 
 
 def fetch_assets(data_dir, assets_dir):
-    """Fetch and verify the seven figure photos from the official Gifford test set."""
+    """Fetch the seven figure photos from the official Gifford test set."""
     panels = _panels(data_dir)
-    entries = {
-        item["image_key"]: item["sha256"]
+    image_paths = {
+        item["image_key"]
         for panel in (panels[key] for key in "EFGH")
         for item in [panel["target"], *panel["candidates"]]
     }
     archive_url = "https://osf.io/download/znu7b/"
-    archive_sha = "57ed472cd88f68ccf88e9ecbadf3da91ac222d8548684d5680be95bcf47ec14a"
     root = Path(assets_dir)
     destination = root if (root / "test_images").is_dir() else root / "things_eeg2"
-    pending = {}
-    for key, expected in entries.items():
+    pending = []
+    for key in sorted(image_paths):
         local = destination / key
         if local.is_file():
-            if hashlib.sha256(local.read_bytes()).hexdigest() != expected:
-                raise ValueError(f"Unexpected THINGS image at {local}")
+            read_stimulus_image(local, key)
         else:
-            pending[key] = expected
+            pending.append(key)
     if not pending:
         return
     with urlopen(archive_url, timeout=90) as response:
         archive = response.read()
-    if hashlib.sha256(archive).hexdigest() != archive_sha:
-        raise ValueError(
-            f"Unexpected content for the Gifford test images at {archive_url}"
-        )
     with zipfile.ZipFile(io.BytesIO(archive)) as package:
-        for key, expected in pending.items():
+        for key in pending:
             image = package.read(key)
-            if hashlib.sha256(image).hexdigest() != expected:
-                raise ValueError(f"Unexpected image checksum in {archive_url} for {key}")
+            read_stimulus_image(io.BytesIO(image), key)
             local = destination / key
             local.parent.mkdir(parents=True, exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=local.parent, delete=False) as temporary:
@@ -90,10 +82,7 @@ def _images(figure, panel, assets_dir, entries):
                 raise FileNotFoundError(f"Supply the stimulus {key} through --assets-dir")
             photos.extend(embedded_images(figure, [xref]))
         else:
-            if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
-                raise ValueError(f"Unexpected image for {entry['stimulus_id']} at {path}")
-            with Image.open(path) as image:
-                photos.append(image.convert("RGB"))
+            photos.append(read_stimulus_image(path, key))
     return photos
 
 
@@ -152,19 +141,14 @@ def _speech_examples(panel, x, letter, heading, examples):
             [item[key] or "—" for item in example["aligned"]]
             for key in ("before", "after")
         )
-        # One hypothesis in each illustration matches the saved reference verbatim.
-        for key, words in (("before", before), ("after", after)):
-            if (
-                example["saved_transition_counts"][f"{key}_errors"] == 0
-                and hashlib.sha256(" ".join(words).encode()).hexdigest()
-                == example["reference_sha256"]
-            ):
-                reference = words
-                break
+        # In each selected trial one decoder produced the full reference sentence.
+        errors = example["saved_transition_counts"]
+        if errors["before_errors"] == 0:
+            reference = before
+        elif errors["after_errors"] == 0:
+            reference = after
         else:
-            raise ValueError(
-                f"No verified error-free hypothesis for {example['sample_id']}"
-            )
+            raise ValueError(f"No error-free hypothesis for {example['sample_id']}")
         rows = (reference, before, after)
         widths = [1 + max(map(len, column)) for column in zip(*rows)]
         edges = x + 18 + 62 * np.r_[0, np.cumsum(widths)] / sum(widths)

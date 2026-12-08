@@ -1,7 +1,6 @@
 {
   "status": "complete",
   "job_id": "515600",
-  "upstream_commit": "cde475910dc3b55e0e89286d71c9e1f56bbd3285",
   "seed": 33,
   "device": "cpu",
   "torch_threads": 4,
