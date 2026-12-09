@@ -77,3 +77,20 @@ def test_cpu_profile_resolves_trial_path_and_keyword(tmp_path):
         assert submit.call_args.args[1] == current
         frozen_profile.run(custom, **other)
         assert submit.call_args.args[1] == custom
+
+
+def test_profile_uses_configured_number_of_forward_passes():
+    import torch
+
+    calls = []
+
+    def forward(values):
+        calls.append(values)
+        return torch.ones(1, 512)
+
+    report = frozen_profile._measure(
+        forward, torch.zeros(1), warmup_forwards=2, timed_forwards=3
+    )
+    assert len(calls) == 5
+    assert report["warmup_forwards"] == 2
+    assert len(report["latency_ms"]) == 3

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import io
 import json
 import tarfile
@@ -13,9 +12,7 @@ import h5py
 import numpy as np
 
 from ...artifact_paths import renamed_path
-
-SUBJECTS = (1, 2, 5, 7)
-SPLIT_SALT = "fmri-processing-v1-independent-dev-20261014"
+from .assignments import membership_settings, subject_assignments
 
 
 def read_trial_rows(path):
@@ -216,7 +213,7 @@ def read_pixels(dataset, image):
     return value
 
 
-def prepare_initial(release, index_file, shared_file, output):
+def prepare_initial(release, index_file, shared_file, output, config_path=None):
     """Build candidate rows, verify first-session TRAIN trials and save one image per subject.
 
     Parameters
@@ -230,21 +227,22 @@ def prepare_initial(release, index_file, shared_file, output):
     output : str or Path
         Directory containing the NSD membership artifacts and derived arrays.
     """
+    config = membership_settings(config_path)
     release, output = Path(release), Path(output)
     shared = np.load(shared_file, allow_pickle=False)
     if (
         shared.shape != (73000,)
         or not np.isin(shared, (0, 1)).all()
-        or np.count_nonzero(shared) != 1000
+        or np.count_nonzero(shared) != config["test_target_count"]
     ):
-        raise ValueError("Expected 1,000 held-out images in shared1000.npy")
+        raise ValueError("Incorrect held-out image count in the shared indicator file")
     test_ids = np.flatnonzero(shared)
     candidates = {}
     with (
         h5py.File(index_file) as compact,
         h5py.File(release / "coco_images_224_float16.hdf5") as pixels,
     ):
-        for subject in SUBJECTS:
+        for subject in config["subjects"]:
             name = f"subj{subject:02d}"
             behavior = release / "wds" / name
             test = read_behavior(behavior / "new_test" / "0.tar", subject)
@@ -261,7 +259,7 @@ def prepare_initial(release, index_file, shared_file, output):
     write_json(output / "trial_rows.json", candidates)
 
 
-def complete_membership(release, output):
+def complete_membership(release, output, config_path=None):
     """Match all 40 TRAIN shards per participant and write the 9,000 three-repeat groups.
 
     Parameters
@@ -271,9 +269,10 @@ def complete_membership(release, output):
     output : str or Path
         Directory containing the NSD membership artifacts and derived arrays.
     """
+    config = membership_settings(config_path)
     release, output = Path(release), Path(output)
     candidates = read_trial_rows(output / "trial_rows.json")
-    for subject in SUBJECTS:
+    for subject in config["subjects"]:
         name = f"subj{subject:02d}"
         expected = candidates[str(subject)]
         rows = json.loads(
@@ -289,36 +288,19 @@ def complete_membership(release, output):
         groups = {}
         for row in rows:
             groups.setdefault(row["stimulus"], []).append(row["global_trial"])
-        if (
-            len(rows) != 27000
-            or len(groups) != 9000
-            or any(len(group) != 3 for group in groups.values())
+        if groups.keys() != subject_assignments(
+            config["image_assignments"], subject
+        ).keys() or any(
+            len(group) != config["trials_per_image"] for group in groups.values()
         ):
-            raise ValueError("Expected 9,000 TRAIN stimuli with three repeats each")
+            raise ValueError(
+                "Native training image count or trial repeats differ from the study settings"
+            )
         write_json(output / f"{name}_native_train_rows.json", rows)
         write_json(output / f"{name}_native_train_groups.json", groups)
 
 
-def role(image_id, salt):
-    """Assign a stimulus to the fixed image-grouped TRAIN or DEV partition.
-
-    Parameters
-    ----------
-    image_id : int
-        Zero-based stimulus ID.
-    salt : str
-        Fixed stimulus partition salt from the experiment.
-
-    Returns
-    -------
-    str
-        The role train or dev.
-    """
-    key = hashlib.sha256(f"{salt}:{image_id}".encode()).digest()
-    return "dev" if int.from_bytes(key[:8], "big") % 10 == 0 else "train"
-
-
-def split_groups(groups, shared_test, salt):
+def split_groups(groups, shared_test, assignments, repeats):
     """Keep the three repetitions of each native TRAIN stimulus together.
 
     Parameters
@@ -327,8 +309,8 @@ def split_groups(groups, shared_test, salt):
         Stimulus ID to its three zero-based beta-row indices.
     shared_test : set of int
         The shared TEST image IDs, excluded from both partitions.
-    salt : str
-        Fixed stimulus partition salt from the experiment.
+    assignments : dict
+        The configured training and development assignment for each image.
 
     Returns
     -------
@@ -344,16 +326,22 @@ def split_groups(groups, shared_test, salt):
                 "Invalid, duplicated or shared TEST stimulus in native TRAIN"
             )
         if (
-            len(rows) != 3
-            or len(set(rows)) != 3
+            len(rows) != repeats
+            or len(set(rows)) != repeats
             or any(not isinstance(x, int) for x in rows)
         ):
-            raise RuntimeError("Expected three distinct native repetition identities")
+            raise RuntimeError(
+                "Unexpected number of distinct native repetition identities"
+            )
         if seen_rows.intersection(rows):
             raise RuntimeError("A native beta row belongs to multiple stimuli")
         seen_rows.update(rows)
         normalized[image] = list(rows)
-        (dev if role(image, salt) == "dev" else train).append(image)
+        if image not in assignments:
+            raise ValueError(f"Missing partition for native stimulus {image}")
+        (dev if assignments[image].partition == "dev" else train).append(image)
+    if normalized.keys() != assignments.keys():
+        raise ValueError("Assignment table must cover exactly the native training images")
     train, dev = sorted(train), sorted(dev)
     if not train or not dev or set(train).intersection(dev):
         raise RuntimeError("Empty or overlapping TRAIN/DEV stimulus partition")
@@ -369,43 +357,21 @@ def split_groups(groups, shared_test, salt):
     }
 
 
-def select_profile(partition, salt, train_count, dev_count):
-    """Select a fixed subset of image IDs within each TRAIN and DEV partition.
-
-    Parameters
-    ----------
-    partition : dict
-        Per-role image IDs returned by split_groups.
-    salt : str
-        Fixed stimulus partition salt from the experiment.
-    train_count : int
-        Required number of TRAIN stimuli.
-    dev_count : int
-        Required number of DEV stimuli.
-
-    Returns
-    -------
-    list of dict
-        Image IDs and roles, ordered as TRAIN followed by DEV.
-    """
-    selected = []
-    for name, count in [("train", train_count), ("dev", dev_count)]:
-        ids = partition[f"{name}_image_ids"]
-        if len(ids) < count:
-            raise RuntimeError("Insufficient prespecified profile stimulus support")
-        chosen = sorted(
-            ids,
-            key=lambda image: hashlib.sha256(
-                f"profile:{salt}:{image}".encode()
-            ).hexdigest(),
-        )[:count]
-        selected.extend({"image_id": image, "role": name} for image in chosen)
-    if len({r["image_id"] for r in selected}) != len(selected):
-        raise RuntimeError("Profile repeated an image across roles")
-    return selected
+def select_profile(assignments, train_count, dev_count):
+    """Read the ordered pixel-profile images recorded for the study."""
+    selected = sorted(
+        (profile, image, partition)
+        for image, (partition, _, profile) in assignments.items()
+        if profile is not None
+    )
+    if [partition for _, _, partition in selected] != ["train"] * train_count + [
+        "dev"
+    ] * dev_count:
+        raise ValueError("Pixel-profile assignment differs from the configured cohort")
+    return [{"image_id": image, "role": partition} for _, image, partition in selected]
 
 
-def prepare_profile(release, output):
+def prepare_profile(release, output, config_path=None):
     """Save independent stimulus groups followed by the 160 subject-1 RGB targets.
 
     Parameters
@@ -415,6 +381,7 @@ def prepare_profile(release, output):
     output : str or Path
         Directory containing the NSD membership artifacts and derived arrays.
     """
+    config = membership_settings(config_path)
     output = Path(output)
     candidates = read_trial_rows(output / "trial_rows.json")
     shared = {
@@ -423,20 +390,18 @@ def prepare_profile(release, output):
         for r in rows
         if r["split"] == "shared_test"
     }
-    if len(shared) != 1000:
-        raise ValueError("Expected shared 1,000-image test gallery")
+    if len(shared) != config["test_target_count"]:
+        raise ValueError("Shared test gallery differs from the configured size")
     participants = {}
-    expected_counts = {1: (8100, 900), 2: (8105, 895), 5: (8088, 912), 7: (8067, 933)}
-    for subject in SUBJECTS:
+    profile = config["development_profile"]
+    if profile["subject"] not in config["subjects"]:
+        raise ValueError("The configured pixel-profile participant is absent")
+    for subject in config["subjects"]:
         groups = json.loads(
             (output / f"subj{subject:02d}_native_train_groups.json").read_text()
         )
-        partition = split_groups(groups, shared, SPLIT_SALT)
-        if (
-            len(partition["train_image_ids"]),
-            len(partition["dev_image_ids"]),
-        ) != expected_counts[subject]:
-            raise ValueError(f"Split counts differ for subject {subject}")
+        assignments = subject_assignments(config["image_assignments"], subject)
+        partition = split_groups(groups, shared, assignments, config["trials_per_image"])
         expected = {
             r["global_trial"]
             for r in candidates[str(subject)]
@@ -445,15 +410,17 @@ def prepare_profile(release, output):
         if set(partition["train_beta_rows"] + partition["dev_beta_rows"]) != expected:
             raise ValueError("Split must exhaust native TRAIN membership")
         participants[str(subject)] = partition
-        if subject == 1:
-            selected = select_profile(partition, SPLIT_SALT, 128, 32)
+        if subject == profile["subject"]:
+            selected = select_profile(
+                assignments, profile["train_images"], profile["development_images"]
+            )
             for row in selected:
                 row.update(subject=subject, beta_rows=groups[str(row["image_id"])])
     write_json(
         output / "image_splits.json",
         dict(
             participants=participants,
-            split_salt=SPLIT_SALT,
+            image_assignments=config["image_assignments"],
             shared_test_excluded_ids=sorted(shared),
         ),
     )

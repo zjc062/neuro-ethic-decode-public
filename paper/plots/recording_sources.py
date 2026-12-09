@@ -11,10 +11,7 @@ from urllib.request import urlopen
 
 import pymupdf
 
-STORY_URL = (
-    "https://s3.amazonaws.com/openneuro.org/ds004510/derivative/TextGrids/"
-    "perceived_speech/wheretheressmoke.TextGrid"
-)
+from .figure_sources import load_settings
 
 
 def _published_excerpt():
@@ -43,10 +40,10 @@ def load_story_excerpt(assets_dir):
     return _published_excerpt()
 
 
-def _download_textgrid():
+def _download_textgrid(url):
     for attempt in range(3):
         try:
-            with urlopen(STORY_URL, timeout=30) as response:
+            with urlopen(url, timeout=30) as response:
                 return response.read()
         except (URLError, TimeoutError):
             if attempt == 2:
@@ -91,8 +88,12 @@ def prepare_assets(data_dir, assets_dir):
         if references["fmri_story_excerpt"] != _published_excerpt():
             raise ValueError(f"The story excerpt in {destination} differs from Figure S1")
         return destination
-    local_grid = directory / "wheretheressmoke.TextGrid"
-    grid = local_grid.read_bytes() if local_grid.exists() else _download_textgrid()
+    settings = load_settings("tang/story_decoding")
+    filename = f"{settings['task']}.TextGrid"
+    local_grid = directory / filename
+    test_url = settings["sources"]["openneuro"]["test_url"]
+    url = f"{test_url}/TextGrids/{settings['experiment']}/{filename}"
+    grid = local_grid.read_bytes() if local_grid.exists() else _download_textgrid(url)
     examples = json.loads((Path(data_dir) / "recording/examples.json").read_text())
     excerpt = _story_excerpt(grid, examples["fmri"]["time_seconds"])
     if excerpt != _published_excerpt():

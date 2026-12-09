@@ -8,11 +8,13 @@ from statistics import mean
 
 import numpy as np
 
-from . import current_config_paths
+from . import archived_checkpoints_match, current_config_paths
 
 ARMS = ("random", "pretrained")
-VARIANTS = ("aligned", "pairing_control", "no_eeg_prior")
-QUANTILES = (0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.97, 0.99, 1)
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2]
+    / "settings/configs/things_eeg2/output_reliability.json"
+)
 COUNTS = (
     "present_accepted_n",
     "present_correct_accepted_n",
@@ -55,6 +57,8 @@ def matched_config(left, right, left_file, right_file):
         "cached_epochs_root",
         "checkpoint_directory",
     }
+    if not archived_checkpoints_match(left, right):
+        return False
     left = current_config_paths(left)
     right = current_config_paths(right)
     if left.keys() != right.keys():
@@ -126,8 +130,10 @@ def summarize(rows):
     )
 
 
-def risk_curve(calibration, present, absent, correct):
+def risk_curve(calibration, present, absent, correct, quantiles=None):
     """Apply each fixed higher quantile of calibration absent maxima to held-out menus."""
+    if quantiles is None:
+        quantiles = read_json(DEFAULT_CONFIG)["calibration_quantiles"]
     n = len(present)
     check(
         n and present.shape == absent.shape == correct.shape == (n,),
@@ -141,7 +147,7 @@ def risk_curve(calibration, present, absent, correct):
     check(np.isin(correct, (False, True)).all(), "Invalid correctness flags")
     correct = correct.astype(bool)
     for q, threshold in zip(
-        QUANTILES, np.quantile(calibration, QUANTILES, method="higher")
+        quantiles, np.quantile(calibration, quantiles, method="higher")
     ):
         take = present > threshold
         counts = count_row(
@@ -234,7 +240,7 @@ def subject_data(subject, settings, cohort):
                 f"Report protocol differs for {subject}/{arm}",
             )
             group = dict(subject=subject, arm=arm, repeats=int(repeats))
-            for variant in VARIANTS:
+            for variant in settings["variants"]:
                 condition = report["conditions"][repeats][variant]
                 test = condition["test"]
                 check(test["n"] == expected, "Unexpected test row count")
@@ -288,9 +294,14 @@ def subject_data(subject, settings, cohort):
                         test_scores["present_max"],
                         test_scores["absent_max"],
                         test_scores["present_correct"],
+                        settings["calibration_quantiles"],
                     )
                 )
-            nominal = next(r for r in points if r["calibration_quantile"] == 0.95)
+            nominal = next(
+                r
+                for r in points
+                if r["calibration_quantile"] == settings["operating_quantile"]
+            )
             operating = report["conditions"][repeats]["aligned"]["test"]
             check(
                 all(nominal[k] == operating[k] for k in ("threshold", *COUNTS)),
@@ -358,6 +369,11 @@ def run(config):
         The counts.csv export retains all 120 participant-by-arm/repetition/control rows.
     """
     settings = read_json(config)
+    sweep_fields = ("variants", "calibration_quantiles", "operating_quantile")
+    if not all(field in settings for field in sweep_fields):
+        defaults = read_json(DEFAULT_CONFIG)
+        for field in sweep_fields:
+            settings.setdefault(field, defaults[field])
     out = Path(settings["output"])
     cohort = read_json(settings["cohort"])
     subjects = settings["subjects"]
@@ -366,11 +382,17 @@ def run(config):
         "Incomplete paired cohort",
     )
     check(
-        set(subjects) == set(range(1, 11))
-        and settings["seed"] == 33
-        and settings["epochs"] == 50
-        and settings["query_counts"] == {"1": 800, "4": 200},
-        "The frozen acquisition or training design differs",
+        settings["seed"] == cohort["seed"]
+        and {f"R{repeat}": n for repeat, n in settings["query_counts"].items()}
+        == cohort["query_counts_per_participant"],
+        "The configured seed or query counts differ from the saved cohort",
+    )
+    quantiles = settings["calibration_quantiles"]
+    check(
+        settings["operating_quantile"] in quantiles
+        and len(set(quantiles)) == len(quantiles)
+        and all(0 <= q <= 1 for q in quantiles),
+        "Calibration quantiles must be unique, within [0, 1] and include the operating quantile",
     )
     rows, curves, matches = [], [], []
     for subject in subjects:
@@ -387,21 +409,31 @@ def run(config):
         len({(r["task_id"], r["model"]) for r in cells}) == len(cells),
         "Repeated model/task cells",
     )
+    coverage = read_json(settings["benchmark_summary"])["coverage"]
+    tasks = len({r["task_id"] for r in cells})
+    model_counts = Counter(r["model"] for r in cells)
+    models = {**coverage["model_categories"], "baseline": coverage["baseline_entries"]}
+    expected_categories = {
+        model: group for group, names in models.items() for model in names
+    }
     check(
-        len(cells) == 607
-        and categories["foundation"] + categories["classic"] == 503
-        and categories["baseline"] == 104
-        and len({r["task_id"] for r in cells}) == 36,
-        "Unexpected public benchmark task/model support",
+        len(cells) == coverage["released_cells"]
+        and tasks == coverage["tasks"]
+        and all(expected_categories.get(r["model"]) == r["category"] for r in cells)
+        and all(
+            model_counts[m] == tasks - len(coverage["missing_cells"][m])
+            for m in expected_categories
+        ),
+        "Benchmark cells disagree with the coverage and model categories in the benchmark summary",
     )
     benchmark = dict(
         released_cells=len(cells),
         modeled_cells=categories["foundation"] + categories["classic"],
         baseline_cells=categories["baseline"],
-        tasks=len({r["task_id"] for r in cells}),
+        tasks=tasks,
         category_counts=categories,
-        model_counts=Counter(r["model"] for r in cells),
-        coverage=read_json(settings["benchmark_summary"])["coverage"],
+        model_counts=model_counts,
+        coverage=coverage,
     )
     summary = dict(
         participants=len(subjects),
@@ -411,7 +443,7 @@ def run(config):
         operating_points=aggregate(rows, ("repeats", "arm", "variant")),
         paired_initialization_contrasts=paired,
         risk_coverage=dict(
-            calibration_quantiles=QUANTILES,
+            calibration_quantiles=quantiles,
             curve_points=aggregate(curves, ("repeats", "arm", "calibration_quantile")),
         ),
         public_benchmark=benchmark,

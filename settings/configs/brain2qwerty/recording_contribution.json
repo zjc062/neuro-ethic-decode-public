@@ -1,5 +1,66 @@
 {
   "release_dir": "storage/datasets/farmako",
   "scratch_dir": "storage/work/meg/prior_and_pairing",
-  "output_dir": "results/meg/prior_and_pairing"
+  "output_dir": "results/meg/prior_and_pairing",
+  "release": {
+    "repository": "farmakohealth/brain2qwerty-v1-beta",
+    "revision": "beta-0.2-open-weights",
+    "prediction_tables": [
+      {
+        "path": "inputs/verified-main-gate/gate005_full_test.csv",
+        "weight": 0.675
+      },
+      {
+        "path": "inputs/verified-main-gate/late_soup_test.csv",
+        "weight": 0.1
+      },
+      {
+        "path": "inputs/verified-main-gate/seed101_e10_test.csv",
+        "weight": 0.1
+      },
+      {
+        "path": "inputs/verified-main-gate/seed202_e26_test.csv",
+        "weight": 0.1
+      },
+      {
+        "path": "inputs/verified-main-gate/l2reg_seed404_e6_test.csv",
+        "weight": 0.025
+      }
+    ],
+    "language_model": "lm/eswiki_9gram_chars.rescue.bin"
+  },
+  "alphabet": "sotencia dlrb@zvfmuhpgqwxyjk9",
+  "participant_aliases": {
+    "S18": "S1",
+    "S14": "S4",
+    "S10": "S5",
+    "S21": "S5"
+  },
+  "pairing_seed": 33,
+  "decoder": {
+    "beam_size": 200,
+    "published_max_labels": 10,
+    "lm_weight": 2.05,
+    "space_bias": 0.0,
+    "repeat_penalty": -0.05,
+    "acoustic_weight": 1.0,
+    "logit_temperature": 1.0,
+    "excluded_characters": [
+      "9"
+    ],
+    "lm_space_token": "&"
+  },
+  "bootstrap": {
+    "seed": 33001,
+    "replicates": 10000
+  },
+  "reference": {
+    "sentences": 521,
+    "participants": 19,
+    "matched_sentences": 190,
+    "matched_participants": 19,
+    "raw_cer": 0.3433872549613909,
+    "published_cer": 0.29096357106460957,
+    "published_wer": 0.560563820633256
+  }
 }

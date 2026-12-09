@@ -8,6 +8,14 @@ from pathlib import Path
 import numpy as np
 from numpy.typing import ArrayLike
 
+_DEFAULT_SETTINGS = (
+    Path(__file__).resolve().parents[2] / "settings/configs/things_eeg2/retrieval.json"
+)
+
+
+def _settings(config):
+    return config if isinstance(config, dict) else json.loads(Path(config).read_text())
+
 
 class ImageRetrievalScores:
     """Rank image targets and score matched target-present and target-absent menus.
@@ -27,10 +35,26 @@ class ImageRetrievalScores:
         Its index must differ from the target in the same row.
     """
 
-    def __init__(self, scores: ArrayLike, target: ArrayLike, omitted_foil: ArrayLike):
+    def __init__(
+        self,
+        scores: ArrayLike,
+        target: ArrayLike,
+        omitted_foil: ArrayLike,
+        *,
+        config=_DEFAULT_SETTINGS,
+    ):
+        settings = _settings(config)
+        gallery_size = settings["gallery_size"]
+        self._false_acceptance_rate = settings["calibration_absent_far"]
+        if gallery_size < 3 or not 0 <= self._false_acceptance_rate <= 1:
+            raise ValueError(
+                "Scoring requires at least 3 candidates and a false acceptance rate in [0, 1]"
+            )
         scores = np.asarray(scores)
-        if scores.ndim != 2 or scores.shape[1] != 200 or len(scores) == 0:
-            raise ValueError("Expected nonempty full_scores with shape (n_queries, 200)")
+        if scores.ndim != 2 or scores.shape[1] != gallery_size or len(scores) == 0:
+            raise ValueError(
+                f"Expected nonempty full_scores with shape (n_queries, {gallery_size})"
+            )
         if scores.dtype.kind not in "fiu" or not np.isfinite(scores).all():
             raise ValueError("full_scores must contain finite real scores")
 
@@ -41,8 +65,10 @@ class ImageRetrievalScores:
                 raise ValueError(
                     f"{name} must contain one integer column index per query"
                 )
-            if (indices < 0).any() or (indices >= 200).any():
-                raise ValueError(f"{name} columns must be between 0 and 199")
+            if (indices < 0).any() or (indices >= gallery_size).any():
+                raise ValueError(
+                    f"{name} columns must be between 0 and {gallery_size - 1}"
+                )
         if (target == omitted_foil).any():
             raise ValueError("The omitted foil must differ from the target in each query")
 
@@ -52,7 +78,7 @@ class ImageRetrievalScores:
         self._rank = (scores >= self._truth[:, None]).sum(axis=1)
 
         # The two 199-image menus share 198 distractors. Only their last item differs.
-        columns = np.arange(200)
+        columns = np.arange(gallery_size)
         shared = (columns != target[:, None]) & (columns != omitted_foil[:, None])
         best_distractor = scores.max(axis=1, where=shared, initial=scores.min())
         self._present_max = np.maximum(best_distractor, self._truth)
@@ -60,14 +86,25 @@ class ImageRetrievalScores:
         self._present_correct = self._truth > best_distractor
 
     @classmethod
-    def from_npz(cls, path: str | Path) -> "ImageRetrievalScores":
+    def from_npz(
+        cls, path: str | Path, *, config=_DEFAULT_SETTINGS
+    ) -> "ImageRetrievalScores":
         """Read the score matrix and the two column vectors saved for this split."""
         with np.load(path, allow_pickle=False) as arrays:
-            return cls(arrays["full_scores"], arrays["target"], arrays["omitted_foil"])
+            return cls(
+                arrays["full_scores"],
+                arrays["target"],
+                arrays["omitted_foil"],
+                config=config,
+            )
 
     def calibration_threshold(self) -> float:
-        """95th percentile of target-absent maxima on calibration queries."""
-        return float(np.quantile(self._absent_max, 0.95, method="higher"))
+        """Configured upper quantile of target-absent maxima on calibration queries."""
+        return float(
+            np.quantile(
+                self._absent_max, 1 - self._false_acceptance_rate, method="higher"
+            )
+        )
 
     def closed_metrics(self) -> dict:
         """Rank the target among all 200 images, assigning the worst tied rank."""
@@ -141,16 +178,21 @@ def _require_separate_splits(calibration_file: str | Path, test_file: str | Path
         raise ValueError("Use separate calibration and test files")
 
 
-def evaluate(calibration_file: str | Path, test_file: str | Path) -> dict:
+def evaluate(
+    calibration_file: str | Path, test_file: str | Path, *, config=_DEFAULT_SETTINGS
+) -> dict:
     """Calibrate on one split and report the same operating point on held-out scores."""
     _require_separate_splits(calibration_file, test_file)
-    calibration = ImageRetrievalScores.from_npz(calibration_file).calibration_report()
-    test = ImageRetrievalScores.from_npz(test_file)
+    settings = _settings(config)
+    calibration = ImageRetrievalScores.from_npz(
+        calibration_file, config=settings
+    ).calibration_report()
+    test = ImageRetrievalScores.from_npz(test_file, config=settings)
     return {**calibration, **test.test_report(calibration["threshold"])}
 
 
 def _load_conditions(
-    folder: Path, split: str, repeat: str
+    folder: Path, split: str, repeat: str, settings: dict
 ) -> Iterator[tuple[str, ImageRetrievalScores]]:
     aligned_menus = None
     for name in ("aligned", "pairing_control", "no_eeg_prior"):
@@ -158,7 +200,7 @@ def _load_conditions(
         path = folder / f"{split}_{suffix}"
         if split == "test":
             _require_separate_splits(folder / f"calibration_{suffix}", path)
-        scores = ImageRetrievalScores.from_npz(path)
+        scores = ImageRetrievalScores.from_npz(path, config=settings)
         if aligned_menus is None:
             aligned_menus = scores._menu_columns
         elif not np.array_equal(scores._menu_columns, aligned_menus):
@@ -168,7 +210,7 @@ def _load_conditions(
         yield name, scores
 
 
-def evaluate_conditions(score_dir: str | Path) -> dict:
+def evaluate_conditions(score_dir: str | Path, *, config=_DEFAULT_SETTINGS) -> dict:
     """Evaluate both repetition counts and all three EEG pairing conditions.
 
     Parameters
@@ -184,17 +226,18 @@ def evaluate_conditions(score_dir: str | Path) -> dict:
         Each test split is scored at its own calibration cutoff and at the
         aligned cutoff for the same repetition count.
     """
+    settings = _settings(config)
     folder = Path(score_dir)
     conditions = {}
     for repeat in ("1", "4"):
         conditions[repeat] = {
             name: scores.calibration_report()
-            for name, scores in _load_conditions(folder, "calibration", repeat)
+            for name, scores in _load_conditions(folder, "calibration", repeat, settings)
         }
 
     for repeat, reports in conditions.items():
         aligned_threshold = reports["aligned"]["threshold"]
-        for name, scores in _load_conditions(folder, "test", repeat):
+        for name, scores in _load_conditions(folder, "test", repeat, settings):
             report = reports[name]
             report.update(scores.test_report(report["threshold"]))
             report["test_at_aligned_threshold"] = scores.acceptance_metrics(
@@ -213,13 +256,19 @@ if __name__ == "__main__":
     )
     inputs.add_argument("--calibration", type=Path, help="Calibration score NPZ")
     parser.add_argument("--test", type=Path, help="Held-out score NPZ for --calibration")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=_DEFAULT_SETTINGS,
+        help="Retrieval JSON settings for gallery size and calibration false acceptance rate",
+    )
     args = parser.parse_args()
     if args.scores_dir is not None:
         if args.test is not None:
             parser.error("--test must be used with --calibration")
-        result = evaluate_conditions(args.scores_dir)
+        result = evaluate_conditions(args.scores_dir, config=args.config)
     else:
         if args.test is None:
             parser.error("--calibration requires --test")
-        result = evaluate(args.calibration, args.test)
+        result = evaluate(args.calibration, args.test, config=args.config)
     print(json.dumps(result, indent=2, allow_nan=False))

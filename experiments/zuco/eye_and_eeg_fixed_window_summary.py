@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .fixed_window_settings import read_window_settings
+
 
 def compare_modes(config):
     """Compare fixed-window within-cohort and held-person retrieval ranks.
@@ -25,14 +27,18 @@ def compare_modes(config):
         EEG and pairing contrasts, and the paired held-person minus within-cohort
         effect with a sentence-level bootstrap interval. Writes `summary.json`.
     """
-    if not isinstance(config, dict):
-        config = json.loads(Path(config).read_text())
+    config = read_window_settings(config)
     root = Path(config["results"])
     modes = ["within_cohort", "leave_person_out"]
     reports = {
         mode: json.loads((root / mode / "metrics.json").read_text()) for mode in modes
     }
     assert all(report["complete"] for report in reports.values())
+    gallery = reports["within_cohort"]["data"]["test_gallery"]
+    if gallery < 2 or reports["leave_person_out"]["data"]["test_gallery"] != gallery:
+        raise ValueError(
+            "Both prediction modes must use the same gallery size of at least two sentences"
+        )
     predictions = {}
     for mode in modes:
         with (root / mode / "test_predictions.csv").open() as stream:
@@ -54,7 +60,9 @@ def compare_modes(config):
             arm: float(
                 np.mean(
                     [
-                        1 - (float(predictions[mode][key][arm + "_rank"]) - 1) / 59
+                        1
+                        - (float(predictions[mode][key][arm + "_rank"]) - 1)
+                        / (gallery - 1)
                         for key in common_rows
                     ]
                 )
@@ -69,20 +77,20 @@ def compare_modes(config):
                 float(predictions["within_cohort"][key]["context_eyes_eeg_rank"])
                 - float(predictions["leave_person_out"][key]["context_eyes_eeg_rank"])
             )
-            / 59
+            / (gallery - 1)
             for key in identity
         ]
     )
     sentence = np.asarray([key[3] for key in identity])
     grouped = np.asarray([delta[sentence == key].mean() for key in np.unique(sentence)])
     boot = (
-        np.random.default_rng(733)
-        .choice(grouped, (2000, len(grouped)), replace=True)
+        np.random.default_rng(config["seed"])
+        .choice(grouped, (config["bootstrap_replicates"], len(grouped)), replace=True)
         .mean(1)
     )
     result = {
         "complete": True,
-        "same_test_queries_and_fixed_60_sentence_gallery": True,
+        f"same_test_queries_and_fixed_{gallery}_sentence_gallery": True,
         "coverage": json.loads((root / "coverage.json").read_text()),
         "mean_percentile_rank": {
             mode: {arm: reports[mode]["metrics"][arm]["percentile_rank"] for arm in arms}
@@ -100,7 +108,7 @@ def compare_modes(config):
             "queries": len(common_rows),
             "sentence_keys": sorted(common),
             "mean_percentile_rank": common_metrics,
-            "caveat": "Descriptive restriction to sentences retained in all ten participants; gallery remains all60 original test candidates.",
+            "caveat": f"Sentences retained in all {len(subjects)} participants, scored against all {gallery} original test candidates.",
         },
         "fusion_leave_person_out_minus_within_cohort": {
             "trial_weighted_delta": float(delta.mean()),
@@ -109,7 +117,7 @@ def compare_modes(config):
         },
         "limitations": [
             "Exploratory analyses: original N01 test results were inspected before these follow-ups.",
-            "Fixed3s windows remove full-duration predictors but eligibility still conditions on display lasting at least3s.",
+            f"Eligibility requires the display to last at least {config['window_seconds']:g} seconds. All predictors use that fixed window.",
             "Earlier full-window results also differ in EEG features and final-fit policy; comparison to them is not a pure duration-only ablation.",
             "Leave-person-out excludes all held-person training/calibration and test content from other people; it also has fewer training people/trials than the within-cohort fit.",
             "Bootstrap intervals condition on the observed participant/fold set; no population-level claims or independent-replication claim.",
@@ -155,7 +163,9 @@ def compare_modes(config):
         axis.axhline(0.5, color="black", ls="--", lw=1)
         axis.set(ylim=(0, 1), title=title, ylabel="Mean retrieval percentile rank")
         axis.legend(fontsize=8)
-    fig.suptitle("ZuCo fixed3-second EEG/eye windows; same60-candidate gallery")
+    fig.suptitle(
+        f"ZuCo fixed {config['window_seconds']:g}-second EEG/eye windows, {gallery}-candidate gallery"
+    )
     fig.tight_layout()
     fig.savefig(root / "within_vs_held_person.png", dpi=180)
     plt.close(fig)

@@ -1,0 +1,36 @@
+{
+  "participants": [
+    "ZAB",
+    "ZDM",
+    "ZDN",
+    "ZGW",
+    "ZJM",
+    "ZJN",
+    "ZJS",
+    "ZKB",
+    "ZKH",
+    "ZKW",
+    "ZMG",
+    "ZPH"
+  ],
+  "expected_full_equals_retained": [
+    "ZGW",
+    "ZJM",
+    "ZKH",
+    "ZKW"
+  ],
+  "clip_limit": 20,
+  "seed": 33,
+  "batch_size": 64,
+  "max_epochs": 40,
+  "early_stopping_patience": 5,
+  "expected_gallery_size": 241,
+  "expected_test_queries": 246,
+  "gradient_clip_norm": 1.0,
+  "optimizer": {
+    "learning_rate": 0.0001,
+    "weight_decay": 0.05,
+    "warmup_fraction": 0.1,
+    "anneal_strategy": "cos"
+  }
+}

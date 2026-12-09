@@ -6,10 +6,11 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
+from . import DEFAULT_CONFIG
 from .data import run_writer
 
 
-def _prepare_model(study_path, cache_dir, threads):
+def _prepare_model(study_path, cache_dir, threads, config):
     import torch
 
     from .data import load_data
@@ -19,12 +20,18 @@ def _prepare_model(study_path, cache_dir, threads):
     torch.set_num_threads(threads)
     if torch.get_num_interop_threads() != 1:
         torch.set_num_interop_threads(1)
-    experiment, loaders = load_data(study_path, cache_dir, threads=threads)
+    experiment, loaders = load_data(study_path, cache_dir, threads=threads, config=config)
     experiment.prepare_pl_module(loaders["train"], loaders["val"])
     return experiment, loaders
 
 
-def fit(study_path: str, cache_dir: str, output_dir: str, threads: int = 4) -> str:
+def fit(
+    study_path: str,
+    cache_dir: str,
+    output_dir: str,
+    threads: int = 4,
+    config: str | Path = DEFAULT_CONFIG,
+) -> str:
     """Fit four-class EEGNet on the participant-disjoint Stieger split.
 
     Training uses four-second cue windows, class-weighted smoothed cross-entropy,
@@ -42,6 +49,8 @@ def fit(study_path: str, cache_dir: str, output_dir: str, threads: int = 4) -> s
         already completed here, resume with the test stage or choose a new directory.
     threads : int
         Number of CPU threads for PyTorch operations.
+    config : str or Path
+        JSON file selecting the NeuralBench recipe and reference cohort.
 
     Returns
     -------
@@ -50,13 +59,15 @@ def fit(study_path: str, cache_dir: str, output_dir: str, threads: int = 4) -> s
     """
     directory = Path(output_dir)
     with run_writer(directory):
-        return _fit_checkpoint(study_path, cache_dir, threads, directory / "best.ckpt")
+        return _fit_checkpoint(
+            study_path, cache_dir, threads, directory / "best.ckpt", config
+        )
 
 
-def _fit_checkpoint(study_path, cache_dir, threads, dest):
+def _fit_checkpoint(study_path, cache_dir, threads, dest, config):
     from lightning.pytorch.callbacks import EarlyStopping, ModelCheckpoint
 
-    experiment, loaders = _prepare_model(study_path, cache_dir, threads)
+    experiment, loaders = _prepare_model(study_path, cache_dir, threads, config)
     settings = experiment.trainer_config
     with TemporaryDirectory(dir=dest.parent) as temporary:
         checkpoint = ModelCheckpoint(
@@ -93,6 +104,7 @@ def evaluate(
     output_dir: str,
     threads: int = 4,
     checkpoint: str | None = None,
+    config: str | Path = DEFAULT_CONFIG,
 ) -> dict:
     """Score aligned predictions and the training-class prior on held-out people.
 
@@ -108,6 +120,8 @@ def evaluate(
         ``(n_queries, 4)``, and zero-based class indices of shape ``(n_queries,)``.
     threads : int
         Number of CPU threads for PyTorch operations.
+    config : str or Path
+        JSON file selecting the NeuralBench recipe and reference cohort.
     checkpoint : str, optional
         Validation-selected Lightning checkpoint. Defaults to ``output_dir/best.ckpt``.
         Use a separate output directory to evaluate a different checkpoint.
@@ -129,10 +143,12 @@ def evaluate(
                 f"{directory} contains a different best.ckpt. "
                 "Choose a new output_dir to evaluate an external checkpoint."
             )
-        return _evaluate_checkpoint(study_path, cache_dir, threads, directory, model_path)
+        return _evaluate_checkpoint(
+            study_path, cache_dir, threads, directory, model_path, config
+        )
 
 
-def _evaluate_checkpoint(study_path, cache_dir, threads, directory, model_path):
+def _evaluate_checkpoint(study_path, cache_dir, threads, directory, model_path, config):
     import torch
     from lightning.pytorch.callbacks import Callback
 
@@ -141,7 +157,7 @@ def _evaluate_checkpoint(study_path, cache_dir, threads, directory, model_path):
 
     destination = directory / "evaluation"
     state = torch.load(model_path, map_location="cpu", weights_only=True)["state_dict"]
-    experiment, loaders = _prepare_model(study_path, cache_dir, threads)
+    experiment, loaders = _prepare_model(study_path, cache_dir, threads, config)
     module = experiment._brain_module
     module.load_state_dict(state, strict=True)
     mapping = {

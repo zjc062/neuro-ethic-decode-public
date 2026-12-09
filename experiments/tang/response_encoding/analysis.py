@@ -8,7 +8,8 @@ import zipfile
 from pathlib import Path
 
 from ...artifact_paths import renamed_keyword
-from .fit import ARMS, BUDGETS, MISSINGNESS_POLICY, PENALTIES
+from . import DEFAULT_CONFIG, load_settings
+from .fit import ARMS, MISSINGNESS_POLICY
 from .ridge import nested_story_budgets, restore_response_columns
 
 
@@ -28,11 +29,13 @@ def weight_shape(path):
     return shape
 
 
-def target_support(dataset, subject, story):
+def target_support(dataset, subject, story, *, skip_tr=None):
     """Check target availability, without predicting or computing a new score."""
     import h5py
     import numpy as np
 
+    if skip_tr is None:
+        skip_tr = max(load_settings()["ridge"]["response_delays_tr"])
     row = dataset.stories[story]
     path = row.responses[subject]
     with h5py.File(path, "r") as stream:
@@ -40,7 +43,7 @@ def target_support(dataset, subject, story):
             raise ValueError(
                 "Evaluation response shape differs from the released alignment"
             )
-        raw = np.asarray(stream["data"][4:], dtype=np.float64)
+        raw = np.asarray(stream["data"][skip_tr:], dtype=np.float64)
     all_nan = np.isnan(raw).all(axis=0)
     partial = np.isnan(raw).any(axis=0) & ~all_nan
     restored = restore_response_columns(raw)
@@ -64,7 +67,7 @@ def target_support(dataset, subject, story):
 
 
 @renamed_keyword("manifest", "story_inputs")
-def analyze(result_path, data_root, output, story_inputs=""):
+def analyze(result_path, data_root, output, story_inputs="", config=DEFAULT_CONFIG):
     """Check full voxel coverage and write participant-paired encoding scores.
 
     Parameters
@@ -85,7 +88,7 @@ def analyze(result_path, data_root, output, story_inputs=""):
     Returns
     -------
     dict
-        Reconciliation of 24 model cells and 12 participant-by-budget outcomes.
+        Reconciliation of all model cells and participant-by-budget outcomes.
         R² uses each held-out story's own variance. Pearson correlation is
         averaged over voxels with defined correlation within each model arm.
     """
@@ -95,37 +98,53 @@ def analyze(result_path, data_root, output, story_inputs=""):
 
     result_path = Path(result_path)
     result = json.loads(result_path.read_text())
-    dataset = load_story_inputs(data_root, story_inputs_path=story_inputs or None)
+    settings = load_settings(config)
+    ridge = settings["ridge"]
+    features = settings["features"]
+    delays = ridge["response_delays_tr"]
+    unrecorded_settings = []
+    for key in ("acquisition", "ridge", "features"):
+        if key not in result:
+            # Earlier fits stored budgets and output dimensions but not the full recipe.
+            unrecorded_settings.append(key)
+        elif result[key] != settings[key]:
+            raise ValueError(f"Saved {key} differ from the requested settings")
+    dataset = load_story_inputs(
+        data_root, story_inputs_path=story_inputs or None, settings=settings
+    )
     subjects, test, arms = list(dataset.subjects), list(dataset.test_stories), ARMS
     plans = nested_story_budgets(
         dataset.training_order,
         {story: row.recording_seconds for story, row in dataset.stories.items()},
-        BUDGETS,
+        ridge["training_duration_fractions"],
     )
+    expected_cells = len(subjects) * len(plans) * len(arms)
     if (result["status"], result["mode"], result["completed_final_fits"]) != (
         "complete",
         "fit",
-        24,
+        expected_cells,
     ):
-        raise ValueError("A completed 24-cell encoding fit is required")
+        raise ValueError("A completed fit with all configured encoding cells is required")
     if (
-        subjects != ["S1", "S2", "S3"]
-        or test != ["wheretheressmoke"]
-        or result["independent_people"] != 3
+        subjects != settings["participants"]
+        or test != settings["held_out_stories"]
+        or result["independent_people"] != len(subjects)
     ):
         raise ValueError(
-            "The encoding experiment uses S1–S3 and held-out wheretheressmoke"
+            "Story inputs disagree with configured participants or held-out stories"
         )
     if result["budgets"] != plans or result["test_stories"] != test:
         raise ValueError("Fit and local dataset disagree on budgets or held-out stories")
-    if len(result["paired_story_metrics"]) != 12 or len(result["budget_summaries"]) != 4:
+    if len(result["paired_story_metrics"]) != len(subjects) * len(test) * len(
+        plans
+    ) or len(result["budget_summaries"]) != len(plans):
         raise ValueError("Incomplete paired results")
     if result["response_missingness_policy"] != MISSINGNESS_POLICY:
         raise ValueError("Unexpected response missingness policy")
     targets, target_records = {}, []
     for subject in subjects:
         for story in test:
-            mask, record = target_support(dataset, subject, story)
+            mask, record = target_support(dataset, subject, story, skip_tr=max(delays))
             targets[(subject, story)] = mask
             target_records.append(record)
     directory = result_path.parent / result.get("block_directory", ".")
@@ -161,12 +180,15 @@ def analyze(result_path, data_root, output, story_inputs=""):
                         penalties = block["selected_alphas"]
                         if (
                             penalties.shape != (last - first,)
-                            or not np.isin(penalties, PENALTIES).all()
+                            or not np.isin(penalties, ridge["penalties"]).all()
                         ):
                             raise ValueError(
                                 "Saved regularization differs from the frozen grid."
                             )
-                    columns = 132 if arm == arms[0] else 3204
+                    width = features["mel_bands"] + 1
+                    if arm == arms[1]:
+                        width += features["contextual_dimensions"]
+                    columns = len(delays) * width
                     if weight_shape(path) != (columns, last - first):
                         raise ValueError(
                             "Saved model dimensions disagree with the fixed feature recipe."
@@ -184,8 +206,8 @@ def analyze(result_path, data_root, output, story_inputs=""):
                     correlation=np.concatenate(correlation_parts, axis=1),
                     all_voxels=nvox,
                 )
-    if len(cells) != 24 or len(checked_files) != result["blocks_complete"]:
-        raise ValueError("Checkpoint count does not match 24 completed model cells.")
+    if len(cells) != expected_cells or len(checked_files) != result["blocks_complete"]:
+        raise ValueError("Checkpoint count does not match the completed model cells.")
     paired_rows, secondary = [], []
     for plan in result["budgets"]:
         for subject in subjects:
@@ -304,6 +326,7 @@ def analyze(result_path, data_root, output, story_inputs=""):
         model_cells=len(cells),
         paired_outcomes=len(paired_rows),
         checkpoints=len(checked_files),
+        settings_not_recorded_by_fit=unrecorded_settings,
         common_valid_support=True,
         full_released_voxel_coverage=True,
         checkpoints_verified=checked_files,

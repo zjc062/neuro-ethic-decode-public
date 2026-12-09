@@ -1,0 +1,19 @@
+{
+  "description": "Settings used by ZuCo recording tables and sentence embedding caches produced before they stored their own settings.",
+  "screening": {
+    "excluded_participants": [
+      "ZJS",
+      "ZPH"
+    ],
+    "max_p95_clock_error_ms": 10,
+    "max_clock_error_ms": 25,
+    "max_clock_drift_ppm": 1000,
+    "sample_gap_multiple": 1.5,
+    "max_gap_fraction": 0.01,
+    "min_valid_gaze_fraction": 0.8
+  },
+  "target_embeddings": {
+    "hidden_layer": 8,
+    "max_tokens": 256
+  }
+}

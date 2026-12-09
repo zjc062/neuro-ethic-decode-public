@@ -1,6 +1,5 @@
 """Prepare London BDF annotations and apply the six-site EEGNet without refitting."""
 
-import hashlib
 import math
 from pathlib import Path
 from unittest.mock import patch
@@ -16,6 +15,16 @@ from .held_out_sentences import attach_family_identity
 from .word_history import _read, _save
 from .word_history_policy import schedule
 from .word_retrieval import build_word_experiment
+
+
+def _transfer_settings(config=None):
+    if config is None or "london_transfer" not in config:
+        default = (
+            Path(__file__).resolve().parents[2]
+            / "settings/configs/nieuwland/history_calibration_and_transfer.json"
+        )
+        config = _read(default)
+    return config["london_transfer"]
 
 
 def source_timeline(native, record, dataset_root):
@@ -175,7 +184,7 @@ def annotate_status_raw(raw, record, native, transforms, catalog, dataset_root):
     return events, details, raw_markers
 
 
-def build_word_event_tables(events, record, menu, expected_families):
+def build_word_event_tables(events, record, menu, expected_families, *, window=None):
     """Separate test-family timing metadata from its evaluation targets.
 
     Parameters
@@ -194,6 +203,11 @@ def build_word_event_tables(events, record, menu, expected_families):
     tuple
         Timing-only schedule, target labels, source-family joins and coverage.
     """
+    if window is None:
+        window = _transfer_settings()["event_window"]
+    offset, duration = float(window["start_seconds"]), float(window["duration_seconds"])
+    if not math.isfinite(offset) or not math.isfinite(duration) or duration <= 0:
+        raise ValueError("Invalid configured EEG window")
     lookup = {text: i for i, text in enumerate(menu)}
     selected = events.loc[events.type.eq("Word") & events.split.eq("test")]
     if not set(selected.family_id).issubset(expected_families):
@@ -204,12 +218,12 @@ def build_word_event_tables(events, record, menu, expected_families):
     for native_index, row in selected.iterrows():
         start = float(row.start)
         stop = float(row.stop)
-        window = start - 0.5
-        if not all(math.isfinite(v) for v in (start, stop, window)) or stop < start:
+        window_start = start + offset
+        if not all(math.isfinite(v) for v in (start, stop, window_start)) or stop < start:
             raise ValueError("Invalid native event timing")
         index = str(int(native_index))
         timeline = str(row.timeline)
-        event_id = f"{timeline}:{index}:{window.hex()}:{float(3.0).hex()}"
+        event_id = f"{timeline}:{index}:{window_start.hex()}:{duration.hex()}"
         item = dict(
             Index=index,
             event_id=event_id,
@@ -222,8 +236,8 @@ def build_word_event_tables(events, record, menu, expected_families):
             start=start,
             stop=stop,
             duration=float(row.duration),
-            window_start=window,
-            window_duration=3.0,
+            window_start=window_start,
+            window_duration=duration,
             record_id=record["record_id"],
             raw_file=Path(record["file"]).name,
             source_native_row=int(native_index),
@@ -294,7 +308,7 @@ def raw_header(path):
     Returns
     -------
     dict
-        Acquisition metadata with ordered scalp channels and header checksum.
+        Acquisition metadata with ordered scalp channels and sampling rates.
     """
     with path.open("rb") as f:
         head = f.read(256)
@@ -322,14 +336,14 @@ def raw_header(path):
         "Status",
     }
     eeg = [c for c in channels if c not in misc]
-    assert len(eeg) == 34 and len(set(eeg)) == 34
+    if not eeg or len(set(eeg)) != len(eeg):
+        raise ValueError("Expected distinct EEG channel labels")
     rates = sorted({samples[i] / seconds for i, c in enumerate(channels) if c in eeg})
     return {
         "all_channel_names": channels,
         "eeg_channel_names": eeg,
         "native_eeg_rates_hz": rates,
         "duration_seconds": records * seconds if records >= 0 else None,
-        "metadata_sha256": hashlib.sha256(head + labels + sample_bytes).hexdigest(),
         "bytes_read": 256 + 24 * n,
     }
 
@@ -401,7 +415,7 @@ def dataset(exp, frame, expected, order, *, neuro=None, include_target=True):
     return ds
 
 
-def forward(model, ds, gallery, order, batch_size):
+def forward(model, ds, gallery, order, batch_size, *, window_samples=None):
     """Predict word embeddings and score the fixed source vocabulary on CPU.
 
     Parameters
@@ -427,13 +441,16 @@ def forward(model, ds, gallery, order, batch_size):
 
     from neuraltrain.losses.losses import ClipLoss
 
+    if window_samples is None:
+        window_samples = _transfer_settings()["event_window"]["samples"]
+    input_shape = (len(order["name_to_index"]), window_samples)
     criterion = ClipLoss(norm_kind="y", temperature=False, symmetric=False)
     predictions = []
     scores = []
     with torch.inference_mode():
         for begin in range(0, len(ds), batch_size):
             x = ds[begin : min(begin + batch_size, len(ds))].data["neuro"]
-            if tuple(x.shape[1:]) != (74, 360) or not torch.isfinite(x).all():
+            if tuple(x.shape[1:]) != input_shape or not torch.isfinite(x).all():
                 raise ValueError(
                     "Native input dimensions/nonfinite values invalid; no imputation"
                 )
@@ -444,7 +461,7 @@ def forward(model, ds, gallery, order, batch_size):
             pred = model(x.cpu())
             values = criterion.get_scores(pred, gallery)
             if (
-                pred.shape[-1] != 300
+                pred.shape[-1] != gallery.shape[-1]
                 or not torch.isfinite(pred).all()
                 or not torch.isfinite(values).all()
             ):
@@ -458,10 +475,10 @@ def _inputs(c):
     return Path(c["family"]), Path(c["dataset"]).resolve(), Path(c["output"]) / "london"
 
 
-def _channel_order(family):
+def _channel_order(family, expected_channels):
     names = _read(family / "channel_order.json")["ordered_channels"]
-    if len(names) != 74 or len(set(names)) != 74:
-        raise ValueError("Expected 74 distinct channels from the fitted source decoder")
+    if len(names) != expected_channels or len(set(names)) != expected_channels:
+        raise ValueError("Channel order does not match the fitted source decoder")
     return {"name_to_index": {name: i for i, name in enumerate(names)}}
 
 
@@ -487,14 +504,22 @@ def prepare_london(config):
 
     c = _read(config)
     family, root, out = _inputs(c)
-    mapping = _channel_order(family)["name_to_index"]
+    protocol = _transfer_settings(c)
+    mapping = _channel_order(family, protocol["expected_source_channels"])[
+        "name_to_index"
+    ]
     menu = _read(c["menu"])["candidate_texts"]
     catalog = _read(family / "family_catalog.json")
     families = {
         f for f, split in catalog["family_split_mapping"].items() if split == "test"
     }
-    if len(families) != 16 or len(menu) != 197:
-        raise ValueError("Expected 16 source test families and 197 source gallery words")
+    if (
+        len(families) != protocol["expected_test_families"]
+        or len(menu) != protocol["expected_gallery_words"]
+    ):
+        raise ValueError(
+            "Source test families or gallery size differ from the transfer protocol"
+        )
     site = native._Lond(root)
     site.path_preprocessed.mkdir(parents=True, exist_ok=True)
     schedules, targets, records = [], [], []
@@ -503,17 +528,14 @@ def prepare_london(config):
         suffix = (
             "_control"
             if recording.task == "control"
-            else {
-                3: "(answered questions randomly)",
-                4: "(possibly non native English speaker)",
-            }.get(participant, "")
+            else protocol["main_recording_suffixes"].get(str(participant), "")
         )
         path = site.path_download / f"lond{participant:03d}{suffix}.bdf"
         header = raw_header(path)
         channels = header["eeg_channel_names"]
         present = [mapping[ch] for ch in channels]
         missing = sorted(set(mapping.values()) - set(present))
-        if len(present) != 34 or len(missing) != 40:
+        if len(present) != protocol["expected_recorded_channels"]:
             raise ValueError(f"Unexpected channel coverage for {path.name}")
         record = dict(
             participant_number=participant,
@@ -534,7 +556,7 @@ def prepare_london(config):
                 raw, record, native, transforms, catalog, root
             )
         rows, labels, _, coverage = build_word_event_tables(
-            events, record, menu, families
+            events, record, menu, families, window=protocol["event_window"]
         )
         if not rows or coverage["target_out_of_menu"]:
             raise ValueError(
@@ -556,26 +578,33 @@ def prepare_london(config):
                 annotation=details,
             )
         )
-    if (
-        len(records),
-        len({row["subject"] for row in schedules}),
-        len(schedules),
-        len(schedule(schedules)),
-    ) != (40, 38, 11366, 599):
-        raise ValueError("The fixed London cohort or held-out family support changed")
+    counts = {
+        "records": len(records),
+        "participants": len({row["subject"] for row in schedules}),
+        "queries": len(schedules),
+        "groups": len(schedule(schedules)),
+    }
+    if counts != protocol["expected_cohort"]:
+        raise ValueError(f"London cohort differs from the transfer protocol: {counts}")
     pd.DataFrame(schedules).to_csv(out / "word_events.csv", index=False)
     pd.DataFrame(targets).to_csv(out / "targets.csv", index=False)
-    report = {"records": records, "queries": len(schedules), "participants": 38}
+    report = {
+        "records": records,
+        "queries": counts["queries"],
+        "participants": counts["participants"],
+    }
     _save(out / "cohort.json", report)
     return report
 
 
-def _source_model(exp, ds, family):
+def _source_model(exp, ds, family, batch_size):
     import torch
     from torch.utils.data import DataLoader
 
-    sample = ds.select(list(range(min(64, len(ds)))))
-    loader = DataLoader(sample, batch_size=64, shuffle=False, collate_fn=ds.collate_fn)
+    sample = ds.select(list(range(min(batch_size, len(ds)))))
+    loader = DataLoader(
+        sample, batch_size=batch_size, shuffle=False, collate_fn=ds.collate_fn
+    )
     if (
         exp.target_scaler is not None
         or exp.compute_class_weights
@@ -596,7 +625,8 @@ def _source_parity(c):
     family, root, out = _inputs(c)
     out.mkdir(parents=True, exist_ok=True)
     exp = build_word_experiment(root, c["cache"], out)
-    order = _channel_order(family)
+    protocol = _transfer_settings(c)
+    order = _channel_order(family, protocol["expected_source_channels"])
     menu = _read(c["menu"])["candidate_texts"]
     frame = pd.read_csv(
         window_table_path(family / "test_windows.csv", "test"),
@@ -604,10 +634,16 @@ def _source_parity(c):
         keep_default_na=False,
     )
     selections = []
-    for site in ("BIRM", "BRIS", "EDIN", "KENT", "OXFO", "YORK"):
+    sites = protocol["source_parity"]["sites"]
+    queries_per_site = protocol["source_parity"]["queries_per_site"]
+    for site in sites:
         matches = frame[frame.subject.str.startswith(f"Nieuwland2018Large/{site}_")]
-        part = matches.loc[matches.timeline.eq(matches.iloc[0].timeline)].iloc[:64]
-        if len(part) != 64:
+        if matches.empty:
+            raise ValueError(f"No source parity events for {site}")
+        part = matches.loc[matches.timeline.eq(matches.iloc[0].timeline)].iloc[
+            :queries_per_site
+        ]
+        if len(part) != queries_per_site:
             raise ValueError(f"Parity subset incomplete for {site}")
         selections.append(part)
     selected = pd.concat(selections)
@@ -616,10 +652,12 @@ def _source_parity(c):
         (old.type.eq("Eeg") & old.timeline.isin(selected.timeline))
         | old.index.isin(selected.index)
     ]
-    if old.type.eq("Word").sum() != 384 or old.type.eq("Eeg").sum() != 6:
-        raise ValueError("The six-site parity fixture has unexpected support")
+    if old.type.eq("Word").sum() != len(selected) or old.type.eq("Eeg").sum() != len(
+        sites
+    ):
+        raise ValueError("The source parity fixture has unexpected support")
     ds = dataset(exp, old, selected.to_dict("records"), order)
-    model = _source_model(exp, ds, family)
+    model = _source_model(exp, ds, family, c["batch_size"])
     with np.load(
         family / "test_predictions.npz",
         allow_pickle=c.get("trusted_legacy_predictions", False),
@@ -637,7 +675,14 @@ def _source_parity(c):
             raise ValueError("Different reference galleries")
         indices = {str(e): i for i, e in enumerate(z["event_id"])}
         expected_scores = z["scores"][[indices[e] for e in selected.event_id]]
-    predicted, scores = forward(model, ds, gallery, order, c["batch_size"])
+    predicted, scores = forward(
+        model,
+        ds,
+        gallery,
+        order,
+        c["batch_size"],
+        window_samples=protocol["event_window"]["samples"],
+    )
     if (
         not np.allclose(predicted, expected, atol=1e-5, rtol=1e-5)
         or not np.allclose(scores, expected_scores, atol=1e-5, rtol=1e-5)
@@ -676,6 +721,7 @@ def infer_london(config):
     family, _, out = _inputs(c)
     _read(Path(c["output"]) / "calibration.json")
     cohort = _read(out / "cohort.json")
+    window_samples = _transfer_settings(c)["event_window"]["samples"]
     exp, model, gallery, menu, order = _source_parity(c)
     # Window IDs contain the hexadecimal start time. Preserve the IEEE-754
     # value when reading decimal-onset strings emitted by the annotation step.
@@ -703,7 +749,9 @@ def infer_london(config):
                 raise ValueError(
                     f"Recorded channel order changed for {record['record_id']}"
                 )
-        _, scores = forward(model, ds, gallery, order, c["batch_size"])
+        _, scores = forward(
+            model, ds, gallery, order, c["batch_size"], window_samples=window_samples
+        )
         blocks.append(scores)
         ids.extend(rows.event_id)
         people.extend(rows.subject)

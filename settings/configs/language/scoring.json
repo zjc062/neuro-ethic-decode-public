@@ -1,0 +1,12 @@
+{
+  "context_tokens": 64,
+  "scoring_batch_size": 64,
+  "calibration": {
+    "temperatures": [0.5, 1.0, 2.0],
+    "neural_weights": [0.0, 0.25, 0.5, 1.0, 2.0, 4.0]
+  },
+  "mismatch_ordering": {
+    "seed": 33,
+    "protocol": "a10_context_v2"
+  }
+}

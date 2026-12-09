@@ -21,7 +21,7 @@ from neuralbench.plots._constants import (
 )
 from neuralbench.plots._models import MODELS
 
-ERP_CORE_TASKS = {"ern", "lrp", "mismatch_negativity", "n170", "n2pc", "n400"}
+SETTINGS = Path(__file__).resolve().parents[2] / "settings"
 
 
 def _split_evidence(split):
@@ -74,9 +74,11 @@ def _describe(values):
 
 
 def analyze(
-    score_snapshot: str | Path = "docs/_static/neuralbench-results-data.json",
-    output_dir: str | Path = "results/controls/public_benchmark",
-    task_configs: str | Path = "neuralbench-repo/neuralbench/tasks/eeg",
+    score_snapshot: str | Path | None = None,
+    output_dir: str | Path | None = None,
+    task_configs: str | Path | None = None,
+    *,
+    config: str | Path | None = None,
 ) -> dict:
     """Summarize the released EEG scores across tasks and model families.
 
@@ -90,6 +92,8 @@ def analyze(
     task_configs : str or pathlib.Path
         Directory containing one task/config.yaml per EEG task, used to label
         dataset families and documented test-set splits.
+    config : str or pathlib.Path
+        Released table dimensions, dataset families and pretraining overlap rules.
 
     Returns
     -------
@@ -99,9 +103,31 @@ def analyze(
         weight to each task's foundation-minus-classic model-group mean. Sensitivity
         analyses vary group aggregation, exclusions, overlap and stratification.
     """
-    output = Path(output_dir)
-    task_configs = Path(task_configs)
-    scores = json.loads(Path(score_snapshot).read_text())
+    defaults: dict[str, str] = {}
+    if None in (score_snapshot, task_configs, output_dir, config):
+        # Python callers that omit an argument use the same defaults as main.py.
+        catalog = yaml.safe_load((SETTINGS / "experiment.yaml").read_text())
+        defaults = catalog["experiments"]["cross_dataset/benchmark_comparisons"][
+            "parameters"
+        ]
+    config_path = (
+        Path(config) if config is not None else SETTINGS.parent / defaults["config"]
+    )
+    protocol = json.loads(config_path.read_text())
+    score_snapshot = Path(
+        score_snapshot if score_snapshot is not None else defaults["score_snapshot"]
+    )
+    output = Path(output_dir if output_dir is not None else defaults["output_dir"])
+    task_configs = Path(
+        task_configs if task_configs is not None else defaults["task_configs"]
+    )
+    aliases = {(a["model"], a["task"]): a for a in protocol["overlap_aliases"]}
+    task_families = {
+        task: (family, rule["study_prefix"])
+        for family, rule in protocol["task_families"].items()
+        for task in rule["tasks"]
+    }
+    scores = json.loads(score_snapshot.read_text())
     registry = {m.cli_name: m for m in MODELS if m.cli_name and m.device == "eeg"}
     categories = {task: cat for cat, tasks in TASK_CATEGORIES.items() for task in tasks}
     model_categories = {entry["name"]: entry["category"] for entry in scores["models"]}
@@ -109,13 +135,11 @@ def analyze(
         group: [model for model, family in model_categories.items() if family == group]
         for group in ("foundation", "classic")
     }
-    if (len(scores["tasks"]), len(groups["foundation"]), len(groups["classic"])) != (
-        36,
-        6,
-        8,
-    ):
+    expected = protocol["expected_counts"]
+    observed = {"tasks": len(scores["tasks"]), **{g: len(m) for g, m in groups.items()}}
+    if expected != observed:
         raise ValueError(
-            "Expected the released score table of 36 EEG tasks, 6 foundation and 8 classic models"
+            f"Expected released EEG score table counts {expected}, found {observed}"
         )
     modeled = groups["foundation"] + groups["classic"]
     for group, names in groups.items():
@@ -134,13 +158,13 @@ def analyze(
         study = task_config["data"]["study"]["source"]["name"]
         split = task_config["data"]["study"]["split"]
         split_stratum, heldout_person, split_source = _split_evidence(split)
-        family = (
-            "HBN"
-            if study == "Shirazi2024Hbn"
-            else ("ERP-CORE" if task_name in ERP_CORE_TASKS else study)
-        )
-        if family == "ERP-CORE" and not study.startswith("Kappenman2021Erp"):
-            raise ValueError(f"Unexpected ERP CORE source {study!r} for {task_name!r}")
+        family = protocol["study_families"].get(study, study)
+        if task_name in task_families:
+            family, study_prefix = task_families[task_name]
+            if not study.startswith(study_prefix):
+                raise ValueError(
+                    f"Unexpected {family} source {study!r} for {task_name!r}"
+                )
         metric = task["metric"]
         higher = METRIC_HIGHER_IS_BETTER[metric]
         if higher == task["lower_is_better"]:
@@ -187,18 +211,16 @@ def analyze(
                 if overlap
                 else "not documented in used registry"
             )
-            if model == "reve" and task_name == "video":
-                if study != "Liu2024Eeg2video" or "Liu2024Eeg" not in (
-                    registry["reve"].pretraining_overlap or ()
+            alias = aliases.get((model, task_name))
+            if alias:
+                if study != alias["task_study"] or alias["registry_study"] not in (
+                    registry[model].pretraining_overlap or ()
                 ):
                     raise ValueError(
-                        "Video task and REVE registry disagree on the SEED-DV alias"
+                        f"Task {task_name!r} and model {model!r} disagree with the configured overlap alias"
                     )
                 overlap = True
-                overlap_source = (
-                    "docs/neuralbench/models/reve.rst and docs/neuralbench/tasks/eeg/video.rst"
-                    "; explicit video/SEED-DV alias"
-                )
+                overlap_source = alias["evidence"]
             if overlap:
                 row["documented_overlap_models"].append(model)
             cell_rows.append(
@@ -241,14 +263,13 @@ def analyze(
                     for m in members
                     if m != drop_model and m in row["normalized_scores"]
                 ]
-                if overlap_filter == "registry_plus_reve_video":
-                    kept = [m for m in kept if m not in row["documented_overlap_models"]]
-                elif overlap_filter == "reve_image_video":
-                    kept = [
-                        m
-                        for m in kept
-                        if not (m == "reve" and row["task"] in ["image", "video"])
-                    ]
+                if overlap_filter:
+                    if overlap_filter.get("exclude_documented_overlap"):
+                        kept = [
+                            m for m in kept if m not in row["documented_overlap_models"]
+                        ]
+                    excluded = overlap_filter.get("exclude_tasks_by_model", {})
+                    kept = [m for m in kept if row["task"] not in excluded.get(m, ())]
                 if kept:
                     group_values[group] = getattr(statistics, group_statistic)(
                         [row["normalized_scores"][m] for m in kept]
@@ -336,8 +357,8 @@ def analyze(
         ),
     )
     overlap_summaries = {
-        mode: summary(rows, overlap_filter=mode)
-        for mode in ["registry_plus_reve_video", "reve_image_video"]
+        label: summary(rows, overlap_filter=rule)
+        for label, rule in protocol["overlap_sensitivities"].items()
     }
     for result in overlap_summaries.values():
         result["change_from_primary_mean"] = result["mean"] - primary["mean"]
@@ -357,7 +378,7 @@ def analyze(
             tasks=len(rows),
             modeled_entries=len(modeled),
             model_categories=groups,
-            baseline_entries=["dummy", "chance", "feature_based"],
+            baseline_entries=protocol["baseline_models"],
             released_cells=len(cell_rows),
             missing_cells=missing,
             complete_modeled_tasks=sum(not row["missing_models"] for row in rows),
@@ -387,7 +408,7 @@ def analyze(
             "Rounded aggregate scores cannot support seed-level or participant-level inference; published standard deviations are retained but never interpreted as confidence intervals.",
             "Current local task YAML metadata are joined by official task name; the score snapshot does not embed dataset IDs, detailed run configuration or its own suite-version stamp.",
             "The official renderer can display mock or real inputs; these outputs analyze the checked-in official public table and do not independently reconstruct its underlying runs.",
-            "Overlap flags are only documented overlap in the specified local registry plus approved REVE video alias, not an exhaustive exclusion of all possible pretraining exposure.",
+            protocol["overlap_caveat"],
             "Missing protocol evidence remains unknown; fine-grained calibration/repeat/output funnel is partial.",
         ],
     )

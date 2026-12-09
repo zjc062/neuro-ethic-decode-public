@@ -1,6 +1,6 @@
-# Install in the separate Python 3.11 pairing environment. The pinned SGM
-# wheel contains the diffusion backend used by the released MindEye2 checkpoints.
-sgm @ git+https://github.com/MedARC-AI/MindEyeV2.git@c1847188200e075b960ad6b87333e51ea17be1b1#subdirectory=src/generative_models
+# Install in the separate Python 3.11 pairing environment. The MindEye2 ICML release of SGM
+# provides the diffusion backend used by the released MindEye2 checkpoints.
+sgm @ git+https://github.com/MedARC-AI/MindEyeV2.git@ICML_release#subdirectory=src/generative_models
 torch==2.1.0
 torchvision==0.16.0
 xformers==0.0.22.post7

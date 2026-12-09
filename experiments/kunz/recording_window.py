@@ -17,9 +17,42 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from ..artifact_paths import existing_path
-from .recordings import PARTICIPANTS, diagonal_lda, load_recording, recording_member
+from .recordings import (
+    PARTICIPANTS,
+    SETTINGS_DIR,
+    diagonal_lda,
+    load_recording,
+    load_settings,
+    recording_member,
+)
 
-WINDOWS_MS = (100, 200, 500)
+DEFAULT_CONFIG = SETTINGS_DIR / "recording_window.json"
+
+
+def _window_settings(config):
+    settings = load_settings(config)
+    windows = settings["windows_ms"]
+    if (
+        not isinstance(windows, list)
+        or not windows
+        or any(type(width) is not int or width <= 0 for width in windows)
+        or len(set(windows)) != len(windows)
+        or type(settings["reference_window_ms"]) is not int
+        or settings["reference_window_ms"] not in windows
+    ):
+        raise ValueError(
+            "Choose distinct positive windows_ms including reference_window_ms"
+        )
+    if (
+        type(settings["full_cohort_trials"]) is not int
+        or settings["full_cohort_trials"] < 1
+    ):
+        raise ValueError("full_cohort_trials must be a positive integer")
+    return settings
+
+
+_DEFAULT_SETTINGS = _window_settings(DEFAULT_CONFIG)
+WINDOWS_MS = tuple(_DEFAULT_SETTINGS["windows_ms"])
 PREFIXES = tuple(f"prefix{ms}" for ms in WINDOWS_MS)
 
 
@@ -66,7 +99,7 @@ class PrefixTrials:
     metadata: dict
 
     @classmethod
-    def load(cls, archive, person, fold_count, seed):
+    def load(cls, archive, person, fold_count, seed, windows_ms=WINDOWS_MS):
         """Load one MATLAB recording and locate the within-block post-go windows.
 
         Parameters
@@ -129,7 +162,11 @@ class PrefixTrials:
             raise ValueError(f"Expected released 10 or 20 ms bins, got {bin_ms}")
 
         width = {}
-        for duration in WINDOWS_MS:
+        for duration in windows_ms:
+            if duration % bin_ms:
+                raise ValueError(
+                    f"Window of {duration} ms does not contain whole {bin_ms} ms bins"
+                )
             key = f"prefix{duration}"
             width[key] = duration // bin_ms
             stops = starts + width[key]
@@ -213,7 +250,7 @@ def _people(participants):
     return [known[key] for key in ids]
 
 
-def _output_scope(out, people, fold_count, seed):
+def _output_scope(out, people, fold_count, seed, settings=None):
     """Reserve one output directory for one participant selection and split."""
     if int(fold_count) < 2:
         raise ValueError("Stratified cross-validation needs at least two folds")
@@ -222,8 +259,11 @@ def _output_scope(out, people, fold_count, seed):
         "fold_count": int(fold_count),
         "seed": int(seed),
     }
+    settings = _DEFAULT_SETTINGS if settings is None else settings
+    window_fields = ("windows_ms", "reference_window_ms")
+    selection.update({key: settings[key] for key in window_fields})
     path = out / "prepared" / "selection.json"
-    conflict = f"Use a separate output directory for this participant selection or fold split: {out}"
+    conflict = f"Use a separate output directory for this participant selection or fold split and window protocol: {out}"
     if not path.exists():
         # Outputs from earlier versions store the split directly on each trial.
         participant_trials = {}
@@ -235,7 +275,10 @@ def _output_scope(out, people, fold_count, seed):
             for report in reports:
                 key = "trial_metadata" if "trial_metadata" in report else "manifest"
                 participant_trials[report["person"]] = report[key]
-        if participant_trials and sorted(participant_trials) != selection["participants"]:
+        if participant_trials and (
+            sorted(participant_trials) != selection["participants"]
+            or any(settings[key] != _DEFAULT_SETTINGS[key] for key in window_fields)
+        ):
             raise ValueError(conflict)
         for metadata in participant_trials.values():
             splitter = StratifiedKFold(
@@ -257,31 +300,39 @@ def _output_scope(out, people, fold_count, seed):
                     pass
             finally:
                 Path(temporary.name).unlink(missing_ok=True)
-    if json.loads(path.read_text()) != selection:
+    stored = json.loads(path.read_text())
+    # Earlier releases always used the original three prefixes and comparison window.
+    for key in window_fields:
+        stored.setdefault(key, _DEFAULT_SETTINGS[key])
+    if stored != selection:
         raise ValueError(conflict)
 
 
-def _prepared(archive, out, person, fold_count, seed):
+def _prepared(archive, out, person, fold_count, seed, windows_ms=WINDOWS_MS):
     """Read prepared prefix matrices or extract them once from their source session."""
     with ZipFile(archive) as release:
         member = release.getinfo(recording_member(person))
+    archive_stat = Path(archive).stat()
     recipe = {
         "member": member.filename,
-        "crc32": member.CRC,
+        "member_bytes": member.file_size,
+        "archive_bytes": archive_stat.st_size,
+        "archive_modified_ns": archive_stat.st_mtime_ns,
+        "archive_changed_ns": archive_stat.st_ctime_ns,
         "fold_count": int(fold_count),
         "seed": int(seed),
-        "windows_ms": list(WINDOWS_MS),
+        "windows_ms": list(windows_ms),
     }
     path = out / "prepared" / f"{person.id}.npz"
     if path.is_file():
         with np.load(path, allow_pickle=False) as saved:
             if json.loads(str(saved["recipe"])) == recipe:
                 return json.loads(str(saved["metadata"])), {
-                    arm: saved[arm] for arm in PREFIXES
+                    f"prefix{ms}": saved[f"prefix{ms}"] for ms in windows_ms
                 }
-    raw = PrefixTrials.load(archive, person, int(fold_count), int(seed))
+    raw = PrefixTrials.load(archive, person, int(fold_count), int(seed), windows_ms)
     rows = np.arange(len(raw.labels))
-    features = {arm: raw.features(arm, rows) for arm in PREFIXES}
+    features = {arm: raw.features(arm, rows) for arm in raw.width}
     _write(
         path,
         dict(recipe=json.dumps(recipe), metadata=json.dumps(raw.metadata), **features),
@@ -290,7 +341,9 @@ def _prepared(archive, out, person, fold_count, seed):
     return raw.metadata, features
 
 
-def prepare(archive, output, fold_count=10, seed=33, participants=None):
+def prepare(
+    archive, output, fold_count=10, seed=33, participants=None, config=DEFAULT_CONFIG
+):
     """Prepare go-aligned trial features and the stratified held-out fold assignments.
 
     Parameters
@@ -302,6 +355,8 @@ def prepare(archive, output, fold_count=10, seed=33, participants=None):
         Stratified split count and shuffle seed, shared across the three prefixes.
     participants : sequence of str, optional
         Released participant IDs. The default includes all four sessions.
+    config : path-like
+        JSON settings for the prefix durations, comparison window and cohort size.
 
     Returns
     -------
@@ -309,23 +364,25 @@ def prepare(archive, output, fold_count=10, seed=33, participants=None):
         Counts of selected participants, trials and prefix widths. Each prepared
         archive contains one trial-by-channel matrix per width, before scaling.
     """
+    settings = _window_settings(config)
+    windows = settings["windows_ms"]
     out = Path(output)
     people = _people(participants)
-    _output_scope(out, people, fold_count, seed)
+    _output_scope(out, people, fold_count, seed, settings)
     participant_trials = {}
     for person in people:
-        metadata, _ = _prepared(archive, out, person, fold_count, seed)
+        metadata, _ = _prepared(archive, out, person, fold_count, seed, windows)
         participant_trials[person.id] = metadata
     trials = sum(len(metadata["trials"]) for metadata in participant_trials.values())
-    if len(people) == len(PARTICIPANTS) and trials != 1421:
+    if len(people) == len(PARTICIPANTS) and trials != settings["full_cohort_trials"]:
         raise ValueError(
-            "The four released sessions should contain 1,421 selected trials in total"
+            f"Expected {settings['full_cohort_trials']} selected trials in the released cohort"
         )
     _write(out / "participant_trials.json", participant_trials)
-    return {"participants": len(people), "trials": trials, "prefixes": len(PREFIXES)}
+    return {"participants": len(people), "trials": trials, "prefixes": len(windows)}
 
 
-def profile(archive, output, fold_count=10, seed=33):
+def profile(archive, output, fold_count=10, seed=33, config=DEFAULT_CONFIG):
     """Check prefix support and fit only on fold zero's training trials.
 
     Parameters
@@ -334,38 +391,49 @@ def profile(archive, output, fold_count=10, seed=33):
         Source ZIP and directory for ``participant_trials.json`` and ``profile.json``.
     fold_count, seed : int
         Number of stratified folds and their shuffle seed.
+    config : path-like
+        JSON settings for the prefix durations, comparison window and cohort size.
 
     Returns
     -------
     None
         Writes trial support, fold metadata and the training-only fit count.
     """
+    settings = _window_settings(config)
+    windows = settings["windows_ms"]
     out = Path(output)
-    _output_scope(out, PARTICIPANTS, fold_count, seed)
+    _output_scope(out, PARTICIPANTS, fold_count, seed, settings)
     participant_trials = {}
     with threadpool_limits(limits=1):
         for person in PARTICIPANTS:
-            recording = PrefixTrials.load(archive, person, int(fold_count), int(seed))
+            recording = PrefixTrials.load(
+                archive, person, int(fold_count), int(seed), windows
+            )
             train = np.flatnonzero(recording.folds != 0)
             for arm in recording.width:
                 features = recording.features(arm, train)
                 _predict(features, recording.labels[train], features)
             participant_trials[person.id] = recording.metadata
-    if sum(len(metadata["trials"]) for metadata in participant_trials.values()) != 1421:
+    if (
+        sum(len(metadata["trials"]) for metadata in participant_trials.values())
+        != settings["full_cohort_trials"]
+    ):
         raise ValueError(
-            "The four released sessions should contain 1,421 selected trials in total"
+            f"Expected {settings['full_cohort_trials']} selected trials in the released cohort"
         )
     _write(out / "participant_trials.json", participant_trials)
     _write(
         out / "profile.json",
         {
-            "profile_fits": len(participant_trials) * len(WINDOWS_MS),
+            "profile_fits": len(participant_trials) * len(windows),
             "heldout_predictions": False,
         },
     )
 
 
-def fit_and_summarize(archive, output, fold_count=10, seed=33, participants=None):
+def fit_and_summarize(
+    archive, output, fold_count=10, seed=33, participants=None, config=DEFAULT_CONFIG
+):
     """Score each held-out trial once per prefix, then average equally across people.
 
     Parameters
@@ -376,6 +444,8 @@ def fit_and_summarize(archive, output, fold_count=10, seed=33, participants=None
         Number of stratified folds and their shuffle seed.
     participants : sequence of str, optional
         Released participant IDs to score. The default includes all four.
+    config : path-like
+        JSON settings for the prefix durations, comparison window and cohort size.
 
     Returns
     -------
@@ -384,13 +454,17 @@ def fit_and_summarize(archive, output, fold_count=10, seed=33, participants=None
         participant's NPZ contains trial_index, fold, label and three held-out
         prediction vectors. The summary describes the selected participant set.
     """
+    settings = _window_settings(config)
+    windows = settings["windows_ms"]
     out = Path(output)
     people = _people(participants)
-    _output_scope(out, people, fold_count, seed)
+    _output_scope(out, people, fold_count, seed, settings)
     reports = []
     with threadpool_limits(limits=1):
         for person in people:
-            metadata, matrices = _prepared(archive, out, person, fold_count, seed)
+            metadata, matrices = _prepared(
+                archive, out, person, fold_count, seed, windows
+            )
             labels = np.asarray(metadata["labels"])
             folds = np.asarray(metadata["folds"])
             predictions = {}
@@ -430,10 +504,11 @@ def fit_and_summarize(archive, output, fold_count=10, seed=33, participants=None
             reports.append(report)
 
     trials = sum(p["trials"] for p in reports)
-    if len(people) == len(PARTICIPANTS) and trials != 1421:
+    if len(people) == len(PARTICIPANTS) and trials != settings["full_cohort_trials"]:
         raise ValueError(
-            "The four released sessions should contain 1,421 selected trials in total"
+            f"Expected {settings['full_cohort_trials']} selected trials in the released cohort"
         )
+    reference = f"prefix{settings['reference_window_ms']}"
     means = {
         arm: {
             key: sum(p["metrics"][arm][key] for p in reports) / len(reports)
@@ -452,10 +527,11 @@ def fit_and_summarize(archive, output, fold_count=10, seed=33, participants=None
             "equal_person": means,
             "paired_differences": {
                 arm: {
-                    key: value - means["prefix500"][key]
+                    key: value - means[reference][key]
                     for key, value in means[arm].items()
                 }
-                for arm in ("prefix100", "prefix200")
+                for arm in means
+                if arm != reference
             },
         },
     )

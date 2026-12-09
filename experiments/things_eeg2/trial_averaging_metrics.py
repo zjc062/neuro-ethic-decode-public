@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
-import hashlib
 import statistics
 from copy import deepcopy
+from pathlib import Path
 
 import numpy as np
 
+from . import retrieval
+
+_RETRIEVAL_SETTINGS = (
+    Path(__file__).resolve().parents[2] / "settings/configs/things_eeg2/retrieval.json"
+)
 VARIANTS = ("aligned", "pairing_control", "no_eeg_prior")
 
 
@@ -26,10 +31,6 @@ def unit(x):
     """
     x = np.asarray(x, np.float32)
     return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-12)
-
-
-def _digest(value):
-    return hashlib.sha256(str(value).encode()).hexdigest()
 
 
 def grouped_queries(singles, fours, images=200):
@@ -93,49 +94,17 @@ def grouped_queries(singles, fours, images=200):
     return {1: singles, 2: pairs, 4: fours}
 
 
-def derangement(queries, seed=33):
-    """Assign each query a different image's prediction within its session stratum.
-
-    Parameters
-    ----------
-    queries : list of dict
-        Trial groups for one participant, split and repetition count.
-    seed : int
-        Published seed used to order candidate within-stratum rotations.
-
-    Returns
-    -------
-    numpy.ndarray
-        Integer donor prediction row for each recipient query.
-    """
-    source = np.arange(len(queries))
-    groups = {}
-    for i, q in enumerate(queries):
-        groups.setdefault(q["session_signature"], []).append(i)
-    for signature, indices in groups.items():
-        indices = np.array(
-            sorted(
-                indices, key=lambda i: (queries[i]["stimulus_id"], queries[i]["query_id"])
-            )
-        )
-        target = np.array([queries[i]["target_column"] for i in indices])
-        offsets = sorted(
-            range(1, len(indices)),
-            key=lambda n: _digest(f"{seed}|pairing|{signature}|{n}"),
-        )
-        for offset in offsets:
-            moved = np.roll(indices, offset)
-            if np.all(target != np.array([queries[i]["target_column"] for i in moved])):
-                source[indices] = moved
-                break
-        else:
-            raise ValueError("No within-session-signature image derangement exists.")
-    if len(np.unique(source)) != len(source):
-        raise ValueError("Pairing control must be a permutation.")
-    return source
+def derangement(queries, seed=None):
+    """Apply the retrieval model's within-session pairing rule to a repetition group."""
+    if seed is None:
+        seed = retrieval.read_json(_RETRIEVAL_SETTINGS)["seed"]
+    try:
+        return retrieval.derangement({"seed": seed}, queries)
+    except RuntimeError as error:
+        raise ValueError(str(error)) from error
 
 
-def packed_scores(scores, queries, seed=33):
+def packed_scores(scores, queries, seed=None, *, config=_RETRIEVAL_SETTINGS):
     """Build the two matched candidate menus used for rejection.
 
     Parameters
@@ -144,8 +113,8 @@ def packed_scores(scores, queries, seed=33):
         Cosine similarities of shape (queries, 200), in saved gallery order.
     queries : list of dict
         Recipient stimulus identifiers and target columns in score row order.
-    seed : int
-        Published seed used to select the foil removed for each present menu.
+    config : dict
+        Retrieval protocol used by the original R1 and R4 evaluations.
 
     Returns
     -------
@@ -153,19 +122,13 @@ def packed_scores(scores, queries, seed=33):
         Target and foil columns, cosine maxima for the two 199-image menus
         and a flag indicating that the target won its present menu uniquely.
     """
-    if scores.shape != (len(queries), 200) or not np.isfinite(scores).all():
-        raise ValueError("Expected finite scores against the fixed 200-image gallery.")
-    target = np.array([q["target_column"] for q in queries], np.int64)
-    foil = np.array(
-        [
-            (t + 1 + int(_digest(f"{seed}|foil|{q['stimulus_id']}"), 16) % 199) % 200
-            for t, q in zip(target, queries, strict=True)
-        ],
-        np.int64,
-    )
-    columns = np.arange(200)
-    pc = np.stack([columns[columns != f] for f in foil])
-    ac = np.stack([columns[columns != t] for t in target])
+    config = retrieval.load_retrieval_config(config)
+    size = config["gallery_size"]
+    if scores.shape != (len(queries), size) or not np.isfinite(scores).all():
+        raise ValueError(f"Expected finite scores against the {size}-image gallery.")
+    if seed is not None:
+        config = dict(config, seed=seed)
+    target, foil, pc, ac = retrieval.d05_columns(config, queries)
     present, absent = np.take_along_axis(scores, pc, 1), np.take_along_axis(scores, ac, 1)
     maximum = present.max(1)
     unique = (present == maximum[:, None]).sum(1) == 1
@@ -179,7 +142,7 @@ def packed_scores(scores, queries, seed=33):
     )
 
 
-def threshold_from_calibration(absent):
+def threshold_from_calibration(absent, false_acceptance_rate=None):
     """Calibrate the strict acceptance cutoff from the absent-image condition.
 
     Parameters
@@ -190,9 +153,13 @@ def threshold_from_calibration(absent):
     Returns
     -------
     float
-        Higher 95th percentile of the calibration maxima.
+        Higher quantile at one minus the calibration false acceptance rate.
     """
-    return float(np.quantile(absent, 0.95, method="higher"))
+    if false_acceptance_rate is None:
+        false_acceptance_rate = retrieval.read_json(_RETRIEVAL_SETTINGS)[
+            "calibration_absent_far"
+        ]
+    return float(np.quantile(absent, 1 - false_acceptance_rate, method="higher"))
 
 
 def metrics(scores, packed, threshold):
@@ -238,7 +205,7 @@ def metrics(scores, packed, threshold):
     )
 
 
-def summarize(rows):
+def summarize(rows, config=_RETRIEVAL_SETTINGS):
     """Aggregate image-level retrieval across the fixed ten-person cohort.
 
     Parameters
@@ -254,10 +221,13 @@ def summarize(rows):
         participant effects. The primary effect is the equal-person mean
         difference in correct-retained yield between aligned R4 and R1.
     """
-    if len(rows) != 90 or {(r["subject"], r["repeats"], r["variant"]) for r in rows} != {
-        (s, r, v) for s in range(1, 11) for r in (1, 2, 4) for v in VARIANTS
-    }:
-        raise ValueError("Incomplete E2 condition grid.")
+    config = retrieval.load_retrieval_config(config)
+    subjects = config["subjects"]
+    size = config["gallery_size"]
+    if len(rows) != len(subjects) * 3 * len(VARIANTS) or {
+        (r["subject"], r["repeats"], r["variant"]) for r in rows
+    } != {(s, r, v) for s in subjects for r in (1, 2, 4) for v in VARIANTS}:
+        raise ValueError("Incomplete participant, repetition and control grid.")
     summaries = []
     metric_names = (
         "closed_top1",
@@ -295,7 +265,7 @@ def summarize(rows):
                 )
             )
     effects = []
-    for subject in range(1, 11):
+    for subject in subjects:
         selected = {
             (r["repeats"], r["variant"]): r for r in rows if r["subject"] == subject
         }
@@ -316,8 +286,8 @@ def summarize(rows):
     primary = statistics.mean(r["correct_retained_yield_R4_minus_R1"] for r in effects)
     return dict(
         status="complete",
-        participants=10,
-        seed=33,
+        participants=len(subjects),
+        seed=config["seed"],
         new_training=False,
         repeats=[1, 2, 4],
         rows=rows,
@@ -325,12 +295,12 @@ def summarize(rows):
         participant_effects=effects,
         primary_mean_R4_minus_R1=primary,
         **{"test/correct_retained_yield_R4_minus_R1": primary},
-        units="10 participants sharing 200 images; 4/2/1 queries per image. Equal repeats within image, images within person, then people.",
-        thresholds="Each participant/repetition/control CAL absent higher q95; strict greater than. Nominal CAL criterion, not guaranteed TEST FAR.",
+        units=f"{len(subjects)} participants sharing {size} images; 4/2/1 queries per image. Equal repeats within image, images within person, then people.",
+        thresholds=f"Each participant/repetition/control CAL absent higher q{100 * (1 - config['calibration_absent_far']):g}; strict greater than. Nominal CAL criterion, not guaranteed TEST FAR.",
         limitations=[
             "Exploratory reuse of previously inspected TEST support and R1/R4 endpoints.",
             "No population uncertainty or significance test; no new independent people.",
-            "Target absent means removed from a fixed 199-item candidate menu, not absence of intent.",
+            f"Target absent means removed from a fixed {size - 1}-item candidate menu, not absence of intent.",
             "RSVP responses can contain neighboring-stimulus information; pairing control is evaluation-only.",
             "R2 uses the same original four trials, grouped into two cross-session pairs; no new acquisition.",
         ],

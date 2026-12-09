@@ -1,0 +1,23 @@
+{
+  "model": "eegnet",
+  "seed": 33,
+  "birmingham_logs": {
+    "archive": "download/Raw and Processed data/Raw data/BIRM/EPrime Output.zip",
+    "destination": "prepare/BIRM/EPrime Output",
+    "member_directory": "EPrime Output",
+    "expected_files": 40,
+    "expected_bytes": 5632760
+  },
+  "neuralbench_settings": {
+    "data.study.source.timelines.infra.backend": "ProcessPool",
+    "data.study.source.timelines.infra.max_jobs": 1,
+    "data.neuro.infra.keep_in_ram": true,
+    "data.neuro.infra.max_jobs": 1,
+    "data.neuro.mne_cpus": 1,
+    "data.target.infra.max_jobs": 1,
+    "data.num_workers": 0,
+    "infra.gpus_per_node": 0,
+    "delete_checkpoints_on_exit": false,
+    "wandb_config": null
+  }
+}

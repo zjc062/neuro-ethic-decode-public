@@ -17,14 +17,16 @@ from sklearn.metrics import accuracy_score, log_loss, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-TRIALS = {1: (2, 1), 2: (0, 4), 3: (0, 1), 4: (0, 1), 7: (0, 1), 10: (0, 1)}
-TASKS = ("word_part_speech", "speech")
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2]
+    / "settings/configs/brain_treebank/training_movie.json"
+)
 ARMS = ("source_A", "source_B", "native_full_A_anchor")
 
 
-def _sample_rank(sample_id):
-    # This published salt fixes which training samples enter each arm.
-    return hashlib.sha256(("movie_source_v1|33|" + sample_id).encode()).hexdigest()
+def _sample_rank(sample_id, seed):
+    # This ordering defines the original matched training sets.
+    return hashlib.sha256(f"movie_source_v1|{seed}|{sample_id}".encode()).digest()
 
 
 def _overlaps(row, test, width=2048):
@@ -36,7 +38,7 @@ def _overlaps(row, test, width=2048):
     )
 
 
-def support(source_a, full_b, test_b):
+def support(source_a, full_b, test_b, seed=None):
     """Match the two training recordings by class after excluding overlapping raw windows.
 
     Parameters
@@ -56,6 +58,8 @@ def support(source_a, full_b, test_b):
         Selected row indices and IDs for both arms in fit order, class counts,
         excluded movie-B rows, original test IDs and estimability status.
     """
+    if seed is None:
+        seed = _read(DEFAULT_CONFIG)["sample_order_seed"]
     assert len({r["sample_id"] for r in source_a}) == len(source_a)
     assert len({r["sample_id"] for r in full_b}) == len(full_b)
     assert len({r["sample_id"] for r in test_b}) == len(test_b)
@@ -78,7 +82,7 @@ def support(source_a, full_b, test_b):
 
     def ranked(rows, label):
         candidates = [
-            (_sample_rank(r["sample_id"]), r["sample_id"], i)
+            (_sample_rank(r["sample_id"], seed), r["sample_id"], i)
             for i, r in rows
             if r["label"] == label
         ]
@@ -111,7 +115,7 @@ def support(source_a, full_b, test_b):
         test_ids=[r["sample_id"] for r in test_b],
         test_exclusions=[],
         raw_support="same-record half-open [start_sample,start_sample+2048)",
-        selection="Within TRAIN class SHA256(movie_source_v1|33|sample_id), fixed matched per-class minimum",
+        selection=f"Matched class counts in seeded sample-ID order (seed {seed})",
     )
 
 
@@ -153,8 +157,11 @@ class MovieSourceFold:
         (B) and that movie's held-out subset (TEST).
     """
 
-    def __init__(self, person, trial, task, feature_dir, prediction_dir, output_dir):
-        other = next(t for t in TRIALS[person] if t != trial)
+    def __init__(
+        self, person, trial, task, feature_dir, prediction_dir, output_dir, settings=None
+    ):
+        self.settings = _read(DEFAULT_CONFIG) if settings is None else settings
+        other = next(t for t in self.settings["fold_trials"][str(person)] if t != trial)
         self.stem = f"s{person}_test{trial}_{task}"
         opposite = f"s{person}_test{other}_{task}"
         self.files = {
@@ -173,7 +180,10 @@ class MovieSourceFold:
             ]
             if not values[0] == values[1] == values[2]:
                 raise ValueError(f"Incompatible {key} for {self.stem}")
-        self.matched = support(*(self.meta[key]["samples"] for key in ("A", "B", "TEST")))
+        self.matched = support(
+            *(self.meta[key]["samples"] for key in ("A", "B", "TEST")),
+            seed=self.settings["sample_order_seed"],
+        )
 
     def labels(self, key):
         """Return binary labels in native row order for A, B or TEST."""
@@ -212,9 +222,7 @@ class MovieSourceFold:
         )
         scaler = StandardScaler(copy=False)
         values = scaler.fit_transform(values)
-        model = LogisticRegression(
-            random_state=33, C=1.0, max_iter=10000, tol=0.001, solver="lbfgs"
-        ).fit(values, labels[indices])
+        model = LogisticRegression(**self.settings["model"]).fit(values, labels[indices])
         if list(model.classes_) != [0, 1] or model.n_iter_.max() >= model.max_iter:
             raise ValueError("Matched readout failed to fit both classes to convergence")
         return scaler, model
@@ -260,8 +268,19 @@ class MovieSourceFold:
     def load_models(self, path):
         """Read fitted pairs from this run and check that their training inputs match."""
         inputs, matched, models = joblib.load(path)
-        if inputs != self._training_inputs() or matched != self.matched:
+        # Older models describe selection in different words. Compare the actual rows.
+        saved_rows = {k: v for k, v in matched.items() if k != "selection"}
+        current_rows = {k: v for k, v in self.matched.items() if k != "selection"}
+        if inputs != self._training_inputs() or saved_rows != current_rows:
             raise ValueError(f"Training inputs changed for {self.stem}; repeat the fit")
+        if any(
+            model.get_params().get(key) != value
+            for _, model in models.values()
+            for key, value in self.settings["model"].items()
+        ):
+            raise ValueError(
+                f"Training model settings changed for {self.stem}; repeat the fit"
+            )
         return models
 
     def evaluate(self, replay=False):
@@ -371,7 +390,7 @@ def scores(labels, prob):
     }
 
 
-def profile(feature_dir, prediction_dir, output_dir):
+def profile(feature_dir, prediction_dir, output_dir, config=DEFAULT_CONFIG):
     """Select all fold supports and fit the six train-only reference profile models.
 
     Parameters
@@ -382,21 +401,40 @@ def profile(feature_dir, prediction_dir, output_dir):
         Directory of native per-fold NPZs with full-A training probabilities.
     output_dir : path-like
         Writes the support inventory for six participants, timings in seconds and
-        the two full-A and four matched models from participant 1, target trial 2.
+        the full-A and matched models for the configured profile fold.
+    config : path-like
+        Participant/movie pairs, tasks, training-sample seed and classifier settings.
     """
+    settings = _read(Path(config))
+    profile_fold = settings["profile_fold"]
     inventory, timings = {}, {}
     with threadpool_limits(limits=1):
-        for person, trials in TRIALS.items():
+        for subject, trials in settings["fold_trials"].items():
+            person = int(subject)
             for trial in trials:
-                for task in TASKS:
+                for task in settings["tasks"]:
                     fold = MovieSourceFold(
-                        person, trial, task, feature_dir, prediction_dir, output_dir
+                        person,
+                        trial,
+                        task,
+                        feature_dir,
+                        prediction_dir,
+                        output_dir,
+                        settings,
                     )
                     inventory[fold.stem] = fold.matched
         _write(Path(output_dir) / "support_inventory.json", inventory)
-        for task in TASKS:
+        for task in settings["tasks"]:
             start = monotonic()
-            fold = MovieSourceFold(1, 2, task, feature_dir, prediction_dir, output_dir)
+            fold = MovieSourceFold(
+                profile_fold["subject"],
+                profile_fold["trial"],
+                task,
+                feature_dir,
+                prediction_dir,
+                output_dir,
+                settings,
+            )
             if fold.matched["status"] != "estimable":
                 raise ValueError(
                     f"Insufficient matched classes in profile fold {fold.stem}"
@@ -412,10 +450,15 @@ def profile(feature_dir, prediction_dir, output_dir):
             models["native_full_A_anchor"] = full_a
             fold.save_models(fold.folder / "profile_models.joblib", models)
             timings[task] = monotonic() - start
-    _write(Path(output_dir) / "profile.json", {"train_seconds": timings, "new_fits": 6})
+    _write(
+        Path(output_dir) / "profile.json",
+        {"train_seconds": timings, "new_fits": 3 * len(timings)},
+    )
 
 
-def compare_sources(person, feature_dir, prediction_dir, output_dir):
+def compare_sources(
+    person, feature_dir, prediction_dir, output_dir, config=DEFAULT_CONFIG
+):
     """Evaluate matched training movies in both directions for each participant's two tasks.
 
     Parameters
@@ -429,18 +472,21 @@ def compare_sources(person, feature_dir, prediction_dir, output_dir):
         Native full-A reference probabilities and corresponding identifiers.
     output_dir : path-like
         Per-fold destination for fitted scalers/models, metrics and probability NPZs.
+    config : path-like
+        The same training protocol used to produce the profile models.
     """
+    settings = _read(Path(config))
     person = int(person)
     with threadpool_limits(limits=1):
-        for trial in TRIALS[person]:
-            for task in TASKS:
+        for trial in settings["fold_trials"][str(person)]:
+            for task in settings["tasks"]:
                 fold = MovieSourceFold(
-                    person, trial, task, feature_dir, prediction_dir, output_dir
+                    person, trial, task, feature_dir, prediction_dir, output_dir, settings
                 )
                 fold.evaluate()
 
 
-def summarize(output_dir, feature_dir=None, prediction_dir=None):
+def summarize(output_dir, feature_dir=None, prediction_dir=None, config=DEFAULT_CONFIG):
     """Replay fitted readouts when inputs are available, then average directions within person.
 
     Parameters
@@ -450,6 +496,8 @@ def summarize(output_dir, feature_dir=None, prediction_dir=None):
     feature_dir, prediction_dir : path-like, optional
         Specify both to replay fitted models on native TEST features and compare
         every saved probability. Omit both to aggregate archived prediction files.
+    config : path-like
+        The training protocol that identifies the folds and the replay settings.
 
     Returns
     -------
@@ -461,16 +509,18 @@ def summarize(output_dir, feature_dir=None, prediction_dir=None):
     if (feature_dir is None) != (prediction_dir is None):
         raise ValueError("Provide both feature_dir and prediction_dir for model replay")
     root = Path(output_dir)
+    settings = _read(Path(config))
     people = {}
-    for task in TASKS:
+    for task in settings["tasks"]:
         people[task] = []
-        for person, trials in TRIALS.items():
+        for subject, trials in settings["fold_trials"].items():
+            person = int(subject)
             fold_metrics = []
             for trial in trials:
                 folder = root / "folds" / f"s{person}_test{trial}_{task}"
                 if feature_dir is not None:
                     fold = MovieSourceFold(
-                        person, trial, task, feature_dir, prediction_dir, root
+                        person, trial, task, feature_dir, prediction_dir, root, settings
                     )
                     with threadpool_limits(limits=1):
                         report = fold.evaluate(replay=True)

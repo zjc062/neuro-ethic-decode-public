@@ -1,6 +1,6 @@
 """MindEye2 image sampling for a single participant, donor and recipient seed.
 
-Adapted from MedARC MindEye2 unCLIP reconstruction at c184718 (MIT).
+Adapted from MedARC MindEye2 unCLIP reconstruction (MIT).
 """
 
 import torch

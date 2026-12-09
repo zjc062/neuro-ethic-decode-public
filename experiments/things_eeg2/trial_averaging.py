@@ -18,7 +18,7 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 import numpy as np
 
-from . import trials_path
+from . import retrieval, trials_path
 from .trial_averaging_metrics import (
     VARIANTS,
     derangement,
@@ -29,6 +29,9 @@ from .trial_averaging_metrics import (
     threshold_from_calibration,
     unit,
 )
+
+_REPOSITORY = Path(__file__).resolve().parents[2]
+_SETTINGS = _REPOSITORY / "settings/configs/things_eeg2/trial_averaging.json"
 
 
 def _save_json(path, value):
@@ -216,6 +219,10 @@ class Participant:
     cache_dir: Path
     trial_dir: Path
     report_dir: Path
+    training_config: Path
+    retrieval_config: dict
+    inference_batch_size: int
+    calibration_check_queries: dict
 
     def queries(self):
         """Return R1/R2/R4 query groups for the calibration and held-out images."""
@@ -226,6 +233,7 @@ class Participant:
         ):
             raise ValueError("Trial rows must match the ordered 200-Hz EEG epochs.")
         queries = {}
+        size = self.retrieval_config["gallery_size"]
         for split in ("calibration", "test"):
             singles, fours = [
                 json.loads((self.model_dir / f"{split}_R{r}_queries.json").read_text())
@@ -233,11 +241,11 @@ class Participant:
             ]
             gallery = _records(self.model_dir / f"{split}_gallery.csv")
             images = [g["stimulus_id"] for g in gallery]
-            if len(set(images)) != 200 or images != [q["stimulus_id"] for q in fours]:
+            if len(set(images)) != size or images != [q["stimulus_id"] for q in fours]:
                 raise ValueError(
                     "Endpoint queries and the fixed gallery must have the same image order."
                 )
-            queries[split] = grouped_queries(singles, fours)
+            queries[split] = grouped_queries(singles, fours, images=size)
             for q in fours:
                 if int(q["subject"]) != self.subject:
                     raise ValueError("Participant mismatch in retrieval query.")
@@ -318,18 +326,19 @@ class Participant:
             self.model_dir / "training_complete.json",
             device,
             subject=self.subject,
+            training_config=self.training_config,
         )
         epochs = self.epochs()
 
         def predict(query_list):
             output_batches = []
             with torch.inference_mode():
-                for start in range(0, len(query_list), 64):
+                for start in range(0, len(query_list), self.inference_batch_size):
                     # Average the EEG before the nonlinear encoder, in native float32 order.
                     batch = np.stack(
                         [
                             epochs[q["epoch_rows"]].mean(axis=0)
-                            for q in query_list[start : start + 64]
+                            for q in query_list[start : start + self.inference_batch_size]
                         ]
                     )
                     if not np.isfinite(batch).all():
@@ -342,13 +351,16 @@ class Participant:
         endpoint_scores = {}
         packed_by_condition = {}
         gallery = prior = None
+        size = self.retrieval_config["gallery_size"]
         for r in (1, 4):
             for variant in VARIANTS:
                 with np.load(
                     self.model_dir / f"{split}_R{r}_{variant}.npz", allow_pickle=False
                 ) as saved:
                     scores = saved["full_scores"]
-                    packed = packed_scores(scores, queries[r])
+                    packed = packed_scores(
+                        scores, queries[r], config=self.retrieval_config
+                    )
                     if not np.array_equal(
                         saved["target"], packed["target"]
                     ) or not np.array_equal(
@@ -359,7 +371,7 @@ class Participant:
                         )
                     packed_by_condition[r, variant] = packed
                     pairing = (
-                        derangement(queries[r])
+                        derangement(queries[r], self.retrieval_config["seed"])
                         if variant == "pairing_control"
                         else np.arange(len(scores))
                     )
@@ -369,7 +381,7 @@ class Participant:
                         )
                     if variant == "aligned":
                         g = saved["gallery_embeddings"]
-                        if g.shape != (200, 512) or (
+                        if g.shape != (size, 512) or (
                             gallery is not None and not np.array_equal(gallery, g)
                         ):
                             raise ValueError(
@@ -377,7 +389,7 @@ class Participant:
                             )
                         gallery = g
                         if split == "calibration":
-                            count = 8 if r == 1 else 4
+                            count = self.calibration_check_queries[str(r)]
                             expected = saved["query_embeddings"][:count]
                             if not np.allclose(
                                 predict(queries[r][:count]),
@@ -391,7 +403,7 @@ class Participant:
                     if r == 1 and variant == "no_eeg_prior":
                         embeddings = saved["query_embeddings"]
                         if (
-                            embeddings.shape != (800, 512)
+                            embeddings.shape != (size * 4, 512)
                             or not (embeddings == embeddings[:1]).all()
                         ):
                             raise ValueError(
@@ -405,14 +417,14 @@ class Participant:
                     endpoint_scores[r, variant] = scores
         r2_predictions = predict(queries[2])
 
-        paired = derangement(queries[2])
+        paired = derangement(queries[2], self.retrieval_config["seed"])
         for variant, embedding in (
             ("aligned", r2_predictions),
             ("pairing_control", r2_predictions[paired]),
             ("no_eeg_prior", np.repeat(prior, len(r2_predictions), axis=0)),
         ):
             scores = embedding @ gallery.T
-            packed = packed_scores(scores, queries[2])
+            packed = packed_scores(scores, queries[2], config=self.retrieval_config)
             endpoint_scores[2, variant] = scores
             packed_by_condition[2, variant] = packed
             path = output / f"{split}_R2_{variant}.npz"
@@ -444,7 +456,10 @@ class Participant:
                 scores = endpoint_scores[r, variant]
                 packed = packed_by_condition[r, variant]
                 threshold = (
-                    threshold_from_calibration(packed["absent_max"])
+                    threshold_from_calibration(
+                        packed["absent_max"],
+                        self.retrieval_config["calibration_absent_far"],
+                    )
                     if thresholds is None
                     else thresholds[f"R{r}_{variant}"]
                 )
@@ -475,13 +490,21 @@ class Participant:
                             raise ValueError(f"Reused R{r} closed-gallery top-1 changed.")
                 kept = packed["present_correct"] & (packed["present_max"] > threshold)
                 row["per_image_correct_retained_yield"] = (
-                    kept.reshape(200, 4 // r).mean(1).tolist()
+                    kept.reshape(size, 4 // r).mean(1).tolist()
                 )
                 rows.append(row)
         return rows
 
 
-def run(model_root, epochs_root, trial_root, output_dir, device="cpu", report_root=None):
+def run(
+    model_root,
+    epochs_root,
+    trial_root,
+    output_dir,
+    device="cpu",
+    report_root=None,
+    config=_SETTINGS,
+):
     """Evaluate the within-person effect of one, two and four EEG repetitions.
 
     Parameters
@@ -503,6 +526,8 @@ def run(model_root, epochs_root, trial_root, output_dir, device="cpu", report_ro
     report_root : str or pathlib.Path, optional
         Parent of seed-33 participant directories containing pretrained_results.json.
         Defaults to model_root, as produced by the public matched fine-tuning experiment.
+    config : str or pathlib.Path
+        Trial averaging settings, including the training configuration and inference batch size.
 
     Returns
     -------
@@ -512,22 +537,34 @@ def run(model_root, epochs_root, trial_root, output_dir, device="cpu", report_ro
     """
     import torch
 
+    settings = retrieval.read_json(config)
+    training = _REPOSITORY / settings["training_config"]
+    base = retrieval.read_json(_REPOSITORY / retrieval.read_json(training)["base_config"])
+    batch_size = settings["inference_batch_size"]
+    checks = settings["calibration_check_queries"]
+    if batch_size < 1 or any(checks[str(r)] < 1 for r in (1, 4)):
+        raise ValueError(
+            "Inference batch size and calibration check counts must be positive"
+        )
+    seed_dir = f"seed-{base['seed']}"
     with _output_destination(output_dir) as staged:
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.benchmark = False
         torch.backends.cudnn.deterministic = True
         inputs, queries, thresholds = {}, {}, {}
-        for subject in range(1, 11):
+        for subject in base["subjects"]:
             sub = f"sub-{subject:02d}"
             person = Participant(
                 subject,
-                Path(model_root) / "seed-33" / sub / "pretrained",
+                Path(model_root) / seed_dir / sub / "pretrained",
                 Path(epochs_root) / sub,
                 Path(trial_root) / sub,
-                Path(model_root if report_root is None else report_root)
-                / "seed-33"
-                / sub,
+                Path(model_root if report_root is None else report_root) / seed_dir / sub,
+                training,
+                base,
+                batch_size,
+                checks,
             )
             inputs[subject] = person
             queries[subject] = person.queries()
@@ -558,6 +595,6 @@ def run(model_root, epochs_root, trial_root, output_dir, device="cpu", report_ro
                 destination / "test.json", dict(subject=subject, split="test", rows=rows)
             )
             tested.extend(rows)
-        result = summarize(tested)
+        result = summarize(tested, base)
         _save_json(staged / "summary.json", result)
     return result

@@ -7,7 +7,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-DEFAULT_PREVALENCES = tuple(sorted({0.01, *(i / 20 for i in range(21))}))
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2]
+    / "settings/configs/things_eeg2/target_presence.json"
+)
 
 
 @dataclass(frozen=True)
@@ -36,7 +39,9 @@ class MenuCounts:
     wrong_absent: int
 
     @classmethod
-    def from_row(cls, row: dict[str, str]) -> "MenuCounts":
+    def from_row(
+        cls, row: dict[str, str], expected_queries: int | None = None
+    ) -> "MenuCounts":
         """Read one participant and repetition condition from the reliability table.
 
         Parameters
@@ -44,6 +49,8 @@ class MenuCounts:
         row : dict of str to str
             CSV fields containing evaluated, accepted, rejected and missing
             counts for the two matched candidate menus.
+        expected_queries : int, optional
+            Number of evaluation queries for this repetition condition.
 
         Returns
         -------
@@ -59,11 +66,10 @@ class MenuCounts:
             int(row["absent_accepted_n"]),
         )
         n = counts.queries
-        if (
-            counts.repeats not in (1, 4)
-            or n != 800 // counts.repeats
-            or int(row["n_absent"]) != n
-        ):
+        if expected_queries is None:
+            query_counts = json.loads(DEFAULT_CONFIG.read_text())["query_counts"]
+            expected_queries = query_counts.get(str(counts.repeats))
+        if n <= 0 or n != expected_queries or int(row["n_absent"]) != n:
             raise ValueError("Unexpected query count for this repetition condition")
         if int(row["present_missing_n"]) or int(row["absent_missing_n"]):
             raise ValueError("Candidate menus have missing queries")
@@ -124,9 +130,10 @@ def _write_csv(path: Path, rows: list[dict]) -> None:
 def analyze_candidate_presence(
     counts: str | Path,
     output_dir: str | Path,
-    subjects: Sequence[int] = tuple(range(1, 11)),
-    repeats: Sequence[int] = (1, 4),
-    prevalences: Sequence[float] = DEFAULT_PREVALENCES,
+    subjects: Sequence[int] | None = None,
+    repeats: Sequence[int] | None = None,
+    prevalences: Sequence[float] | None = None,
+    config: str | Path = DEFAULT_CONFIG,
 ) -> dict:
     """Estimate accepted outputs under hypothetical target-presence probabilities.
 
@@ -134,8 +141,8 @@ def analyze_candidate_presence(
     ----------
     counts : str or Path
         Reliability CSV with one row per participant, arm, repetition count
-        and variant. The analysis selects the pretrained, aligned test counts
-        evaluated with each participant and repetition's calibration threshold.
+        and variant. The settings select the test counts for each participant
+        and repetition's calibration threshold.
     output_dir : str or Path
         Destination for per_person.csv, scenarios.csv, protocol.json and summary.json.
     subjects : sequence of int
@@ -145,6 +152,9 @@ def analyze_candidate_presence(
     prevalences : sequence of float
         Hypothetical fractions of menus containing the target. Defaults to
         0 through 1 in steps of 0.05, plus 0.01.
+    config : str or Path
+        JSON specifying the participant and repetition conditions, expected query counts,
+        model and control, and target-presence scenarios.
 
     Returns
     -------
@@ -152,7 +162,13 @@ def analyze_candidate_presence(
         Cohort summary. Each scenario's correctness is the mean expected correct
         count divided by the mean expected accepted count across participants.
     """
-    subjects, repeats, prevalences = tuple(subjects), tuple(repeats), tuple(prevalences)
+    settings = json.loads(Path(config).read_text())
+    query_counts = {
+        int(repeat): count for repeat, count in settings["query_counts"].items()
+    }
+    subjects = tuple(settings["subjects"] if subjects is None else subjects)
+    repeats = tuple(query_counts if repeats is None else repeats)
+    prevalences = tuple(settings["prevalences"] if prevalences is None else prevalences)
     if any(
         not values or len(set(values)) != len(values)
         for values in (subjects, repeats, prevalences)
@@ -160,20 +176,22 @@ def analyze_candidate_presence(
         raise ValueError(
             "Choose nonempty, unique participants, repeats and prevalence scenarios"
         )
-    if set(repeats) - {1, 4} or any(not 0 <= p <= 1 for p in prevalences):
-        raise ValueError("Expected R1/R4 conditions and prevalences in [0, 1]")
+    if set(repeats).difference(query_counts) or any(not 0 <= p <= 1 for p in prevalences):
+        raise ValueError(
+            "Expected configured repetition conditions and prevalences in [0, 1]"
+        )
     expected = {(r, s) for r in repeats for s in subjects}
     cells = {}
     source = Path(counts)
     with source.open(newline="", encoding="utf-8") as stream:
         for row in csv.DictReader(stream):
-            if row["arm"] != "pretrained" or row["variant"] != "aligned":
+            if row["arm"] != settings["arm"] or row["variant"] != settings["variant"]:
                 continue
             key = int(row["repeats"]), int(row["subject"])
             if key in expected:
                 if key in cells:
                     raise ValueError(f"Duplicate repetition/participant cell {key}")
-                cells[key] = MenuCounts.from_row(row)
+                cells[key] = MenuCounts.from_row(row, query_counts[key[0]])
     if cells.keys() != expected:
         raise ValueError(
             f"Missing repetition/participant cells {sorted(expected - cells.keys())}"
@@ -210,11 +228,13 @@ def analyze_candidate_presence(
         scenario_rows=len(aggregate),
         individual_rows=len(individuals),
         highlights=[
-            r for r in aggregate if r["target_present_fraction"] in (0.01, 0.1, 0.5, 1.0)
+            r
+            for r in aggregate
+            if r["target_present_fraction"] in settings["highlight_prevalences"]
         ],
         limitations=[
             "Conditional performance held fixed across prevalence scenarios.",
-            "Both present and absent candidate menus contain 199 images.",
+            f"Both present and absent candidate menus contain {settings['candidates_per_menu']} images.",
             "No observed deployment prevalence or false outputs/hour is estimated.",
             "Repeated queries/images do not increase independent participant count.",
         ],
@@ -228,12 +248,15 @@ def analyze_candidate_presence(
     _write_csv(out / "scenarios.csv", aggregate)
     protocol = dict(
         source=os.path.relpath(source.resolve(), out.resolve()),
-        arm="pretrained",
-        variant="aligned",
+        arm=settings["arm"],
+        variant=settings["variant"],
         subjects=subjects,
         repeats=repeats,
         prevalences=prevalences,
-        thresholds="Existing per-person and repetition target-absent q95 calibration thresholds",
+        thresholds=(
+            f"Existing per-person and repetition target-absent q{settings['calibration_quantile'] * 100:g}"
+            " calibration thresholds"
+        ),
         aggregation="Equal-person expected counts and the ratio of mean correct to mean retained",
         previously_inspected_test=True,
         new_model_calls=0,

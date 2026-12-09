@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import time
 from collections import Counter
@@ -12,7 +11,14 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 import pandas as pd
 
-from . import current_config_paths, feature_images_path, stimulus_splits_path, trials_path
+from . import (
+    archived_checkpoints_match,
+    current_config_paths,
+    feature_images_path,
+    published_selection_key,
+    stimulus_splits_path,
+    trials_path,
+)
 
 
 def read_json(path: str | Path):
@@ -25,10 +31,21 @@ def load_retrieval_config(config: str | Path | dict) -> dict:
     return config if isinstance(config, dict) else read_json(config)
 
 
+def retrieval_training_settings(config: str | Path | dict | None) -> dict:
+    """Read training and summary settings separately from archived EEG preparation records."""
+    if config is None:
+        config = (
+            Path(__file__).resolve().parents[2]
+            / "settings/configs/things_eeg2/retrieval_training.json"
+        )
+    return load_retrieval_config(config)
+
+
 def same_retrieval_config(saved: dict | None, current: dict) -> bool:
     """Check the complete settings, accepting equivalent archived config paths."""
     return saved == current or (
         isinstance(saved, dict)
+        and archived_checkpoints_match(saved, current)
         and current_config_paths(saved) == current_config_paths(current)
     )
 
@@ -50,9 +67,7 @@ def save_json(path, value):
     Path(stream.name).replace(path)
 
 
-def digest(value):
-    """Stable sort key used to reproduce the published stimulus, trial and control selections."""
-    return hashlib.sha256(str(value).encode()).hexdigest()
+digest = published_selection_key
 
 
 def unit(x):
@@ -100,7 +115,7 @@ def load_stimuli(config):
     assert len(stimuli) == 16740 and stimuli.image_key.is_unique
     concepts = sorted(
         stimuli.loc[stimuli.split == "train", "concept"].unique(),
-        key=lambda s: digest(f"{config['seed']}|concept|{s}"),
+        key=lambda s: published_selection_key(f"{config['seed']}|concept|{s}"),
     )
     assert len(concepts) == sum(config["concept_counts"].values()) == 1654
     assignments = {}
@@ -123,15 +138,16 @@ def load_stimuli(config):
     return stimuli
 
 
-def support_overlap(candidates, protected):
+def support_overlap(candidates, protected, window_samples=1000):
     """Identify one-second EEG windows overlapping protected trial windows.
 
     Parameters
     ----------
     candidates, protected : pandas.DataFrame
         Trial rows with file identifier ``source`` and ``onset_sample`` at 1 kHz.
-        Supports are half-open intervals from 200 samples before the trigger to
-        800 samples after it. Different source recordings are independent.
+        Different source recordings are independent.
+    window_samples : int
+        Width of each half-open epoch in samples at the recording rate.
 
     Returns
     -------
@@ -147,14 +163,13 @@ def support_overlap(candidates, protected):
         if len(guard) == 0:
             continue
         onsets = candidates.iloc[positions].onset_sample.to_numpy()
-        # Equal 1000-sample supports overlap iff abs(onset difference) < 1000.
-        left = np.searchsorted(guard, onsets - 999, side="left")
-        right = np.searchsorted(guard, onsets + 999, side="right")
+        left = np.searchsorted(guard, onsets - window_samples, side="right")
+        right = np.searchsorted(guard, onsets + window_samples, side="left")
         result[positions] = right > left
     return result
 
 
-def protected_galleries(config, stimuli, records):
+def protected_galleries(config, stimuli, records, window_samples=1000):
     """Choose calibration and development stimuli with disjoint raw EEG support.
 
     Parameters
@@ -165,6 +180,8 @@ def protected_galleries(config, stimuli, records):
         Image table with the split assignments from ``load_stimuli``.
     records : pandas.DataFrame
         EEG events with stimulus identifiers, source files and sample onsets.
+    window_samples : int
+        Number of raw samples in the epoch around each event.
 
     Returns
     -------
@@ -180,13 +197,15 @@ def protected_galleries(config, stimuli, records):
     ):
         ordered = sorted(
             choices.to_dict("records"),
-            key=lambda r: digest(f"{config['seed']}|gallery|{r['image_key']}"),
+            key=lambda r: published_selection_key(
+                f"{config['seed']}|gallery|{r['image_key']}"
+            ),
         )
         for row in ordered:
             trial_rows = records[records.stimulus_id == row["stimulus_id"]]
             if (
                 len(trial_rows) == 4
-                and not support_overlap(trial_rows, protected_cal).any()
+                and not support_overlap(trial_rows, protected_cal, window_samples).any()
             ):
                 development_rows.append(row)
                 break
@@ -197,7 +216,7 @@ def protected_galleries(config, stimuli, records):
     development = (
         pd.DataFrame(development_rows).sort_values("concept").reset_index(drop=True)
     )
-    assert len(development) == 200
+    assert len(development) == config.get("gallery_size", 200)
     return calibration, development
 
 
@@ -253,10 +272,23 @@ def prepare(config: str | Path | dict, subject: int):
     )
     total_rows = int(expected_repeats.sum())
     epoch_file = scratch / "epochs.npy"
-    epochs = np.lib.format.open_memmap(
-        epoch_file, mode="w+", dtype=np.float32, shape=(total_rows, 63, 100)
-    )
+    output_hz = config["epoch_hz"]
+    start_s, stop_s = config["epoch_start_s"], config["epoch_stop_s_exclusive"]
+    epoch_length = round((stop_s - start_s) * output_hz)
+    baseline_length = round(-start_s * output_hz)
     bins = config["linear_time_bins"]
+    if (
+        output_hz <= 0
+        or bins < 1
+        or not 0 < baseline_length < epoch_length
+        or epoch_length % bins
+    ):
+        raise ValueError(
+            "EEG epochs must span the trigger and divide into the configured time bins"
+        )
+    epochs = np.lib.format.open_memmap(
+        epoch_file, mode="w+", dtype=np.float32, shape=(total_rows, 63, epoch_length)
+    )
     features = np.lib.format.open_memmap(
         scratch / "features.npy",
         mode="w+",
@@ -287,7 +319,16 @@ def prepare(config: str | Path | dict, subject: int):
             if expected_channels is None:
                 expected_channels = channels
             assert channels == expected_channels
-            offsets = np.arange(-200, 800)
+            start_sample, stop_sample = round(start_s * sfreq), round(stop_s * sfreq)
+            samples_per_bin = round(sfreq / output_hz)
+            if (
+                samples_per_bin * output_hz != sfreq
+                or stop_sample - start_sample != epoch_length * samples_per_bin
+            ):
+                raise ValueError(
+                    "Configured EEG epoch and rate must divide the raw samples exactly"
+                )
+            offsets = np.arange(start_sample, stop_sample)
             retained = []
             invalid_codes: Counter[int] = Counter()
             edge_drops = 0
@@ -296,7 +337,10 @@ def prepare(config: str | Path | dict, subject: int):
                     invalid_codes[int(code)] += 1
                     continue
                 local_sample = int(sample) - raw.first_samp
-                if local_sample - 200 < 0 or local_sample + 800 > raw.n_times:
+                if (
+                    local_sample + start_sample < 0
+                    or local_sample + stop_sample > raw.n_times
+                ):
                     edge_drops += 1
                     continue
                 retained.append((local_sample, int(code)))
@@ -316,7 +360,7 @@ def prepare(config: str | Path | dict, subject: int):
                 )
                 if len(candidates) > max_repeats:
                     candidates.sort(
-                        key=lambda z: digest(
+                        key=lambda z: published_selection_key(
                             f"{config['seed']}|available|{subject}|{session}|{split}|{z[0]}"
                         )
                     )
@@ -326,17 +370,20 @@ def prepare(config: str | Path | dict, subject: int):
             for begin in range(0, len(retained), 128):
                 current = retained[begin : begin + 128]
                 samples = np.array([x[0] for x in current], np.int64)
-                first, last = int(samples.min()) - 200, int(samples.max()) + 800
+                first, last = (
+                    int(samples.min()) + start_sample,
+                    int(samples.max()) + stop_sample,
+                )
                 signal = raw.get_data(picks=eeg_picks, start=first, stop=last)
                 indices = samples[:, None] - first + offsets[None]
                 data = (
                     signal[:, indices]
                     .transpose(1, 0, 2)
-                    .reshape(len(samples), 63, 100, 10)
+                    .reshape(len(samples), 63, epoch_length, samples_per_bin)
                     .mean(axis=3)
                 )
                 data *= 1e6
-                data -= data[:, :, :20].mean(axis=2, keepdims=True)
+                data -= data[:, :, :baseline_length].mean(axis=2, keepdims=True)
                 assert np.isfinite(data).all()
                 block = np.ascontiguousarray(data, dtype=np.float32)
                 rows = slice(first_row + begin, first_row + begin + len(block))
@@ -396,15 +443,16 @@ def prepare(config: str | Path | dict, subject: int):
     ].to_dict()
     epochs.flush()
     features.flush()
+    window_samples = round((stop_s - start_s) * records.raw_sfreq.iat[0])
     calibration_gallery, development_gallery = protected_galleries(
-        config, stimuli, records
+        config, stimuli, records, window_samples
     )
     protected = records[
         records.stimulus_id.isin(
             set(calibration_gallery.stimulus_id) | set(development_gallery.stimulus_id)
         )
     ]
-    overlapping = support_overlap(records, protected)
+    overlapping = support_overlap(records, protected, window_samples)
     fitting = records.partition.to_numpy() == "fit"
     records["fit_eligible"] = fitting & ~overlapping
     records["used_development"] = records.stimulus_id.isin(
@@ -497,12 +545,14 @@ def gallery_for(config, stimuli, partition):
     """
     rows = stimuli[stimuli.partition == partition].copy()
     if partition != "test":
-        rows["selection_order"] = rows.image_key.map(
-            lambda x: digest(f"{config['seed']}|gallery|{x}")
-        )
-        rows = rows.sort_values("selection_order").drop_duplicates("concept")
+        rows = rows.sort_values(
+            "image_key",
+            key=lambda keys: keys.map(
+                lambda key: published_selection_key(f"{config['seed']}|gallery|{key}")
+            ),
+        ).drop_duplicates("concept")
     rows = rows.sort_values("concept").reset_index(drop=True)
-    assert len(rows) == 200 and rows.concept.is_unique
+    assert len(rows) == config.get("gallery_size", 200) and rows.concept.is_unique
     return rows
 
 
@@ -563,7 +613,7 @@ def make_query_sets(config, records, gallery, repeat_counts, session_templates=N
     for column, stim in enumerate(gallery.itertuples()):
         rows = by_stimulus.get_group(stim.stimulus_id).copy()
         rows["order"] = rows.query_id.map(
-            lambda q: digest(f"{config['seed']}|repeat|{q}")
+            lambda q: published_selection_key(f"{config['seed']}|repeat|{q}")
         )
         if session_templates is None:
             assert len(rows) == 4, (stim.stimulus_id, len(rows))
@@ -664,12 +714,17 @@ def d05_columns(config, queries):
     """
     target = np.array([q["target_column"] for q in queries], np.int64)
     stimuli = [q["stimulus_id"] for q in queries]
+    gallery_size = config.get("gallery_size", 200)
+    if gallery_size < 2 or np.any((target < 0) | (target >= gallery_size)):
+        raise ValueError("Each target must index a gallery of at least two images")
     offsets = {
-        stimulus: 1 + int(digest(f"{config['seed']}|foil|{stimulus}"), 16) % 199
+        stimulus: 1
+        + int(published_selection_key(f"{config['seed']}|foil|{stimulus}"), 16)
+        % (gallery_size - 1)
         for stimulus in set(stimuli)
     }
-    foil = (target + [offsets[stimulus] for stimulus in stimuli]) % 200
-    columns = np.arange(200)
+    foil = (target + [offsets[stimulus] for stimulus in stimuli]) % gallery_size
+    columns = np.arange(gallery_size)
     present_cols = np.stack([columns[columns != f] for f in foil])
     absent_cols = np.stack([columns[columns != t] for t in target])
     return target, foil, present_cols, absent_cols
@@ -698,7 +753,7 @@ def d05_arrays(config, scores, queries, *, columns=None):
     target, foil, present_cols, absent_cols = columns
     present = np.take_along_axis(scores, present_cols, axis=1)
     absent = np.take_along_axis(scores, absent_cols, axis=1)
-    assert present.shape == absent.shape == (len(scores), 199)
+    assert present.shape == absent.shape == (len(scores), scores.shape[1] - 1)
     prediction = present_cols[np.arange(len(scores)), np.argmax(present, axis=1)]
     maximum = present.max(axis=1)
     unique = (present == maximum[:, None]).sum(axis=1) == 1
@@ -782,7 +837,11 @@ def derangement(config, queries):
         )
         target = np.array([queries[i]["target_column"] for i in indices])
         offsets = list(range(1, len(indices)))
-        offsets.sort(key=lambda n: digest(f"{config['seed']}|pairing|{signature}|{n}"))
+        offsets.sort(
+            key=lambda n: published_selection_key(
+                f"{config['seed']}|pairing|{signature}|{n}"
+            )
+        )
         for offset in offsets:
             moved = np.roll(indices, offset)
             if np.all(target != np.array([queries[i]["target_column"] for i in moved])):
@@ -853,8 +912,8 @@ def evaluate(
         prepared_dir / "calibration_gallery.csv" if prepared_dir is not None else None
     )
     if saved_gallery is not None and saved_gallery.is_file():
-        calibration_gallery = pd.read_csv(
-            saved_gallery, keep_default_na=False, dtype={"selection_order": str}
+        calibration_gallery = pd.read_csv(saved_gallery, keep_default_na=False).drop(
+            columns="selection_order", errors="ignore"
         )
     else:
         calibration_gallery = gallery_for(config, stimuli, "calibration")
@@ -1051,10 +1110,10 @@ def ridge(config: str | Path | dict, subject: int):
         y.mean(axis=0),
         development,
         dict(
-            architecture="1260 time-bin features -> training-standardized ridge -> 512 CLIP dimensions",
-            fit_concepts=1254,
-            dev_concepts=200,
-            calibration_concepts=200,
+            architecture=f"{features.shape[1]} time-bin features -> training-standardized ridge -> {image_features.shape[1]} CLIP dimensions",
+            fit_concepts=config["concept_counts"]["fit"],
+            dev_concepts=config["concept_counts"]["dev"],
+            calibration_concepts=config["concept_counts"]["calibration"],
             trained_on_test=False,
             trained_on_calibration=False,
         ),

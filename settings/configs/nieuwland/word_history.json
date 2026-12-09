@@ -9,6 +9,12 @@
     "neural_scale": 0.6547863427934211
   },
   "validation_queries": 128,
+  "contrasts": [
+    ["self_CN", "oracle_CN"],
+    ["shared_CN", "shared_C"],
+    ["self_CN", "self_C"],
+    ["nohistory_CN", "P"]
+  ],
   "splits": {
     "val": {
       "windows": "results/eeg/word/family/val_windows.csv",

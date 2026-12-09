@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from ...artifact_paths import existing_path
+from . import DEFAULT_CONFIG, read_settings
 from .analysis import ARMS
 
 
@@ -107,7 +108,9 @@ def _summarize(rows, truth, predictions):
     }
 
 
-def validate_report(source_dir: str | Path, output_dir: str | Path) -> dict:
+def validate_report(
+    source_dir: str | Path, output_dir: str | Path, config: str | Path = DEFAULT_CONFIG
+) -> dict:
     """Reconstruct the published donor assignment and report participant-paired performance.
 
     Parameters
@@ -119,6 +122,8 @@ def validate_report(source_dir: str | Path, output_dir: str | Path) -> dict:
         Directory containing the saved subset analysis and its participant and
         trial CSVs. The replay writes validation.json, final_report.md and
         paired_summary.png here after checking the three arms.
+    config : str or Path
+        Workflow JSON file with the expected reference cohort counts.
 
     Returns
     -------
@@ -127,9 +132,11 @@ def validate_report(source_dir: str | Path, output_dir: str | Path) -> dict:
     """
     source_dir, out = Path(source_dir), Path(output_dir)
     support = _read(source_dir / "support.json")
+    cohort = read_settings(config)["reference_cohort"]
     rows = support["queries"]
     _require(
-        len(rows) == 25340 and len({r["event_id"] for r in rows}) == 25340,
+        len(rows) == cohort["test_trials"]
+        and len({r["event_id"] for r in rows}) == len(rows),
         "Original identity coverage",
     )
     _require(
@@ -170,10 +177,10 @@ def validate_report(source_dir: str | Path, output_dir: str | Path) -> dict:
     excluded = sorted(excluded)
     expected_donors = [donor_for[i] for i in selected]
     _require(
-        len(groups) == 123
-        and len(selected) == 25178
-        and len(excluded) == 162
-        and len(excluded_records) == 2,
+        len(groups) == cohort["test_recordings"]
+        and len(selected) == len(rows) - cohort["excluded_trials"]
+        and len(excluded) == cohort["excluded_trials"]
+        and len(excluded_records) == cohort["excluded_recordings"],
         "Fixed metadata support changed",
     )
     _require(
@@ -210,9 +217,9 @@ def validate_report(source_dir: str | Path, output_dir: str | Path) -> dict:
         truth = stored["truth"]
         ids = stored["event_ids"].tolist()
     _require(
-        logits.shape == (25340, 4)
+        logits.shape == (len(rows), 4)
         and np.isfinite(logits).all()
-        and truth.shape == (25340,),
+        and truth.shape == (len(rows),),
         "Invalid saved prediction shapes",
     )
     _require(
@@ -222,13 +229,13 @@ def validate_report(source_dir: str | Path, output_dir: str | Path) -> dict:
     )
     truth = np.asarray(truth, dtype=np.int64)
     _require(
-        support["train_queries"] == 73014
-        and support["train_class_counts"] == [19605, 20212, 18188, 15009],
+        support["train_queries"] == sum(cohort["train_trials_by_class"])
+        and support["train_class_counts"] == cohort["train_trials_by_class"],
         "Original TRAIN prior changed",
     )
     _require(
         support["train_class_frequency"]
-        == [n / 73014 for n in support["train_class_counts"]],
+        == [n / support["train_queries"] for n in support["train_class_counts"]],
         "Original prior arithmetic changed",
     )
     prior_class = int(np.argmax(support["train_class_frequency"]))
@@ -255,7 +262,7 @@ def validate_report(source_dir: str | Path, output_dir: str | Path) -> dict:
     }
     actual = _summarize(kept_rows, truth[selected], predictions)
     _require(
-        actual["independent_people"] == 13
+        actual["independent_people"] == cohort["test_participants"]
         and actual["participants"] == full["participants"],
         "Participant support changed",
     )
@@ -264,7 +271,7 @@ def validate_report(source_dir: str | Path, output_dir: str | Path) -> dict:
     _check(summary["results"], actual, "new_three_arm_summary")
     with (out / "row_predictions.csv").open(newline="") as handle:
         saved_rows = list(csv.DictReader(handle))
-    _require(len(saved_rows) == 25178, "Row export incomplete")
+    _require(len(saved_rows) == len(selected), "Row export incomplete")
     for subset_index, (saved, source_index, donor) in enumerate(
         zip(saved_rows, selected, expected_donors)
     ):
@@ -285,7 +292,10 @@ def validate_report(source_dir: str | Path, output_dir: str | Path) -> dict:
         )
     with (out / "participant_metrics.csv").open(newline="") as handle:
         person_rows = list(csv.DictReader(handle))
-    _require(len(person_rows) == 39, "Participant export incomplete")
+    _require(
+        len(person_rows) == cohort["test_participants"] * len(ARMS),
+        "Participant export incomplete",
+    )
     seen = set()
     for saved in person_rows:
         key = (saved["subject"], saved["arm"])

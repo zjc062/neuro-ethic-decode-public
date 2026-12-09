@@ -122,7 +122,12 @@ def channel_moments(x):
     return mean_np, scale_np
 
 
-def fit_eegnet(config: str | Path | dict, subject: int, device: str = "cpu"):
+def fit_eegnet(
+    config: str | Path | dict,
+    subject: int,
+    device: str = "cpu",
+    training_config: str | Path | dict | None = None,
+):
     """Fit EEGNet on eligible trials and score its development-selected checkpoint.
 
     Parameters
@@ -134,6 +139,9 @@ def fit_eegnet(config: str | Path | dict, subject: int, device: str = "cpu"):
         THINGS-EEG2 participant number. The reference uses participant 1.
     device : {"cpu", "cuda"}
         Device for model parameters and training batches. The reference uses CPU.
+
+    training_config : str, Path or dict, optional
+        Settings containing AdamW weight decay and the gradient clipping norm.
 
     Returns
     -------
@@ -148,6 +156,10 @@ def fit_eegnet(config: str | Path | dict, subject: int, device: str = "cpu"):
     from . import retrieval
 
     config = retrieval.load_retrieval_config(config)
+    training = retrieval.retrieval_training_settings(training_config)
+    optimizer_settings = {
+        k: training[k] for k in ("eegnet_weight_decay", "eegnet_gradient_clip")
+    }
     if type(subject) is not int or subject not in config["subjects"]:
         raise ValueError(f"Invalid subject for this reference: {subject}")
     if device not in ("cpu", "cuda"):
@@ -188,7 +200,9 @@ def fit_eegnet(config: str | Path | dict, subject: int, device: str = "cpu"):
     )
     model = EEGNetEmbedding().to(model_device)
     optimizer = torch.optim.AdamW(
-        model.parameters(), lr=config["eegnet_learning_rate"], weight_decay=1e-4
+        model.parameters(),
+        lr=config["eegnet_learning_rate"],
+        weight_decay=optimizer_settings["eegnet_weight_decay"],
     )
     checkpoint = destination / "checkpoint.pt"
     best_path = destination / "best.pt"
@@ -196,7 +210,14 @@ def fit_eegnet(config: str | Path | dict, subject: int, device: str = "cpu"):
     best_weights = None
     if checkpoint.exists():
         saved = torch.load(checkpoint, map_location=model_device, weights_only=True)
-        if saved["config"] != config:
+        saved_optimizer = saved.get(
+            "optimizer_settings",
+            {"eegnet_weight_decay": 1e-4, "eegnet_gradient_clip": 5.0},
+        )
+        if (
+            not retrieval.same_retrieval_config(saved["config"], config)
+            or saved_optimizer != optimizer_settings
+        ):
             raise ValueError("EEGNet checkpoint belongs to another configuration")
         best_weights = saved.get("best_model")
         if best_weights is None:
@@ -235,7 +256,9 @@ def fit_eegnet(config: str | Path | dict, subject: int, device: str = "cpu"):
             if not torch.isfinite(loss):
                 raise RuntimeError("Nonfinite EEGNet loss")
             loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), 5)
+            nn.utils.clip_grad_norm_(
+                model.parameters(), optimizer_settings["eegnet_gradient_clip"]
+            )
             optimizer.step()
             loss_total += float(loss.detach()) * len(values)
             observations += len(values)
@@ -259,6 +282,7 @@ def fit_eegnet(config: str | Path | dict, subject: int, device: str = "cpu"):
         torch.save(
             dict(
                 config=config,
+                optimizer_settings=optimizer_settings,
                 model=model.state_dict(),
                 optimizer=optimizer.state_dict(),
                 epoch=epoch + 1,
@@ -303,9 +327,10 @@ def fit_eegnet(config: str | Path | dict, subject: int, device: str = "cpu"):
             architecture="EEGNet-style 8 temporal /16 spatial+separable filters, 96->512 output; MSE to CLIP embeddings",
             parameter_count=sum(p.numel() for p in model.parameters()),
             device=str(model_device),
-            fit_concepts=1254,
-            dev_concepts=200,
-            calibration_concepts=200,
+            fit_concepts=config["concept_counts"]["fit"],
+            dev_concepts=config["concept_counts"]["dev"],
+            calibration_concepts=config["concept_counts"]["calibration"],
+            optimizer_settings=optimizer_settings,
             trained_on_test=False,
             trained_on_calibration=False,
         ),

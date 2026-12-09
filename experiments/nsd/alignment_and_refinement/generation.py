@@ -1,19 +1,43 @@
 """Generate paired aligned and mismatched reconstructions in MindEye2's native environment."""
 
-import hashlib
+import csv
 import json
 import tempfile
 from pathlib import Path
 
-
-def stage_seed(subject, recipient, stage):
-    """Derive the recipient-specific integer seed shared by matched arms."""
-    # Alignment/donor are intentionally absent: common random numbers within recipient.
-    text = f"fmri_native_controls_v1:42:{subject}:{recipient}:{stage}"
-    return int.from_bytes(hashlib.sha256(text.encode()).digest()[:8], "big") % (2**31 - 1)
+from . import DEFAULT_CONFIG, load_settings
 
 
-def generate(subject, assets, external_models, inputs, outputs, profile=False):
+def read_stage_seeds(path, subject, recipients):
+    """Read the published random streams shared by both arms for each recipient."""
+    selected = {}
+    with Path(path).open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            if int(row["subject"]) != subject:
+                continue
+            image = int(row["recipient"])
+            if image in selected:
+                raise ValueError(
+                    f"Duplicate seed row for participant {subject}, image {image}"
+                )
+            selected[image] = {
+                stage: int(row[stage])
+                for stage in ("prior", "caption", "unclip", "blurry", "refinement")
+            }
+    if set(selected) != set(recipients):
+        raise ValueError(f"Seed rows do not match recipients for participant {subject}")
+    return selected
+
+
+def generate(
+    subject,
+    assets,
+    external_models,
+    inputs,
+    outputs,
+    profile=False,
+    config=DEFAULT_CONFIG,
+):
     """Generate the aligned and donor-swapped unrefined/refined reconstructions.
 
     Parameters
@@ -36,19 +60,11 @@ def generate(subject, assets, external_models, inputs, outputs, profile=False):
 
     from .native import NativeRefinement, NativeUnrefined, release_cuda
 
-    if subject not in (1, 2, 5, 7):
+    settings = load_settings(config)
+    if subject not in settings["subjects"]:
         raise ValueError("Subject must have a released 40-session MindEye2 model")
-    config = {
-        "assets": assets,
-        "external_models": external_models,
-        "native": {
-            "tf32": True,
-            "hidden_dim": 4096,
-            "unclip_steps": 38,
-            "negative_prompt": "painting, extra fingers, mutated hands, poorly drawn hands, poorly drawn face, deformed, ugly, blurry, bad anatomy, bad proportions, extra limbs, cloned face, skinny, glitchy, double torso, extra arms, extra hands, mangled fingers, missing lips, ugly face, distorted face, extra legs, anime",
-        },
-    }
-    stages = ("prior", "caption", "unclip", "blurry", "refinement")
+    native_settings = {**settings, "assets": assets, "external_models": external_models}
+    seeds_file = Path(config).parent / settings["stage_seeds"]
     directory = Path(outputs)
     directory.mkdir(parents=True, exist_ok=True)
     final = directory / ("native_profile" if profile else f"subj{subject:02d}")
@@ -65,11 +81,18 @@ def generate(subject, assets, external_models, inputs, outputs, profile=False):
     ) as data:
         ids, voxels = data["selected_ids"].tolist(), data["betas"]
         gallery = data["gallery_ids"].tolist()
-    if len(set(ids)) != 64 or voxels.ndim != 3 or voxels.shape[:2] != (64, 3):
-        raise ValueError("Expected 64 images with three native repeats")
+    if (
+        ids != settings["selected_image_ids"]
+        or voxels.ndim != 3
+        or voxels.shape[:2] != (len(ids), 3)
+    ):
+        raise ValueError(
+            "Expected the configured recipient order and three native repeats per image"
+        )
+    stage_seeds = read_stage_seeds(seeds_file, subject, ids)
     work = []
     for index, image in enumerate(ids):
-        seeds = {stage: stage_seed(subject, image, stage) for stage in stages}
+        seeds = stage_seeds[image]
         for alignment, donor in (
             ("aligned", index),
             ("mismatch", (index + 1) % len(ids)),
@@ -80,7 +103,7 @@ def generate(subject, assets, external_models, inputs, outputs, profile=False):
     with tempfile.TemporaryDirectory(dir=directory) as temp:
         current = Path(temp) / final.name
         current.mkdir()
-        model = NativeUnrefined(config, subject, voxels.shape[-1])
+        model = NativeUnrefined(native_settings, subject, voxels.shape[-1])
         for image, alignment, donor, seeds in work:
             donor_voxel = torch.from_numpy(voxels[donor][None])
             output = model.generate(donor_voxel, seeds)
@@ -96,7 +119,7 @@ def generate(subject, assets, external_models, inputs, outputs, profile=False):
             )
         del model, output
         release_cuda()
-        refinement = NativeRefinement(config)
+        refinement = NativeRefinement(native_settings)
         for image, alignment, donor, seeds in work:
             off = torch.load(
                 current / f"{image}_{alignment}_off.pt",

@@ -1,0 +1,5 @@
+{
+  "windows_ms": [100, 200, 500],
+  "reference_window_ms": 500,
+  "full_cohort_trials": 1421
+}

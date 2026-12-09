@@ -4,6 +4,7 @@ The released settings are adapted from Brain2Qwerty v1, copyright Meta
 Platforms, Inc. and affiliates. See the accompanying CC BY-NC 4.0 LICENSE.
 """
 
+from copy import deepcopy
 from pathlib import Path
 
 import lightning.pytorch as pl
@@ -14,9 +15,10 @@ from neuraltrain.losses import BaseLoss
 from neuraltrain.models import BaseModelConfig
 from neuraltrain.optimizers import LightningOptimizer
 
+from . import read_settings
 from .decoding import ALPHABET, BUTTON_MAPPING
 from .loaders import KeystrokeWindows
-from .model import CharacterErrorRate, KeystrokeDecoder, model_settings
+from .model import CharacterErrorRate, KeystrokeDecoder
 
 
 class KeystrokeExperiment(BaseModel):
@@ -44,72 +46,41 @@ class KeystrokeExperiment(BaseModel):
     log_every_n_steps: int = 5
 
     @staticmethod
-    def recipe(dataset: str | Path, cache: str | Path, output: str | Path) -> dict:
-        """Construct the shared paper recipe for training and saved-grid replay."""
-        dataset, cache, output = (
-            str(Path(path).resolve()) for path in (dataset, cache, output)
+    def recipe(
+        dataset: str | Path,
+        cache: str | Path,
+        output: str | Path,
+        training: dict | None = None,
+        participant_aliases: dict[str, str] | None = None,
+    ) -> dict:
+        """Resolve run directories and the native character labels in the configured recipe."""
+        recipe = (
+            deepcopy(training) if training is not None else read_settings()["training"]
         )
-        encoder, transformer = model_settings()
-        return dict(
-            seed=33,
-            n_epochs=300,
-            patience=30,
-            devices=1,
-            save_checkpoints=True,
-            output_dir=output,
-            data=dict(
-                study=dict(
-                    name="Pinet2024Meg",
-                    path=dataset,
-                    infra=dict(folder=cache),
-                    infra_timelines=dict(folder=cache, cluster=None),
-                ),
-                transforms=[
-                    dict(name="SpanishBCBLPreprocessing"),
-                    dict(name="Brain2QwertyV1Splitter", seed=1),
-                ],
-                neuro=dict(
-                    name="MegExtractor",
-                    frequency=50,
-                    filter=(0.1, 20.0),
-                    baseline=(0.0, 0.2),
-                    apply_proj=False,
-                    clamp=5,
-                    scaler="RobustScaler",
-                    allow_maxshield=True,
-                    mne_cpus=4,
-                    infra=dict(folder=cache, cluster=None),
-                ),
-                feature=dict(
-                    name="LabelEncoder",
-                    aggregation="trigger",
-                    predefined_mapping=dict(BUTTON_MAPPING),
-                    event_types="Keystroke",
-                    event_field="button",
-                    return_one_hot=False,
-                ),
-                num_classes=len(ALPHABET),
-                start=-0.2,
-                duration=0.5,
-                batch_size=64,
-                val_batch_size=2048,
-                test_batch_size=2048,
-                num_workers=0,
-                pin_memory=True,
-                persistent_workers=False,
-            ),
-            brain_model_config=encoder,
-            transformer_config=transformer,
-            loss=dict(name="CrossEntropyLoss"),
-            optimizer=dict(
-                name="LightningOptimizer",
-                optimizer=dict(name="AdamW", lr=5e-5, kwargs=dict(weight_decay=1e-4)),
-                scheduler=dict(
-                    name="OneCycleLR", kwargs=dict(max_lr=5e-5, pct_start=0.1)
-                ),
-                interval="step",
-            ),
+        dataset_path = str(Path(dataset).resolve())
+        cache_path = str(Path(cache).resolve())
+        data = recipe["data"]
+        for transform in data["transforms"]:
+            if transform["name"] == "SpanishBCBLPreprocessing":
+                transform["participant_aliases"] = (
+                    participant_aliases
+                    if participant_aliases is not None
+                    else read_settings()["participant_aliases"]
+                )
+        data["study"].update(
+            path=dataset_path,
+            infra={"folder": cache_path},
+            infra_timelines={"folder": cache_path, "cluster": None},
         )
+        data["neuro"]["infra"] = {"folder": cache_path, "cluster": None}
+        data["feature"]["predefined_mapping"] = dict(BUTTON_MAPPING)
+        data["num_classes"] = len(ALPHABET)
+        return {
+            **recipe,
+            "devices": 1,
+            "save_checkpoints": True,
+            "output_dir": str(Path(output).resolve()),
+        }
 
     def build_model(self, training_batches) -> KeystrokeDecoder:
         """Build the recording-specific input layer and 29-character decoder."""

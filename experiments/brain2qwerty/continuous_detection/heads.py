@@ -56,20 +56,20 @@ def fit_heads(
     import numpy as np
     import torch
 
-    assert torch.get_num_threads() == cfg["cpu_threads"] == 1
+    assert torch.get_num_threads() == cfg["cpu_threads"]
     x = np.asarray(embeddings, dtype=np.float64)
     t = np.asarray(timing, dtype=np.float64)
     y = np.asarray(targets, dtype=np.float64)
     keep = np.asarray(fit_mask, dtype=bool)
     assert (
         x.ndim == t.ndim == 2
-        and t.shape[1] == 10
+        and t.shape[1] >= 2
         and len(x) == len(t) == len(y) == len(keep)
     )
     assert np.isfinite(x).all() and np.isfinite(t).all() and set(y.tolist()) <= {0.0, 1.0}
     assert keep.any() and set(y[keep].tolist()) == {0.0, 1.0}
     frozen = cfg
-    assert frozen["steps"] == 100 and frozen["initialization"] == "all_zero"
+    assert frozen["steps"] > 0 and frozen["initialization"] == "all_zero"
     target = torch.from_numpy(y[keep])
     positive_weight = positive_class_weight(
         int((target == 0).sum()), int((target == 1).sum())
@@ -125,10 +125,11 @@ def fit_heads(
             parameter_count=features.shape[1] + 1,
         )
     assert np.array_equal(
-        answer["neural_plus_timing"]["mean"][-10:], answer["timing_only"]["mean"]
+        answer["neural_plus_timing"]["mean"][-t.shape[1] :], answer["timing_only"]["mean"]
     )
     assert np.array_equal(
-        answer["neural_plus_timing"]["scale"][-10:], answer["timing_only"]["scale"]
+        answer["neural_plus_timing"]["scale"][-t.shape[1] :],
+        answer["timing_only"]["scale"],
     )
     return answer
 

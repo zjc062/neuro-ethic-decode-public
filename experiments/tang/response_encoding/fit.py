@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from ...artifact_paths import renamed_keyword
+from . import DEFAULT_CONFIG, load_settings
 from .ridge import (
     RidgeDesign,
     delayed_story,
@@ -18,12 +19,10 @@ from .ridge import (
 )
 
 ARMS = ("acoustic_timing", "acoustic_timing_contextual")
-BUDGETS = (0.1, 0.25, 0.5, 1.0)
-PENALTIES = (0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0)
 MISSINGNESS_POLICY = "official_zero_for_all_nan_story_columns"
 
 
-def response_block(row, subject, first, last):
+def response_block(row, subject, first, last, *, skip_tr=None):
     """Read a contiguous block of held-out or training response voxels.
 
     Parameters
@@ -43,25 +42,29 @@ def response_block(row, subject, first, last):
     import h5py
     import numpy as np
 
+    if skip_tr is None:
+        skip_tr = max(load_settings()["ridge"]["response_delays_tr"])
     with h5py.File(row.responses[subject], "r") as stream:
         values = stream["data"]
         if values.shape != (row.response_rows, row.response_columns[subject]):
             raise ValueError(
                 f"Response shape disagrees with metadata for {subject}/{row.story}"
             )
-        block = np.asarray(values[4:, first:last], dtype=np.float64)
+        block = np.asarray(values[skip_tr:, first:last], dtype=np.float64)
     return restore_response_columns(block)
 
 
-def delayed_predictors(features, stories, arm):
+def delayed_predictors(features, stories, arm, *, delays=None):
     import numpy as np
 
+    if delays is None:
+        delays = load_settings()["ridge"]["response_delays_tr"]
     columns = (
         ("acoustic", "timing", "contextual") if arm == ARMS[1] else ("acoustic", "timing")
     )
     return {
         story: delayed_story(
-            np.concatenate([features[story][name] for name in columns], axis=1)
+            np.concatenate([features[story][name] for name in columns], axis=1), delays
         )
         for story in stories
     }
@@ -113,8 +116,15 @@ def paired_metrics(rows, subjects, plans, test_stories):
 
 
 @renamed_keyword("manifest", "story_inputs")
-def fit(data_root, output_root, story_inputs="", device="cpu", max_seconds=13800):
-    """Fit all three participants, four fixed budgets and both feature sets.
+def fit(
+    data_root,
+    output_root,
+    story_inputs="",
+    device="cpu",
+    max_seconds=13800,
+    config=DEFAULT_CONFIG,
+):
+    """Fit both feature sets across the configured participants and training budgets.
 
     Parameters
     ----------
@@ -129,6 +139,8 @@ def fit(data_root, output_root, story_inputs="", device="cpu", max_seconds=13800
         Torch device for the frozen GPT forward pass.
     max_seconds : float, optional
         Maximum elapsed seconds checked between story, feature and fit batches.
+    config : path-like
+        JSON with participants, held-out stories, model inputs, features and ridge settings.
 
     Returns
     -------
@@ -149,22 +161,30 @@ def fit(data_root, output_root, story_inputs="", device="cpu", max_seconds=13800
         if time.monotonic() - started >= max_seconds:
             raise TimeoutError("Response-encoding time limit reached")
 
-    dataset = load_story_inputs(data_root, story_inputs_path=story_inputs or None)
-    if list(dataset.subjects) != ["S1", "S2", "S3"] or list(dataset.test_stories) != [
-        "wheretheressmoke"
-    ]:
+    settings = load_settings(config)
+    ridge = settings["ridge"]
+    delays = ridge["response_delays_tr"]
+    dataset = load_story_inputs(
+        data_root, story_inputs_path=story_inputs or None, settings=settings
+    )
+    if (
+        list(dataset.subjects) != settings["participants"]
+        or list(dataset.test_stories) != settings["held_out_stories"]
+    ):
         raise ValueError(
-            "The published comparison uses S1–S3 and held-out wheretheressmoke"
+            "Story inputs disagree with configured participants or held-out stories"
         )
     plans = nested_story_budgets(
         dataset.training_order,
         {story: row.recording_seconds for story, row in dataset.stories.items()},
-        BUDGETS,
+        ridge["training_duration_fractions"],
     )
     output = Path(output_root)
     output.mkdir(parents=True, exist_ok=True)
     run = Path(tempfile.mkdtemp(dir=output, prefix="fit-"))
-    encoder = StoryFeatureEncoder(dataset, device=device, deadline=check)
+    encoder = StoryFeatureEncoder(
+        dataset, device=device, deadline=check, recipe=settings["features"]
+    )
     features = {}
     totals = {}
     block_count = 0
@@ -176,9 +196,11 @@ def fit(data_root, output_root, story_inputs="", device="cpu", max_seconds=13800
             if story not in features:
                 features[story] = encoder.story_features(dataset.stories[story])
         for arm in ARMS:
-            predictors = delayed_predictors(features, train + test, arm)
+            predictors = delayed_predictors(features, train + test, arm, delays=delays)
             training_predictors = {s: predictors[s] for s in train}
-            design = RidgeDesign(training_predictors, max_folds=5, check=check)
+            design = RidgeDesign(
+                training_predictors, max_folds=ridge["max_validation_folds"], check=check
+            )
             for subject in dataset.subjects:
                 nvox = dataset.stories[train[0]].response_columns[subject]
                 cell = f"{subject}-budget{plan['fraction']:g}-{arm}"
@@ -188,20 +210,26 @@ def fit(data_root, output_root, story_inputs="", device="cpu", max_seconds=13800
                     check()
                     last = min(first + 256, nvox)
                     targets = {
-                        s: response_block(dataset.stories[s], subject, first, last)
+                        s: response_block(
+                            dataset.stories[s], subject, first, last, skip_tr=max(delays)
+                        )
                         for s in train
                     }
                     factor, weights, center, alphas, cv = select_and_fit(
                         training_predictors,
                         targets,
-                        PENALTIES,
+                        ridge["penalties"],
                         check=check,
                         design=design,
                     )
                     r2, correlation = [], []
                     for story in test:
                         observed = response_block(
-                            dataset.stories[story], subject, first, last
+                            dataset.stories[story],
+                            subject,
+                            first,
+                            last,
+                            skip_tr=max(delays),
                         )
                         predicted = factor.predict(predictors[story], weights, center)
                         scores, correlations = response_scores(observed, predicted)
@@ -230,6 +258,9 @@ def fit(data_root, output_root, story_inputs="", device="cpu", max_seconds=13800
         status="complete",
         mode="fit",
         budgets=plans,
+        acquisition=settings["acquisition"],
+        features=settings["features"],
+        ridge=ridge,
         test_stories=list(dataset.test_stories),
         independent_people=len(dataset.subjects),
         completed_final_fits=len(ARMS) * len(plans) * len(dataset.subjects),

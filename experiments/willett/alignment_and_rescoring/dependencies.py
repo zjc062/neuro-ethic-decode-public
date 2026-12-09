@@ -3,34 +3,69 @@
 from __future__ import annotations
 
 import fcntl
+import json
 import os
 import shutil
 import subprocess
 import sys
 import sysconfig
 import tempfile
-from importlib import metadata
+from importlib import import_module, machinery, metadata
 from pathlib import Path
 from zipfile import BadZipFile
 
-_VERSION = "0.0.1+neuralbench.1"
-_SOURCE = "https://github.com/fwillett/speechBCI.git"
-_REVISION = "522a9605ccf0818def80b6fd80007598e790408e"
-_IMPORT = f"""
-import sys
-from importlib import machinery, metadata
-from pathlib import Path
-if len(sys.argv) > 1:
-    sys.path.insert(0, sys.argv[1])
-if metadata.version('lm-decoder') != {_VERSION!r}:
-    raise ImportError('Incompatible Willett decoder distribution')
-import lm_decoder
-if not isinstance(lm_decoder.__spec__.loader, machinery.ExtensionFileLoader):
-    raise ImportError('Expected a native Willett decoder extension')
-if len(sys.argv) > 1 and Path(lm_decoder.__file__).resolve().parent != Path(sys.argv[1]).resolve():
-    raise ImportError('Expected the binding from the newly built wheel')
-from lm_decoder import BrainSpeechDecoder, DecodeNumpy, DecodeOptions, DecodeResource
-"""
+
+def _matches_build(expected, saved, allow_original):
+    if saved is None:
+        return allow_original
+    return json.loads(saved) == expected
+
+
+def _check_binding(expected, allow_original, directory=None):
+    """Import the matching binary in a fresh native interpreter."""
+    if directory:
+        sys.path.insert(0, directory)
+    decoder = metadata.distribution("lm-decoder")
+    if (
+        decoder.version != expected["wheel_version"]
+        or metadata.version("torch") != expected["torch_version"]
+    ):
+        raise ImportError("Incompatible Willett decoder distribution")
+    if not _matches_build(
+        expected, decoder.read_text("decoder-build.json"), allow_original
+    ):
+        raise ImportError("Willett decoder was built with different source settings")
+    binding = import_module("lm_decoder")
+    if binding.__spec__ is None or not isinstance(
+        binding.__spec__.loader, machinery.ExtensionFileLoader
+    ):
+        raise ImportError("Expected a native Willett decoder extension")
+    if directory and (
+        binding.__file__ is None
+        or Path(binding.__file__).resolve().parent != Path(directory).resolve()
+    ):
+        raise ImportError("Expected the binding from the newly built wheel")
+    for name in ("BrainSpeechDecoder", "DecodeNumpy", "DecodeOptions", "DecodeResource"):
+        getattr(binding, name)
+
+
+def _build_record(settings):
+    return {key: value for key, value in settings.items() if key != "wheel_cache"}
+
+
+def _probe(settings):
+    from . import SETTINGS_DIR, load_settings
+
+    record = _build_record(settings)
+    # Earlier wheels predate decoder-build.json and used the published settings.
+    original = record == load_settings(SETTINGS_DIR / "archived_decoder_build.json")
+    return [
+        sys.executable,
+        "-I",
+        str(Path(__file__).resolve()),
+        json.dumps(record),
+        "allow-original" if original else "require-record",
+    ]
 
 
 class SpeechDecoderWheel:
@@ -39,25 +74,29 @@ class SpeechDecoderWheel:
     Parameters
     ----------
     directory : pathlib.Path
-        Temporary directory for the pinned source, compiler output and wheel.
+        Temporary directory for the decoder source, compiler output and wheel.
         The built extension locates OpenFST beside itself and libtorch in the
         interpreter's installed torch package.
     """
 
-    def __init__(self, directory: Path):
+    def __init__(self, directory: Path, build_settings):
         from packaging.tags import sys_tags
 
+        self.settings = build_settings
         self.directory = directory
         self.tree = directory / "source"
-        self.engine = self.tree / "LanguageModelDecoder/runtime/server/x86"
+        self.engine = self.tree / build_settings["engine_directory"]
         self.cache = self.engine / "fc_base"
         self.env = os.environ.copy()
         self.env["PATH"] = os.pathsep.join(
             (str(Path(sys.executable).parent), self.env.get("PATH", ""))
         )
         torch = metadata.distribution("torch")
-        if torch.version != "1.13.1+cpu":
-            raise RuntimeError("The Willett word decoder requires torch==1.13.1+cpu")
+        torch_version = build_settings["torch_version"]
+        if torch.version != torch_version:
+            raise RuntimeError(
+                f"The Willett word decoder requires torch=={torch_version}"
+            )
         torch_dir = torch.locate_file("torch")
         if not isinstance(torch_dir, (str, os.PathLike)):
             raise RuntimeError(
@@ -67,7 +106,8 @@ class SpeechDecoderWheel:
         tag = next(sys_tags())
         platform = sysconfig.get_platform().replace("-", "_").replace(".", "_")
         self.tag = f"{tag.interpreter}-{tag.abi}-{platform}"
-        self.filename = f"lm_decoder-{_VERSION}-{self.tag}.whl"
+        self.version = build_settings["wheel_version"]
+        self.filename = f"lm_decoder-{self.version}-{self.tag}.whl"
 
     def build(self) -> Path:
         """Fetch the released C++ backend and compile its Python extension."""
@@ -85,22 +125,33 @@ class SpeechDecoderWheel:
                 *git,
                 "sparse-checkout",
                 "set",
-                "LanguageModelDecoder/runtime/core",
-                "LanguageModelDecoder/runtime/server/x86",
+                self.settings["core_directory"],
+                self.settings["engine_directory"],
             ],
             check=True,
             env=self.env,
         )
         subprocess.run(
-            [*git, "remote", "add", "origin", _SOURCE], check=True, env=self.env
-        )
-        subprocess.run(
-            [*git, "fetch", "--depth=1", "--filter=blob:none", "origin", _REVISION],
+            [*git, "remote", "add", "origin", self.settings["repository"]],
             check=True,
             env=self.env,
         )
         subprocess.run(
-            [*git, "checkout", "--quiet", "--detach", _REVISION], check=True, env=self.env
+            [
+                *git,
+                "fetch",
+                "--depth=1",
+                "--filter=blob:none",
+                "origin",
+                self.settings["ref"],
+            ],
+            check=True,
+            env=self.env,
+        )
+        subprocess.run(
+            [*git, "checkout", "--quiet", "--detach", "FETCH_HEAD"],
+            check=True,
+            env=self.env,
         )
         build = self.directory / "build"
         extension_dir = self.directory / "extension"
@@ -129,14 +180,14 @@ class SpeechDecoderWheel:
         extension = extension_dir / (
             "lm_decoder" + sysconfig.get_config_var("EXT_SUFFIX")
         )
-        openfst = self.cache / "openfst-subbuild/openfst-populate-prefix/lib/libfst.so.8"
+        openfst = self.cache / self.settings["openfst_library"]
         return self.package(extension, openfst)
 
     def package(self, extension: Path, openfst: Path) -> Path:
         """Package the binding and its OpenFST library with relocatable ELF paths."""
         from wheel.wheelfile import WheelFile
 
-        name = f"lm_decoder-{_VERSION}"
+        name = f"lm_decoder-{self.version}"
         output = self.directory / self.filename
         info = name + ".dist-info"
         staging = self.directory / "repaired"
@@ -172,9 +223,13 @@ class SpeechDecoderWheel:
             )
             wheel.write(self.cache / "glog-src/COPYING", info + "/licenses/glog.txt")
             wheel.writestr(
+                info + "/decoder-build.json",
+                json.dumps(_build_record(self.settings), indent=2) + "\n",
+            )
+            wheel.writestr(
                 info + "/METADATA",
-                f"Metadata-Version: 2.1\nName: lm-decoder\nVersion: {_VERSION}\n"
-                "Requires-Dist: torch (==1.13.1+cpu)\n\n",
+                f"Metadata-Version: 2.1\nName: lm-decoder\nVersion: {self.version}\n"
+                f"Requires-Dist: torch (=={self.settings['torch_version']})\n\n",
             )
             wheel.writestr(
                 info + "/WHEEL",
@@ -193,7 +248,7 @@ class SpeechDecoderWheel:
                 archive.extractall(sandbox)
             (sandbox / "torch").symlink_to(self.torch, target_is_directory=True)
             subprocess.run(
-                [sys.executable, "-I", "-c", _IMPORT, str(sandbox)],
+                [*_probe(self.settings), str(sandbox)],
                 check=True,
                 cwd=self.directory,
             )
@@ -214,19 +269,22 @@ class SpeechDecoderWheel:
         return wheel
 
 
-def ensure_wfst():
+def ensure_wfst(config=None):
     """Reuse the compatible installed binding, or install a verified wheel under a build lock."""
-    probe = [sys.executable, "-I", "-c", _IMPORT]
+    from . import load_settings
+
+    build_settings = load_settings(config)["decoder_build"]
+    probe = _probe(build_settings)
     if subprocess.run(probe, capture_output=True).returncode == 0:
         return
-    cache = Path(sys.prefix) / "share/neuralbench/speechbci"
+    cache = Path(sys.prefix) / build_settings["wheel_cache"]
     cache.mkdir(parents=True, exist_ok=True)
     with (cache / "build.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if subprocess.run(probe, capture_output=True).returncode == 0:
             return
         with tempfile.TemporaryDirectory(dir=cache) as temp:
-            builder = SpeechDecoderWheel(Path(temp))
+            builder = SpeechDecoderWheel(Path(temp), build_settings)
             wheel = builder.from_cache_or_build(cache)
             subprocess.run(
                 [
@@ -245,3 +303,8 @@ def ensure_wfst():
             subprocess.run(probe, check=True)
             if wheel.parent != cache:
                 wheel.replace(cache / wheel.name)
+
+
+if __name__ == "__main__":
+    settings, policy, *directory = sys.argv[1:]
+    _check_binding(json.loads(settings), policy == "allow-original", *directory)

@@ -1,0 +1,5 @@
+{
+  "training_config": "settings/configs/things_eeg2/cbramod_pretraining.json",
+  "inference_batch_size": 64,
+  "calibration_check_queries": {"1": 8, "4": 4}
+}

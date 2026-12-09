@@ -15,10 +15,12 @@ from typing import ClassVar, Iterator
 
 import mne
 import pandas as pd
+from pydantic import Field
 
 from neuralset.events import study
 from neuralset.utils import match_list
 
+from . import recording_source as released_recordings
 from .keylog import KeyboardLog
 from .timeline import SpanishTypingTimeline
 
@@ -47,30 +49,9 @@ class SpanishMegFiles:
         SpanishBCBL release directory containing ``MEG/FIF`` and ``MEG/logs``.
     """
 
-    excluded = frozenset(
-        {
-            "05_3660/230405/Emptyroom.fif",
-            "05_3660/230419/block1.fif",
-            "07_10038/230503/testdavid.fif",
-            "07_10038/230503/testdavid-1.fif",
-            "18_9228/231116/block1.fif",
-            "20_11966/231122/block2.fif",
-            "20_11966/231122/block2-1.fif",
-            "03_11123/230327/03_11123_block1.fif",
-            "04_3660/230405/Emptyroom.fif",
-            "05_3660/230405/block2.fif",
-            "06_10216/230502/block2.fif",
-            "06_10216/230502/block3.fif",
-            "8_11374/231023/block2_1.fif",
-            "8_11374/231023/block2.fif",
-            "09_11482/230512/block1.fif",
-            "23_9948/240514/block2fail.fif",
-            "23_9948/240514/block22.fif",
-        }
-    )
-
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, source: dict | None = None):
         self.root = Path(root) / "MEG"
+        self.source = source if source is not None else released_recordings()
 
     def log_path(self, subject: str, session: int, task: str) -> Path:
         if subject in {"S1", "S2"}:
@@ -99,17 +80,17 @@ class SpanishMegFiles:
         folder, date = path.parent.parent, path.parent.name
         parts = folder.name.split("_")
         if (
-            relative.as_posix() in self.excluded
+            relative.as_posix() in self.source["excluded_files"]
             or len(parts) != 2
             or any(word in task for word in ("tapping", "-", "typing"))
         ):
             return None
-        if folder.name in {"04_3660", "14_9876"}:
+        if folder.name in self.source["excluded_folders"]:
             return None
         subject = f"S{int(parts[0])}"
-        if subject == "S13" or (subject == "S1" and task == "block2"):
-            return None
-        if subject == "S21" and task in {"block2", "block2_1"}:
+        if subject in self.source["excluded_subjects"] or task in self.source[
+            "excluded_tasks"
+        ].get(subject, []):
             return None
         dates = sorted(item.name for item in folder.iterdir() if item.is_dir())
         session = dates.index(date) + 1
@@ -151,9 +132,12 @@ class Pinet2024Meg(study.Study):
     for button identities, sentence labels and press durations.
     """
 
+    recording_source: dict = Field(default_factory=released_recordings)
     aliases: ClassVar[tuple[str, ...]] = ("SpanishBCBL",)
     requirements: ClassVar[tuple[str, ...]] = ("huggingface_hub",)
-    url: ClassVar[str] = "https://huggingface.co/datasets/bcbl190626/SpanishBCBL"
+    url: ClassVar[str] = (
+        "https://huggingface.co/datasets/" + released_recordings()["repository"]
+    )
     licence: ClassVar[str] = "CC-BY-NC-4.0"
     bibtex: ClassVar[str] = ""
     description: ClassVar[str] = (
@@ -162,16 +146,16 @@ class Pinet2024Meg(study.Study):
 
     @cached_property
     def files(self) -> SpanishMegFiles:
-        return SpanishMegFiles(self.path)
+        return SpanishMegFiles(self.path, self.recording_source)
 
     def _download(self, overwrite: bool = False) -> None:
         from huggingface_hub import snapshot_download
 
         snapshot_download(
-            repo_id="bcbl190626/SpanishBCBL",
+            repo_id=self.recording_source["repository"],
             repo_type="dataset",
             local_dir=self.path,
-            allow_patterns=["MEG/*", "README.md"],
+            allow_patterns=self.recording_source["include"],
             force_download=overwrite,
         )
         self.__dict__.pop("files", None)

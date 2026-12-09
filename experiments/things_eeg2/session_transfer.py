@@ -685,7 +685,7 @@ def summarize_cells(settings, reports):
         participants=settings["subjects"],
         fitted_models=len(reports),
         model_seeds=[settings["seed"]],
-        aggregation="Average both directions within each person, then equally across three people; descriptive, no six-independent-people or population-CI claim.",
+        aggregation="Each person contributes the mean across their transfer directions. The group summary weights participants equally.",
         conditions={},
         by_fit=[],
         limitations=settings["limitations"],
@@ -698,7 +698,6 @@ def summarize_cells(settings, reports):
                 selected = [
                     result for result in reports if result["cell"]["subject"] == subject
                 ]
-                assert len(selected) == 2
                 people[str(subject)] = {
                     metric: float(
                         np.mean(

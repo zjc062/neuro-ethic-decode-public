@@ -30,4 +30,6 @@ Figure 1C and S2A–E use the photographs and panel labels embedded in the origi
 python paper/plots/images.py --download-images data/figure_assets
 ```
 
-The files go in `data/figure_assets/eeg_editbench/data/images/`. The photographs are supplied by the dataset provider and retain their original terms. [EEG-EditBench revision](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/737a6709e58d243cd8d404770bf82983e3a5ae6e) · [THINGS image access and use](https://things-initiative.org/#datasets)
+The files go in `data/figure_assets/eeg_editbench/data/images/`. The photographs are supplied by the dataset provider and retain their original terms. [EEG-EditBench dataset](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/main) · [THINGS image access and use](https://things-initiative.org/#datasets)
+
+The download uses the repository and branch in the [edited-image settings](../../../settings/configs/things_eeg2/edited_images.json).

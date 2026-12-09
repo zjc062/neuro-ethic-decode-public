@@ -2,6 +2,7 @@
 
 import json
 import os
+from functools import lru_cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -22,6 +23,29 @@ def read(path):
         Decoded document.
     """
     return json.loads(Path(path).read_text())
+
+
+@lru_cache(maxsize=1)
+def original_settings():
+    """Settings used by archived calibration runs before these values were recorded."""
+    path = (
+        Path(__file__).resolve().parents[3]
+        / "settings/configs/zuco/calibration_legacy_defaults.json"
+    )
+    return read(path)
+
+
+def training_settings(config):
+    """Return optimizer and stopping settings for current or archived participant folds."""
+    if "training" in config:
+        return config["training"]
+    return original_settings()["training"]
+
+
+def same_config(saved, current):
+    """Compare saved trial selection, preprocessing and training settings."""
+    original = original_settings()
+    return {**original, **saved} == {**original, **current}
 
 
 def save_json(path, value):

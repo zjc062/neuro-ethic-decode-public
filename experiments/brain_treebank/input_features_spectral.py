@@ -151,8 +151,9 @@ def spectral_component(values, scaler, arm, domain, batch_size=32):
     ndarray
         Window-by-feature matrix in the full standardized spectral coordinate system.
     """
-    if values.ndim != 4 or values.shape[2:] != (17, 38):
-        raise ValueError("Expected [window, electrode, 17 time bins, 38 frequency bins]")
+    if values.ndim != 4 or values.shape[-1] < 2:
+        raise ValueError("Expected [window, electrode, time bin, frequency bin]")
+    midpoint = values.shape[-1] // 2
     shape = values.shape[1:]
     output = np.empty((len(values), int(np.prod(shape))), dtype=np.float32)
     mu, sigma = scaler.mean_.reshape(shape), scaler.scale_.reshape(shape)
@@ -164,9 +165,9 @@ def spectral_component(values, scaler, arm, domain, batch_size=32):
                 np.array(raw, copy=True).reshape(len(raw), -1)
             ).reshape(raw.shape)
             if arm == "lower_half":
-                part[..., 19:] = 0
+                part[..., midpoint:] = 0
             elif arm == "upper_half":
-                part[..., :19] = 0
+                part[..., :midpoint] = 0
             elif arm not in ("full", "joint_sum"):
                 raise ValueError(f"Unknown frequency representation {arm!r}")
         elif domain == "temporal":

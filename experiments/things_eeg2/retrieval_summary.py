@@ -7,7 +7,12 @@ from pathlib import Path
 
 import numpy as np
 
-from .retrieval import load_retrieval_config, same_retrieval_config, save_json
+from .retrieval import (
+    load_retrieval_config,
+    retrieval_training_settings,
+    same_retrieval_config,
+    save_json,
+)
 
 
 def per_concept(archive, threshold):
@@ -42,7 +47,8 @@ def per_concept(archive, threshold):
         absent_false_acceptance=archive["absent_max"] > threshold,
     )
     return {
-        k: np.array([v[true == i].mean() for i in range(200)]) for k, v in values.items()
+        k: np.array([v[true == i].mean() for i in range(scores.shape[1])])
+        for k, v in values.items()
     }
 
 
@@ -84,7 +90,10 @@ def bootstrap(matrix, rng, repetitions=2000):
 
 
 def summarize(
-    config: str | Path | dict, model: str = "ridge", expected_subjects: int = 10
+    config: str | Path | dict,
+    model: str = "ridge",
+    expected_subjects: int = 10,
+    training_config: str | Path | dict | None = None,
 ):
     """Aggregate retrieval and acceptance over participants and shared test images.
 
@@ -97,6 +106,8 @@ def summarize(
         Name used when the per-participant score archives and reports were written.
     expected_subjects : int
         Required number of completed participant reports for this cohort.
+    training_config : str, Path or dict, optional
+        Settings giving the number of bootstrap draws for estimates and contrasts.
 
     Returns
     -------
@@ -106,6 +117,9 @@ def summarize(
         The same report is written under the configured results directory.
     """
     config = load_retrieval_config(config)
+    repetitions = retrieval_training_settings(training_config)["summary_bootstrap_draws"]
+    if type(repetitions) is not int or repetitions < 1:
+        raise ValueError("summary_bootstrap_draws must be a positive integer")
     results = Path(config["results"])
     reports = []
     for subject in config["subjects"]:
@@ -146,7 +160,9 @@ def summarize(
                 for metric, values in rates.items():
                     participant_rates.setdefault(metric, []).append(values)
             matrices = {k: np.stack(v) for k, v in participant_rates.items()}
-            conditions[variant] = {k: bootstrap(v, rng) for k, v in matrices.items()}
+            conditions[variant] = {
+                k: bootstrap(v, rng, repetitions) for k, v in matrices.items()
+            }
             conditions[variant]["by_participant"] = {
                 str(r["subject"]): r["conditions"][str(repeat)][variant]["test"]
                 for r in reports
@@ -155,7 +171,7 @@ def summarize(
                 aligned_matrices = matrices
             else:
                 conditions[variant]["aligned_minus_control"] = {
-                    k: bootstrap(aligned_matrices[k] - v, rng)
+                    k: bootstrap(aligned_matrices[k] - v, rng, repetitions)
                     for k, v in matrices.items()
                 }
         by_repetition[str(repeat)] = conditions

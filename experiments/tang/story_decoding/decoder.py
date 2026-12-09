@@ -3,10 +3,11 @@
 import json
 import os
 import platform
-from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from . import load_settings
 
 
 def _seed(spec, device):
@@ -23,28 +24,35 @@ def _seed(spec, device):
     torch.use_deterministic_algorithms(True)
 
 
+def _training_story(spec):
+    selection = spec["qualification"]
+    index = Path(spec["asset_root"]) / "data_train/sess_to_story.json"
+    return json.loads(index.read_text())[selection["session"]][selection["story_index"]]
+
+
 def _qualification_identity(spec, device):
     """Bind the TRAIN comparison to the decoder used for the held-out stories."""
     import torch
 
     from .reference import reference_path
-    from .word_policy import OPENING_WORDS, load_stopwords
 
     assets = Path(spec["asset_root"]).resolve(strict=True)
     train_index = assets / "data_train/sess_to_story.json"
-    train_story = json.loads(train_index.read_text())["2"][0]
+    train_story = _training_story(spec)
+    training_subject = spec["qualification"]["subject"]
+    models = spec["sources"]["participant_models"]["files"]
     paths = [
         train_index,
         assets / "data_lm/decoder_vocab.json",
         assets / "data_lm/perceived/vocab.json",
-        assets / "data_train/train_response/S1" / f"{train_story}.hf5",
+        assets / "data_train/train_response" / training_subject / f"{train_story}.hf5",
         *sorted((assets / "data_lm/perceived/model").glob("*")),
     ]
     for subject in spec["subjects"]:
         paths.extend(
             [
-                assets / "models" / subject / "word_rate_model_auditory.npz",
-                assets / "models" / subject / "encoding_model_perceived.npz",
+                assets / "models" / subject / models["word_rate"],
+                assets / "models" / subject / models["encoding"],
                 assets
                 / "data_test/test_response"
                 / subject
@@ -66,13 +74,10 @@ def _qualification_identity(spec, device):
         here.parent / "language_model.py",
         here / "reference.py",
     )
-    sources = {p.name: sha256(p.read_bytes()).hexdigest() for p in implementation}
-    sources["word_policy"] = sha256(
-        json.dumps([list(OPENING_WORDS), sorted(load_stopwords(assets))]).encode()
-    ).hexdigest()
-    sources["train_reference"] = sha256(
-        reference_path(spec.get("train_reference")).read_bytes()
-    ).hexdigest()
+    sources = {}
+    for path in (*implementation, reference_path(spec.get("train_reference"))):
+        stat = path.stat()
+        sources[path.name] = {"bytes": stat.st_size, "modified_ns": stat.st_mtime_ns}
     runtime = {
         name: version(name)
         for name in ("torch", "numpy", "transformers", "h5py", "scipy", "nltk")
@@ -86,8 +91,22 @@ def _qualification_identity(spec, device):
     )
     if device == "cuda":
         runtime.update(cuda=torch.version.cuda, device_name=torch.cuda.get_device_name())
+    settings = {
+        key: spec[key]
+        for key in (
+            "subjects",
+            "conditions",
+            "experiment",
+            "task",
+            "seed",
+            "native_settings",
+            "response_timing",
+            "word_policy",
+            "qualification",
+        )
+    }
     return dict(
-        config_sha256=sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest(),
+        settings=settings,
         decoder_sources=sources,
         assets=files,
         runtime=runtime,
@@ -136,10 +155,14 @@ class PerceivedSpeechDecoder:
         from ..language_model import TangGPT
         from . import forward_model
         from .beam_search import Decoder, LanguageModel
-        from .word_policy import OPENING_WORDS, load_stopwords
 
         self.semantic, timing = _condition(condition)
         settings = spec["native_settings"]
+        timing_settings = spec["response_timing"]
+        self.lags = timing_settings["hemodynamic_lags_tr"]
+        word_policy = spec["word_policy"]
+        self.minimum_context_words = word_policy["minimum_context_words"]
+        model_files = spec["sources"]["participant_models"]["files"]
         self.context_seconds = settings["LM_TIME"]
         root = Path(spec["asset_root"])
         if training:
@@ -157,15 +180,18 @@ class PerceivedSpeechDecoder:
                 response = np.nan_to_num(dataset[:])
 
         models = root / "models" / subject
-        with np.load(models / "word_rate_model_auditory.npz") as wr:
+        with np.load(models / model_files["word_rate"]) as wr:
             if timing == "neural":
                 rates = forward_model.predict_word_rate(
-                    response, wr["weights"], wr["voxels"], wr["mean_rate"]
+                    response, wr["weights"], wr["voxels"], wr["mean_rate"], lags=self.lags
                 )
             else:
                 rates = np.full(n_trs, int(np.round(float(wr["mean_rate"]))), dtype=int)
         times, tr_times = forward_model.predict_word_times(
-            rates, np.empty((n_trs, 0)), starttime=-10
+            rates,
+            np.empty((n_trs, 0)),
+            starttime=timing_settings["stimulus_start_seconds"],
+            tr=timing_settings["tr_seconds"],
         )
         if len(times) == 0:
             raise ValueError("Native timing produced no words")
@@ -181,8 +207,8 @@ class PerceivedSpeechDecoder:
             decoder_vocab,
             settings["LM_MASS"],
             settings["LM_RATIO"],
-            initial_words=OPENING_WORDS,
-            stop_words=load_stopwords(root),
+            initial_words=word_policy["opening_words"],
+            stop_words=word_policy["stop_words"],
         )
         self.features = forward_model.LMFeatures(
             gpt, settings["GPT_LAYER"], settings["GPT_WORDS"]
@@ -192,13 +218,14 @@ class PerceivedSpeechDecoder:
             donors = np.arange(n_trs)
             if self.semantic == "shifted":
                 shift = n_trs // 2
-                if min(shift, n_trs - shift) * 2 < 60:
+                displacement = min(shift, n_trs - shift) * timing_settings["tr_seconds"]
+                if displacement < timing_settings["minimum_shift_seconds"]:
                     raise ValueError(
-                        "The circular mismatch requires at least 60 seconds of displacement"
+                        "The circular mismatch is shorter than the configured minimum shift"
                     )
                 donors = np.roll(donors, shift)
             self.donors = donors
-            with np.load(models / "encoding_model_perceived.npz") as enc:
+            with np.load(models / model_files["encoding"]) as enc:
                 if (story in enc["stories"].astype(str)) != training:
                     raise ValueError(
                         "Story split disagrees with encoding model training stories"
@@ -213,7 +240,11 @@ class PerceivedSpeechDecoder:
                 self.encoding.set_shrinkage(settings["NM_ALPHA"])
                 self.lanczos = forward_model.get_lanczos_mat(times, tr_times)
                 self.stimulus = forward_model.StimulusModel(
-                    self.lanczos, enc["tr_stats"], enc["word_stats"][0], device=device
+                    self.lanczos,
+                    enc["tr_stats"],
+                    enc["word_stats"][0],
+                    device=device,
+                    lags=self.lags,
                 )
         self.decoder = Decoder(times, settings["WIDTH"], settings["EXTENSIONS"])
 
@@ -227,8 +258,12 @@ class PerceivedSpeechDecoder:
         decoder = self.decoder
         for index in range(start, stop):
             if self.semantic != "prior":
-                trs = affected_trs(decoder.first_difference(), index, self.lanczos)
-            context = decoder.time_window(index, self.context_seconds, floor=5)
+                trs = affected_trs(
+                    decoder.first_difference(), index, self.lanczos, lags=self.lags
+                )
+            context = decoder.time_window(
+                index, self.context_seconds, floor=self.minimum_context_words
+            )
             proposals = self.lm.beam_propose(decoder.beam, context)
             for (hyp, count), (words, logprobs) in zip(
                 decoder.get_hypotheses(), proposals, strict=True
@@ -281,8 +316,8 @@ def decode(
     """
     import numpy as np
 
-    spec = json.loads(Path(config).read_text())
-    if asset_root is not None:
+    spec = load_settings(config)
+    if asset_root:
         spec["asset_root"] = str(asset_root)
     conditions = spec["conditions"]
     if not 0 <= unit < len(spec["subjects"]) * len(conditions):
@@ -296,12 +331,15 @@ def decode(
             f"Run TRAIN decoder qualification on {device} before formal decoding"
         )
     qualification = json.loads(marker.read_text())
+    recorded = qualification.get("identity")
     if (
         qualification.get("status") != "passed"
         or qualification.get("device") != device
         or not qualification.get("native_reference_exact")
         or not qualification.get("resume_exact")
-        or qualification.get("identity") != _qualification_identity(spec, device)
+        or not isinstance(recorded, dict)
+        or "settings" not in recorded
+        or recorded != _qualification_identity(spec, device)
     ):
         raise ValueError(
             "Repeat the TRAIN comparison for the current decoder, assets and runtime"
@@ -335,7 +373,12 @@ def _training_prefix(spec, device, story, words, checkpoint=None):
 
     _seed(spec, device)
     model = PerceivedSpeechDecoder(
-        spec, "S1", "aligned_neural_timing", device, story, True
+        spec,
+        spec["qualification"]["subject"],
+        spec["qualification"]["condition"],
+        device,
+        story,
+        True,
     )
     start = 0
     if checkpoint is not None:
@@ -394,18 +437,18 @@ def qualify_decoder(
 
     if words < 2:
         raise ValueError("Interrupted TRAIN parity requires at least two words")
-    spec = json.loads(Path(config).read_text())
-    if asset_root is not None:
+    spec = load_settings(config)
+    if asset_root:
         spec["asset_root"] = str(asset_root)
-    story = json.loads(
-        (Path(spec["asset_root"]) / "data_train/sess_to_story.json").read_text()
-    )["2"][0]
+    qualification = spec["qualification"]
+    story = _training_story(spec)
     reference = TrainingReference(
-        "S1",
+        qualification["subject"],
         story,
         device,
         words,
         settings=spec["native_settings"],
+        condition=qualification["condition"],
         reference=spec.get("train_reference"),
     )
     root = Path(spec["output_root"])
@@ -432,7 +475,7 @@ def qualify_decoder(
                 raise ValueError("Resumed CUDA random state differs")
         result = dict(
             status="passed",
-            subject="S1",
+            subject=qualification["subject"],
             split="train",
             story=story,
             words=words,

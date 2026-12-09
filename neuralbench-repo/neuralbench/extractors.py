@@ -55,12 +55,8 @@ class ThingsPaperCLIP(ns.extractors.BaseStatic):
 
     event_types: tp.Literal["Image"] = "Image"
     requirements: tp.ClassVar[tuple[str, ...]] = ("transformers>=4.29.2",)
-    model_name: tp.Literal["openai/clip-vit-base-patch32"] = (
-        "openai/clip-vit-base-patch32"
-    )
-    revision: tp.Literal["3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"] = (
-        "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
-    )
+    model_name: str = "openai/clip-vit-base-patch32"
+    revision: str = "main"
     device: tp.Literal["auto", "cpu", "cuda"] = "auto"
     batch_size: int = Field(default=32, gt=0)
     infra: MapInfra = MapInfra(version="v1")

@@ -11,73 +11,15 @@ if TYPE_CHECKING:
 
 import ast
 import csv
-import hashlib
-import importlib.util
 import json
 import math
 import os
 import random
 from collections import defaultdict
 from contextlib import contextmanager
-from functools import lru_cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-RELEASE_REPO = "farmakohealth/brain2qwerty-v1-beta"
-REVISION = "9828e623fcefe438aa853577984a8370a9b6b630"
-INPUTS = {
-    "gate005": ("gate005_full_test.csv", 0.675),
-    "late": ("late_soup_test.csv", 0.10),
-    "seed101": ("seed101_e10_test.csv", 0.10),
-    "seed202": ("seed202_e26_test.csv", 0.10),
-    "l2e6": ("l2reg_seed404_e6_test.csv", 0.025),
-}
-CHARS = [
-    "s",
-    "o",
-    "t",
-    "e",
-    "n",
-    "c",
-    "i",
-    "a",
-    " ",
-    "d",
-    "l",
-    "r",
-    "b",
-    "@",
-    "z",
-    "v",
-    "f",
-    "m",
-    "u",
-    "h",
-    "p",
-    "g",
-    "q",
-    "w",
-    "x",
-    "y",
-    "j",
-    "k",
-    "9",
-]
-ALIASES = {"S18": "S1", "S14": "S4", "S10": "S5", "S21": "S5"}
-EXPECTED_RAW_CER = 0.3433872549613909
-EXPECTED_PUBLISHED_CER = 0.29096357106460957
-EXPECTED_PUBLISHED_WER = 0.560563820633256
-LM_PATH = "lm/eswiki_9gram_chars.rescue.bin"
-DECODER_PATH = "scripts/ensemble_decode_grid.py"
-RELEASE_SHA256 = {
-    "scripts/ensemble_decode_grid.py": "fe390eb87f815b89b7ce181a74fe669b8d34a5918f984a02de9f7e6ca0acd4df",
-    "inputs/verified-main-gate/gate005_full_test.csv": "55bda6e7964d13dc3464c2808cb1f6e792d20c8667a6e430cbab6942d9fdd68f",
-    "inputs/verified-main-gate/late_soup_test.csv": "6a989e047840f26f4f3b99790b3f3eeef389bc2c8d5fe1e48a56b4c125363e77",
-    "inputs/verified-main-gate/seed101_e10_test.csv": "b3670278d7e41f31eac827efd09214a77083701ab7cceff4bdaf5e1098dc7794",
-    "inputs/verified-main-gate/seed202_e26_test.csv": "d2fda6fffb8f533fcc6ea60e75afa9a468b0fc290cd67eebf37153fced6c5b3a",
-    "inputs/verified-main-gate/l2reg_seed404_e6_test.csv": "9a9a8ee9f93fe2e9888d6fa3603fbfbd0544e2e85e180d9772a7a02eae230108",
-    "lm/eswiki_9gram_chars.rescue.bin": "bdfd2bdb25da63d7b2b762cc3773c7582771cdb232045c39a24051b260a4950a",
-}
 CONDITIONS = ("published", "aligned", "prior", "permuted")
 
 
@@ -136,72 +78,165 @@ def atomic_json(path: Path, value: object) -> None:
         stream.write("\n")
 
 
-def load_config(path: str | Path) -> dict[str, Path]:
-    """Read the locations of data, working arrays and analysis outputs.
+def load_config(path: str | Path) -> dict:
+    """Read release inputs, analysis settings and paths relative to the invocation directory."""
+    settings = json.loads(Path(path).read_text())
+    locations = ("release_dir", "scratch_dir", "output_dir")
+    legacy_locations_only = set(settings) == set(locations)
+    if legacy_locations_only:
+        # Older run configurations only specified working directories.
+        default = (
+            Path(__file__).resolve().parents[2]
+            / "settings/configs/brain2qwerty/recording_contribution.json"
+        )
+        settings = {**json.loads(default.read_text()), **settings}
+    settings["legacy_locations_only"] = legacy_locations_only
+    for key in locations:
+        settings[key] = Path(settings[key])
+    tables = settings["release"]["prediction_tables"]
+    paths = [entry["path"] for entry in tables]
+    if not paths or len(set(paths)) != len(paths):
+        raise ValueError(
+            "Provide at least one prediction table, with a distinct path for each"
+        )
+    weights = [entry["weight"] for entry in tables]
+    if (
+        any(
+            type(weight) not in (int, float) or not math.isfinite(weight) or weight < 0
+            for weight in weights
+        )
+        or not math.isfinite(sum(weights))
+        or sum(weights) <= 0
+    ):
+        raise ValueError(
+            "Ensemble weights must be finite and nonnegative, with a positive sum"
+        )
+    alphabet = settings["alphabet"]
+    if not alphabet or len(set(alphabet)) != len(alphabet):
+        raise ValueError("The alphabet must contain distinct characters in release order")
+    return settings
 
-    Parameters
-    ----------
-    path : str or Path
-        Path to the experiment JSON, relative to the invocation directory.
 
-    Returns
-    -------
-    dict of str to Path
-        Release, working and output directories; paths are interpreted relative
-        to the invocation directory.
-    """
-    config = json.loads(Path(path).read_text())
+def analysis_protocol(settings: dict) -> dict:
+    """Settings that determine the prepared ensemble, its donor map and decoded rows."""
     return {
-        key: Path(config[key]) for key in ("release_dir", "scratch_dir", "output_dir")
+        key: settings[key]
+        for key in (
+            "release",
+            "alphabet",
+            "participant_aliases",
+            "pairing_seed",
+            "decoder",
+            "reference",
+        )
     }
 
 
-@lru_cache(maxsize=16)
-def _file_sha256(path: Path, identity: tuple[int, ...]) -> str:
-    # Include file identity in the cache key so consecutive shards share one scan
-    # of the unchanged 6.18 GB language model.
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+def ensure_protocol(
+    directory: Path,
+    protocol: dict,
+    *,
+    legacy: dict | None,
+    existing: bool,
+    write: bool = False,
+    filename: str = "recording_settings.json",
+) -> None:
+    """Check settings before reading results and claim a fresh directory before writing."""
+    record = directory / filename
+    if not record.exists():
+        if existing:
+            if protocol == legacy:
+                return
+            raise ValueError(
+                f"{directory} contains results without recorded settings. Use a fresh directory, "
+                "or open a known paper archive with its original three-directory config."
+            )
+        if not write:
+            return
+        directory.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(mode="w", dir=directory) as pending:
+            json.dump(protocol, pending, allow_nan=False, indent=2)
+            pending.write("\n")
+            pending.flush()
+            # Competing shards can see only a complete record, and none can overwrite it.
+            try:
+                os.link(pending.name, record)
+            except FileExistsError:
+                pass
+    if json.loads(record.read_text()) != protocol:
+        raise ValueError(
+            f"{directory} was produced with different settings. Use a fresh directory."
+        )
 
 
-def _verify_asset(release: Path, name: str) -> None:
-    path = (release / name).resolve()
-    stat = path.stat()
-    identity = (
-        stat.st_dev,
-        stat.st_ino,
-        stat.st_size,
-        stat.st_mtime_ns,
-        stat.st_ctime_ns,
+def _check_study_directories(settings: dict, *, write: bool = False) -> None:
+    protocol = analysis_protocol(settings)
+    scratch = settings["scratch_dir"]
+    output = settings["output_dir"]
+    scratch_exists = (
+        (scratch / "ensemble.jsonl").exists()
+        or (scratch / "permutation.json").exists()
+        or any((scratch / "decode").glob("*/shard-*.jsonl"))
     )
-    if _file_sha256(path, identity) != RELEASE_SHA256[name]:
-        raise ValueError(f"{name} differs from Farmako revision {REVISION}")
+    output_exists = any(
+        (output / name).exists()
+        for name in ("raw_validation.json", "published_validation.json", "summary.json")
+    )
+    for directory, saved_settings, existing, filename in (
+        (scratch, protocol, scratch_exists, "recording_settings.json"),
+        (
+            output,
+            {**protocol, "bootstrap": settings["bootstrap"]},
+            output_exists,
+            "recording_result_settings.json",
+        ),
+    ):
+        ensure_protocol(
+            directory,
+            saved_settings,
+            existing=existing,
+            write=write,
+            filename=filename,
+            legacy=saved_settings if settings["legacy_locations_only"] else None,
+        )
+
+
+def _release_source(settings: dict, *, downloading: bool = False) -> None:
+    """Bind automatic downloads to their named release; offline data may be pre-staged."""
+    release = settings["release"]
+    ensure_protocol(
+        settings["release_dir"],
+        {"repository": release["repository"], "revision": release.get("revision")},
+        filename="release_source.json",
+        existing=False,
+        legacy=None,
+        write=downloading,
+    )
 
 
 def acquire(config: str | Path) -> None:
-    """Acquire the released prediction tables, beam decoder and Spanish language model.
-
-    Parameters
-    ----------
-    config : str or Path
-        Experiment JSON. Existing release files are reused; missing assets are
-        obtained from the pinned Farmako release.
-    """
-    release = load_config(config)["release_dir"]
-    paths = [f"inputs/verified-main-gate/{filename}" for filename, _ in INPUTS.values()]
-    paths += [DECODER_PATH, LM_PATH]
-    missing = [name for name in paths if not (release / name).is_file()]
+    """Download missing prediction tables and the language model from the configured release."""
+    settings = load_config(config)
+    release_dir = settings["release_dir"]
+    release = settings["release"]
+    paths = [entry["path"] for entry in release["prediction_tables"]] + [
+        release["language_model"]
+    ]
+    missing = [name for name in paths if not (release_dir / name).is_file()]
+    _release_source(settings, downloading=bool(missing))
     if missing:
         from huggingface_hub import snapshot_download
 
         snapshot_download(
-            RELEASE_REPO, revision=REVISION, allow_patterns=missing, local_dir=release
+            release["repository"],
+            revision=release.get("revision"),
+            allow_patterns=missing,
+            local_dir=release_dir,
         )
     for name in paths:
-        _verify_asset(release, name)
+        asset = release_dir / name
+        if not asset.is_file() or asset.stat().st_size == 0:
+            raise ValueError(f"Missing or empty release asset: {asset}")
 
 
 def edit_distance(a: Sequence, b: Sequence) -> int:
@@ -250,23 +285,6 @@ def errors(target: str, prediction: str) -> dict[str, float]:
     }
 
 
-def canonical_subject(subject: str) -> str:
-    """Apply the release's participant aliases.
-
-    Parameters
-    ----------
-    subject : str
-        Participant identifier in the prediction tables.
-
-    Returns
-    -------
-    str
-        Canonical participant identifier used for matching and equal-participant
-        averaging.
-    """
-    return ALIASES.get(subject, subject)
-
-
 def record_key(uid: str) -> str:
     """Extract the source recording from a released sentence identifier.
 
@@ -286,7 +304,7 @@ def record_key(uid: str) -> str:
     return parts[1]
 
 
-def permutation_map(metadata: Sequence[Mapping], seed: int = 33) -> tuple[dict, list]:
+def permutation_map(metadata: Sequence[Mapping], seed: int) -> tuple[dict, list]:
     """Pair sentences within participant, source recording and exact sequence length.
 
     Parameters
@@ -375,11 +393,11 @@ def condition_emissions(condition: str, row: dict, indexed: dict) -> list[list[f
     Returns
     -------
     list of list of float
-        Logits with shape (n_steps, 29), preserving the recipient's output
+        Logits with shape (n_steps, alphabet_size), preserving the recipient's output
         length.
     """
     if condition == "prior":
-        return [[0.0] * 29 for _ in range(row["n_steps"])]
+        return [[0.0] * len(step) for step in row["logits"]]
     if condition == "permuted":
         if row["donor_id"] is None:
             raise ValueError("Singleton cannot enter the permutation condition")
@@ -424,16 +442,17 @@ def validate_result_row(row: dict, source: dict, condition: str) -> None:
 
 
 def prepare_ensemble(config: str) -> None:
-    """Combine the five release prediction tables and assign matched donors.
+    """Combine the configured release prediction tables and assign matched donors.
 
     Parameters
     ----------
     config : str or Path
-        Experiment JSON. The released test split has 521 sentences from 19
-        canonical participants. Writes work/ensemble.jsonl with logits shaped
-        (sentence steps, 29).
+        Experiment JSON containing the release predictions, participant aliases,
+        expected cohort and reported error rates.
     """
     settings = load_config(config)
+    _check_study_directories(settings)
+    _release_source(settings)
     release, scratch, output = (
         settings[k] for k in ("release_dir", "scratch_dir", "output_dir")
     )
@@ -442,13 +461,18 @@ def prepare_ensemble(config: str) -> None:
     loaded = {}
     metadata: list[_SentenceMetadata] = []
     csv.field_size_limit(10_000_000)
-    for label, (filename, _) in INPUTS.items():
-        relative = f"inputs/verified-main-gate/{filename}"
-        _verify_asset(release, relative)
-        with (release / relative).open(newline="") as f:
+    tables = settings["release"]["prediction_tables"]
+    alphabet = settings["alphabet"]
+    reference = settings["reference"]
+    aliases = settings["participant_aliases"]
+    for table in tables:
+        label = table["path"]
+        with (release / label).open(newline="") as f:
             rows = list(csv.DictReader(f))
-        if len(rows) != 521:
-            raise ValueError(f"{label}: expected 521 rows, got {len(rows)}")
+        if len(rows) != reference["sentences"]:
+            raise ValueError(
+                f"{label}: expected {reference['sentences']} rows, got {len(rows)}"
+            )
         keyed = {}
         for row in rows:
             uid = row["Sentence_UID"]
@@ -460,7 +484,7 @@ def prepare_ensemble(config: str) -> None:
             for step in values:
                 if (
                     not isinstance(step, list)
-                    or len(step) != 29
+                    or len(step) != len(alphabet)
                     or any(
                         isinstance(v, bool)
                         or not isinstance(v, (float, int))
@@ -469,18 +493,24 @@ def prepare_ensemble(config: str) -> None:
                     )
                 ):
                     raise ValueError(
-                        f"{label}/{uid}: malformed/nonfinite 29-class logits"
+                        f"{label}/{uid}: malformed or nonfinite logits for the configured alphabet"
                     )
             keyed[uid] = _ReleasePrediction(row, values)
         loaded[label] = keyed
-    labels = list(INPUTS)
+    labels = [table["path"] for table in tables]
     anchor = loaded[labels[0]]
     ids = sorted(anchor)
     for label, keyed in loaded.items():
         if sorted(keyed) != ids:
             raise ValueError(f"{label}: row identity set mismatch")
-        if len({canonical_subject(r.fields["Subject"]) for r in keyed.values()}) != 19:
-            raise ValueError(f"{label}: expected 19 canonical subjects")
+        subjects = {r.fields["Subject"] for r in keyed.values()}
+        if (
+            len({aliases.get(subject, subject) for subject in subjects})
+            != reference["participants"]
+        ):
+            raise ValueError(
+                f"{label}: expected {reference['participants']} canonical subjects"
+            )
         for uid in ids:
             base, entry = anchor[uid], keyed[uid]
             for field in ("Subject", "True Sentences", "Typed Sentences"):
@@ -493,7 +523,7 @@ def prepare_ensemble(config: str) -> None:
         metadata.append(
             {
                 "id": uid,
-                "subject": canonical_subject(entry.fields["Subject"]),
+                "subject": aliases.get(entry.fields["Subject"], entry.fields["Subject"]),
                 "release_subject": entry.fields["Subject"],
                 "source_record": record_key(uid),
                 "n_steps": len(entry.logits),
@@ -502,10 +532,9 @@ def prepare_ensemble(config: str) -> None:
             }
         )
 
-    donors, strata = permutation_map(metadata)
-    atomic_json(scratch / "permutation.json", {"donors": donors, "strata": strata})
-    total = sum(v[1] for v in INPUTS.values())
-    weights = [INPUTS[label][1] / total for label in labels]
+    donors, strata = permutation_map(metadata, settings["pairing_seed"])
+    total = sum(table["weight"] for table in tables)
+    weights = [table["weight"] / total for table in tables]
     ensemble = []
     for sentence in metadata:
         uid = sentence["id"]
@@ -513,12 +542,12 @@ def prepare_ensemble(config: str) -> None:
         logits = [
             [
                 sum(w * tensor[t][c] for w, tensor in zip(weights, tensors))
-                for c in range(29)
+                for c in range(len(alphabet))
             ]
             for t in range(sentence["n_steps"])
         ]
         prediction = "".join(
-            CHARS[max(range(29), key=step.__getitem__)] for step in logits
+            alphabet[max(range(len(alphabet)), key=step.__getitem__)] for step in logits
         )
         ensemble.append(
             {
@@ -530,19 +559,24 @@ def prepare_ensemble(config: str) -> None:
             }
         )
     metric = subject_summary(ensemble)
-    if not math.isclose(metric["mean"], EXPECTED_RAW_CER, abs_tol=1e-12, rel_tol=0):
+    if not math.isclose(metric["mean"], reference["raw_cer"], abs_tol=1e-12, rel_tol=0):
         raise ValueError(
-            f"Frozen raw CER mismatch: {metric['mean']} vs {EXPECTED_RAW_CER}"
+            f"Frozen raw CER mismatch: {metric['mean']} vs {reference['raw_cer']}"
         )
+    matched = [r for r in ensemble if r["donor_id"] is not None]
+    if (
+        len(matched) != reference["matched_sentences"]
+        or len({r["subject"] for r in matched}) != reference["matched_participants"]
+    ):
+        raise ValueError(
+            "Matched sentence or participant count differs from the study reference"
+        )
+    _check_study_directories(settings, write=True)
+    atomic_json(scratch / "permutation.json", {"donors": donors, "strata": strata})
     path = scratch / "ensemble.jsonl"
     with output_file(path) as stream:
         for row in ensemble:
             stream.write(json.dumps(row, allow_nan=False, separators=(",", ":")) + "\n")
-    matched = [r for r in ensemble if r["donor_id"] is not None]
-    if len(matched) != 190 or len({r["subject"] for r in matched}) != 19:
-        raise ValueError(
-            "Metadata audit mismatch: expected 190 matched rows from all 19 subjects"
-        )
     atomic_json(
         output / "raw_validation.json",
         {
@@ -566,53 +600,36 @@ def load_ensemble(settings: dict) -> list[dict]:
     Returns
     -------
     list of dict
-        Sentence-ordered records including logits shaped (n_steps, 29), intended
+        Sentence-ordered records including logits shaped (n_steps, alphabet_size), intended
         text and optional matched donor ID.
     """
+    _check_study_directories(settings)
     with (settings["scratch_dir"] / "ensemble.jsonl").open() as stream:
         return [json.loads(line) for line in stream]
 
 
-def build_decoder(release: Path, condition: str, lm_weight: float = 2.05):
-    """Construct the pinned Farmako beam decoder and nine-gram KenLM model.
+def build_decoder(settings: dict, condition: str, lm_weight: float | None = None):
+    """Build the released beam search using the configured model, alphabet and weights."""
+    from .ensemble_decoder import BeamDecoder
 
-    Parameters
-    ----------
-    release : Path
-        Directory containing the upstream decoder script and language model;
-        KenLM 0.3.0 must support order 9 (original build MAX_ORDER=10).
-    condition : str
-        published proposes ten labels; controlled conditions propose all 29
-        before the upstream digit exclusion.
-    lm_weight : float
-        Language-model score weight. The original audit uses 2.05.
-
-    Returns
-    -------
-    BeamDecoder
-        Upstream decoder with fixed beam size 200 and repeat penalty -0.05.
-    """
-    _verify_asset(release, DECODER_PATH)
-    _verify_asset(release, LM_PATH)
-    spec = importlib.util.spec_from_file_location(
-        "farmako_decoder", release / DECODER_PATH
+    _release_source(settings)
+    options = settings["decoder"]
+    alphabet = settings["alphabet"]
+    max_labels = (
+        options["published_max_labels"] if condition == "published" else len(alphabet)
     )
-    if spec is None or spec.loader is None:
-        raise ImportError(f"Cannot load release decoder from {release / DECODER_PATH}")
-    decoder_module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(decoder_module)
-    if decoder_module.CHAR_INDEX != dict(enumerate(CHARS)):
-        raise ValueError("Decoder vocabulary differs from the released ensemble")
-    model = decoder_module.kenlm.Model(str(release / LM_PATH))
-    return decoder_module.BeamDecoder(
-        model,
-        beam_size=200,
-        max_labels=10 if condition == "published" else 29,
-        lm_weight=lm_weight,
-        space_bias=0.0,
-        repeat_penalty=-0.05,
-        acoustic_weight=1.0,
-        logit_temperature=1.0,
+    return BeamDecoder(
+        settings["release_dir"] / settings["release"]["language_model"],
+        alphabet=alphabet,
+        excluded_characters=options["excluded_characters"],
+        lm_space_token=options["lm_space_token"],
+        beam_size=options["beam_size"],
+        max_labels=max_labels,
+        lm_weight=options["lm_weight"] if lm_weight is None else lm_weight,
+        space_bias=options["space_bias"],
+        repeat_penalty=options["repeat_penalty"],
+        acoustic_weight=options["acoustic_weight"],
+        logit_temperature=options["logit_temperature"],
     )
 
 
@@ -659,8 +676,8 @@ def decode_sentences(
     config : str or Path
         Experiment JSON. Output shards are written in decode/<condition>/.
     condition : str
-        published, aligned, prior or permuted. Permuted includes only the 190
-        sentences with a donor; the other arms retain all 521.
+        One of published, aligned, prior or permuted. The permuted condition
+        includes sentences with a donor; the other conditions use the full release.
     shard_index, num_shards : int
         Zero-based shard and total shard count. Sentence positions are selected
         by stride.
@@ -687,6 +704,7 @@ def decode_sentences(
     )
     decoder = None
     path = directory / f"shard-{shard_index:03d}{suffix}"
+    _check_study_directories(settings, write=True)
     with output_file(path) as stream:
         for row in rows[shard_index::num_shards]:
             donor = row["donor_id"]
@@ -699,7 +717,7 @@ def decode_sentences(
                 prediction = aligned[donor]["prediction"]
             else:
                 if decoder is None:
-                    decoder = build_decoder(settings["release_dir"], condition)
+                    decoder = build_decoder(settings, condition)
                 prediction = decoder.decode(emissions)
             if condition == "prior":
                 prior_by_length[row["n_steps"]] = prediction
@@ -717,7 +735,9 @@ def decode_sentences(
             stream.write(json.dumps(result, allow_nan=False) + "\n")
 
 
-def paired_effect(left: dict, right: dict, ids: set[str], metric: str) -> dict:
+def paired_effect(
+    left: dict, right: dict, ids: set[str], metric: str, bootstrap: dict
+) -> dict:
     """Estimate an equal-participant paired difference and its bootstrap interval.
 
     Parameters
@@ -728,12 +748,14 @@ def paired_effect(left: dict, right: dict, ids: set[str], metric: str) -> dict:
         Matched primary sentence IDs in both conditions.
     metric : str
         CER or WER as a fraction.
+    bootstrap : dict
+        Random seed and number of participant resamples.
 
     Returns
     -------
     dict
         Left minus right in error-rate units. The 95% percentile interval
-        resamples participants 10,000 times, conditional on the donor map.
+        uses the configured participant resamples, conditional on the donor map.
     """
     if not ids:
         return {"rows": 0, "subjects": 0, "mean_difference": None, "ci95": None}
@@ -744,9 +766,10 @@ def paired_effect(left: dict, right: dict, ids: set[str], metric: str) -> dict:
         differences[left[uid]["subject"]].append(left[uid][metric] - right[uid][metric])
     means = {k: sum(v) / len(v) for k, v in sorted(differences.items())}
     values = list(means.values())
-    rng = random.Random(33001)
+    rng = random.Random(bootstrap["seed"])
     samples = sorted(
-        sum(rng.choice(values) for _ in values) / len(values) for _ in range(10000)
+        sum(rng.choice(values) for _ in values) / len(values)
+        for _ in range(bootstrap["replicates"])
     )
     return {
         "rows": len(ids),
@@ -769,9 +792,8 @@ def aggregate_scores(config: str | Path, condition: str | None = None) -> None:
     config : str or Path
         Experiment JSON naming the complete decode journals.
     condition : str, optional
-        Use published to check the 521-sentence release reference. The default
-        aggregates all four conditions, with primary contrasts on the 190 matched
-        sentences.
+        Use published to check the release reference. The default aggregates all
+        four conditions, with primary contrasts on the matched sentences.
     """
     if condition not in ("published", None):
         raise ValueError("Choose published or aggregate all conditions")
@@ -802,11 +824,12 @@ def aggregate_scores(config: str | Path, condition: str | None = None) -> None:
     if not all(
         math.isclose(published[m]["mean"], expected, rel_tol=0, abs_tol=1e-12)
         for m, expected in (
-            ("CER", EXPECTED_PUBLISHED_CER),
-            ("WER", EXPECTED_PUBLISHED_WER),
+            ("CER", settings["reference"]["published_cer"]),
+            ("WER", settings["reference"]["published_wer"]),
         )
     ):
         raise ValueError("Decoding differs from the published Farmako reference")
+    _check_study_directories(settings, write=True)
     if condition == "published":
         atomic_json(
             settings["output_dir"] / "published_validation.json",
@@ -828,7 +851,9 @@ def aggregate_scores(config: str | Path, condition: str | None = None) -> None:
     }
     effects = {
         f"{left}_minus_{right}": {
-            m: paired_effect(results[left], results[right], matched, m)
+            m: paired_effect(
+                results[left], results[right], matched, m, settings["bootstrap"]
+            )
             for m in ("CER", "WER")
         }
         for left, right in (

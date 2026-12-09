@@ -1,15 +1,37 @@
 {
   "source": "https://braintreebank.dev/",
   "alignment_source": "https://raw.githubusercontent.com/insight-neuro/neuroprobe/v0.1.8/neuroprobe/braintreebank_features_time_alignment/",
-  "files": [
-    {
-      "subject": 1,
-      "trial": 1,
-      "name": "sub_1_trial001.h5.zip",
-      "url": "https://braintreebank.dev/data/subject_data/sub_1/trial001/sub_1_trial001.h5.zip",
-      "size_bytes": 6993438576,
-      "recording_bytes": 7147372682
+  "metadata_archives": [
+    "data/electrode_labels.zip",
+    "data/transcripts.zip"
+  ],
+  "analysis": {
+    "neuroprobe_selection": "settings/configs/brain_treebank/neuroprobe_lite.json",
+    "tasks": {
+      "word_part_speech": "VERB versus NOUN",
+      "gpt2_surprisal": "Surprisal quartiles",
+      "speech": "Speech versus nonspeech"
     },
+    "spectrum": {
+      "type": "laplacian-stft_abs",
+      "stft": {
+        "nperseg": 512,
+        "poverlap": 0.75,
+        "window": "hann",
+        "max_frequency": 150,
+        "min_frequency": 0
+      }
+    },
+    "random_seed": 33,
+    "torch_threads": 2,
+    "classifier": {
+      "max_iter": 10000,
+      "tol": 0.001
+    },
+    "past_words": 5,
+    "normalization_epsilon": 1e-05
+  },
+  "files": [
     {
       "subject": 1,
       "trial": 2,
@@ -17,6 +39,14 @@
       "url": "https://braintreebank.dev/data/subject_data/sub_1/trial002/sub_1_trial002.h5.zip",
       "size_bytes": 5045465387,
       "recording_bytes": 5151122817
+    },
+    {
+      "subject": 1,
+      "trial": 1,
+      "name": "sub_1_trial001.h5.zip",
+      "url": "https://braintreebank.dev/data/subject_data/sub_1/trial001/sub_1_trial001.h5.zip",
+      "size_bytes": 6993438576,
+      "recording_bytes": 7147372682
     },
     {
       "subject": 2,

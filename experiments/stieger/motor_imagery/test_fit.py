@@ -1,9 +1,11 @@
+import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Event
 from types import SimpleNamespace
 from unittest.mock import Mock
 
+import pandas as pd
 import pytest
 
 from . import data as motor_data
@@ -39,7 +41,9 @@ def test_resume_from_checkpoint_and_retry_failed_evaluation(tmp_path, monkeypatc
     with pytest.raises(ValueError, match="test interrupted"):
         motor_fit.evaluate("study", "cache", tmp_path)
     assert motor_fit.evaluate("study", "cache", tmp_path) == {"score": 1}
-    score.assert_called_with("study", "cache", 4, tmp_path, checkpoint)
+    score.assert_called_with(
+        "study", "cache", 4, tmp_path, checkpoint, motor_fit.DEFAULT_CONFIG
+    )
 
 
 def test_external_checkpoint_uses_separate_directory(tmp_path, monkeypatch):
@@ -58,13 +62,15 @@ def test_external_checkpoint_uses_separate_directory(tmp_path, monkeypatch):
     assert motor_fit.evaluate("study", "cache", fresh, checkpoint=external) == {
         "score": 1
     }
-    score.assert_called_once_with("study", "cache", 4, fresh, external)
+    score.assert_called_once_with(
+        "study", "cache", 4, fresh, external, motor_fit.DEFAULT_CONFIG
+    )
 
 
 def test_running_fit_excludes_another_writer(tmp_path, monkeypatch):
     entered, finish = Event(), Event()
 
-    def hold_fit(study, cache, threads, destination):
+    def hold_fit(study, cache, threads, destination, config):
         entered.set()
         assert finish.wait(timeout=10)
         destination.write_bytes(b"completed fit")
@@ -184,3 +190,33 @@ def test_setup_resumes_legacy_trial_tables(tmp_path, synthetic_loaders):
         "test_manifest.csv",
     }
     assert not (tmp_path / "trial_tables").exists()
+
+
+def test_custom_recipe_and_cohort_are_used_before_training(tmp_path, monkeypatch):
+    settings = motor_data.read_settings()
+    settings["neuralbench_recipe"]["seed"] = 34
+    settings["reference_cohort"].update(participants=3, recordings=3)
+    config = tmp_path / "experiment.json"
+    config.write_text(json.dumps(settings))
+    events = pd.DataFrame(
+        [
+            dict(type="Stimulus", subject=split, timeline=split, split=split, code=code)
+            for split in ("train", "val", "test")
+            for code in (1, 2, 3, 4)
+        ]
+    )
+    experiment = Mock()
+    experiment.data.study.run.return_value = events
+    experiment.data.trigger_event_type = "Stimulus"
+    build = Mock(return_value=experiment)
+    monkeypatch.setattr(motor_data, "build_experiment", build)
+    motor_data.load_data("study", "cache", config=config)
+    build.assert_called_once_with(
+        "study", "cache", 1, recipe=settings["neuralbench_recipe"]
+    )
+    experiment.data.prepare.assert_called_once_with(events=events)
+
+    settings["reference_cohort"]["recordings"] = 4
+    config.write_text(json.dumps(settings))
+    with pytest.raises(ValueError, match="3 participants and 4 timelines"):
+        motor_data.load_data("study", "cache", config=config)

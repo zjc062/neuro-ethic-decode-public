@@ -1,4 +1,14 @@
-# Recording-resource ledger
+# Cross-dataset analyses
+
+Each workflow has a JSON settings file. To try another analysis design, copy that file, edit it and pass its path with `--set config=path/to/settings.json` when selecting the workflow in `main.py`.
+
+| Workflow | Settings |
+| --- | --- |
+| `cross_dataset/benchmark_comparisons` | The expected numbers of tasks and models, task groupings, and exclusions used to assess sensitivity to overlap with model training data. [Benchmark settings](benchmark_comparisons.json) |
+| `cross_dataset/language_context` | The language model, the context conditions compared for each dataset, and the paths to the predictions and window tables for Nieuwland, Brennan and ZuCo. [Language-context settings](language_context.json) |
+| `cross_dataset/recording_resources` | The recording conditions and facility rates used to construct the ledger from study records. [Recording-resource settings](recording_resources.json) |
+
+## Recording-resource ledger
 
 `cross_dataset/recording_resources` combines each experiment’s outcomes with its input validation and resource accounting records. Point its catalog parameters to the following four directories from the same export.
 

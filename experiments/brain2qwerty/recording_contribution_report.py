@@ -47,6 +47,8 @@ def _draw_figure(path, report, participants):
         ax = axes[0]
         order = ("aligned", "permuted", "prior")
         for participant in participants:
+            if not participant["primary_sentences"]:
+                continue
             values = [participant[f"primary_{arm}_CER_percent"] for arm in order]
             ax.plot(
                 range(3), values, color="#A4ADB3", linewidth=0.7, alpha=0.65, zorder=1
@@ -108,10 +110,13 @@ def _draw_figure(path, report, participants):
             fontsize=14,
             y=0.98,
         )
+        matched = report["primary_matched"]["aligned"]["CER"]
+        full = report["full_support_secondary"]["aligned"]["CER"]
         fig.text(
             0.5,
             0.91,
-            "Primary matched subset: 190 / 521 sentences \u00b7 all 19 participants \u00b7 same recording and output length",
+            f"Primary matched subset: {matched['rows']} / {full['rows']} sentences · "
+            f"{matched['subjects']} / {full['subjects']} participants · same recording and output length",
             ha="center",
             fontsize=10,
         )
@@ -130,8 +135,16 @@ def _draw_figure(path, report, participants):
         plt.close(fig)
 
 
-def _write_report(path, report, raw, participants, same_target, figure, csv_path):
+def _write_report(
+    path, report, raw, participants, same_target, figure, csv_path, settings
+):
     primary = report["primary_matched"]
+    matched = primary["aligned"]["CER"]
+    full = report["full_support_secondary"]["aligned"]["CER"]
+    excluded = report["unmatched_rows_excluded_from_primary"]
+    published_labels = settings["decoder"]["published_max_labels"]
+    alphabet = settings["alphabet"]
+    admissible_symbols = sum(not char.isdigit() for char in alphabet)
     prior_gain, permutation_gain = _gain(report, "prior"), _gain(report, "permuted")
     lines = [
         "# Farmako frozen prediction audit",
@@ -145,8 +158,9 @@ def _write_report(path, report, raw, participants, same_target, figure, csv_path
         "This is a retrospective audit of a released MEG sentence-decoding ensemble. It compares aligned exported predictions "
         "with a specified character-LM prior and within-recording prediction permutation, without training or neural-input inference.",
         "",
-        "The primary comparison includes **190 of 521 sentences from all 19 participants**. Matching requires the same canonical "
-        "participant, source recording and output length. The 331 singleton sentences are excluded from all three primary arms.",
+        f"The primary comparison includes **{matched['rows']} of {full['rows']} sentences from "
+        f"{matched['subjects']} of {full['subjects']} participants**. Matching requires the same canonical "
+        f"participant, source recording and output length. The three primary arms exclude {excluded} singleton sentences.",
         "",
         "| Primary arm | Participant-mean CER (%) | Participant-mean WER (%) |",
         "| --- | ---: | ---: |",
@@ -168,19 +182,20 @@ def _write_report(path, report, raw, participants, same_target, figure, csv_path
     lines += [
         "",
         "Positive gains mean lower error for aligned predictions. Each participant receives equal weight after averaging "
-        "sentence-level errors within that participant. Intervals are the existing 10,000-replicate paired participant percentile "
-        "bootstrap intervals, with their signs reversed consistently; they were not recomputed. These are two marginal intervals, "
-        "not simultaneous intervals, and they condition on one frozen donor map. Participant sampling uncertainty does not cover "
+        "sentence-level errors within that participant. Each marginal interval uses the saved "
+        f"{settings['bootstrap']['replicates']:,}-replicate paired participant percentile bootstrap estimates, "
+        "with their signs reversed to report the gain over aligned predictions. Both intervals condition on the frozen donor map. "
+        "Participant sampling uncertainty does not cover "
         "alternative donor maps or model-selection history.",
         "",
-        f"The fixed map contains **{same_target} / 190 recipient\u2013donor pairs with identical target text**. This is a descriptive "
+        f"The fixed map contains **{same_target} / {matched['rows']} recipient\u2013donor pairs with identical target text**. This is a descriptive "
         "check after mapping was frozen; no pair was removed or replaced based on target text or errors.",
         "",
         f"![Paired participant CER and gain]({figure.name})",
         "",
         "## Separate full-support secondary comparison",
         "",
-        "These results retain all 521 sentences and 19 participants; they are not substituted for the common-support three-arm comparison.",
+        f"These results include all {full['rows']} sentences from {full['subjects']} participants.",
         "",
         "| Secondary arm | CER (%) | WER (%) |",
         "| --- | ---: | ---: |",
@@ -195,10 +210,10 @@ def _write_report(path, report, raw, participants, same_target, figure, csv_path
         "## Reproduction and coverage checks",
         "",
         f"The raw ensemble reproduces CER {100 * raw['raw_CER']['mean']:.6f}% and WER {100 * raw['raw_WER']['mean']:.6f}%. "
-        f"The separate published top-10 decode reproduces CER {100 * report['published_metrics']['CER']['mean']:.6f}% and "
-        f"WER {100 * report['published_metrics']['WER']['mean']:.6f}% across 521 sentences. Controlled arms all propose 29 classes "
-        "before the identical upstream digit exclusion, leaving 28 admissible output symbols. The published top-10 result is a "
-        "reproduction check, not the aligned arm in the controlled comparison.",
+        f"The published top-{published_labels} decode reproduces CER {100 * report['published_metrics']['CER']['mean']:.6f}% "
+        f"and WER {100 * report['published_metrics']['WER']['mean']:.6f}% across {report['published_metrics']['CER']['rows']} sentences. "
+        f"The controlled arms each propose {len(alphabet)} classes. The released decoder's digit exclusion leaves "
+        f"{admissible_symbols} admissible output symbols. The published decode provides a separate reproduction check.",
         "",
         "| Participant | Primary sentences | All sentences | Excluded singletons | Same-target donors |",
         "| --- | ---: | ---: | ---: | ---: |",
@@ -224,7 +239,7 @@ def _write_report(path, report, raw, participants, same_target, figure, csv_path
         "nor permutation isolates brain-signal causality or decomposes all signal, prior and noise sources. It does not establish "
         "clean future-date, new-participant, online or spontaneous-decoding performance.",
         "",
-        "The 331 exclusions arise from the prespecified matching requirement, so the primary effect pertains to its eligible subset. "
+        f"The {excluded} exclusions arise from the prespecified matching requirement, so the primary effect pertains to its eligible subset. "
         "Some participant estimates use few sentences; paired lines expose participant variation without treating sentences as "
         "independent participants. An interval spanning zero does not establish equivalence.",
         "",
@@ -272,6 +287,8 @@ def summarize(config: str | Path) -> None:
                 entry[f"primary_{arm}_{metric}_percent"] = (
                     100
                     * report["primary_matched"][arm][metric]["per_subject"][participant]
+                    if matched[participant]
+                    else None
                 )
             for arm in ("aligned", "prior"):
                 entry[f"secondary_{arm}_{metric}_percent"] = (
@@ -296,4 +313,5 @@ def summarize(config: str | Path) -> None:
         sum(same_target.values()),
         figure,
         csv_path,
+        settings,
     )

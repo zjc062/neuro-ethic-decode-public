@@ -1,0 +1,20 @@
+{
+  "model": "eegnet",
+  "seed": 33,
+  "expected_participants": 31,
+  "first_test_sentence": 68,
+  "recipe_overrides": {
+    "data.study.source.timelines.infra.backend": "ProcessPool",
+    "data.study.source.timelines.infra.max_jobs": 1,
+    "data.neuro.infra.keep_in_ram": false,
+    "data.neuro.infra.max_jobs": 1,
+    "data.neuro.mne_cpus": 1,
+    "data.target.extractor.infra.max_jobs": 1,
+    "data.target.extractor.infra.cluster": null,
+    "data.num_workers": 0,
+    "infra.gpus_per_node": 0,
+    "trainer_config.enable_progress_bar": false,
+    "wandb_config": null,
+    "delete_checkpoints_on_exit": false
+  }
+}

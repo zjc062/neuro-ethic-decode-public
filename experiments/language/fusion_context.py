@@ -46,6 +46,15 @@ class _SourceEvent(TypedDict):
     group: tuple[str, ...]
 
 
+def opaque_query_id(event_id: str) -> str:
+    """Return the pseudonymous key used by archived language-model scores.
+
+    Native event IDs include recording and timing information that the predictor
+    must not see. The separate audit table retains the mapping to the EEG rows.
+    """
+    return hashlib.sha256(event_id.encode("utf-8")).hexdigest()[:24]
+
+
 def _required(row: dict, key: str) -> str:
     value = row.get(key, "")
     if value is None or not str(value).strip():
@@ -197,7 +206,7 @@ def build_context(
                 "Unknown Sentence task label; no invented task instruction allowed"
             )
         event_id = row["event_id"]
-        query_id = hashlib.sha256(event_id.encode("utf-8")).hexdigest()[:24]
+        query_id = opaque_query_id(event_id)
         if event_id in event_ids or query_id in query_ids:
             raise ValueError("Duplicate event_id or opaque query ID collision")
         event_ids.add(event_id)

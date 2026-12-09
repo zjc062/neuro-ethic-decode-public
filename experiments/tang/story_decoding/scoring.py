@@ -6,6 +6,8 @@ from importlib.metadata import version
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from . import load_settings
+
 
 def _write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -20,7 +22,7 @@ def _write_json(path, data):
             temporary.unlink(missing_ok=True)
 
 
-def _reference_words(test_root, experiment, story):
+def _reference_words(test_root, experiment, story, transcript):
     """Read the word tier and midpoint timestamps used for Tang evaluation."""
     import numpy as np
 
@@ -29,11 +31,12 @@ def _reference_words(test_root, experiment, story):
     grid = (
         test_root / "test_stimulus" / experiment / f"{story.partition('_')[0]}.TextGrid"
     )
-    intervals = read_intervals(grid, 1 if experiment == "perceived_speech" else 0)
-    if experiment in {"perceived_speech", "perceived_multispeaker"}:
-        excluded = {"br", "lg", "ls", "ns", "sp", "sentence_end", "sentence_start"}
+    tier = transcript["tiers"].get(experiment, transcript["default_tier"])
+    intervals = read_intervals(grid, tier)
+    if experiment in transcript["perceived_experiments"]:
+        excluded = set(transcript["perceived_excluded_labels"])
     else:
-        excluded = {"", "sp", "uh"}
+        excluded = set(transcript["other_excluded_labels"])
     words, times = [], []
     for start, end, label in intervals:
         word = label.lower()
@@ -43,11 +46,18 @@ def _reference_words(test_root, experiment, story):
     return np.asarray(words, dtype=str), np.asarray(times, dtype=float)
 
 
-def _evaluation_windows(start, end):
-    """Return sliding 20-second windows and disjoint blocks in seconds."""
+def _evaluation_windows(start, end, settings):
+    """Return complete sliding windows and disjoint blocks, including the final partial block."""
+    width = settings["window_seconds"]
+    step = settings["window_step_seconds"]
+    block = settings["block_seconds"]
+    if not all(type(value) is int and value > 0 for value in (width, step, block)):
+        raise ValueError("Window lengths and step must be positive whole seconds")
+    if end - start < width:
+        raise ValueError("Evaluation interval is shorter than one full scoring window")
     return {
-        "native20s": [(s, s + 20) for s in range(start, end - 19)],
-        "blocks60s": [(s, min(s + 60, end)) for s in range(start, end, 60)],
+        f"native{width}s": [(s, s + width) for s in range(start, end - width + 1, step)],
+        f"blocks{block}s": [(s, min(s + block, end)) for s in range(start, end, block)],
     }
 
 
@@ -75,7 +85,7 @@ def _make_scorer(spec, asset_root):
         model_type=str(model.resolve()),
         num_layers=settings["num_layers"],
         idf=True,
-        idf_sents=np.load(asset_root / "data_test/idf_segments.npy"),
+        idf_sents=np.load(asset_root / spec["evaluation"]["idf_segments_file"]),
         rescale_with_baseline=False,
         device="cpu",
         nthreads=spec["threads"],
@@ -142,19 +152,11 @@ def _summarize(rows, duration_weighted=False):
     }
 
 
-def _paired(subject, arms):
-    pairs = [
-        (f"aligned_{rule}_timing", f"{control}_{rule}_timing", role)
-        for rule in ("neural", "train")
-        for control, role in (("shifted", "primary"), ("prior", "secondary"))
-    ]
-    pairs.extend(
-        (f"{semantic}_neural_timing", f"{semantic}_train_timing", "secondary_timing")
-        for semantic in ("aligned", "shifted", "prior")
-    )
+def _paired(subject, arms, contrasts, native_scheme, block_scheme):
     effects = []
-    for left, right, role in pairs:
-        for scheme in ("native20s", "blocks60s"):
+    for contrast in contrasts:
+        left, right, role = contrast["left"], contrast["right"], contrast["role"]
+        for scheme in (native_scheme, block_scheme):
             left_rows, right_rows = (
                 arms[left]["rows"][scheme],
                 arms[right]["rows"][scheme],
@@ -177,7 +179,7 @@ def _paired(subject, arms):
                         "wer_reduction": b["wer"] - a["wer"]
                         if a["wer"] is not None
                         else None,
-                        "weight": a["end"] - a["start"] if scheme == "blocks60s" else 1,
+                        "weight": a["end"] - a["start"] if scheme == block_scheme else 1,
                     }
                 )
             defined = [r for r in values if r["wer_reduction"] is not None]
@@ -251,7 +253,7 @@ def evaluate_subject(config, subject, asset_root=None):
     """
     import numpy as np
 
-    spec = json.loads(Path(config).read_text())
+    spec = load_settings(config)
     if subject not in spec["subjects"]:
         raise ValueError(f"Unknown Tang participant: {subject}")
     root = Path(asset_root or spec["asset_root"])
@@ -259,11 +261,13 @@ def evaluate_subject(config, subject, asset_root=None):
     folder = output / "evaluation" / subject
     predictions = _predictions(output, subject, spec["conditions"])
     story = spec["task"]
+    evaluation = spec["evaluation"]
     reference, reference_times = _reference_words(
-        root / "data_test", spec["experiment"], story
+        root / "data_test", spec["experiment"], story, evaluation["transcript"]
     )
-    start, end = json.loads((root / "data_test/eval_segments.json").read_text())[story]
-    cuts = _evaluation_windows(start, end)
+    start, end = json.loads((root / evaluation["intervals_file"]).read_text())[story]
+    cuts = _evaluation_windows(start, end, evaluation)
+    native_scheme, block_scheme = cuts
     refs = {
         k: _words_in_windows(reference, reference_times, spans)
         for k, spans in cuts.items()
@@ -283,7 +287,7 @@ def evaluate_subject(config, subject, asset_root=None):
             "subject": subject,
             "condition": condition,
             "rows": rows,
-            "summaries": {k: _summarize(v, k == "blocks60s") for k, v in rows.items()},
+            "summaries": {k: _summarize(v, k == block_scheme) for k, v in rows.items()},
             "predictions_outside_evaluation_interval": int(
                 np.sum((times < start) | (times >= end))
             ),
@@ -291,7 +295,10 @@ def evaluate_subject(config, subject, asset_root=None):
         _write_json(folder / f"{condition}.json", arm)
         arms[condition] = arm
     result = folder / "paired_summary.json"
-    _write_json(result, _paired(subject, arms))
+    _write_json(
+        result,
+        _paired(subject, arms, evaluation["contrasts"], native_scheme, block_scheme),
+    )
     return result
 
 
@@ -313,11 +320,13 @@ def aggregate(config, asset_root=None):
         and coverage for both window schemes. A Markdown table of primary effects
         is written in the same directory.
     """
-    spec = json.loads(Path(config).read_text())
+    spec = load_settings(config)
     root, output = Path(asset_root or spec["asset_root"]), Path(spec["output_root"])
     story, subjects, conditions = spec["task"], spec["subjects"], spec["conditions"]
-    start, end = json.loads((root / "data_test/eval_segments.json").read_text())[story]
-    spans = _evaluation_windows(start, end)
+    evaluation = spec["evaluation"]
+    start, end = json.loads((root / evaluation["intervals_file"]).read_text())[story]
+    spans = _evaluation_windows(start, end, evaluation)
+    native_scheme, block_scheme = spans
     by_effect = {}
     for subject in subjects:
         folder = output / "evaluation" / subject
@@ -355,7 +364,9 @@ def aggregate(config, asset_root=None):
                             f"Invalid empty-reference scores in {r['window_id']}"
                         )
             arms[condition] = arm
-        summary = _paired(subject, arms)
+        summary = _paired(
+            subject, arms, evaluation["contrasts"], native_scheme, block_scheme
+        )
         if summary != json.loads((folder / "paired_summary.json").read_text()):
             raise ValueError(
                 f"Saved paired scores disagree with the window scores for {subject}"
@@ -388,9 +399,9 @@ def aggregate(config, asset_root=None):
         "conditions": conditions,
         "independent_people": len(subjects),
         "shared_test_stories": 1,
-        "native_windows_per_output": len(spans["native20s"]),
-        "nonoverlapping_blocks_per_output": len(spans["blocks60s"]),
-        "final_block_seconds": end - spans["blocks60s"][-1][0],
+        "native_windows_per_output": len(spans[native_scheme]),
+        "nonoverlapping_blocks_per_output": len(spans[block_scheme]),
+        "final_block_seconds": end - spans[block_scheme][-1][0],
         "effects": effects,
     }
     result = output / "final_report.json"
@@ -403,7 +414,7 @@ def aggregate(config, asset_root=None):
         "| --- | " + " | ".join("---:" for _ in [*subjects, "Mean"]) + " |",
     ]
     for effect in effects:
-        if effect["role"] == "primary" and effect["scheme"] == "native20s":
+        if effect["role"] == "primary" and effect["scheme"] == native_scheme:
             values = [
                 effect["participant_effects"][s]["bert_recall_gain"] for s in subjects
             ]

@@ -4,6 +4,193 @@
   "output": "runs/meg/brain2qwerty",
   "lmplz": "lmplz",
   "participants": 19,
+  "recordings": 81,
+  "training": {
+    "seed": 33,
+    "n_epochs": 300,
+    "patience": 30,
+    "data": {
+      "study": {
+        "name": "Pinet2024Meg",
+        "recording_source": {
+          "repository": "bcbl190626/SpanishBCBL",
+          "include": [
+            "MEG/*",
+            "README.md"
+          ],
+          "excluded_files": [
+            "03_11123/230327/03_11123_block1.fif",
+            "04_3660/230405/Emptyroom.fif",
+            "05_3660/230405/Emptyroom.fif",
+            "05_3660/230405/block2.fif",
+            "05_3660/230419/block1.fif",
+            "06_10216/230502/block2.fif",
+            "06_10216/230502/block3.fif",
+            "07_10038/230503/testdavid-1.fif",
+            "07_10038/230503/testdavid.fif",
+            "09_11482/230512/block1.fif",
+            "18_9228/231116/block1.fif",
+            "20_11966/231122/block2-1.fif",
+            "20_11966/231122/block2.fif",
+            "23_9948/240514/block22.fif",
+            "23_9948/240514/block2fail.fif",
+            "8_11374/231023/block2.fif",
+            "8_11374/231023/block2_1.fif"
+          ],
+          "excluded_folders": [
+            "04_3660",
+            "14_9876"
+          ],
+          "excluded_subjects": [
+            "S13"
+          ],
+          "excluded_tasks": {
+            "S1": [
+              "block2"
+            ],
+            "S21": [
+              "block2",
+              "block2_1"
+            ]
+          }
+        }
+      },
+      "transforms": [
+        {
+          "name": "SpanishBCBLPreprocessing"
+        },
+        {
+          "name": "Brain2QwertyV1Splitter",
+          "seed": 1
+        }
+      ],
+      "neuro": {
+        "name": "MegExtractor",
+        "frequency": 50,
+        "filter": [
+          0.1,
+          20.0
+        ],
+        "baseline": [
+          0.0,
+          0.2
+        ],
+        "apply_proj": false,
+        "clamp": 5,
+        "scaler": "RobustScaler",
+        "allow_maxshield": true,
+        "mne_cpus": 4
+      },
+      "feature": {
+        "name": "LabelEncoder",
+        "aggregation": "trigger",
+        "event_types": "Keystroke",
+        "event_field": "button",
+        "return_one_hot": false
+      },
+      "start": -0.2,
+      "duration": 0.5,
+      "batch_size": 64,
+      "val_batch_size": 2048,
+      "test_batch_size": 2048,
+      "num_workers": 0,
+      "pin_memory": true,
+      "persistent_workers": false
+    },
+    "brain_model_config": {
+      "name": "SimpleConvTimeAgg",
+      "hidden": 2048,
+      "initial_linear": 512,
+      "depth": 8,
+      "kernel_size": 3,
+      "dilation_period": 3,
+      "skip": true,
+      "batch_norm": true,
+      "gelu": true,
+      "relu_leakiness": 0.01,
+      "scale": 0.1,
+      "dropout_input": 0.2,
+      "conv_dropout": 0.5,
+      "time_agg_out": "att",
+      "subject_layers_config": {},
+      "merger_config": {
+        "n_virtual_channels": 270,
+        "per_subject": true,
+        "embed_ref": false,
+        "fourier_emb_config": {
+          "n_freqs": null,
+          "total_dim": 2048,
+          "n_dims": 2
+        },
+        "dropout": 0.2,
+        "usage_penalty": 1.0
+      }
+    },
+    "transformer_config": {
+      "name": "TransformerEncoder",
+      "depth": 4,
+      "heads": 2,
+      "alibi_pos_bias": true
+    },
+    "loss": {
+      "name": "CrossEntropyLoss"
+    },
+    "optimizer": {
+      "name": "LightningOptimizer",
+      "optimizer": {
+        "name": "AdamW",
+        "lr": 5e-05,
+        "kwargs": {
+          "weight_decay": 0.0001
+        }
+      },
+      "scheduler": {
+        "name": "OneCycleLR",
+        "kwargs": {
+          "max_lr": 5e-05,
+          "pct_start": 0.1
+        }
+      },
+      "interval": "step"
+    }
+  },
+  "language_model": {
+    "order": 5,
+    "memory": "2G",
+    "prune": [
+      0
+    ],
+    "interpolate_unigrams": true,
+    "vocabulary_padding": 0,
+    "discount_fallback": [
+      0.5,
+      1,
+      1.5
+    ],
+    "filename": "train_typed_mkn5.arpa",
+    "beam_size": 30,
+    "lm_weight": 5.0
+  },
+  "checkpoint_labels": {
+    "tokens_in_model_order": "sotencia&dlrb@zvfmuhpgqwxyjk9",
+    "event_names": {
+      "&": "<space>",
+      "@": "<special>",
+      "9": "<number>"
+    },
+    "extra_special_keys": [
+      "ý",
+      "\u0014",
+      "ü",
+      "û",
+      "£",
+      "¤",
+      "-",
+      "¿",
+      "`"
+    ]
+  },
+  "mismatched_donors": "settings/configs/brain2qwerty/decoder_training_donors.csv",
   "expected_loader_counts": {
     "train": 153797,
     "val": 19299,
@@ -56,5 +243,11 @@
     "boundary": "One UTF-8 line per presentation, space-separated character tokens, & represents class8 space; KenLM adds BOS/EOS.",
     "unsupported_classes": "Retain all29 output classes; absent TRAIN tokens remain absent from LM vocabulary and use native KenLM <unk> backoff. Report absent classes and query/output OOV exposure; do not pad vocabulary or corpus.",
     "target_limit": "Native retained key events after cue-assisted alignment and metadata filtering. Backspace/return excluded; accents/specials/numbers follow fixed native loader+BUTTON_MAPPING. Not raw unfiltered typing or final edited text."
+  },
+  "participant_aliases": {
+    "S18": "S1",
+    "S14": "S4",
+    "S10": "S5",
+    "S21": "S5"
   }
 }

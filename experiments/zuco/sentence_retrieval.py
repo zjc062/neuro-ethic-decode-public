@@ -10,11 +10,18 @@ if TYPE_CHECKING:
     from neuralbench.main import Experiment
 
 
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2] / "settings/configs/zuco/sentence_retrieval.json"
+)
+
+
 def build_sentence_reference(
     dataset_dir: str | Path = "data/Hollenstein2018Zuco",
     output_dir: str | Path = "results/sentence_reference",
+    *,
+    settings: dict | None = None,
 ) -> Experiment:
-    """Build the native seed-33 ZuCo EEGNet configuration used for sentence retrieval.
+    """Build the native ZuCo sentence retrieval experiment.
 
     Parameters
     ----------
@@ -23,6 +30,9 @@ def build_sentence_reference(
         dataset comprises 128-channel EEG from three reading tasks.
     output_dir : path-like
         Parent directory for the native feature and checkpoint caches.
+    settings : dict, optional
+        Model, training seed and native runtime settings. When omitted, reconstruct
+        the prepared sentence experiment, or use the bundled settings for older exports.
 
     Returns
     -------
@@ -36,33 +46,48 @@ def build_sentence_reference(
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     cache = str(output / "cache")
-    grid = build_experiment_configs("eeg", "sentence", model="eegnet", quiet=True)
-    config = next(row for row in grid if row["seed"] == 33)
-    config.update(
+    if settings is None:
+        report_path = output / "prepared.json"
+        prepared = json.loads(report_path.read_text()) if report_path.is_file() else {}
+        settings = prepared.get("sentence_settings")
+        if settings is None:
+            defaults = json.loads(DEFAULT_CONFIG.read_text())
+            if "seed" in prepared:
+                defaults["seed"] = prepared["seed"]
+            settings = defaults
+    if not isinstance(settings, dict):
+        raise ValueError("Expected a JSON object with sentence retrieval settings")
+    grid = build_experiment_configs(
+        "eeg", "sentence", model=settings["model"], quiet=True
+    )
+    for recipe in grid:
+        if recipe["seed"] == settings["seed"]:
+            break
+    else:
+        raise ValueError(
+            f"Seed {settings['seed']} is absent from the native training grid"
+        )
+    recipe.update(settings["native_overrides"])
+    recipe.update(
         {
             "data.study.source.path": str(dataset_dir),
             "data.study.source.infra.folder": cache,
-            "data.study.source.timelines.infra.backend": "ProcessPool",
-            "data.study.source.timelines.infra.max_jobs": 1,
             "data.neuro.infra.folder": cache,
-            "data.neuro.infra.keep_in_ram": False,
-            "data.neuro.infra.max_jobs": 1,
-            "data.neuro.mne_cpus": 1,
             "data.target.infra.folder": cache,
-            "data.target.infra.max_jobs": 1,
-            "data.num_workers": 0,
-            "delete_checkpoints_on_exit": False,
             "infra.folder": str(output / "models"),
-            "infra.gpus_per_node": 0,
-            "wandb_config": None,
-            "trainer_config.enable_progress_bar": False,
         }
     )
-    apply_cluster(config, None)
-    return Experiment(**config)
+    apply_cluster(recipe, None)
+    return Experiment(**recipe)
 
 
-def prepare(dataset_dir: str | Path, output_dir: str | Path, threads: int = 1) -> dict:
+def prepare(
+    dataset_dir: str | Path,
+    output_dir: str | Path,
+    threads: int = 1,
+    *,
+    config: str | Path = DEFAULT_CONFIG,
+) -> dict:
     """Prepare sentence EEG windows, cached features and text-held-out splits.
 
     Parameters
@@ -73,6 +98,8 @@ def prepare(dataset_dir: str | Path, output_dir: str | Path, threads: int = 1) -
         Destination for ``events.pkl``, window tables by split, and cache.
     threads : int
         CPU threads available for numerical preparation.
+    config : path-like
+        Sentence retrieval settings used to build the native experiment.
 
     Returns
     -------
@@ -87,7 +114,8 @@ def prepare(dataset_dir: str | Path, output_dir: str | Path, threads: int = 1) -
     torch.set_num_threads(threads)
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    experiment = build_sentence_reference(dataset_dir, out)
+    settings = json.loads(Path(config).read_text())
+    experiment = build_sentence_reference(dataset_dir, out, settings=settings)
     events = experiment.data.study.run()
     triggers = events.loc[events.type.eq(experiment.data.trigger_event_type)]
     if (
@@ -110,7 +138,8 @@ def prepare(dataset_dir: str | Path, output_dir: str | Path, threads: int = 1) -
     triggers.to_csv(out / "trigger_splits.csv")
     report = {
         "split_by": "text",
-        "seed": 33,
+        "seed": experiment.seed,
+        "sentence_settings": settings,
         "source_events": len(events),
         "coverage": coverage,
     }
@@ -118,7 +147,13 @@ def prepare(dataset_dir: str | Path, output_dir: str | Path, threads: int = 1) -
     return report
 
 
-def fit(dataset_dir: str | Path, output_dir: str | Path, threads: int = 4) -> dict:
+def fit(
+    dataset_dir: str | Path,
+    output_dir: str | Path,
+    threads: int = 4,
+    *,
+    config: str | Path = DEFAULT_CONFIG,
+) -> dict:
     """Train native EEGNet and score its validation-selected checkpoint on held-out texts.
 
     Parameters
@@ -130,6 +165,8 @@ def fit(dataset_dir: str | Path, output_dir: str | Path, threads: int = 4) -> di
         cache. Receives predictions, fitted target scaler and test metrics.
     threads : int
         CPU threads used during fitting and evaluation.
+    config : path-like
+        Sentence retrieval settings used to build the native experiment.
 
     Returns
     -------
@@ -145,7 +182,17 @@ def fit(dataset_dir: str | Path, output_dir: str | Path, threads: int = 4) -> di
 
     torch.set_num_threads(threads)
     out = Path(output_dir)
-    experiment = build_sentence_reference(dataset_dir, out)
+    settings = json.loads(Path(config).read_text())
+    report_path = out / "prepared.json"
+    if report_path.exists():
+        prepared = json.loads(report_path.read_text())
+        if (
+            "sentence_settings" in prepared and prepared["sentence_settings"] != settings
+        ) or ("seed" in prepared and prepared["seed"] != settings["seed"]):
+            raise ValueError(
+                "Sentence retrieval settings differ from those used for preparation"
+            )
+    experiment = build_sentence_reference(dataset_dir, out, settings=settings)
     loaders = experiment.data.prepare(events=pd.read_pickle(out / "events.pkl"))
     for split, loader in loaders.items():
         expected = pd.read_csv(

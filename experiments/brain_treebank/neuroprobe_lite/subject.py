@@ -10,7 +10,7 @@ from pathlib import Path
 import h5py
 import torch
 
-from .selection import NEUROPROBE_LITE_ELECTRODES
+from .selection import load_selection
 
 
 class BrainTreebankSubject:
@@ -26,9 +26,14 @@ class BrainTreebankSubject:
         Keep selected contact traces in memory between reads.
     dtype : torch.dtype
         Data type for signal tensors.
+    selection : path-like or dict, optional
+        Movie and contact selection file or its parsed contents. The published
+        Neuroprobe Lite selection is used by default.
     """
 
-    def __init__(self, subject_id, data_dir, cache=False, dtype=torch.float32):
+    def __init__(
+        self, subject_id, data_dir, cache=False, dtype=torch.float32, selection=None
+    ):
         self.subject_id = subject_id
         self.data_dir = Path(data_dir)
         self.cache = cache
@@ -45,7 +50,8 @@ class BrainTreebankSubject:
             for label in json.loads(label_file.read_text())
         ]
         self._keys = {label: f"electrode_{index}" for index, label in enumerate(labels)}
-        self.electrode_labels = list(NEUROPROBE_LITE_ELECTRODES[f"btbank{subject_id}"])
+        self.selection = load_selection(selection)
+        self.electrode_labels = list(self.selection["electrodes"][str(subject_id)])
         self._files = {}
         self._cached = {}
 

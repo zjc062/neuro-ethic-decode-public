@@ -9,27 +9,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
-from .word_policy import STOPWORDS_ARCHIVE, load_stopwords
-
-_PACKAGES = {
-    "data_train": ("3go1g4gcdar2cntjit2knz5jwr3mvxwe", 29389),
-    "data_test": ("ae5u0t3sh4f46nvmrd3skniq0kk2t5uh", 3289188),
-    "data_lm": ("7ab8qm5e3i0vfsku0ee4dc6hzgeg7nyh", 2180654319),
-}
-_MODEL_SHARE = "ri13t06iwpkyk17h8tfk0dtyva7qtqlz"
-_MODEL_FOLDERS = {"S1": 209427987173, "S2": 204132960144, "S3": 204105561832}
-_MODEL_FILES = ("encoding_model_perceived.npz", "word_rate_model_auditory.npz")
-_SCORER_FILES = (
-    "config.json",
-    "tokenizer.json",
-    "vocab.json",
-    "merges.txt",
-    "model.safetensors",
-)
-_STOPWORDS_URL = (
-    "https://raw.githubusercontent.com/nltk/nltk_data/"
-    "4d5ecb6077471be3ac9747efcd59b85d6a8d835c/packages/corpora/stopwords.zip"
-)
+from . import load_settings
 
 
 def _download(url, path, size=None):
@@ -63,9 +43,9 @@ def _download(url, path, size=None):
     partial.replace(path)
 
 
-def _extract(root, name, token, size):
+def _extract(root, name, url, size):
     archive = root / "archives" / f"{name}.zip"
-    _download(f"https://utexas.app.box.com/public/static/{token}.zip", archive, size)
+    _download(url, archive, size)
     with ZipFile(archive) as bundle:
         for item in bundle.infolist():
             relative = Path(item.filename)
@@ -90,10 +70,10 @@ def _extract(root, name, token, size):
                     temp.unlink(missing_ok=True)
 
 
-def _models(root, subject):
-    folder_url = (
-        f"https://utexas.app.box.com/s/{_MODEL_SHARE}/folder/{_MODEL_FOLDERS[subject]}"
-    )
+def _models(root, subject, models):
+    base_url = models["base_url"]
+    shared_name = models["shared_name"]
+    folder_url = f"{base_url}/s/{shared_name}/folder/{models['folders'][subject]}"
     with urlopen(folder_url, timeout=60) as response:
         page = response.read().decode()
     marker = "Box.postStreamData = "
@@ -108,38 +88,20 @@ def _models(root, subject):
         if isinstance(entry, dict) and "items" in entry
     )
     by_name = {item["name"]: item for item in folder["items"]}
-    for name in _MODEL_FILES:
+    for name in models["files"].values():
         item = by_name[name]
         query = urlencode(
             {
                 "rm": "box_download_shared_file",
-                "shared_name": _MODEL_SHARE,
+                "shared_name": shared_name,
                 "file_id": f"f_{item['id']}",
             }
         )
         _download(
-            f"https://utexas.app.box.com/index.php?{query}",
+            f"{base_url}/index.php?{query}",
             root / "models" / subject / name,
             int(item["itemSize"]),
         )
-
-
-def acquire_stopwords(asset_root: str | Path) -> frozenset[str]:
-    """Acquire the English NLTK stopwords used for Tang's word repetition filter.
-
-    An existing matching NLTK corpus can also supply these words. Run this
-    function separately when adding the vocabulary to a populated Tang dataset.
-    The July 2022 NLTK archive records the corpus sources in its README.
-    """
-    root = Path(asset_root)
-    root.mkdir(parents=True, exist_ok=True)
-    with (root / ".stopwords.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        try:
-            return load_stopwords(root)
-        except FileNotFoundError:
-            _download(_STOPWORDS_URL, root / "archives" / STOPWORDS_ARCHIVE, size=34276)
-        return load_stopwords(root)
 
 
 def acquire(config, asset_root=None):
@@ -160,36 +122,40 @@ def acquire(config, asset_root=None):
     pathlib.Path
         Directory containing data_lm, data_train, data_test and models.
     """
-    spec = json.loads(Path(config).read_text())
+    spec = load_settings(config)
     root = Path(asset_root or spec["asset_root"])
     root.mkdir(parents=True, exist_ok=True)
     with (root / ".acquire.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        acquire_stopwords(root)
-        for name, (token, size) in _PACKAGES.items():
-            _extract(root, name, token, size)
-        train = json.loads((root / "data_train/sess_to_story.json").read_text())["2"][0]
+        sources = spec["sources"]
+        for name, package in sources["archives"].items():
+            _extract(root, name, package["url"], package["bytes"])
+        qualification = spec["qualification"]
+        stories = json.loads((root / "data_train/sess_to_story.json").read_text())
+        train = stories[qualification["session"]][qualification["story_index"]]
+        training_url = sources["openneuro"]["training_url"]
+        test_url = sources["openneuro"]["test_url"]
         experiment, task = spec["experiment"], spec["task"]
         files = {
-            f"ds003020/derivatives/TextGrids/{train}.TextGrid": root
+            f"{training_url}/TextGrids/{train}.TextGrid": root
             / "data_train/train_stimulus"
             / f"{train}.TextGrid",
-            f"ds004510/derivative/TextGrids/{experiment}/{task}.TextGrid": root
+            f"{test_url}/TextGrids/{experiment}/{task}.TextGrid": root
             / "data_test/test_stimulus"
             / experiment
             / f"{task}.TextGrid",
         }
         for subject in spec["subjects"]:
-            _models(root, subject)
+            _models(root, subject, sources["participant_models"])
             uts = f"UTS0{subject[1:]}"
-            files[f"ds003020/derivatives/preprocessed_data/{uts}/{train}.hf5"] = (
+            files[f"{training_url}/preprocessed_data/{uts}/{train}.hf5"] = (
                 root / "data_train/train_response" / subject / f"{train}.hf5"
             )
-            files[
-                f"ds004510/derivative/preprocessed_data/{uts}/{experiment}/{task}.hf5"
-            ] = root / "data_test/test_response" / subject / experiment / f"{task}.hf5"
-        for key, dest in files.items():
-            _download(f"https://s3.amazonaws.com/openneuro.org/{key}", dest)
+            files[f"{test_url}/preprocessed_data/{uts}/{experiment}/{task}.hf5"] = (
+                root / "data_test/test_response" / subject / experiment / f"{task}.hf5"
+            )
+        for url, dest in files.items():
+            _download(url, dest)
     return root
 
 
@@ -210,7 +176,7 @@ def prepare_scorer(config, asset_root=None):
     """
     from huggingface_hub import snapshot_download
 
-    spec = json.loads(Path(config).read_text())
+    spec = load_settings(config)
     scorer = spec["scorer"]
     directory = Path(asset_root or spec["asset_root"]) / scorer["model_directory"]
     snapshot_download(
@@ -218,9 +184,9 @@ def prepare_scorer(config, asset_root=None):
         revision=scorer["revision"],
         local_dir=directory,
         max_workers=2,
-        allow_patterns=[*_SCORER_FILES, "tokenizer_config.json"],
+        allow_patterns=scorer["required_files"] + scorer["optional_files"],
     )
-    for name in _SCORER_FILES:
+    for name in scorer["required_files"]:
         if not (directory / name).is_file():
             raise FileNotFoundError(directory / name)
     return directory

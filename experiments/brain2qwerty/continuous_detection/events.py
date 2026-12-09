@@ -9,8 +9,6 @@ if TYPE_CHECKING:
 
 
 import bisect
-import copy
-import hashlib
 import math
 
 from . import schedules
@@ -124,8 +122,8 @@ def development_query_support(
 
 def timing_basis(
     elapsed: float,
-    periods: Sequence[float] = (0.5, 1.0, 2.0, 5.0),
-    cap: float = 30.0,
+    periods: Sequence[float],
+    cap: float,
 ) -> list[float]:
     """Encode elapsed time from the perception onset.
 
@@ -160,11 +158,12 @@ def timing_basis(
 def prepare_support(
     support: dict,
     *,
-    clock_seconds: float = 10.0,
-    dev_fraction: float = 0.2,
-    salt: str = "continuous_meg_detector_v1|33",
-    before: float = 0.2,
-    after: float = 0.3,
+    clock_seconds: float,
+    development_clocks: Sequence[int],
+    before: float,
+    after: float,
+    timing_periods: Sequence[float],
+    timing_cap: float,
 ) -> dict:
     """Partition training clocks and exclude FIT windows intersecting DEV exposure.
 
@@ -174,10 +173,10 @@ def prepare_support(
         Time intervals and observations used to score TRAIN and VAL.
     clock_seconds : float
         Width of each recording-clock group in seconds.
-    dev_fraction : float
-        Fraction of TRAIN groups reserved for detector calibration.
-    salt : str
-        Salt for reproducible development-group assignment.
+    development_clocks : sequence of int
+        Recording-clock indices from the training split reserved for calibration.
+    timing_periods, timing_cap : sequence of float, float
+        Periods and elapsed-time cap in seconds for the timing features.
     before, after : float
         Neural window extents in seconds before and after a query.
 
@@ -186,19 +185,16 @@ def prepare_support(
     dict
         Role-labelled grid rows, clock groups, exposure and eligible FIT mask.
     """
-    assert 0 < dev_fraction < 1
-    groups = copy.deepcopy(schedules.clock_schedule(support, clock_seconds))
+    groups = schedules.clock_schedule(support, clock_seconds)
     by_id = {g["group_id"]: g for g in groups}
-    train_ids = sorted(
-        (g["group_id"] for g in groups if g["split"] == "train"),
-        key=lambda key: hashlib.sha256((salt + "|" + key).encode()).hexdigest(),
-    )
-    assert len(train_ids) >= 2, "Insufficient TRAIN groups for fixed head FIT/DEV"
-    ndev = math.ceil(dev_fraction * len(train_ids))
-    assert 0 < ndev < len(train_ids)
-    dev_ids = set(train_ids[:ndev])
-    origin = support["alignment"]["raw_start"]
     timeline = support["record"]["timeline"]
+    origin = support["alignment"]["raw_start"]
+    train_ids = {g["group_id"] for g in groups if g["split"] == "train"}
+    dev_ids = {f"{timeline}|train|clock-{index}" for index in development_clocks}
+    if not dev_ids or not dev_ids < train_ids or len(dev_ids) != len(development_clocks):
+        raise ValueError(
+            "Development clocks must be distinct, present in this recording, and leave training clocks for fitting"
+        )
     rows = []
     for group in groups:
         group["role"] = (
@@ -226,7 +222,7 @@ def prepare_support(
                     trial_id=block["trial_id"],
                     perception_start=block["start"],
                     nominal_query_support=[time - before, time + after],
-                    timing=timing_basis(elapsed),
+                    timing=timing_basis(elapsed, timing_periods, timing_cap),
                 )
             )
         for lo, hi in cell["key_free_spans"]:

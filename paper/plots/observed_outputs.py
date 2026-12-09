@@ -12,6 +12,7 @@ import numpy as np
 from matplotlib import rc_context
 from matplotlib.patches import FancyArrowPatch, Rectangle
 
+from .figure_sources import load_settings
 from .history import GRAY, GRID, INK, STYLE, TEAL, Panel
 from .images import read_stimulus_image
 from .manuscript_artwork import embedded_images
@@ -31,7 +32,6 @@ def fetch_assets(data_dir, assets_dir):
         for panel in (panels[key] for key in "EFGH")
         for item in [panel["target"], *panel["candidates"]]
     }
-    archive_url = "https://osf.io/download/znu7b/"
     root = Path(assets_dir)
     destination = root if (root / "test_images").is_dir() else root / "things_eeg2"
     pending = []
@@ -43,6 +43,7 @@ def fetch_assets(data_dir, assets_dir):
             pending.append(key)
     if not pending:
         return
+    archive_url = load_settings("figure_assets")["things_eeg2"]["test_images_url"]
     with urlopen(archive_url, timeout=90) as response:
         archive = response.read()
     with zipfile.ZipFile(io.BytesIO(archive)) as package:

@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from .. import recording_contribution as study
-from .decode import load_settings, select_matched
+from .decode import DEFAULT_CONFIG, lm_off_directory, load_settings, select_matched
 
 
 def _read_journals(directory: Path, condition: str):
@@ -59,20 +59,14 @@ def analyze(config: str) -> dict:
     settings = load_settings(config)
     base = study.load_config(settings["base_config"])
     rows = study.load_ensemble(base)
-    matched, source = select_matched(rows)
+    matched, source = select_matched(rows, base["reference"])
     ids = [row["id"] for row in matched]
     people = sorted({row["subject"] for row in matched})
-    if len(source) != 521:
-        raise ValueError(
-            "The full secondary analysis requires all 521 exported sentences"
-        )
     paths = Path(base["scratch_dir"]) / "decode"
     aligned = _read_journals(paths / "aligned", "aligned")
     permuted = _read_journals(paths / "permuted", "permuted")
     prior = _read_journals(paths / "prior", "prior")
-    off = _read_journals(
-        Path(settings["scratch_dir"]) / "decode/aligned_lm_off", "aligned_lm_off"
-    )
+    off = _read_journals(lm_off_directory(settings, base), "aligned_lm_off")
     for arm, results, expected in (
         ("aligned", aligned, source),
         ("prior", prior, source),
@@ -127,18 +121,7 @@ def analyze(config: str) -> dict:
             "uncertainty": "marginal paired participant bootstrap, conditional on model and specified donor scheme",
         }
 
-    contrasts = {
-        "lm_gain_aligned": {"aligned_off": 1, "aligned_on": -1},
-        "lm_gain_permuted": {"permuted_off": 1, "permuted_on": -1},
-        "alignment_gain_on": {"permuted_on": 1, "aligned_on": -1},
-        "alignment_gain_off": {"permuted_off": 1, "aligned_off": -1},
-        "interaction": {
-            "aligned_off": 1,
-            "aligned_on": -1,
-            "permuted_off": -1,
-            "permuted_on": 1,
-        },
-    }
+    contrasts = settings["design"]["contrasts"]
     targets, row_table, person_table = {}, [], []
     for target_key in ("target", "typed"):
         arm_rows = {}
@@ -196,7 +179,7 @@ def analyze(config: str) -> dict:
         targets[target_key] = {
             "primary": stats,
             "effects": effects,
-            "full521_secondary": secondary,
+            f"full{len(source)}_secondary": secondary,
         }
         for p in people:
             entry = {
@@ -210,7 +193,10 @@ def analyze(config: str) -> dict:
             person_table.append(entry)
     # Target and context audit does not filter, select or alter any predictions.
     target_audit = {}
-    for label, selected in [("primary190", ids), ("full521", sorted(source))]:
+    for label, selected in [
+        (f"primary{len(ids)}", ids),
+        (f"full{len(source)}", sorted(source)),
+    ]:
         selected_rows = [source[u] for u in selected]
         target_audit[label] = {
             "rows": len(selected),
@@ -344,18 +330,18 @@ def analyze(config: str) -> dict:
         "unique_maps": len(distinct_maps),
         "exact_donor_expectation": exact,
         "map_sensitivity": sensitivity,
-        "range_interpretation": "Observed range of prespecified100 maps; neither confidence interval nor global extrema.",
+        "range_interpretation": f"Observed range across {seeds['count']} prespecified donor maps.",
     }
     result = {
         "status": "complete",
         "design": settings["design"],
         "coverage": {
-            "primary_rows": 190,
-            "participants": 19,
-            "excluded_singletons": 331,
-            "full_support_rows": 521,
+            "primary_rows": len(ids),
+            "participants": len(people),
+            "excluded_singletons": len(source) - len(ids),
+            "full_support_rows": len(source),
             "new_aligned_lm_off_rows": len(off),
-            "permuted_off_reused_donor_rows": 190,
+            "permuted_off_reused_donor_rows": len(ids),
         },
         "target_audit": target_audit,
         "targets": targets,
@@ -377,10 +363,11 @@ def analyze(config: str) -> dict:
 
 def _write_report(out, result):
     primary = result["targets"]["target"]
+    coverage = result["coverage"]
     rows = [
         "# Alignment and language-model scoring",
         "",
-        "Participant-averaged errors on the 190 donor-matched sentences from 19 participants.",
+        f"Participant-averaged errors on {coverage['primary_rows']} donor-matched sentences from {coverage['participants']} participants.",
         "",
         "| Condition | Cue CER (%) | Typed-key CER (%) |",
         "| --- | ---: | ---: |",
@@ -464,11 +451,12 @@ def draw(out: Path, r: dict) -> None:
         ax.legend(frameon=False)
         ax.grid(axis="y", alpha=0.18)
         ax = axes[1]
-        labels = [
-            ("lm_gain_aligned", "LM gain: aligned"),
-            ("lm_gain_permuted", "LM gain: permuted"),
-            ("interaction", "Difference in LM gains"),
-        ]
+        design = r["design"]
+        if isinstance(design.get("contrasts"), list):
+            design = load_settings(DEFAULT_CONFIG)["design"]
+        labels = list(design.get("figure_contrasts", {}).items())
+        if not labels:
+            labels = [(name, name.replace("_", " ")) for name in t["effects"]]
         for y, (name, label) in enumerate(labels):
             e = t["effects"][name]["CER"]
             lo, hi = e["ci95"]
@@ -484,9 +472,9 @@ def draw(out: Path, r: dict) -> None:
                 ha="center",
                 fontsize=9,
             )
-        ax.set_yticks(range(3), [label for _, label in labels])
+        ax.set_yticks(range(len(labels)), [label for _, label in labels])
         ax.invert_yaxis()
-        ax.set_ylim(2.6, -0.6)
+        ax.set_ylim(len(labels) - 0.4, -0.6)
         ax.axvline(0, color="#59646B", lw=0.9, ls="--")
         ax.set_xlabel("CER improvement (percentage points)")
         ax.set_title(
@@ -501,7 +489,7 @@ def draw(out: Path, r: dict) -> None:
         fig.text(
             0.5,
             0.015,
-            "190 matched sentences / 19 participants; intended/cue target. Retrospective follow-up.\nCI: paired participant bootstrap; fixed model and donor map. Not a raw-neural causal decomposition.",
+            f"{r['coverage']['primary_rows']} matched sentences / {r['coverage']['participants']} participants; intended/cue target. Retrospective follow-up.\nCI: paired participant bootstrap; fixed model and donor map. Not a raw-neural causal decomposition.",
             ha="center",
             fontsize=9,
             color="#46535C",

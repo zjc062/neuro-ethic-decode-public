@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..language import read_scoring_settings
 from ..language.fusion_metrics import (
     calibrate,
     equal_person,
@@ -94,31 +95,33 @@ def calibrate_history(config):
     groups = schedule(rows)
     scorer = ContextScores(FrozenScorer(c["snapshot"], device=c["device"]), words)
     shared = _trajectory(groups, words, neural, scorer, "shared", 1, 0, 1)
-    a = calibrate(shared, neural, truth, people)
+    grid = read_scoring_settings()["calibration"]
+    a = calibrate(shared, neural, truth, people, grid=grid)
     del shared
     scale = a["neural_scale"]
     z = neural_z(neural, scale)
     contexts = _trajectory(groups, words, neural, scorer, "recursive", 1, 0, scale)
     temperatures = [
         {"temperature": t, "loss": equal_person(log_losses(contexts / t, truth), people)}
-        for t in (0.5, 1.0, 2.0)
+        for t in grid["temperatures"]
     ]
     t = min(
         temperatures,
         key=lambda r: (r["loss"], abs(r["temperature"] - 1), r["temperature"]),
     )["temperature"]
+    language_only_loss = equal_person(log_losses(contexts / t, truth), people)
+    del contexts
     weights = []
-    for w in (0.0, 0.25, 0.5, 1.0, 2.0, 4.0):
+    for w in grid["neural_weights"]:
         if w:
             contexts = _trajectory(
                 groups, words, neural, scorer, "recursive", t, w, scale
             )
-        weights.append(
-            {
-                "weight": w,
-                "loss": equal_person(log_losses(contexts / t + w * z, truth), people),
-            }
-        )
+            loss = equal_person(log_losses(contexts / t + w * z, truth), people)
+            del contexts
+        else:
+            loss = language_only_loss
+        weights.append({"weight": w, "loss": loss})
     w = min(weights, key=lambda r: (r["loss"], r["weight"]))["weight"]
     old = _read(c["oracle_calibration"])["result"]["oracle_past_transcript"]
     if not np.isclose(scale, old["neural_scale"], atol=1e-12, rtol=1e-12):

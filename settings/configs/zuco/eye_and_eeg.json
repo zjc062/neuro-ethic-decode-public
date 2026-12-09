@@ -1,6 +1,17 @@
 {
   "dataset": "data/Hollenstein2018Zuco/download",
   "recording_table": "work/zuco/eye_retrieval/recordings.json",
+  "screening": {
+    "excluded_participants": ["ZJS", "ZPH"],
+    "max_p95_clock_error_ms": 10,
+    "max_clock_error_ms": 25,
+    "max_clock_drift_ppm": 1000,
+    "sample_gap_multiple": 1.5,
+    "max_gap_fraction": 0.01,
+    "min_valid_gaze_fraction": 0.8
+  },
+  "sentence_split": {"validation_fraction": 0.1, "test_fraction": 0.2},
+  "target_embeddings": {"hidden_layer": 8, "max_tokens": 256},
   "checkpoint": "openai-community/gpt2",
   "summary": "results/zuco/eye_retrieval",
   "seed": 33,
@@ -26,7 +37,7 @@
       "results": "results/zuco/eye_retrieval/with_duration",
       "feature_cache": "work/zuco/eye_retrieval/with_duration",
       "context_duration": true,
-      "access": "Known participant, known sentence onset/offset, full observed display interval, 20%-held-out-sentence closed gallery; single-trial trials, no repeat averaging",
+      "access": "Known participant, known sentence onset/offset, full observed display interval, held-out-sentence closed gallery; single-trial trials, no repeat averaging",
       "interpretation": "Exploratory fixed-feature ridge baseline, not EEGNet or a NeuralBench reproduction; within-cohort new-content result, not unseen-person transfer or proof of neural origin"
     },
     "without_duration": {
@@ -34,7 +45,7 @@
       "results": "results/zuco/eye_retrieval/without_duration",
       "feature_cache": "work/zuco/eye_retrieval/with_duration",
       "context_duration": false,
-      "access": "Known participant and onset/offset for extracting each full sentence interval; no explicit duration feature in context, but eye event summaries and EEG windows may retain duration information; 60 held-out-sentence closed gallery",
+      "access": "Known participant and onset/offset for extracting each full sentence interval; no explicit duration feature in context, but eye event summaries and EEG windows may retain duration information; held-out-sentence closed gallery",
       "interpretation": "Requested exploratory follow-up after initial results, not preregistered; removes explicit context duration, not all timing information or onset/offset access; within-cohort new-content fixed-feature ridge baseline"
     }
   }

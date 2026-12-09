@@ -7,20 +7,22 @@ from pathlib import Path
 import numpy as np
 
 from ..session_budget import (
-    CLIP_MODEL,
-    CLIP_REVISION,
     _gallery_contract,
     _images,
     _reference_gallery,
     embeddings,
     resized,
 )
-from .inputs import SUBJECTS, read_plan
+from ..session_budget import (
+    load_settings as session_settings,
+)
+from . import DEFAULT_CONFIG, load_settings
+from .inputs import read_plan
 
 ARMS = ("aligned_off", "mismatch_off", "aligned_on", "mismatch_on")
 
 
-def summarize(rows, selected, results):
+def summarize(rows, selected, results, config=DEFAULT_CONFIG):
     """Compute image-wise interactions, then weight participants equally.
 
     Parameters
@@ -37,6 +39,7 @@ def summarize(rows, selected, results):
     dict
         Equal-person means and participant effects for all five metrics.
     """
+    subjects = load_settings(config)["subjects"]
     metrics = (
         "clip_cosine",
         "mse",
@@ -45,8 +48,12 @@ def summarize(rows, selected, results):
         "reconstructed_image_clip_rank",
     )
     keyed = {(r["subject"], r["image_id"], r["condition"]): r for r in rows}
-    expected = {(s, i, a) for s in SUBJECTS for i in selected for a in ARMS}
-    if len(rows) != 1024 or len(keyed) != 1024 or set(keyed) != expected:
+    expected = {(s, i, a) for s in subjects for i in selected for a in ARMS}
+    if (
+        len(rows) != len(expected)
+        or len(keyed) != len(expected)
+        or set(keyed) != expected
+    ):
         raise RuntimeError(
             "Incomplete, duplicated or mismatched four-arm output identity coverage"
         )
@@ -65,7 +72,7 @@ def summarize(rows, selected, results):
             )
     paired = []
     participants = []
-    for subject in SUBJECTS:
+    for subject in subjects:
         for image in selected:
             values = {a: keyed[subject, image, a] for a in ARMS}
             row = dict(subject=subject, image_id=image)
@@ -86,12 +93,12 @@ def summarize(rows, selected, results):
             for k in subset[0]
             if k not in ("subject", "image_id")
         }
-        participants.append(dict(subject=subject, paired_images=64, **effect))
+        participants.append(dict(subject=subject, paired_images=len(selected), **effect))
     summary = dict(
         status="complete",
-        participants=4,
-        paired_images_per_person=64,
-        output_records=1024,
+        participants=len(subjects),
+        paired_images_per_person=len(selected),
+        output_records=len(expected),
         independent_unit="participant",
         primary="clip_cosine_interaction",
         equal_person_mean={
@@ -119,7 +126,13 @@ def summarize(rows, selected, results):
 
 
 def score(
-    gallery_ids, reference_images, outputs, results, clip_cache, reference_gallery=None
+    gallery_ids,
+    reference_images,
+    outputs,
+    results,
+    clip_cache,
+    reference_gallery=None,
+    config=DEFAULT_CONFIG,
 ):
     """Score saved reconstructions against the shared test gallery.
 
@@ -150,12 +163,29 @@ def score(
     from torch.nn import functional as F
     from transformers import AutoProcessor, CLIPModel
 
-    gallery_ids, selected = read_plan(gallery_ids)
+    settings = load_settings(config)
+    subjects = settings["subjects"]
+    batch_size = settings["scoring_batch_size"]
+    gallery_settings = session_settings(
+        Path(config).parent / settings["session_budget_settings"]
+    )
+    gallery_ids, selected = read_plan(gallery_ids, config)
     indices = [gallery_ids.index(image) for image in selected]
-    options = dict(revision=CLIP_REVISION, cache_dir=clip_cache, local_files_only=True)
-    processor = AutoProcessor.from_pretrained(CLIP_MODEL, use_fast=False, **options)
-    model = CLIPModel.from_pretrained(CLIP_MODEL, **options).float().cpu().eval()
-    target = _images(reference_images)
+    options = dict(
+        revision=gallery_settings["clip"]["ref"],
+        cache_dir=clip_cache,
+        local_files_only=True,
+    )
+    processor = AutoProcessor.from_pretrained(
+        gallery_settings["clip"]["repository"], use_fast=False, **options
+    )
+    model = (
+        CLIPModel.from_pretrained(gallery_settings["clip"]["repository"], **options)
+        .float()
+        .cpu()
+        .eval()
+    )
+    target = _images(reference_images, gallery_size=settings["gallery_size"])
     gallery = _reference_gallery(
         reference_gallery,
         gallery_ids,
@@ -163,11 +193,13 @@ def score(
         processor,
         model,
         "cpu",
-        _gallery_contract(reference_images, "cpu"),
+        _gallery_contract(
+            reference_images, "cpu", gallery_settings, clip_cache=clip_cache
+        ),
         publish=False,
     )
     rows = []
-    for subject in SUBJECTS:
+    for subject in subjects:
         directory = Path(outputs) / f"subj{subject:02d}"
         order = directory / "image_order.json"
         if order.is_file() and json.loads(order.read_text()) != {
@@ -176,9 +208,9 @@ def score(
         }:
             raise ValueError(f"Gallery identities differ for participant {subject}")
         for condition in ARMS:
-            for start in range(0, len(selected), 16):
-                images = selected[start : start + 16]
-                columns = indices[start : start + 16]
+            for start in range(0, len(selected), batch_size):
+                images = selected[start : start + batch_size]
+                columns = indices[start : start + batch_size]
                 pixels, donors = [], []
                 for k, image in enumerate(images, start):
                     donor = (
@@ -209,7 +241,7 @@ def score(
                     pred_flat - pred_flat.mean(1, keepdim=True),
                     dim=1,
                 ).numpy()
-                features = embeddings(pred, processor, model, "cpu")
+                features = embeddings(pred, processor, model, "cpu", batch_size)
                 similarity = features @ gallery.T
                 diagonal = similarity[np.arange(len(images)), columns]
                 rank = 1 + (similarity > diagonal[:, None] + 1e-7).sum(1)
@@ -236,4 +268,4 @@ def score(
                             reconstructed_image_clip_rank=float(rank[i]),
                         )
                     )
-    return summarize(rows, selected, results)
+    return summarize(rows, selected, results, config)

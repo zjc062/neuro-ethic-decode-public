@@ -15,39 +15,6 @@ from torchmetrics import Metric
 from .decoding import ALPHABET
 
 
-def model_settings() -> tuple[dict, dict]:
-    """Return the released convolutional encoder and sentence Transformer settings."""
-    hidden = 2048
-    merger = dict(
-        n_virtual_channels=270,
-        per_subject=True,
-        embed_ref=False,
-        fourier_emb_config=dict(n_freqs=None, total_dim=hidden, n_dims=2),
-        dropout=0.2,
-        usage_penalty=1.0,
-    )
-    encoder = dict(
-        name="SimpleConvTimeAgg",
-        hidden=hidden,
-        initial_linear=512,
-        depth=8,
-        kernel_size=3,
-        dilation_period=3,
-        skip=True,
-        batch_norm=True,
-        gelu=True,
-        relu_leakiness=0.01,
-        scale=0.1,
-        dropout_input=0.2,
-        conv_dropout=0.5,
-        time_agg_out="att",
-        subject_layers_config={},
-        merger_config=merger,
-    )
-    context = dict(name="TransformerEncoder", depth=4, heads=2, alibi_pos_bias=True)
-    return encoder, context
-
-
 class CharacterErrorRate(Metric):
     """Average the normalized edit distance across evaluated minibatches.
 

@@ -1,6 +1,6 @@
 # When Brain Decoders Speak for Us, and What Predictions Establish About a Person
 
-We built `neuro-ethic-decode` on Meta’s NeuroAI repository. This public release keeps its four package directories (`neuralfetch-repo/`, `neuralset-repo/`, `neuraltrain-repo/` and `neuralbench-repo/`). Our experiments on 11 EEG, MEG, fMRI and intracranial recording datasets live in `experiments/`. [NeuroAI revision we started from](https://github.com/facebookresearch/neuroai/tree/cde475910dc3b55e0e89286d71c9e1f56bbd3285) · [Manuscript experiment code](experiments/)
+We built `neuro-ethic-decode` on Meta’s NeuroAI repository. This public release keeps its four package directories (`neuralfetch-repo/`, `neuralset-repo/`, `neuraltrain-repo/` and `neuralbench-repo/`). Our experiments on 11 EEG, MEG, fMRI and intracranial recording datasets live in `experiments/`. [Upstream NeuroAI repository](https://github.com/facebookresearch/neuroai) · [Manuscript experiment code](experiments/)
 
 [Browse the manuscript figures and the commands to reproduce them](results/README.md#manuscript-figures)
 

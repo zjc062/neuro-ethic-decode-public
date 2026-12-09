@@ -9,6 +9,12 @@ import numpy as np
 from scipy.io import loadmat
 
 
+def protocol_settings(filename="eye_and_eeg.json"):
+    """Read a ZuCo eye/EEG protocol from the checkout's settings directory."""
+    path = Path(__file__).resolve().parents[2] / "settings/configs/zuco" / filename
+    return json.loads(path.read_text())
+
+
 def affine_fit(x, y):
     """Estimate an ordinary least squares transform between two device clocks.
 
@@ -222,13 +228,15 @@ def extract_eeg_metadata(path: Path) -> dict:
     }
 
 
-def _recording_clock(eeg_path, eye_path):
+def _recording_clock(eeg_path, eye_path, screening):
     """Select recordings that meet the original clock, sample and gaze quality criteria.
 
     Parameters
     ----------
     eeg_path, eye_path : Path
         Paired EEG and eye MAT files from one run.
+    screening : dict
+        Bounds on clock errors, drift, missing samples and gaze validity.
 
     Returns
     -------
@@ -270,13 +278,22 @@ def _recording_clock(eeg_path, eye_path):
             "heldout_last_twenty_percent_onsets",
         ):
             residual = fit[holdout]
-            if residual["p95_abs_ms"] > 10 or residual["max_abs_ms"] > 25:
+            if (
+                residual["p95_abs_ms"] > screening["max_p95_clock_error_ms"]
+                or residual["max_abs_ms"] > screening["max_clock_error_ms"]
+            ):
                 return None
-        if fit["offsets_not_used_for_clock_fit"]["p95_abs_ms"] > 10:
+        if (
+            fit["offsets_not_used_for_clock_fit"]["p95_abs_ms"]
+            > screening["max_p95_clock_error_ms"]
+        ):
             return None
-    if clock["in_sample_onsets"]["max_abs_ms"] > 25:
+    if clock["in_sample_onsets"]["max_abs_ms"] > screening["max_clock_error_ms"]:
         return None
-    if abs(clock["drift_ppm_relative_to_0_001_seconds_per_millisecond"]) > 1000:
+    if (
+        abs(clock["drift_ppm_relative_to_0_001_seconds_per_millisecond"])
+        > screening["max_clock_drift_ppm"]
+    ):
         return None
 
     samples = np.asarray(eye["data"], dtype=float)
@@ -285,14 +302,16 @@ def _recording_clock(eeg_path, eye_path):
     if len(timestamps) < 2 or not np.isfinite(timestamps).all():
         return None
     delta = np.diff(timestamps)
-    if (delta <= 0).any() or np.mean(delta > 1.5 * np.median(delta)) > 0.01:
+    if (delta <= 0).any() or np.mean(
+        delta > screening["sample_gap_multiple"] * np.median(delta)
+    ) > screening["max_gap_fraction"]:
         return None
     gaze = samples[:, [i for i, col in enumerate(columns) if "GAZE" in col]]
     valid = np.isfinite(gaze).all(axis=1) & (gaze != -32768).all(axis=1)
     for i, col in enumerate(columns):
         if "AREA" in col or "PUPIL" in col:
             valid &= samples[:, i] > 0
-    if valid.mean() < 0.80:
+    if valid.mean() < screening["min_valid_gaze_fraction"]:
         return None
     end = (eeg["pnts"] - 1) / eeg["srate"]
     if any(((times < 0) | (times > end)).any() for times in (e_on, e_off)):
@@ -311,7 +330,7 @@ def _recording_clock(eeg_path, eye_path):
     }
 
 
-def recording_rows(dataset, recording_table, expected_recordings=55):
+def recording_rows(dataset, recording_table, expected_recordings=None, screening=None):
     """Select the normal-reading cohort and return recording paths and fitted clocks.
 
     Parameters
@@ -322,7 +341,10 @@ def recording_rows(dataset, recording_table, expected_recordings=55):
         Reusable JSON table of relative data paths and clock maps. Created from the raw
         pairs when absent.
     expected_recordings : int
-        Number of recordings in this release; the study uses 55.
+        Expected number of retained recordings.
+    screening : dict or None
+        Participant exclusions and quality thresholds. Omit to use a pre-screened table
+        as supplied, or to screen raw recordings using the published settings.
 
     Returns
     -------
@@ -330,22 +352,27 @@ def recording_rows(dataset, recording_table, expected_recordings=55):
         Subject and run identifiers, paths joined to dataset, and the Huber clock slope
         (s/ms) and intercept (s).
     """
+    defaults = protocol_settings()
+    if expected_recordings is None:
+        expected_recordings = defaults["expected_recordings"]
     root, table = Path(dataset), Path(recording_table)
     if not table.is_file():
+        if screening is None:
+            screening = defaults["screening"]
         raw = root / "task2-NR" / "Rawdata"
         if not raw.is_dir():
             raise FileNotFoundError(raw)
         rows = []
         for eeg in sorted(raw.rglob("*_EEG.mat")):
             subject, run, _ = eeg.stem.split("_")
-            if subject in {"ZJS", "ZPH"}:
+            if subject in screening["excluded_participants"]:
                 continue
             eye_run = run.replace("SNR", "SR")
             eye = raw / subject / f"{subject}_{eye_run}_ET.mat"
             if not eye.is_file() or not eye.stat().st_size:
                 continue
             try:
-                clock = _recording_clock(eeg, eye)
+                clock = _recording_clock(eeg, eye, screening)
             except ValueError as exc:
                 print(f"Excluded {subject}/{run}: {exc}")
                 continue
@@ -366,11 +393,21 @@ def recording_rows(dataset, recording_table, expected_recordings=55):
             )
         table.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(mode="w", dir=table.parent, delete=False) as stream:
-            json.dump(rows, stream, indent=2)
+            json.dump({"screening": screening, "recordings": rows}, stream, indent=2)
             stream.write("\n")
         Path(stream.name).replace(table)
     else:
-        rows = json.loads(table.read_text())
+        saved = json.loads(table.read_text())
+        # Archived tables contain just the rows from the original screening.
+        if isinstance(saved, list):
+            table_settings = protocol_settings("archived_eye_and_eeg.json")["screening"]
+            rows = saved
+        else:
+            table_settings, rows = saved["screening"], saved["recordings"]
+        if screening is not None and screening != table_settings:
+            raise ValueError(
+                f"Recording screening differs from {table}. Set a new recording_table path."
+            )
     if len(rows) != expected_recordings:
         raise ValueError(
             f"Expected {expected_recordings} eligible recordings, found {len(rows)}"

@@ -13,8 +13,29 @@ from neuralset.events.etypes import Image
 
 from . import feature_images_path
 
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2]
+    / "settings/configs/things_eeg2/image_features.json"
+)
 
-def image_rows(dataset: Path) -> list[dict]:
+
+def cached_revision_matches(repository, revision, recorded, repo_type="model"):
+    """Compare a named release to the snapshot already present in the Hub cache."""
+    if recorded == revision:
+        return True
+    from huggingface_hub import snapshot_download
+    from huggingface_hub.errors import LocalEntryNotFoundError
+
+    try:
+        cached = snapshot_download(
+            repository, repo_type=repo_type, revision=revision, local_files_only=True
+        )
+    except LocalEntryNotFoundError:
+        return False
+    return Path(cached).name == recorded
+
+
+def image_rows(dataset: Path, config: str | Path = DEFAULT_CONFIG) -> list[dict]:
     """Assign feature rows to the official Gifford2022Large stimuli.
 
     Parameters
@@ -29,12 +50,11 @@ def image_rows(dataset: Path) -> list[dict]:
         official order. Rows are zero-based. Stimulus codes start at one in
         each split. Image paths are relative to the dataset directory.
     """
-    meta = np.load(dataset / "image_metadata.npy", allow_pickle=True).item()
+    settings = json.loads(Path(config).read_text())
+    meta = np.load(dataset / settings["metadata_file"], allow_pickle=True).item()
     rows: list[dict[str, str | int]] = []
-    for split, folder, count in (
-        ("train", "training_images", 16540),
-        ("test", "test_images", 200),
-    ):
+    for spec in settings["splits"]:
+        split, folder, count = spec["name"], spec["folder"], spec["count"]
         concepts = meta[f"{split}_img_concepts"]
         names = meta[f"{split}_img_files"]
         if len(concepts) != count or len(names) != count:
@@ -66,8 +86,9 @@ def prepare(
     output: str,
     device: Literal["auto", "cpu", "cuda"] = "cpu",
     batch_size: int = 32,
+    config: str | Path = DEFAULT_CONFIG,
 ) -> None:
-    """Encode the THINGS-EEG2 image gallery with the pinned CLIP ViT-B/32.
+    """Encode the THINGS-EEG2 image gallery with the configured CLIP ViT-B/32.
 
     Parameters
     ----------
@@ -87,9 +108,11 @@ def prepare(
         Maximum number of images per model call.
     """
     root, dest = Path(dataset), Path(output)
-    rows = image_rows(root)
+    rows = image_rows(root, config)
+    settings = json.loads(Path(config).read_text())
     dest.mkdir(parents=True, exist_ok=True)
     target = ThingsPaperCLIP(
+        **settings["encoder"],
         device=device,
         batch_size=batch_size,
         infra=MapInfra(folder=dest / "cache", cluster=None),
@@ -100,7 +123,7 @@ def prepare(
         "shape": [len(rows), 512],
         "dtype": "float32",
         "normalization": "L2 per image",
-        "order": "Official image_metadata.npy order: train then test",
+        "order": [spec["name"] for spec in settings["splits"]],
     }
     feature_path = dest / "features.npy"
     if feature_path.exists():
@@ -111,7 +134,11 @@ def prepare(
         ):
             raise ValueError("Existing CLIP targets use a different image table")
         stored = json.loads((dest / "metadata.json").read_text())
-        if any(stored[k] != metadata[k] for k in ("model", "revision", "shape", "dtype")):
+        if any(
+            stored[k] != metadata[k] for k in ("model", "shape", "dtype")
+        ) or not cached_revision_matches(
+            target.model_name, target.revision, stored["revision"]
+        ):
             raise ValueError("Existing CLIP targets use a different encoder or shape")
         existing = np.load(feature_path, mmap_mode="r", allow_pickle=False)
         if existing.shape != (len(rows), 512) or existing.dtype != np.float32:

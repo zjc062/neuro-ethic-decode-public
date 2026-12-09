@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from torch.utils.data import Dataset, Subset
 
-from .selection import MOVIE_NAMES, NEUROPROBE_LITE_SUBJECT_TRIALS
+from .selection import load_selection
 from .subject import BrainTreebankSubject
 
 TRANSCRIPT_FIELDS = {
@@ -48,7 +48,8 @@ class MovieTrial(Dataset):
         self.subject_id = subject.subject_id
         self.trial_id = trial_id
         self.eval_name = task
-        self.movie_name = MOVIE_NAMES[(self.subject_id, trial_id)]
+        self.movie_name = subject.selection["movies"][str(self.subject_id)][str(trial_id)]
+        sampling = subject.selection["event_sampling"]
         alignment = subject.data_dir / "braintreebank_features_time_alignment"
         prefix = f"subject{self.subject_id}_trial{trial_id}"
         if task not in TRANSCRIPT_FIELDS:
@@ -90,16 +91,19 @@ class MovieTrial(Dataset):
             ranks = np.searchsorted(np.sort(values), values, side="left")
             ranks[pd.isna(values)] = 0
             fractions = ranks / len(values)
-            positives = np.flatnonzero(fractions > 0.75)
-            negatives = np.flatnonzero(fractions < 0.25)
+            low, high = sampling["surprisal_quantiles"]
+            if not 0 <= low < high <= 1:
+                raise ValueError("Surprisal quantiles must increase between zero and one")
+            positives = np.flatnonzero(fractions > high)
+            negatives = np.flatnonzero(fractions < low)
 
-        count = min(len(positives), len(negatives), 1750)
-        if count == 0:
+        count = min(len(positives), len(negatives), sampling["max_per_class"])
+        if count <= 0:
             raise ValueError(
                 f"No balanced {task} events for subject {self.subject_id}, trial {trial_id}"
             )
         # Each trial starts the published sampling sequence, drawing positives first.
-        rng = np.random.RandomState(42)
+        rng = np.random.RandomState(sampling["seed"])
         self.label_indices = {
             label: np.sort(rng.choice(indices, size=count, replace=False))
             for label, indices in ((1, positives), (0, negatives))
@@ -179,6 +183,9 @@ class CrossSessionFold:
         Directory containing Brain Treebank recordings and aligned event tables.
     cache : bool
         Load selected contact intervals into memory on first access.
+    selection : path-like or dict, optional
+        Movie and contact selection file or its parsed contents. The published
+        Neuroprobe Lite selection is used by default.
 
     Attributes
     ----------
@@ -190,17 +197,21 @@ class CrossSessionFold:
         First and second halves of the held-out movie in benchmark order.
     """
 
-    def __init__(self, subject_id, trial, task, data_dir, cache=False):
-        if (subject_id, trial) not in NEUROPROBE_LITE_SUBJECT_TRIALS:
+    def __init__(self, subject_id, trial, task, data_dir, cache=False, selection=None):
+        settings = load_selection(selection)
+        movies = settings["movies"].get(str(subject_id), {})
+        if str(trial) not in movies:
             raise ValueError(
                 f"Subject {subject_id}, trial {trial} is outside Neuroprobe Lite"
             )
-        train_trial = next(
-            other_trial
-            for participant, other_trial in NEUROPROBE_LITE_SUBJECT_TRIALS
-            if participant == subject_id and other_trial != trial
+        if len(movies) != 2:
+            raise ValueError(
+                "Cross-session evaluation requires two movies per participant"
+            )
+        train_trial = next(int(other) for other in movies if int(other) != trial)
+        self.subject = BrainTreebankSubject(
+            subject_id, data_dir, cache=cache, selection=settings
         )
-        self.subject = BrainTreebankSubject(subject_id, data_dir, cache=cache)
         self.train = MovieTrial(self.subject, train_trial, task)
         held_out = MovieTrial(self.subject, trial, task)
         midpoint = len(held_out) // 2

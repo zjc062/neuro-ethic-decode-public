@@ -9,12 +9,8 @@ import math
 
 from . import linear
 
-FWHM = 2.0
-SIGMA = FWHM / (2 * math.sqrt(2 * math.log(2)))
-RADIUS = 3 * SIGMA
 
-
-def operator(ijk, volume_shape, device="cpu"):
+def operator(ijk, volume_shape, device="cpu", *, fwhm_voxels=2.0, truncate_sigma=3.0):
     """Construct the mask-normalized native-grid Gaussian.
 
     Parameters
@@ -25,6 +21,10 @@ def operator(ijk, volume_shape, device="cpu"):
         Three native mask dimensions.
     device : str or torch.device
         Device on which to assemble the sparse operator.
+    fwhm_voxels : float
+        Full width at half maximum in native voxel steps.
+    truncate_sigma : float
+        Radius of the support in Gaussian standard deviations.
 
     Returns
     -------
@@ -46,16 +46,22 @@ def operator(ijk, volume_shape, device="cpu"):
         or np.any(coords >= np.asarray(volume_shape))
     ):
         raise ValueError("Unique ordered in-volume native integer coordinates required")
+    if not all(math.isfinite(v) and v > 0 for v in (fwhm_voxels, truncate_sigma)):
+        raise ValueError(
+            "Gaussian width and truncation radius must be finite and positive"
+        )
+    sigma = fwhm_voxels / (2 * math.sqrt(2 * math.log(2)))
+    radius = truncate_sigma * sigma
     points = coords.astype(np.float64)
     tree = cKDTree(points)
-    neighbors = tree.query_ball_point(points, RADIUS, workers=1, return_sorted=True)
+    neighbors = tree.query_ball_point(points, radius, workers=1, return_sorted=True)
     rows, columns, values = [], [], []
     for i, nearby in enumerate(neighbors):
         if i not in nearby:
             raise RuntimeError("Every output voxel must retain itself")
         indices = np.asarray(nearby, dtype=np.int64)
         distances2 = np.sum((points[indices] - points[i]) ** 2, axis=1)
-        weights = np.exp(-distances2 / (2 * SIGMA * SIGMA))
+        weights = np.exp(-distances2 / (2 * sigma * sigma))
         weights /= weights.sum()
         rows.extend([i] * len(indices))
         columns.extend(indices.tolist())
@@ -73,9 +79,9 @@ def operator(ijk, volume_shape, device="cpu"):
     return result, dict(
         voxels=len(coords),
         nonzero_weights=result._nnz(),
-        FWHM_native_voxels=FWHM,
-        sigma_native_voxels=SIGMA,
-        truncation_radius_native_voxels=RADIUS,
+        FWHM_native_voxels=fwhm_voxels,
+        sigma_native_voxels=sigma,
+        truncation_radius_native_voxels=radius,
         maximum_row_sum_error=float((sums - 1).abs().max()),
         outside_mask_fill=False,
         signal_or_target_dependent=False,

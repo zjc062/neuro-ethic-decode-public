@@ -1,4 +1,4 @@
-"""Frozen M02 pairing, common-alphabet beam search and paired reporting.
+"""SpanishBCBL donor assignments, character beam search and paired reporting.
 
 No target content is used to select donors or output support.
 """
@@ -14,50 +14,22 @@ if TYPE_CHECKING:
     from numpy.typing import ArrayLike
 
 
-import hashlib
+import csv
 import re
 from collections import Counter, defaultdict
+from pathlib import Path
 
-# Explicit order is the upstream class order (not alphabetical).
-ALPHABET = (
-    "s",
-    "o",
-    "t",
-    "e",
-    "n",
-    "c",
-    "i",
-    "a",
-    "&",
-    "d",
-    "l",
-    "r",
-    "b",
-    "@",
-    "z",
-    "v",
-    "f",
-    "m",
-    "u",
-    "h",
-    "p",
-    "g",
-    "q",
-    "w",
-    "x",
-    "y",
-    "j",
-    "k",
-    "9",
-)
-# The study emits normalized button names. Raw log variants that survived the
-# released vocabulary preprocessing share its special-key index.
-_BUTTON_LABELS = {"&": "<space>", "@": "<special>", "9": "<number>"}
+from . import read_settings
+
+# The released checkpoints and archived logits use these labels in model order.
+_labels = read_settings()["checkpoint_labels"]
+ALPHABET = tuple(_labels["tokens_in_model_order"])
 BUTTON_MAPPING = {
-    _BUTTON_LABELS.get(char, char): index for index, char in enumerate(ALPHABET)
+    _labels["event_names"].get(char, char): index for index, char in enumerate(ALPHABET)
 }
-BUTTON_MAPPING.update(dict.fromkeys("ý\x14üû£¤-¿`", ALPHABET.index("@")))
-SUBJECT_MERGES = {"S18": "S1", "S14": "S4", "S10": "S5", "S21": "S5"}
+BUTTON_MAPPING.update(
+    dict.fromkeys(_labels["extra_special_keys"], BUTTON_MAPPING["<special>"])
+)
 
 
 class _TrainingSentence(TypedDict):
@@ -87,7 +59,9 @@ def text_from_ids(ids: Sequence[int]) -> str:
     return "".join(ALPHABET[i] for i in ids).replace("&", " ")
 
 
-def identities(sentence_uid: str, timeline: str) -> tuple[str, str]:
+def identities(
+    sentence_uid: str, timeline: str, participant_aliases: dict[str, str]
+) -> tuple[str, str]:
     """Read participant and original recording session from a native sentence identity.
 
     Parameters
@@ -132,7 +106,7 @@ def identities(sentence_uid: str, timeline: str) -> tuple[str, str]:
     trial = sentence_uid[: -len(suffix)]
     if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", trial) is None:
         raise ValueError("Malformed native sentence trial ID")
-    person = SUBJECT_MERGES.get(fields["subject"], fields["subject"])
+    person = participant_aliases.get(fields["subject"], fields["subject"])
     # Match original recording subject + session, across task blocks. Never
     # replace the original subject here with its merged participant identity.
     session = f"{study}:session={fields['session']},subject={fields['subject']}"
@@ -144,6 +118,7 @@ def train_identity_inventory(
     *,
     expected_keys: int,
     expected_people: int,
+    participant_aliases: dict[str, str],
 ) -> dict:
     """Index the TRAIN split by presentation and verify unique keys.
 
@@ -177,7 +152,7 @@ def train_identity_inventory(
         )
         if not isinstance(code, str) or re.fullmatch(r"[0-9]+", code) is None:
             raise ValueError("Malformed declared factorized participant code")
-        person, session = identities(uid, timeline)
+        person, session = identities(uid, timeline, participant_aliases)
         if not isinstance(key, str) or not key.startswith(uid + "_button_"):
             raise ValueError("Key UID and sentence UID disagree")
         if re.fullmatch(r"[1-9][0-9]*", key[len(uid + "_button_") :]) is None:
@@ -237,43 +212,39 @@ def train_identity_inventory(
     }
 
 
-def donor_map(rows: list[dict]) -> tuple:
-    """Assign a different presentation in each participant, session and key-count stratum.
+def donor_map(
+    rows: list[dict], assignments: str | Path
+) -> tuple[dict[str, str], list[str]]:
+    """Read the published mismatched controls, checking held-out coverage and eligibility.
 
-    Parameters
-    ----------
-    rows : list of dict
-        Held-out presentation IDs, recording sessions and key counts.
-
-    Returns
-    -------
-    tuple
-        Donor IDs keyed by recipient and sorted unmatched singletons.
+    The CSV lists every test presentation once. Singleton strata have no donor.
+    All other presentations use a different sentence from the same person and
+    recording session with exactly the same number of keystrokes.
     """
-    groups = defaultdict(list)
-    seen = set()
-    for row in rows:
-        uid = row["sentence_uid"]
-        if uid in seen:
-            raise ValueError("Duplicate sentence UID")
-        seen.add(uid)
-        groups[(row["participant"], row["session"], row["key_count"])].append(uid)
-    donors, excluded = {}, []
-    for group in groups.values():
-        ordered = sorted(
-            group,
-            key=lambda u: (
-                hashlib.sha256(("m02_postfit_v1|33|" + u).encode()).hexdigest(),
-                u,
-            ),
-        )
-        if len(ordered) == 1:
-            excluded.extend(ordered)
-        else:
-            donors.update(
-                {uid: ordered[(i + 1) % len(ordered)] for i, uid in enumerate(ordered)}
+    strata = {
+        row["sentence_uid"]: (row["participant"], row["session"], row["key_count"])
+        for row in rows
+    }
+    if len(strata) != len(rows):
+        raise ValueError("Duplicate sentence UID")
+    with Path(assignments).open(newline="") as stream:
+        pairs = list(csv.DictReader(stream))
+    donors = {pair["sentence_uid"]: pair["donor_uid"] for pair in pairs}
+    if len(donors) != len(pairs) or donors.keys() != strata.keys():
+        raise ValueError("Donor table must list every held-out presentation exactly once")
+    sizes = Counter(strata.values())
+    for uid, donor in donors.items():
+        if sizes[strata[uid]] == 1:
+            if donor:
+                raise ValueError(f"Singleton presentation {uid} cannot have a donor")
+        elif donor == uid or strata.get(donor) != strata[uid]:
+            raise ValueError(
+                f"Donor for {uid} must be a different sentence in its stratum"
             )
-    return donors, sorted(excluded)
+    matched = {uid: donor for uid, donor in donors.items() if donor}
+    if set(matched.values()) != matched.keys():
+        raise ValueError("Each matched presentation must be used exactly once as a donor")
+    return matched, sorted(uid for uid, donor in donors.items() if not donor)
 
 
 def full_alphabet_decode(
@@ -452,7 +423,7 @@ def summarize(rows: list[dict], config: dict) -> dict:
         "target_limit": config["corpus"]["target_limit"],
     }
     if len(by_person) != config["participants"]:
-        raise ValueError("Not all19 participants covered; do not claim completion")
+        raise ValueError("Scored participants differ from the configured cohort")
     for target_name in ("typed", "cue"):
         contrasts = []
         for arm, comparator in config["analysis"]["contrasts"]:

@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ...artifact_paths import renamed_path
+from . import DEFAULT_CONFIG, read_settings
 
 
 @contextmanager
@@ -36,8 +37,8 @@ def run_writer(directory, *, allow_checkpoint=False):
         lock.release()
 
 
-def build_experiment(study_path, cache_dir, threads=1):
-    """Construct the seed-33 EEGNet experiment for Stieger motor imagery.
+def build_experiment(study_path, cache_dir, threads=1, *, recipe=None):
+    """Construct the configured EEGNet experiment for Stieger motor imagery.
 
     Parameters
     ----------
@@ -48,12 +49,14 @@ def build_experiment(study_path, cache_dir, threads=1):
         Writable root for the native event, EEG and experiment caches.
     threads : int
         Number of MNE preprocessing threads.
+    recipe : dict, optional
+        NeuralBench modality, task, model and seed from the workflow settings.
 
     Returns
     -------
     neuralbench.main.Experiment
         Native four-class EEGNet configuration, including subject-level splits,
-        four-second cue windows, a weighted smoothed loss and seed 33.
+        four-second cue windows, a weighted smoothed loss and the selected seed.
     """
     from neuralbench.experiment_config import apply_cluster, build_experiment_configs
     from neuralbench.main import Experiment
@@ -61,8 +64,17 @@ def build_experiment(study_path, cache_dir, threads=1):
     source = Path(study_path).expanduser().absolute()
     cache = Path(cache_dir).expanduser().absolute()
     cache.mkdir(parents=True, exist_ok=True)
-    configs = build_experiment_configs("eeg", "motor_imagery", model="eegnet", quiet=True)
-    config = next(recipe for recipe in configs if recipe["seed"] == 33)
+    if recipe is None:
+        recipe = read_settings()["neuralbench_recipe"]
+    configs = build_experiment_configs(
+        recipe["modality"], recipe["task"], model=recipe["model"], quiet=True
+    )
+    try:
+        config = next(
+            candidate for candidate in configs if candidate["seed"] == recipe["seed"]
+        )
+    except StopIteration:
+        raise ValueError(f"No matching NeuralBench recipe for {recipe}") from None
     config.update(
         {
             "data.study.source.path": str(source),
@@ -85,7 +97,7 @@ def build_experiment(study_path, cache_dir, threads=1):
     return Experiment(**config)
 
 
-def load_data(study_path, cache_dir, threads=1):
+def load_data(study_path, cache_dir, threads=1, config=DEFAULT_CONFIG):
     """Load the full 62-participant cohort using NeuralBench's cue-aligned windows.
 
     Parameters
@@ -94,6 +106,8 @@ def load_data(study_path, cache_dir, threads=1):
         Native Stieger study and writable cache directories, as in ``build_experiment``.
     threads : int
         Number of MNE preprocessing threads.
+    config : str or Path
+        JSON file selecting the NeuralBench recipe and reference cohort.
 
     Returns
     -------
@@ -104,12 +118,19 @@ def load_data(study_path, cache_dir, threads=1):
         EEG batches have shape (windows, channels, 480) at 120 Hz; the targets
         are four-class one-hot cue codes. Each participant occurs in a single split.
     """
-    experiment = build_experiment(study_path, cache_dir, threads)
+    settings = read_settings(config)
+    cohort = settings["reference_cohort"]
+    experiment = build_experiment(
+        study_path, cache_dir, threads, recipe=settings["neuralbench_recipe"]
+    )
     events = experiment.data.study.run()
     cues = events.loc[events.type == experiment.data.trigger_event_type]
-    if cues.subject.nunique() != 62 or events.timeline.nunique() != 598:
+    if (
+        cues.subject.nunique() != cohort["participants"]
+        or events.timeline.nunique() != cohort["recordings"]
+    ):
         raise ValueError(
-            "The reference cohort requires all 62 participants and 598 timelines"
+            f"Expected {cohort['participants']} participants and {cohort['recordings']} timelines"
         )
     if (
         cues[["subject", "split", "code"]].isna().any().any()
@@ -187,7 +208,7 @@ def trial_rows(dataset, split):
 manifest_rows = trial_rows  # Older scripts import this function by name.
 
 
-def prepare(study_path, cache_dir, output_dir, threads=1):
+def prepare(study_path, cache_dir, output_dir, threads=1, config=DEFAULT_CONFIG):
     """Prepare EEG features and export the metadata for subsequent trial-level comparisons.
 
     Parameters
@@ -201,6 +222,8 @@ def prepare(study_path, cache_dir, output_dir, threads=1):
         writer lock. Repeating setup verifies existing tables and fills missing splits.
     threads : int
         Number of MNE preprocessing threads.
+    config : str or Path
+        JSON file selecting the NeuralBench recipe and reference cohort.
 
     Returns
     -------
@@ -219,7 +242,7 @@ def prepare(study_path, cache_dir, output_dir, threads=1):
             for split in ("train", "val", "test")
         )
         suffix = "manifest.csv" if old_filenames else "trials.csv"
-        _, loaders = load_data(study_path, cache_dir, threads)
+        _, loaders = load_data(study_path, cache_dir, threads, config)
         with TemporaryDirectory(dir=output if output.is_dir() else run) as temporary:
             staged = Path(temporary) / "trial_tables"
             staged.mkdir()

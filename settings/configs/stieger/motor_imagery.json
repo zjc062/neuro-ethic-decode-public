@@ -1,0 +1,18 @@
+{
+  "neuralbench_recipe": {
+    "modality": "eeg",
+    "task": "motor_imagery",
+    "model": "eegnet",
+    "seed": 33
+  },
+  "reference_cohort": {
+    "participants": 62,
+    "recordings": 598,
+    "train_trials_by_class": [19605, 20212, 18188, 15009],
+    "test_participants": 13,
+    "test_recordings": 123,
+    "test_trials": 25340,
+    "excluded_recordings": 2,
+    "excluded_trials": 162
+  }
+}

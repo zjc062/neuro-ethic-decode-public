@@ -3,5 +3,9 @@
   "gpu_completed_groups": 1395,
   "gpu_prefix_groups": "data/nieuwland2018/history/GPU_prefix_groups.json",
   "gpu_group_directory": "data/nieuwland2018/history/groups",
-  "output": "results/eeg/word/history_cpu_continuation"
+  "output": "results/eeg/word/history_cpu_continuation",
+  "anchor_tolerance": {
+    "atol": 0.0002,
+    "rtol": 2e-05
+  }
 }

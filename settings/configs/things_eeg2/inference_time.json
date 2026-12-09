@@ -1,0 +1,8 @@
+{
+  "training_config": "settings/configs/things_eeg2/cbramod_pretraining.json",
+  "participant": 1,
+  "cpu_threads": 4,
+  "interop_threads": 1,
+  "warmup_forwards": 5,
+  "timed_forwards": 20
+}

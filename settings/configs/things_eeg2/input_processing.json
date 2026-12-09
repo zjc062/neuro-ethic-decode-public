@@ -1,0 +1,46 @@
+{
+  "ridge_alphas": [
+    1,
+    10,
+    100,
+    1000,
+    10000
+  ],
+  "antialias_filter": {
+    "taps": 400,
+    "cutoff_hz": 40.0,
+    "kaiser_beta": 8.6
+  },
+  "profile_subject": 1,
+  "profile_trials": "input_processing_trials.csv",
+  "contrasts": {
+    "baseline_retained_minus_full": [
+      "native",
+      "baseline_off"
+    ],
+    "baseline_removed_minus_full": [
+      "baseline_offset",
+      "baseline_off"
+    ],
+    "reference_retained_minus_full": [
+      "car",
+      "native"
+    ],
+    "reference_removed_minus_full": [
+      "reference_common",
+      "native"
+    ],
+    "time_retained_minus_full": [
+      "coarse10",
+      "native"
+    ],
+    "time_removed_minus_full": [
+      "time_residual",
+      "native"
+    ],
+    "antialias_minus_native_box": [
+      "antialias",
+      "native"
+    ]
+  }
+}

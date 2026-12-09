@@ -6,8 +6,10 @@ from pathlib import Path
 
 import numpy as np
 
+from . import load_settings
 
-def candidates_from_train(data_dir, sessions):
+
+def candidates_from_train(data_dir, sessions, *, config=None):
     """Count released training utterance and phoneme-sequence pairs.
 
     Parameters
@@ -15,7 +17,9 @@ def candidates_from_train(data_dir, sessions):
     data_dir : str or Path
         Dryad release root containing the derived TFRecords.
     sessions : sequence of str
-        All 19 training sessions named by the RNN checkpoint.
+        Training sessions named by the RNN checkpoint.
+    config : path-like or dict, optional
+        Willett workflow settings for the TFRecord layout and phoneme inventory.
 
     Returns
     -------
@@ -25,19 +29,23 @@ def candidates_from_train(data_dir, sessions):
     """
     import tensorflow as tf
 
+    settings = load_settings(config)
+    release = settings["release_data"]
+    max_sequence_length = settings["ctc_prior"]["max_sequence_length"]
+    phone_count = settings["evaluation"]["emission_classes"] - 1
     counts = Counter()
     features = {
-        "seqClassIDs": tf.io.FixedLenFeature((500,), tf.int64),
+        "seqClassIDs": tf.io.FixedLenFeature((max_sequence_length,), tf.int64),
         "nSeqElements": tf.io.FixedLenFeature((), tf.int64),
-        "transcription": tf.io.FixedLenFeature((500,), tf.int64),
+        "transcription": tf.io.FixedLenFeature((max_sequence_length,), tf.int64),
     }
     n_train = 0
     for session in sessions:
         files = sorted(
             str(p)
-            for p in (Path(data_dir) / "derived/tfRecords" / session / "train").glob(
-                "*.tfrecord"
-            )
+            for p in (
+                Path(data_dir) / release["tfrecord_directory"] / session / "train"
+            ).glob("*.tfrecord")
         )
         if not files:
             raise RuntimeError("Missing native TRAIN support: " + session)
@@ -54,7 +62,7 @@ def candidates_from_train(data_dir, sessions):
             if (
                 not text
                 or len(phones) != int(sample["nSeqElements"])
-                or not all(0 <= p < 40 for p in phones)
+                or not all(0 <= p < phone_count for p in phones)
             ):
                 raise RuntimeError("Native TRAIN text/phone boundary mismatch")
             counts[(text, phones)] += 1
@@ -80,7 +88,7 @@ def candidates_from_train(data_dir, sessions):
     return result
 
 
-def score_ctc(logits, candidates, chunk_size=64):
+def score_ctc(logits, candidates, chunk_size=None):
     """Combine CTC sequence likelihood with each training utterance prior.
 
     Parameters
@@ -101,8 +109,14 @@ def score_ctc(logits, candidates, chunk_size=64):
     """
     import torch
 
+    if chunk_size is None:
+        chunk_size = load_settings()["ctc_prior"]["candidate_batch_size"]
+    if chunk_size <= 0:
+        raise ValueError("The CTC candidate batch size must be positive")
     log_probs = torch.as_tensor(logits, dtype=torch.float32).log_softmax(-1)
-    loss_function = torch.nn.CTCLoss(blank=40, reduction="none", zero_infinity=False)
+    loss_function = torch.nn.CTCLoss(
+        blank=log_probs.shape[-1] - 1, reduction="none", zero_infinity=False
+    )
     scores = []
     with torch.no_grad():
         for offset in range(0, len(candidates), chunk_size):

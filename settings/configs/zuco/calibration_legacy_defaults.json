@@ -1,0 +1,21 @@
+{
+  "training": {
+    "source_epochs": 40,
+    "early_stopping_patience": 5,
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.05,
+    "warmup_fraction": 0.1,
+    "anneal_strategy": "cos"
+  },
+  "preprocessing": {
+    "bandpass_hz": [
+      0.1,
+      75.0
+    ],
+    "notch_hz": [
+      50.0,
+      60.0
+    ]
+  }
+}

@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from ...artifact_paths import existing_path
-from . import decoding
+from . import decoding, read_settings
 from .native import _read, _write
 from .ngram import CharacterBeamSearch
 
@@ -24,22 +24,25 @@ def score(config: str | Path) -> None:
     import kenlm
     import torch
 
-    cfg = _read(config)
+    cfg = read_settings(config)
     out = Path(cfg["output"])
     metadata = _read(out / "test/metadata.json")
     predictions = _read(out / "test/callbacks/test_all_sentences.json")
     if set(metadata) != set(predictions):
         raise ValueError("Held-out metadata and predictions cover different sentence IDs")
-    lm = kenlm.Model(str(out / "train_typed_mkn5.arpa"))
+    language = cfg["language_model"]
+    lm = kenlm.Model(str(out / language["filename"]))
     absent = {i for i, char in enumerate(decoding.ALPHABET) if char not in lm}
-    if lm.order != 5 or absent != set(
+    if lm.order != language["order"] or absent != set(
         _read(out / "training_vocabulary.json")["unsupported_class_ids"]
     ):
         raise ValueError(
             "Model vocabulary or order differs from the fitted TRAIN language model"
         )
-    decoder = CharacterBeamSearch(lm)
-    donors, _ = decoding.donor_map(list(metadata.values()))
+    decoder = CharacterBeamSearch(
+        lm, beam_size=language["beam_size"], lm_weight=language["lm_weight"]
+    )
+    donors, _ = decoding.donor_map(list(metadata.values()), cfg["mismatched_donors"])
     completed, priors = [], {}
     for uid in sorted(metadata):
         row = metadata[uid]
@@ -127,13 +130,13 @@ def validate(config: str | Path) -> None:
     """
     import pandas as pd
 
-    cfg = _read(config)
+    cfg = read_settings(config)
     out = Path(cfg["output"])
     metadata = _read(out / "test/metadata.json")
     rows = _read(out / "scored_sentences.json")
     if rows.keys() != metadata.keys():
         raise ValueError("Scored sentences differ from the exported TEST identities")
-    donors, _ = decoding.donor_map(list(metadata.values()))
+    donors, _ = decoding.donor_map(list(metadata.values()), cfg["mismatched_donors"])
     split_table = existing_path(
         out / "keystroke_splits.parquet", "full_cohort_split_manifest.parquet"
     )

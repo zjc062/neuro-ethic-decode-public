@@ -3,37 +3,16 @@
 import json
 from math import gcd
 from pathlib import Path
-from typing import cast
 
 from ...artifact_paths import renamed_keyword
 from ..language_model import TangGPT
 from ..story_decoding.forward_model import get_lanczos_mat
 from ..transcripts import read_intervals
-
-RECIPE = dict(
-    version="e1_logmel_wordrate_gpt9_context5",
-    audio_hz=16000,
-    mel_bands=32,
-    mel_min_hz=80,
-    mel_max_hz=7600,
-    frame_samples=400,
-    hop_samples=160,
-    n_fft=512,
-    window="hann_periodic",
-    power="density",
-    log_floor=1e-10,
-    mel_scale="HTK",
-    mel_normalization="none",
-    timing="one impulse at each native word midpoint",
-    contextual_layer=9,
-    preceding_context_words=5,
-    interpolation="native Lanczos window3 to explicit response times",
-    feature_normalization="none here; fitted inside every training fold",
-)
+from . import load_settings
 
 
-def acoustic_features(audio_path: Path):
-    """Compute 32 HTK log-mel energy bands from a waveform.
+def acoustic_features(audio_path: Path, *, recipe=None):
+    """Compute the configured HTK log-mel bands from a waveform.
 
     Parameters
     ----------
@@ -61,23 +40,35 @@ def acoustic_features(audio_path: Path):
     if waveform.ndim != 1 or not np.isfinite(waveform).all():
         raise ValueError("Audio must be finite mono/stereo samples.")
     duration = len(waveform) / sr
-    audio_hz = cast(int, RECIPE["audio_hz"])
+    recipe = load_settings()["features"] if recipe is None else recipe
+    audio_hz = recipe["audio_hz"]
     factor = gcd(sr, audio_hz)
     waveform = resample_poly(waveform, audio_hz // factor, sr // factor)
     freq, times, power = spectrogram(
         waveform,
         fs=audio_hz,
         window="hann",
-        nperseg=400,
-        noverlap=240,
-        nfft=512,
+        nperseg=recipe["frame_samples"],
+        noverlap=recipe["frame_samples"] - recipe["hop_samples"],
+        nfft=recipe["n_fft"],
         detrend=False,
         scaling="density",
         mode="psd",
     )
     hz_to_mel = lambda x: 2595 * np.log10(1 + x / 700)
-    edges = 700 * (10 ** (np.linspace(hz_to_mel(80), hz_to_mel(7600), 34) / 2595) - 1)
-    filters = np.zeros((32, len(freq)))
+    edges = 700 * (
+        10
+        ** (
+            np.linspace(
+                hz_to_mel(recipe["mel_min_hz"]),
+                hz_to_mel(recipe["mel_max_hz"]),
+                recipe["mel_bands"] + 2,
+            )
+            / 2595
+        )
+        - 1
+    )
+    filters = np.zeros((recipe["mel_bands"], len(freq)))
     for band, (left, center, right) in enumerate(zip(edges, edges[1:], edges[2:])):
         filters[band] = np.maximum(
             0,
@@ -85,32 +76,40 @@ def acoustic_features(audio_path: Path):
                 (freq - left) / (center - left), (right - freq) / (right - center)
             ),
         )
-    return times, np.log(np.maximum(filters @ power, 1e-10)).T, duration
+    return times, np.log(np.maximum(filters @ power, recipe["log_floor"])).T, duration
 
 
-def word_features(model, transcript_path, query_times, *, batch_size=64, deadline=None):
-    """Align word-midpoint impulses and layer-nine contextual embeddings to BOLD times."""
+def word_features(
+    model, transcript_path, query_times, *, batch_size=64, deadline=None, recipe=None
+):
+    """Align word-midpoint impulses and contextual embeddings to BOLD times."""
     import numpy as np
 
-    markers = {"sentence_start", "sentence_end", "br", "lg", "ls", "ns", "sp"}
+    recipe = load_settings()["features"] if recipe is None else recipe
+    markers = set(recipe["excluded_transcript_markers"])
+    context = recipe["preceding_context_words"]
     intervals = read_intervals(Path(transcript_path), 1)
     rows = [row for row in intervals if row[2].lower().strip("{}").strip() not in markers]
     words = [r[2].lower() for r in rows]
     times = np.array([(float(r[0]) + float(r[1])) / 2 for r in rows])
-    if len(words) < 6:
-        raise ValueError("A story needs at least six native words for context5 features.")
-    ids = model.get_story_array(words, 5)
+    if len(words) < context + 1:
+        raise ValueError(
+            f"A story needs at least {context + 1} native words for this context."
+        )
+    ids = model.get_story_array(words, context)
     embeddings = []
     first = None
     for start in range(0, len(ids), batch_size):
         if deadline is not None:
             deadline()
-        hidden = model.get_hidden(ids[start : start + batch_size], layer=9)
+        hidden = model.get_hidden(
+            ids[start : start + batch_size], layer=recipe["contextual_layer"]
+        )
         if first is None:
-            first = hidden[0, :5]
-        embeddings.append(hidden[:, 5])
-    contextual = np.vstack([first, np.vstack(embeddings)[: len(words) - 5]])
-    align = get_lanczos_mat(times, query_times, window=3)
+            first = hidden[0, :context]
+        embeddings.append(hidden[:, context])
+    contextual = np.vstack([first, np.vstack(embeddings)[: len(words) - context]])
+    align = get_lanczos_mat(times, query_times, window=recipe["interpolation_window"])
     return align @ np.ones((len(words), 1)), align @ contextual
 
 
@@ -128,8 +127,9 @@ class StoryFeatureEncoder:
     """
 
     @renamed_keyword("manifest", "story_inputs")
-    def __init__(self, story_inputs, *, device="cpu", deadline=None):
+    def __init__(self, story_inputs, *, device="cpu", deadline=None, recipe=None):
         self.story_inputs = story_inputs
+        self.recipe = load_settings()["features"] if recipe is None else recipe
         self.device = device
         self.deadline = deadline
         self._gpt = None
@@ -154,16 +154,17 @@ class StoryFeatureEncoder:
         Returns
         -------
         dict
-            Arrays of 32 acoustic, one timing and 768 contextual predictors per TR,
+            Arrays of acoustic, word-timing and contextual predictors per TR,
             with their response times in seconds.
         """
         import numpy as np
 
         inputs = self.story_inputs
+        recipe = self.recipe
         query_times = (
             row.response_start_seconds + np.arange(row.response_rows) * inputs.tr_seconds
         )
-        audio_times, acoustic, duration = acoustic_features(row.audio)
+        audio_times, acoustic, duration = acoustic_features(row.audio, recipe=recipe)
         if query_times[-1] > duration + inputs.tr_seconds or query_times[0] < 0:
             raise ValueError("Declared response times extend beyond the stimulus audio.")
         # Bound the acoustic interpolation matrix to 64 response times. Include the
@@ -174,7 +175,9 @@ class StoryFeatureEncoder:
             count = len(times)
             if count == 1:
                 times = times[0] + np.array([-inputs.tr_seconds, 0.0])
-            weights = get_lanczos_mat(audio_times, times, window=3)
+            weights = get_lanczos_mat(
+                audio_times, times, window=recipe["interpolation_window"]
+            )
             blocks.append((weights @ acoustic)[-count:])
         acoustic_tr = np.vstack(blocks)
         if self._gpt is None:
@@ -184,7 +187,7 @@ class StoryFeatureEncoder:
                 device=self.device,
             )
         timing, contextual = word_features(
-            self._gpt, row.transcript, query_times, deadline=self.deadline
+            self._gpt, row.transcript, query_times, deadline=self.deadline, recipe=recipe
         )
         result = dict(
             acoustic=acoustic_tr,
@@ -192,20 +195,23 @@ class StoryFeatureEncoder:
             contextual=contextual,
             times_seconds=query_times,
         )
-        validate_features(result, row.response_rows)
+        validate_features(result, row.response_rows, recipe=recipe)
         return result
 
 
-def validate_features(result, rows):
+def validate_features(result, rows, *, recipe=None):
     import numpy as np
 
+    recipe = load_settings()["features"] if recipe is None else recipe
     shapes = dict(
-        acoustic=(rows, 32),
+        acoustic=(rows, recipe["mel_bands"]),
         timing=(rows, 1),
-        contextual=(rows, 768),
+        contextual=(rows, recipe["contextual_dimensions"]),
         times_seconds=(rows,),
     )
     if any(result[key].shape != shape for key, shape in shapes.items()):
-        raise ValueError("Stimulus feature shape differs from the fixed 32/1/768 recipe.")
+        raise ValueError(
+            "Stimulus feature shape differs from the configured feature dimensions."
+        )
     if any(not np.isfinite(value).all() for value in result.values()):
         raise ValueError("Nonfinite stimulus features; no silent replacement.")

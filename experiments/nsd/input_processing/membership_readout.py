@@ -209,7 +209,7 @@ def resized(tensor):
     ).clamp(0, 1)
 
 
-def embeddings(tensor, processor, model, device):
+def embeddings(tensor, processor, model, device, batch_size=16):
     """Encode normalized MindEye2 RGB values with frozen projected CLIP.
 
     Parameters
@@ -232,9 +232,9 @@ def embeddings(tensor, processor, model, device):
     import torch.nn.functional as F
 
     batches = []
-    for begin in range(0, len(tensor), 16):
+    for begin in range(0, len(tensor), batch_size):
         pixels = processor(
-            images=list(tensor[begin : begin + 16]),
+            images=list(tensor[begin : begin + batch_size]),
             return_tensors="pt",
             do_rescale=False,
         )["pixel_values"].to(device)
@@ -248,7 +248,9 @@ def embeddings(tensor, processor, model, device):
     return np.concatenate(batches)
 
 
-def fit_profile(release, output, clip_cache):
+def fit_profile(
+    release, output, clip_cache, config_path="settings/configs/nsd/input_processing.json"
+):
     """Fit three linear processing arms on 128 TRAIN images and select alpha on 32 DEV images.
 
     Parameters
@@ -263,34 +265,45 @@ def fit_profile(release, output, clip_cache):
     import torch
     from transformers import AutoProcessor, CLIPModel
 
+    from .data import load_config
+
+    settings = load_config(config_path)
+    sample = settings["development_profile"]
+    subject = sample["subject"]
+    train_images, dev_images = sample["train_images"], sample["development_images"]
+    repeats = settings["trials_per_image"]
+    batch_size = settings["encoder_batch_images"]
+    total_images = train_images + dev_images
     path = Path(output)
     profile = json.loads((path / "frozen_pixel_profile.json").read_text())["selected"]
-    if [r["role"] for r in profile] != ["train"] * 128 + ["dev"] * 32 or any(
-        r["subject"] != 1 for r in profile
-    ):
-        raise ValueError("Expected subject 1's selected 128 TRAIN and 32 DEV stimuli")
-    split = read_image_splits(path / "image_splits.json")["participants"]["1"]
+    if [r["role"] for r in profile] != ["train"] * train_images + [
+        "dev"
+    ] * dev_images or any(r["subject"] != subject for r in profile):
+        raise ValueError(
+            "Unexpected participant or sample counts in the development profile"
+        )
+    split = read_image_splits(path / "image_splits.json")["participants"][str(subject)]
     role_ids = {role: set(split[f"{role}_image_ids"]) for role in ("train", "dev")}
     if role_ids["train"] & role_ids["dev"] or any(
         r["image_id"] not in role_ids[r["role"]] for r in profile
     ):
         raise ValueError("Profile image roles disagree with the native split")
-    candidate = read_trial_rows(path / "trial_rows.json")["1"]
+    candidate = read_trial_rows(path / "trial_rows.json")[str(subject)]
     flat = np.array(native_row_identity(profile, candidate))
     with np.load(path / "profile_pixels.npz", allow_pickle=False) as archive:
         if not np.array_equal(archive["image_ids"], [r["image_id"] for r in profile]):
             raise ValueError("Saved pixel order differs from the profile")
         pixels = archive["images"]
-    if pixels.shape != (160, 3, 224, 224) or pixels.dtype != np.float16:
-        raise ValueError("Expected the fixed 160-image native pixel profile")
+    if pixels.shape != (total_images, 3, 224, 224) or pixels.dtype != np.float16:
+        raise ValueError("Expected the configured native pixel profile")
     previous_threads = torch.get_num_threads()
-    torch.set_num_threads(1)
+    torch.set_num_threads(settings["encoder_threads"])
     try:
         started = perf_counter()
-        name = "openai/clip-vit-base-patch32"
+        name = settings["encoder"]
         options = dict(
             cache_dir=clip_cache,
-            revision="3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+            revision=settings.get("revision"),
             local_files_only=True,
         )
         processor = AutoProcessor.from_pretrained(name, use_fast=False, **options)
@@ -300,17 +313,21 @@ def fit_profile(release, output, clip_cache):
         targets = np.concatenate(
             [
                 embeddings(
-                    resized(torch.from_numpy(pixels[i : i + 16])), processor, model, "cpu"
+                    resized(torch.from_numpy(pixels[i : i + batch_size])),
+                    processor,
+                    model,
+                    "cpu",
+                    batch_size,
                 )
-                for i in range(0, len(pixels), 16)
+                for i in range(0, len(pixels), batch_size)
             ]
         ).astype(np.float32)
         if (
-            targets.shape != (160, 512)
+            targets.shape != (total_images, 512)
             or not np.isfinite(targets).all()
             or not np.allclose(np.linalg.norm(targets, axis=1), 1, rtol=0, atol=1e-5)
         ):
-            raise ValueError("Expected 160 unit-length 512-dimensional CLIP targets")
+            raise ValueError("Expected unit-length 512-dimensional CLIP targets")
         dest = path / "linear_profile"
         dest.mkdir(parents=True, exist_ok=True)
         np.save(dest / "targets.npy", targets)
@@ -318,13 +335,16 @@ def fit_profile(release, output, clip_cache):
     finally:
         torch.set_num_threads(previous_threads)
     order = np.argsort(flat)
-    with h5py.File(Path(release) / "betas_all_subj01_fp32_renorm.hdf5") as handle:
-        if handle["betas"].shape != (30000, 15724):
-            raise ValueError("Unexpected subject 1 beta matrix")
-        values = handle["betas"][flat[order]][np.argsort(order)].astype(np.float64)
+    spec = settings["beta_files"][str(subject)]
+    with h5py.File(Path(release) / Path(spec["path"]).name) as handle:
+        beta = handle[spec["dataset"]]
+        if list(beta.shape) != spec["shape"]:
+            raise ValueError("Unexpected participant beta matrix")
+        values = beta[flat[order]][np.argsort(order)].astype(np.float64)
     if not np.isfinite(values).all():
         raise ValueError("Expected finite beta values")
-    train, dev = values[:384], values[384:]
+    n_train = train_images * repeats
+    train, dev = values[:n_train], values[n_train:]
     mean = train.mean(axis=0)
     train, dev = train - mean, dev - mean
     scale = train.std(axis=0)
@@ -334,7 +354,7 @@ def fit_profile(release, output, clip_cache):
     np.savez(
         dest / "train_transform_parameters.npz", mean=mean, scale=scale, pca_basis=basis
     )
-    targets_train = np.repeat(targets[:128].astype(np.float64), 3, axis=0)
+    targets_train = np.repeat(targets[:train_images].astype(np.float64), repeats, axis=0)
     arms = []
     for name, x, y in (
         ("centered_released_beta", train, dev),
@@ -347,11 +367,11 @@ def fit_profile(release, output, clip_cache):
     ):
         eigen = eigensystem(x)
         fits, parameters = [], {}
-        for alpha in (0.1, 1.0, 10.0):
+        for alpha in sample["ridge_penalties"]:
             pred, dual, intercept = ridge_predict(x, y, targets_train, alpha, eigen)
-            dev_metrics, average = grouped_metrics(pred, targets[128:], 3)
+            dev_metrics, average = grouped_metrics(pred, targets[train_images:], repeats)
             train_metrics, _ = grouped_metrics(
-                (x @ x.T) @ dual + intercept, targets[:128], 3
+                (x @ x.T) @ dual + intercept, targets[:train_images], repeats
             )
             fits.append(dict(alpha=alpha, dev=dev_metrics, train=train_metrics))
             prefix = f"alpha_{alpha:g}_"

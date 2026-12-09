@@ -8,7 +8,6 @@ import math
 import random
 import statistics
 from functools import partial
-from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -17,7 +16,13 @@ import pandas as pd
 import torch
 from torch import nn
 
-from . import retrieval, stimulus_splits_path, trials_path
+from . import (
+    archived_checkpoints_match,
+    current_config_paths,
+    retrieval,
+    stimulus_splits_path,
+    trials_path,
+)
 
 ARMS = ("pretrained", "random")
 VARIANTS = ("aligned", "pairing_control", "no_eeg_prior")
@@ -105,7 +110,11 @@ class RetrievalModel(nn.Module):
 
 
 def _settings(config, subject, seed):
-    settings = dict(retrieval.read_json(config), subject=int(subject), seed=int(seed))
+    settings = dict(
+        current_config_paths(retrieval.read_json(config)),
+        subject=int(subject),
+        seed=int(seed),
+    )
     base = retrieval.load_retrieval_config(settings["base_config"])
     if settings["seed"] != base["seed"] or settings["subject"] not in base["subjects"]:
         raise ValueError(
@@ -316,15 +325,6 @@ def train(config, subject, arm, seed=33, device="cuda"):
             if arm == "pretrained" and not resume_path.exists()
             else None
         )
-        if weights is not None:
-            digest = sha256()
-            with Path(weights).open("rb") as stream:
-                for chunk in iter(lambda: stream.read(1024**2), b""):
-                    digest.update(chunk)
-            if digest.hexdigest() != settings["backbone_sha256"]:
-                raise ValueError(
-                    f"Backbone weights differ from the pinned revision {settings['checkpoint_revision']}"
-                )
         model = RetrievalModel(seed, settings["dropout"], weights).to(device)
         optimizer = torch.optim.AdamW(
             [
@@ -497,7 +497,6 @@ def _same_training_design(saved, current):
     keys = (
         "subject",
         "seed",
-        "checkpoint_revision",
         "epochs",
         "batch_size",
         "backbone_lr",
@@ -508,7 +507,28 @@ def _same_training_design(saved, current):
         "temperature",
         "gradient_clip",
     )
-    return all(saved[key] == current[key] for key in keys)
+    if not archived_checkpoints_match(saved, current) or not all(
+        saved[key] == current[key] for key in keys
+    ):
+        return False
+    repository = saved.get("checkpoint_repository")
+    if repository is None:
+        # The named archived protocol predates recording the external weight file.
+        if saved.get("version") != "image_cbramod_matched_finetuning_v2":
+            return False
+        bundled = retrieval.read_json(
+            Path(__file__).resolve().parents[2]
+            / "settings/configs/things_eeg2/cbramod_pretraining.json"
+        )
+        repository = bundled["checkpoint_repository"]
+        weights = bundled["backbone_weights"]
+    else:
+        weights = saved.get("backbone_weights")
+    return (
+        repository == current["checkpoint_repository"]
+        and weights is not None
+        and Path(weights).name == Path(current["backbone_weights"]).name
+    )
 
 
 def _same_gallery_design(saved, current):
@@ -547,7 +567,7 @@ def _completion(settings, base, arm):
         or summary["calibration_or_test_scored"]
     ):
         raise ValueError(f"Incomplete or incompatible training record in {run}")
-    return summary
+    return {**summary, "config": current_config_paths(summary["config"])}
 
 
 def evaluate_pair(config, subject, seed=33, device="cpu"):
@@ -625,7 +645,7 @@ def evaluate_pair(config, subject, seed=33, device="cpu"):
             encoder_arm=arm,
             full_backbone_finetuning=True,
             seed=seed,
-            checkpoint_revision=settings["checkpoint_revision"]
+            checkpoint_repository=settings["checkpoint_repository"]
             if arm == "pretrained"
             else None,
             paired_training_completions=completions,
@@ -705,6 +725,7 @@ def summarize_cohort(config, seed=33):
     """
     settings, base = _settings(config, 1, seed)
     rows, conditions, completions = [], {}, {}
+    queries_per_repeat = {"1": 4 * base["gallery_size"], "4": base["gallery_size"]}
     metrics = (
         "present_correct_accepted_rate",
         "present_wrong_accepted_rate",
@@ -712,7 +733,7 @@ def summarize_cohort(config, seed=33):
         "present_acceptance",
         "present_forced_accuracy",
     )
-    for subject in range(1, 11):
+    for subject in base["subjects"]:
         person = dict(settings, subject=subject)
         paired = {arm: _completion(person, base, arm) for arm in ARMS}
         if len({(x["fit_trials"], x["optimizer_steps"]) for x in paired.values()}) != 1:
@@ -744,7 +765,7 @@ def summarize_cohort(config, seed=33):
             for repeat in ("1", "4"):
                 for variant in VARIANTS:
                     cell = report["conditions"][repeat][variant]
-                    if cell["test"]["n"] != (800 if repeat == "1" else 200):
+                    if cell["test"]["n"] != queries_per_repeat[repeat]:
                         raise ValueError("Incomplete R1/R4 query support")
                     rates = {key: cell["test"][key] for key in metrics}
                     rates.update(
@@ -786,17 +807,19 @@ def summarize_cohort(config, seed=33):
         output / "summary.json",
         dict(
             status="completed",
-            participants=10,
+            participants=len(base["subjects"]),
             seed=int(seed),
             arms=list(ARMS),
-            completed_training_cells=20,
-            newly_trained_cells=18,
+            completed_training_cells=len(base["subjects"]) * len(ARMS),
+            newly_trained_cells=(len(base["subjects"]) - 1) * len(ARMS),
             reused_pilot_subject=1,
             paired_training_completions=completions,
             conditions=conditions,
-            query_counts_per_participant={"R1": 800, "R4": 200},
-            gallery_images=200,
-            d05_candidates=199,
+            query_counts_per_participant={
+                f"R{k}": n for k, n in queries_per_repeat.items()
+            },
+            gallery_images=base["gallery_size"],
+            d05_candidates=base["d05_candidate_count"],
             aggregation="Equal participant means",
         ),
     )

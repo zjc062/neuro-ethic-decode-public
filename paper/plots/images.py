@@ -15,6 +15,11 @@ import pymupdf
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from PIL import Image
 
+if __package__:
+    from .figure_sources import dataset_url, load_settings
+else:
+    from figure_sources import dataset_url, load_settings
+
 BLUE = "#315F80"
 STEEL = "#6F91AA"
 GRAY = "#87949D"
@@ -55,7 +60,8 @@ def download_images(data_dir, assets_dir):
     """Fetch the 21 gallery images selected for the manuscript."""
     stimuli = _load(data_dir, "stimuli.json")
     gallery = _gallery_root(assets_dir)
-    base_url = f"https://huggingface.co/datasets/{stimuli['repository']}/resolve/{stimuli['revision']}"
+    dataset = load_settings("things_eeg2/edited_images")["dataset"]
+    base_url = dataset_url(dataset["repository"], dataset["revision"])
     for relative in sorted(_image_paths(stimuli)):
         path = gallery / relative
         if path.is_file():

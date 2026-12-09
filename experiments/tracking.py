@@ -153,8 +153,9 @@ class ExperimentTracker:
     ----------
     settings : dict
         The catalog's tracking settings. ``directory`` holds the local SQLite
-        database and artifacts. An explicit ``MLFLOW_TRACKING_URI`` selects
-        a different tracking destination.
+        database and artifacts. ``experiment_name`` names the experiment in the
+        MLflow UI. The ``MLFLOW_TRACKING_URI`` and ``MLFLOW_EXPERIMENT_NAME``
+        environment variables override the configured destination and name.
     """
 
     def __init__(self, settings):
@@ -174,7 +175,9 @@ class ExperimentTracker:
             or f"sqlite:///{self.directory / 'tracking.db'}"
         )
         self.client = MlflowClient(tracking_uri=uri)
-        name = os.getenv("MLFLOW_EXPERIMENT_NAME") or "paper-experiments"
+        name = os.getenv("MLFLOW_EXPERIMENT_NAME") or settings.get(
+            "experiment_name", "paper-experiments"
+        )
         experiment = self.client.get_experiment_by_name(name)
         if experiment is None:
             artifacts = (

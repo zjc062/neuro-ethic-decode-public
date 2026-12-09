@@ -1,0 +1,67 @@
+{
+  "encoding": {
+    "subjects": ["S1", "S2", "S3"],
+    "training_fractions": [0.1, 0.25, 0.5, 1.0],
+    "test_story": "wheretheressmoke",
+    "feature_arms": ["acoustic_timing", "acoustic_timing_contextual"],
+    "sampling_interval_seconds": 2
+  },
+  "facility": {
+    "facility": "Stanford Lucas Center",
+    "service": "Peak MR",
+    "rates": [
+      {"category": "Internal/SU affiliated", "usd_per_hour": 620},
+      {"category": "External nonprofit", "usd_per_hour": 964.72}
+    ],
+    "billing_interval_hours": 0.5,
+    "effective_date": "2026-09-01",
+    "accessed_date": "2026-10-27",
+    "includes": "One Lucas Center technologist during peak MR scan",
+    "source": "https://lucascenter.stanford.edu/rates/",
+    "assumed_billed_hours": [0.5, 1.0, 2.0, 4.0],
+    "overhead_minutes_per_session": [0, 15, 30]
+  },
+  "eeg_repetitions": {
+    "participants": 10,
+    "shared_images": 200,
+    "recordings_per_image": 4,
+    "repeats": [1, 2, 4],
+    "variants": ["aligned", "pairing_control", "no_eeg_prior"],
+    "primary_repeats": [1, 4],
+    "new_training_fits": 0
+  },
+  "inference_profile": {
+    "participant": 1,
+    "batch_size": 1,
+    "device": "cpu",
+    "timed_forwards": 20,
+    "channels": 63,
+    "samples": 200,
+    "sampling_hz": 200
+  },
+  "word_transfer": {
+    "condition_encoding_by_participant": {
+      "T12": {"0": "imagined", "1": "attempted"},
+      "T15": {"0": "imaginedlistening", "1": "attempted"},
+      "T16": {"0": "imagined", "1": "mimed"},
+      "T17": {"0": "imaginedlistening", "1": "attempted"}
+    },
+    "evaluated_trials": 1421,
+    "readout_window_seconds": 0.5
+  },
+  "human_review": {
+    "utterance_pairs": 591,
+    "outputs_per_pair": 2,
+    "annotators": 2,
+    "new_inference_calls": 0
+  },
+  "new_recording_sessions": 0,
+  "unmeasured_components": [
+    "participant preparation/screening",
+    "operator setup/calibration",
+    "breaks and intertrial intervals",
+    "failed/aborted acquisition",
+    "equipment/facility establishment",
+    "maintenance and long-term support"
+  ]
+}

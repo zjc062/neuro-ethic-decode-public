@@ -8,13 +8,14 @@ import random
 
 import numpy as np
 import pandas as pd
+from pydantic import Field
 from scipy.sparse.csgraph import connected_components
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from neuralset.events.study import EventsTransform
 
-from .decoding import SUBJECT_MERGES
+from . import read_settings
 
 
 class SpanishBCBLPreprocessing(EventsTransform):
@@ -25,6 +26,10 @@ class SpanishBCBLPreprocessing(EventsTransform):
     Sentence and key IDs retain the original recording and trial.
     """
 
+    participant_aliases: dict[str, str] = Field(
+        default_factory=lambda: read_settings()["participant_aliases"]
+    )
+
     def _run(self, events: pd.DataFrame) -> pd.DataFrame:
         excluded = {
             f"Pinet2024Meg/S{sid}"
@@ -34,7 +39,7 @@ class SpanishBCBLPreprocessing(EventsTransform):
         frame = events.loc[keep].copy()
         subject_map = {
             f"Pinet2024Meg/{source}": f"Pinet2024Meg/{person}"
-            for source, person in SUBJECT_MERGES.items()
+            for source, person in self.participant_aliases.items()
         }
         frame["subject"] = pd.factorize(frame["subject"].replace(subject_map))[0]
         frame["type"] = frame["type"].replace(

@@ -6,6 +6,8 @@ import hashlib
 
 import numpy as np
 
+from . import read_scoring_settings
+
 
 def validate_scores(scores, truth):
     """Validate the finite score matrix and target column for each query.
@@ -126,7 +128,7 @@ def fuse(context_scores, neural_scores, calibration):
     )
 
 
-def calibrate(context_scores, neural_scores, truth, subjects):
+def calibrate(context_scores, neural_scores, truth, subjects, *, grid=None):
     """Select temperature and neural weight on validation queries only.
 
     Parameters
@@ -140,6 +142,9 @@ def calibrate(context_scores, neural_scores, truth, subjects):
         Zero-based target column for each query, shape (queries,).
     subjects : array-like
         Participant ID for each query, shape (queries,).
+
+    grid : dict, optional
+        Temperatures and neural weights to evaluate. Defaults to the shared scoring settings.
 
     Returns
     -------
@@ -156,7 +161,14 @@ def calibrate(context_scores, neural_scores, truth, subjects):
     constant = scale == 0.0
     if constant:
         scale = 1.0
-    temperatures = [0.5, 1.0, 2.0]
+    if grid is None:
+        grid = read_scoring_settings()["calibration"]
+    temperatures = grid["temperatures"]
+    weights = grid["neural_weights"]
+    if not temperatures or not all(np.isfinite(t) and t > 0 for t in temperatures):
+        raise ValueError("Calibration temperatures must be positive and finite")
+    if not weights or not all(np.isfinite(w) and w >= 0 for w in weights):
+        raise ValueError("Neural weights must be nonnegative and finite")
     table_t = [
         dict(temperature=t, loss=equal_person(log_losses(c / t, truth), subjects))
         for t in temperatures
@@ -169,7 +181,7 @@ def calibrate(context_scores, neural_scores, truth, subjects):
     z = neural_z(n, scale)
     table_l = [
         dict(weight=w, loss=equal_person(log_losses(c / chosen + w * z, truth), subjects))
-        for w in [0.0, 0.25, 0.5, 1.0, 2.0, 4.0]
+        for w in weights
     ]
     weight = min(table_l, key=lambda row: (row["loss"], row["weight"]))["weight"]
     return dict(
@@ -219,7 +231,9 @@ def metrics(scores, truth):
     )
 
 
-def mismatch_mapping(event_ids, subjects, timelines, texts, starts, durations):
+def mismatch_mapping(
+    event_ids, subjects, timelines, texts, starts, durations, *, saved=None
+):
     """Assign disjoint-window, different-target donors within each participant and timeline.
 
     Parameters
@@ -236,6 +250,10 @@ def mismatch_mapping(event_ids, subjects, timelines, texts, starts, durations):
         EEG window start times in seconds.
     durations : array-like
         EEG window durations in seconds.
+    saved : path-like, optional
+        Held-out query_metrics.npz with the original donor rows and matching event
+        and participant identifiers. A supplied assignment takes precedence over
+        the configured ordering for a newly generated mismatch control.
 
     Returns
     -------
@@ -253,19 +271,48 @@ def mismatch_mapping(event_ids, subjects, timelines, texts, starts, durations):
     starts = np.asarray(starts, dtype=float)
     durations = np.asarray(durations, dtype=float)
     donors = np.full(len(event_ids), -1, dtype=np.int64)
+    if saved is not None:
+        with np.load(saved, allow_pickle=False) as archive:
+            if not np.array_equal(event_ids, archive["event_id"]) or not np.array_equal(
+                subjects, archive["subject"]
+            ):
+                raise ValueError(
+                    "Saved donor assignments refer to different queries or participants"
+                )
+            indices = archive["donor_rows"]
+            if indices.shape != donors.shape or indices.dtype.kind not in "iu":
+                raise ValueError("Expected one integer donor index per query")
+            if (indices < -1).any() or (indices >= len(event_ids)).any():
+                raise ValueError("Saved donor index falls outside the query table")
+            donors = indices.astype(np.int64)
     excluded = []
 
+    ordering = read_scoring_settings()["mismatch_ordering"]
+    prefix = f"{ordering['seed']}|{ordering['protocol']}|"
+
     def stable(index):
-        return hashlib.sha256(
-            ("33|a10_context_v2|" + str(event_ids[index])).encode()
-        ).hexdigest()
+        # This ordering fixes the donor pairs in the published mismatch control.
+        return hashlib.sha256((prefix + str(event_ids[index])).encode()).digest()
 
     for person, timeline in sorted(set(zip(subjects, timelines))):
-        rows = np.asarray(
-            sorted(
-                np.flatnonzero((subjects == person) & (timelines == timeline)), key=stable
-            )
-        )
+        rows = np.flatnonzero((subjects == person) & (timelines == timeline))
+        if saved is None:
+            rows = np.asarray(sorted(rows, key=stable))
+        elif np.any(donors[rows] != -1):
+            paired = donors[rows]
+            if (
+                not np.array_equal(np.sort(paired), rows)
+                or np.any(texts[paired] == texts[rows])
+                or not np.all(
+                    (starts[paired] + durations[paired] <= starts[rows])
+                    | (starts[rows] + durations[rows] <= starts[paired])
+                )
+            ):
+                raise ValueError(
+                    "Saved donors violate participant, timeline, target or window pairing"
+                )
+            continue
+        # A wholly excluded saved stratum must actually have no complete matching.
         begins = starts[rows]
         ends = begins + durations[rows]
         allowed = (texts[rows, None] != texts[rows][None, :]) & (
@@ -283,6 +330,8 @@ def mismatch_mapping(event_ids, subjects, timelines, texts, starts, durations):
                 )
             )
             continue
+        if saved is not None:
+            raise ValueError("Saved donors exclude a stratum with a complete matching")
         donors[rows] = rows[matching]
     return donors, excluded
 

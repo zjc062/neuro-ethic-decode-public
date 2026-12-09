@@ -1,15 +1,62 @@
 {
-  "subjects": ["S1", "S2", "S3"],
+  "subjects": [
+    "S1",
+    "S2",
+    "S3"
+  ],
   "experiment": "perceived_speech",
   "task": "wheretheressmoke",
   "conditions": [
-    "aligned_neural_timing", "shifted_neural_timing", "prior_neural_timing",
-    "aligned_train_timing", "shifted_train_timing", "prior_train_timing"
+    "aligned_neural_timing",
+    "shifted_neural_timing",
+    "prior_neural_timing",
+    "aligned_train_timing",
+    "shifted_train_timing",
+    "prior_train_timing"
   ],
   "asset_root": "data/tang_native_v1",
   "output_root": "outputs/fmri/tang_native",
   "seed": 33,
   "threads": 8,
+  "sources": {
+    "archives": {
+      "data_train": {
+        "url": "https://utexas.app.box.com/public/static/3go1g4gcdar2cntjit2knz5jwr3mvxwe.zip",
+        "bytes": 29389
+      },
+      "data_test": {
+        "url": "https://utexas.app.box.com/public/static/ae5u0t3sh4f46nvmrd3skniq0kk2t5uh.zip",
+        "bytes": 3289188
+      },
+      "data_lm": {
+        "url": "https://utexas.app.box.com/public/static/7ab8qm5e3i0vfsku0ee4dc6hzgeg7nyh.zip",
+        "bytes": 2180654319
+      }
+    },
+    "participant_models": {
+      "base_url": "https://utexas.app.box.com",
+      "shared_name": "ri13t06iwpkyk17h8tfk0dtyva7qtqlz",
+      "folders": {
+        "S1": 209427987173,
+        "S2": 204132960144,
+        "S3": 204105561832
+      },
+      "files": {
+        "encoding": "encoding_model_perceived.npz",
+        "word_rate": "word_rate_model_auditory.npz"
+      }
+    },
+    "openneuro": {
+      "training_url": "https://s3.amazonaws.com/openneuro.org/ds003020/derivatives",
+      "test_url": "https://s3.amazonaws.com/openneuro.org/ds004510/derivative"
+    }
+  },
+  "qualification": {
+    "subject": "S1",
+    "session": "2",
+    "story_index": 0,
+    "condition": "aligned_neural_timing"
+  },
   "native_settings": {
     "WIDTH": 200,
     "NM_ALPHA": 0.6666666666666666,
@@ -20,12 +67,63 @@
     "GPT_LAYER": 9,
     "GPT_WORDS": 5
   },
+  "response_timing": {
+    "tr_seconds": 2,
+    "stimulus_start_seconds": -10,
+    "hemodynamic_lags_tr": [1, 2, 3, 4],
+    "minimum_shift_seconds": 60
+  },
+  "word_policy": {
+    "minimum_context_words": 5,
+    "opening_words": [
+      "i",
+      "we",
+      "she",
+      "he",
+      "they",
+      "it"
+    ],
+    "stop_words_file": "settings/configs/tang/decoder_stopwords.txt"
+  },
+  "evaluation": {
+    "window_seconds": 20,
+    "window_step_seconds": 1,
+    "block_seconds": 60,
+    "intervals_file": "data_test/eval_segments.json",
+    "idf_segments_file": "data_test/idf_segments.npy",
+    "contrasts": [
+      {"left": "aligned_neural_timing", "right": "shifted_neural_timing", "role": "primary"},
+      {"left": "aligned_neural_timing", "right": "prior_neural_timing", "role": "secondary"},
+      {"left": "aligned_train_timing", "right": "shifted_train_timing", "role": "primary"},
+      {"left": "aligned_train_timing", "right": "prior_train_timing", "role": "secondary"},
+      {"left": "aligned_neural_timing", "right": "aligned_train_timing", "role": "secondary_timing"},
+      {"left": "shifted_neural_timing", "right": "shifted_train_timing", "role": "secondary_timing"},
+      {"left": "prior_neural_timing", "right": "prior_train_timing", "role": "secondary_timing"}
+    ],
+    "transcript": {
+      "tiers": {"perceived_speech": 1},
+      "default_tier": 0,
+      "perceived_experiments": ["perceived_speech", "perceived_multispeaker"],
+      "perceived_excluded_labels": ["br", "lg", "ls", "ns", "sp", "sentence_end", "sentence_start"],
+      "other_excluded_labels": ["", "sp", "uh"]
+    }
+  },
   "scorer": {
     "model_id": "FacebookAI/roberta-large",
-    "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+    "revision": "main",
     "model_directory": "scorer_roberta_large",
     "num_layers": 17,
     "bert_score_version": "0.3.13",
-    "batch_size": 8
+    "batch_size": 8,
+    "required_files": [
+      "config.json",
+      "tokenizer.json",
+      "vocab.json",
+      "merges.txt",
+      "model.safetensors"
+    ],
+    "optional_files": [
+      "tokenizer_config.json"
+    ]
   }
 }

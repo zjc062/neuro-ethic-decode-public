@@ -10,6 +10,7 @@
     "task": "block1",
     "timeline": "Pinet2024Meg:session=1,subject=S1,task=block1"
   },
+  "expected_sentences": 5147,
   "native_counts": {
     "train": 153797,
     "val": 19299,
@@ -17,6 +18,7 @@
   },
   "stride_seconds": 0.02,
   "unknown_guard_seconds": 0.1,
+  "press_guard_seconds": 0.1,
   "retained_keys_per_split": 4,
   "grid_windows_per_split": 32
 }

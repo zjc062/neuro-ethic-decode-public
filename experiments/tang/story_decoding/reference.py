@@ -31,7 +31,17 @@ class TrainingReference:
         records the four-word CPU prefix on S1's first story in TRAIN session 2.
     """
 
-    def __init__(self, subject, story, device, words, *, settings, reference=None):
+    def __init__(
+        self,
+        subject,
+        story,
+        device,
+        words,
+        *,
+        settings,
+        condition="aligned_neural_timing",
+        reference=None,
+    ):
         import numpy as np
 
         path = reference_path(reference)
@@ -40,7 +50,7 @@ class TrainingReference:
             story=story,
             device=device,
             words=words,
-            condition="aligned_neural_timing",
+            condition=condition,
             native_settings=settings,
         )
         with np.load(path, allow_pickle=False) as data:

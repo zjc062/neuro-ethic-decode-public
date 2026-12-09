@@ -7,7 +7,7 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 
-from ..language.fusion_context import build_context, read_window_rows
+from ..language.fusion_context import REGIMES, build_context, read_window_rows
 from ..language.fusion_metrics import calibrate, evaluate, mismatch_mapping
 from ..language.fusion_scoring import FrozenScorer
 from ..language.window_tables import window_table_path
@@ -32,12 +32,32 @@ def _read(path):
     return json.loads(Path(path).read_text())
 
 
-def _regimes(task):
-    return (
-        ("oracle_past_transcript", "task_only")
-        if task == "sentence"
-        else ("oracle_past_transcript",)
+def _settings(config):
+    settings = _read(config)
+    # Earlier configurations recorded the inputs but omitted the scoring protocol.
+    path = (
+        Path(__file__).resolve().parents[2]
+        / "settings/configs/cross_dataset/language_context.json"
     )
+    defaults = _read(path)
+    settings.setdefault("neural_scoring", defaults["neural_scoring"])
+    settings.setdefault("scoring_limitations", defaults["scoring_limitations"])
+    tasks = settings["tasks"]
+    if not tasks:
+        raise ValueError("Choose at least one task")
+    for task, source in tasks.items():
+        if "contexts" not in source:
+            source["contexts"] = defaults["tasks"][task]["contexts"]
+        contexts = source["contexts"]
+        if (
+            not isinstance(contexts, dict)
+            or not contexts
+            or not REGIMES.issuperset(contexts)
+        ):
+            raise ValueError(
+                f"Expected a mapping of supported contexts to labels for {task}"
+            )
+    return settings
 
 
 def _configured_window_table(source, split):
@@ -54,13 +74,15 @@ def _prepare(task, split, source, out):
     if not rows or {row["split"] for row in rows} != {split}:
         raise ValueError(f"Expected a nonempty {split} window table for {task}")
     menu = sorted({row["text"] for row in rows})
-    for regime in _regimes(task):
+    for regime in source["contexts"]:
         build_context(task, window_table, out / regime, regime, rows=rows)
     _save(out / "menu.json", {"candidate_texts": menu, "split": split})
     return rows, menu
 
 
-def _neural_scores(task, source, rows, menu, out, *, trusted_legacy_predictions=False):
+def _neural_scores(
+    task, source, rows, menu, out, scoring, *, trusted_legacy_predictions=False
+):
     import torch
 
     from neuraltrain.losses.losses import ClipLoss
@@ -102,12 +124,14 @@ def _neural_scores(task, source, rows, menu, out, *, trusted_legacy_predictions=
         gallery, labels = agg_per_group(target, texts.tolist(), agg_func="mean")
         by_label = {str(label): i for i, label in enumerate(labels)}
         gallery = gallery[[by_label[s] for s in menu]]
-    criterion = ClipLoss(norm_kind="y", temperature=False, symmetric=False)
+    criterion = ClipLoss(
+        norm_kind=scoring["normalization"], temperature=False, symmetric=False
+    )
     with torch.inference_mode():
         scores = np.concatenate(
             [
                 criterion.get_scores(batch, gallery).numpy()
-                for batch in predictions.split(256)
+                for batch in predictions.split(scoring["batch_size"])
             ]
         )
     data = dict(
@@ -156,7 +180,7 @@ def _score_context(scorer, menu, rows, directory):
     return scores[row_to_context], prior
 
 
-def prepare_validation(config, tasks):
+def prepare_validation(config, tasks=None):
     """Build split-specific galleries and context histories using validation annotations.
 
     Parameters
@@ -164,10 +188,12 @@ def prepare_validation(config, tasks):
     config : str or pathlib.Path
         JSON settings with task-specific predictions, EEG window tables, model weights and
         result paths.
-    tasks : sequence of str
-        Ordered selection of word_family, speech and sentence.
+    tasks : sequence of str, optional
+        Task names in execution order. Defaults to the tasks in the configuration.
     """
-    settings = _read(config)
+    settings = _settings(config)
+    if tasks is None:
+        tasks = settings["tasks"]
     for task in tasks:
         _prepare(
             task, "val", settings["tasks"][task], Path(settings["results"]) / task / "val"
@@ -175,13 +201,15 @@ def prepare_validation(config, tasks):
 
 
 def _run_split(config, tasks, device, split):
-    settings = _read(config)
+    settings = _settings(config)
+    if tasks is None:
+        tasks = settings["tasks"]
     root = Path(settings["results"])
     calibration = {}
     if split == "test":
         # All selected VAL calibrations must exist before any TEST data are opened.
         for task in tasks:
-            for regime in _regimes(task):
+            for regime in settings["tasks"][task]["contexts"]:
                 saved = _read(root / task / "val" / regime / "calibration.json")
                 if (
                     saved["split"] != "val"
@@ -209,6 +237,7 @@ def _run_split(config, tasks, device, split):
             rows,
             menu,
             out,
+            settings["neural_scoring"],
             trusted_legacy_predictions=source.get("trusted_legacy_predictions", False),
         )
         fitted = {}
@@ -220,8 +249,9 @@ def _run_split(config, tasks, device, split):
                 [r["text"] for r in rows],
                 [r["window_start"] for r in rows],
                 [r["window_duration"] for r in rows],
+                saved=source.get("mismatch_donors"),
             )
-        for regime in _regimes(task):
+        for regime in source["contexts"]:
             path = out / regime
             context, prior = _score_context(scorer, menu, rows, path)
             if split == "val":
@@ -260,7 +290,7 @@ def _run_split(config, tasks, device, split):
             _save(root / task / "calibrate_stage.json", {"result": fitted})
 
 
-def calibrate_on_validation(config, tasks, device="cpu"):
+def calibrate_on_validation(config, tasks=None, device="cpu"):
     """Fit temperature and neural weight on participant-balanced validation log loss.
 
     Parameters
@@ -268,15 +298,15 @@ def calibrate_on_validation(config, tasks, device="cpu"):
     config : str or pathlib.Path
         JSON settings with task-specific predictions, EEG window tables, model weights and
         result paths.
-    tasks : sequence of str
-        Ordered selection of word_family, speech and sentence.
+    tasks : sequence of str, optional
+        Task names in execution order. Defaults to the tasks in the configuration.
     device : str
         PyTorch device for the frozen GPT-2 forward pass, typically cpu or cuda.
     """
     _run_split(config, tasks, device, "val")
 
 
-def evaluate_on_test(config, tasks, device="cpu"):
+def evaluate_on_test(config, tasks=None, device="cpu"):
     """Apply each validation fit to paired held-out trials and matched controls.
 
     Parameters
@@ -284,24 +314,16 @@ def evaluate_on_test(config, tasks, device="cpu"):
     config : str or pathlib.Path
         JSON settings with task-specific predictions, EEG window tables, model weights and
         result paths.
-    tasks : sequence of str
-        Ordered selection of word_family, speech and sentence.
+    tasks : sequence of str, optional
+        Task names in execution order. Defaults to the tasks in the configuration.
     device : str
         PyTorch device for the frozen GPT-2 forward pass, typically cpu or cuda.
     """
     _run_split(config, tasks, device, "test")
 
 
-CASES = [
-    ("word_family", "oracle_past_transcript", "Word: oracle past words"),
-    ("speech", "oracle_past_transcript", "Speech: oracle past words"),
-    ("sentence", "oracle_past_transcript", "Sentence: oracle past sentence"),
-    ("sentence", "task_only", "Sentence: task label"),
-]
-
-
 def build_report(config):
-    """Summarize all four held-out task and context combinations.
+    """Summarize the configured held-out tasks and contexts.
 
     Parameters
     ----------
@@ -315,11 +337,16 @@ def build_report(config):
         Equal-person summaries, participant contrasts and descriptive evidence limits.
         CSV, JSON, PNG and PDF reports are written alongside the task folders.
     """
-    settings = _read(config)
+    settings = _settings(config)
     root = Path(settings["results"])
     cases = []
     people = []
-    for task, regime, label in CASES:
+    report_cases = (
+        (task, regime, label)
+        for task, source in settings["tasks"].items()
+        for regime, label in source["contexts"].items()
+    )
+    for task, regime, label in report_cases:
         path = root / task / "test" / regime / "summary.json"
         s = _read(path)
         if s["status"] != "complete":
@@ -376,11 +403,7 @@ def build_report(config):
         uncertainty="Descriptive participant effects; no CI, new seeds, or significance test",
         evidence_status="Exploratory extension using existing benchmarks",
         limitations=settings["limitations"],
-        scoring_limitations=[
-            "Candidate scores sum continuation-token log probabilities without EOS or length normalization; whole-sentence candidates can be strongly favored by short length.",
-            "The fixed temperature grid and small late-fusion family are not an optimal context decoder or a bound on all neural information.",
-            "If validation selects zero neural weight, context-only and fused scores coincide by construction.",
-        ],
+        scoring_limitations=settings["scoring_limitations"],
     )
     _save(root / "comparison.json", summary)
     import matplotlib
@@ -431,7 +454,7 @@ def build_report(config):
         )
     left.scatter(
         c,
-        np.arange(4),
+        np.arange(len(cases)),
         s=65,
         facecolors="white",
         edgecolors="#326891",
@@ -439,9 +462,11 @@ def build_report(config):
         label="Context only",
         zorder=3,
     )
-    left.scatter(cn, np.arange(4), s=45, color="#c66b36", label="Context + EEG", zorder=4)
+    left.scatter(
+        cn, np.arange(len(cases)), s=45, color="#c66b36", label="Context + EEG", zorder=4
+    )
     left.set_yticks(
-        np.arange(4),
+        np.arange(len(cases)),
         [f"{row['label']}\nn={row['participants']}; K={row['gallery']}" for row in cases],
         fontsize=9,
     )
@@ -450,11 +475,11 @@ def build_report(config):
     left.set_title("Matched context and candidate menu")
     left.legend(loc="best", frameon=False, fontsize=9)
     right.axvline(0, color="#888888", lw=1, ls="--", zorder=0)
-    right.set_yticks(np.arange(4), [""] * 4)
+    right.set_yticks(np.arange(len(cases)), [""] * len(cases))
     right.set_xlabel("Participant Top1 difference (percentage points)")
     right.set_title("EEG increment above the same context")
     for ax in [left, right]:
-        ax.set_ylim(3.65, -0.6)
+        ax.set_ylim(len(cases) - 0.35, -0.6)
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="x", alpha=0.15)
     fig.suptitle("Frozen decoders with validation-selected fusion", fontsize=14)

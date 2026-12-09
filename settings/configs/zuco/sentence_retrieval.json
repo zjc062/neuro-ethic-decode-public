@@ -1,0 +1,17 @@
+{
+  "model": "eegnet",
+  "seed": 33,
+  "native_overrides": {
+    "data.study.source.timelines.infra.backend": "ProcessPool",
+    "data.study.source.timelines.infra.max_jobs": 1,
+    "data.neuro.infra.keep_in_ram": false,
+    "data.neuro.infra.max_jobs": 1,
+    "data.neuro.mne_cpus": 1,
+    "data.target.infra.max_jobs": 1,
+    "data.num_workers": 0,
+    "delete_checkpoints_on_exit": false,
+    "infra.gpus_per_node": 0,
+    "wandb_config": null,
+    "trainer_config.enable_progress_bar": false
+  }
+}

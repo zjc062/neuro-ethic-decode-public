@@ -1,0 +1,51 @@
+{
+  "expected_counts": {
+    "tasks": 36,
+    "foundation": 6,
+    "classic": 8
+  },
+  "baseline_models": [
+    "dummy",
+    "chance",
+    "feature_based"
+  ],
+  "study_families": {
+    "Shirazi2024Hbn": "HBN"
+  },
+  "task_families": {
+    "ERP-CORE": {
+      "study_prefix": "Kappenman2021Erp",
+      "tasks": [
+        "ern",
+        "lrp",
+        "mismatch_negativity",
+        "n170",
+        "n2pc",
+        "n400"
+      ]
+    }
+  },
+  "overlap_aliases": [
+    {
+      "model": "reve",
+      "task": "video",
+      "task_study": "Liu2024Eeg2video",
+      "registry_study": "Liu2024Eeg",
+      "evidence": "docs/neuralbench/models/reve.rst and docs/neuralbench/tasks/eeg/video.rst; explicit video/SEED-DV alias"
+    }
+  ],
+  "overlap_sensitivities": {
+    "registry_plus_reve_video": {
+      "exclude_documented_overlap": true
+    },
+    "reve_image_video": {
+      "exclude_tasks_by_model": {
+        "reve": [
+          "image",
+          "video"
+        ]
+      }
+    }
+  },
+  "overlap_caveat": "Overlap flags are only documented overlap in the specified local registry plus approved REVE video alias, not an exhaustive exclusion of all possible pretraining exposure."
+}

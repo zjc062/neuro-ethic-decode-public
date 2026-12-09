@@ -3,24 +3,18 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from time import monotonic
 
 import numpy as np
 
-SUBJECTS = (1, 2, 3, 4, 7, 10)
-TASKS = ("word_part_speech", "gpt2_surprisal", "speech")
-PARAMS = {
-    "type": "laplacian-stft_abs",
-    "stft": {
-        "nperseg": 512,
-        "poverlap": 0.75,
-        "window": "hann",
-        "max_frequency": 150,
-        "min_frequency": 0,
-    },
-}
+from .recordings import read_settings
+
+_PUBLISHED = read_settings()["analysis"]
+TASKS = tuple(_PUBLISHED["tasks"])
+PARAMS = _PUBLISHED["spectrum"]
 
 
 def _write_json(path, value):
@@ -71,7 +65,7 @@ def metadata(dataset):
     return rows
 
 
-def features(dataset, spectrum, path, rows=None):
+def features(dataset, spectrum, path, rows=None, *, spectrum_settings=None):
     """Cache one split of native Laplacian STFT magnitude features.
 
     Parameters
@@ -84,6 +78,8 @@ def features(dataset, spectrum, path, rows=None):
         Output NumPy array. The paired JSON stores ordering and event identity.
     rows : list of dict, optional
         Event metadata already read from this split.
+    spectrum_settings : dict, optional
+        Transform settings used for this feature cache. Defaults to the study recipe.
 
     Returns
     -------
@@ -92,9 +88,14 @@ def features(dataset, spectrum, path, rows=None):
         frequencies) and the matching ordered event metadata.
     """
     path = Path(path)
+    spectrum_settings = PARAMS if spectrum_settings is None else spectrum_settings
+    if spectrum_settings["type"] != "laplacian-stft_abs":
+        raise ValueError("Movie language features require a Laplacian magnitude spectrum")
     meta = metadata(dataset) if rows is None else rows
     if path.exists() and path.with_suffix(".json").exists():
         saved = json.loads(path.with_suffix(".json").read_text())
+        if saved.get("spectrum", PARAMS) != spectrum_settings:
+            raise ValueError(f"Cached spectrum settings changed: {path}")
         if saved["samples"] != meta or saved["electrodes"] != list(spectrum.contacts):
             raise ValueError(f"Cached samples or electrodes changed: {path}")
         return np.load(path, mmap_mode="r"), meta
@@ -119,6 +120,7 @@ def features(dataset, spectrum, path, rows=None):
         path.with_suffix(".json"),
         {
             "samples": meta,
+            "spectrum": spectrum_settings,
             "electrodes": list(spectrum.contacts),
             "shape": [len(dataset)] + list(first.shape),
         },
@@ -148,7 +150,7 @@ def scores(y, probability):
     }
 
 
-def model_fit(xtrain, ytrain, xtest, ytest):
+def model_fit(xtrain, ytrain, xtest, ytest, *, protocol=None):
     """Fit the benchmark's fixed binary logistic classifier.
 
     Parameters
@@ -157,6 +159,8 @@ def model_fit(xtrain, ytrain, xtest, ytest):
         Feature matrices of shape (split events, features).
     ytrain, ytest : array-like
         Corresponding binary labels in split order.
+    protocol : dict, optional
+        Movie analysis settings with the classifier parameters and random seed.
 
     Returns
     -------
@@ -165,7 +169,10 @@ def model_fit(xtrain, ytrain, xtest, ytest):
     """
     from sklearn.linear_model import LogisticRegression
 
-    clf = LogisticRegression(random_state=33, max_iter=10000, tol=1e-3)
+    protocol = _PUBLISHED if protocol is None else protocol
+    clf = LogisticRegression(
+        random_state=protocol["random_seed"], **protocol["classifier"]
+    )
     clf.fit(xtrain, ytrain)
     assert list(clf.classes_) == [0, 1]
     ptr = clf.predict_proba(xtrain)[:, 1]
@@ -174,13 +181,13 @@ def model_fit(xtrain, ytrain, xtest, ytest):
         "train": scores(ytrain, ptr),
         "test": scores(ytest, pte),
         "iterations": int(clf.n_iter_.max()),
-        "converged": bool(clf.n_iter_.max() < 10000),
+        "converged": bool(clf.n_iter_.max() < clf.max_iter),
     }
     return result, ptr, pte
 
 
-def past_context(dataset, rows):
-    """Encode the last five completed transcript words before each target word.
+def past_context(dataset, rows, *, past_words=None):
+    """Encode the configured number of completed transcript words before each target word.
 
     Parameters
     ----------
@@ -188,6 +195,8 @@ def past_context(dataset, rows):
         Native movie split carrying the aligned transcript.
     rows : list of dict
         Ordered word epochs from `metadata` with word_start in seconds.
+    past_words : int, optional
+        Number of completed transcript words to include at each target.
 
     Returns
     -------
@@ -197,6 +206,8 @@ def past_context(dataset, rows):
     """
     from torch.utils.data import Subset
 
+    if past_words is None:
+        past_words = _PUBLISHED["past_words"]
     ds = dataset
     while isinstance(ds, Subset):
         ds = ds.dataset
@@ -209,13 +220,13 @@ def past_context(dataset, rows):
             (words.start < row["word_start"])
             & (words.end <= row["word_start"])
             & (words.original_index != row["original_index"])
-        ].tail(5)
+        ].tail(past_words)
         entries = list(eligible.itertuples(index=False))
         feats = {
             f"lag{lag}={str(w.text).casefold()}": 1.0
             for lag, w in enumerate(reversed(entries), 1)
         }
-        for lag in range(len(entries) + 1, 6):
+        for lag in range(len(entries) + 1, past_words + 1):
             feats[f"lag{lag}=<no_completed_past_word>"] = 1.0
         output.append(feats)
         provenance.append(
@@ -228,7 +239,7 @@ def past_context(dataset, rows):
     return output, provenance
 
 
-def _fit_fold(subject_id, trial, task, data_dir, cache_dir, output_dir):
+def _fit_fold(subject_id, trial, task, data_dir, cache_dir, output_dir, protocol):
     import gc
 
     from scipy import sparse
@@ -244,16 +255,30 @@ def _fit_fold(subject_id, trial, task, data_dir, cache_dir, output_dir):
     cached = all(
         p.is_file() and p.with_suffix(".json").is_file() for p in (train_path, test_path)
     )
-    fold = CrossSessionFold(subject_id, trial, task, data_dir, cache=not cached)
+    fold = CrossSessionFold(
+        subject_id,
+        trial,
+        task,
+        data_dir,
+        cache=not cached,
+        selection=protocol["neuroprobe_selection"],
+    )
     subject, train, test = fold.subject, fold.train, fold.test
-    spectrum = MovieSpectrum(subject.electrode_labels, PARAMS)
-    ftrain, mtrain = features(train, spectrum, train_path)
-    ftest, mtest = features(test, spectrum, test_path)
+    spectrum = MovieSpectrum(subject.electrode_labels, protocol["spectrum"])
+    ftrain, mtrain = features(
+        train, spectrum, train_path, spectrum_settings=protocol["spectrum"]
+    )
+    ftest, mtest = features(
+        test, spectrum, test_path, spectrum_settings=protocol["spectrum"]
+    )
     ytrain = np.array([r["label"] for r in mtrain])
     ytest = np.array([r["label"] for r in mtest])
     context_inputs = None
     if task == "word_part_speech":
-        context_inputs = (past_context(train, mtrain), past_context(test, mtest))
+        context_inputs = (
+            past_context(train, mtrain, past_words=protocol["past_words"]),
+            past_context(test, mtest, past_words=protocol["past_words"]),
+        )
     subject.clear_neural_data_cache()
     del train, test, fold, subject
     gc.collect()
@@ -274,14 +299,14 @@ def _fit_fold(subject_id, trial, task, data_dir, cache_dir, output_dir):
                 mean = values.mean(axis=(2, 3), keepdims=True)
                 std = values.std(axis=(2, 3), keepdims=True, ddof=0)
                 values -= mean
-                values /= std + 1e-5
+                values /= std + protocol["normalization_epsilon"]
         xtrain = xtrain.reshape(len(xtrain), -1)
         xtest = xtest.reshape(len(xtest), -1)
         if arm == "A_native":
             scaler = StandardScaler(copy=False)
             xtrain = scaler.fit_transform(xtrain)
             xtest = scaler.transform(xtest)
-        arms[arm], ptr, pte = model_fit(xtrain, ytrain, xtest, ytest)
+        arms[arm], ptr, pte = model_fit(xtrain, ytrain, xtest, ytest, protocol=protocol)
         predictions[f"{arm}_train"], predictions[f"{arm}_test"] = ptr, pte
         if arm == "A_native" and context_inputs is not None:
             (ctr, provtr), (cte, provte) = context_inputs
@@ -289,7 +314,7 @@ def _fit_fold(subject_id, trial, task, data_dir, cache_dir, output_dir):
             ctxtrain = vectorizer.fit_transform(ctr)
             ctxtest = vectorizer.transform(cte)
             arms["oracle_past_context"], ptr, pte = model_fit(
-                ctxtrain, ytrain, ctxtest, ytest
+                ctxtrain, ytrain, ctxtest, ytest, protocol=protocol
             )
             (
                 predictions["oracle_past_context_train"],
@@ -301,7 +326,7 @@ def _fit_fold(subject_id, trial, task, data_dir, cache_dir, output_dir):
             )
             joined_test = sparse.hstack([sparse.csr_matrix(xtest), ctxtest], format="csr")
             arms["context_plus_A"], ptr, pte = model_fit(
-                joined_train, ytrain, joined_test, ytest
+                joined_train, ytrain, joined_test, ytest, protocol=protocol
             )
             predictions["context_plus_A_train"], predictions["context_plus_A_test"] = (
                 ptr,
@@ -352,7 +377,48 @@ def _fit_fold(subject_id, trial, task, data_dir, cache_dir, output_dir):
     )
 
 
-def fit(subject, data_dir, cache_dir, output_dir, max_seconds=3000):
+def _movie_folds(selection):
+    trials = {}
+    for recording in selection["files"]:
+        trials.setdefault(recording["subject"], []).append(recording["trial"])
+    if not trials or any(
+        len(pair) != 2 or pair[0] == pair[1] for pair in trials.values()
+    ):
+        raise ValueError("Cross-session fits require two distinct movies per subject")
+    return trials
+
+
+def _record_fit_settings(output, protocol):
+    from .neuroprobe_lite.selection import load_selection
+
+    def settings(p):
+        return {
+            **{key: value for key, value in p.items() if key != "tasks"},
+            "neuroprobe_selection": load_selection(p["neuroprobe_selection"]),
+        }
+
+    config = settings(protocol)
+    saved = output / "fit_settings.json"
+    if not saved.exists():
+        # Historical reports omit their fit recipe. Only resume them with the published defaults.
+        if any((output / "folds").glob("*.json")) and config != settings(_PUBLISHED):
+            raise ValueError(
+                f"Earlier movie fits in {output} used the published settings"
+            )
+        output.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(mode="w", dir=output) as stream:
+            json.dump(config, stream, indent=2, allow_nan=False)
+            stream.write("\n")
+            stream.flush()
+            try:
+                os.link(stream.name, saved)
+            except FileExistsError:
+                pass  # Another participant has published the shared settings.
+    if json.loads(saved.read_text()) != config:
+        raise ValueError(f"Movie fit settings differ from earlier folds in {output}")
+
+
+def fit(subject, data_dir, cache_dir, output_dir, max_seconds=3000, recordings=None):
     """Fit matched linear arms for both cross-session folds in one participant.
 
     Parameters
@@ -369,22 +435,25 @@ def fit(subject, data_dir, cache_dir, output_dir, max_seconds=3000):
     max_seconds : int or None
         Elapsed seconds allowed before starting another fold; completed folds
         are reused on continuation. None disables the between-fold time bound.
+    recordings : str or Path, optional
+        Recording selection and movie analysis settings.
     """
     import torch
 
-    from .neuroprobe_lite import NEUROPROBE_LITE_SUBJECT_TRIALS
-
-    np.random.seed(33)
-    torch.manual_seed(33)
-    torch.set_num_threads(2)
+    selection = read_settings(recordings)
+    protocol = selection["analysis"]
+    np.random.seed(protocol["random_seed"])
+    torch.manual_seed(protocol["random_seed"])
+    torch.set_num_threads(protocol["torch_threads"])
     subject = int(subject)
     output = Path(output_dir)
     started = monotonic()
-    trials = [t for s, t in NEUROPROBE_LITE_SUBJECT_TRIALS if s == subject]
-    if len(trials) != 2:
+    trials = _movie_folds(selection).get(subject)
+    if trials is None:
         raise ValueError(f"Expected two Neuroprobe Lite trials for subject {subject}")
-    for trial in sorted(trials, reverse=True) if subject == 1 else trials:
-        for task in TASKS:
+    _record_fit_settings(output, protocol)
+    for trial in trials:
+        for task in protocol["tasks"]:
             stem = f"s{subject}_test{trial}_{task}"
             files = [
                 output / "folds" / f"{stem}.json",
@@ -399,10 +468,10 @@ def fit(subject, data_dir, cache_dir, output_dir, max_seconds=3000):
                 raise TimeoutError(
                     f"Stopped before {stem}; repeat this subject to complete pending folds"
                 )
-            _fit_fold(subject, trial, task, data_dir, cache_dir, output_dir)
+            _fit_fold(subject, trial, task, data_dir, cache_dir, output_dir, protocol)
 
 
-def aggregate(output_dir):
+def aggregate(output_dir, recordings=None):
     """Summarize both official movie folds within each participant and task.
 
     Parameters
@@ -410,18 +479,22 @@ def aggregate(output_dir):
     output_dir : str or Path
         Directory containing per-fold reports and receiving participant and
         cohort summaries. The cohort mean weights complete participants equally.
+    recordings : str or Path, optional
+        Defines the participants, movie folds and tasks expected in the summary.
 
     Returns
     -------
     list of dict
         One participant/task row with fold count and average held-out metrics.
     """
-    from .neuroprobe_lite import NEUROPROBE_LITE_SUBJECT_TRIALS
-
+    selection = read_settings(recordings)
+    tasks = selection["analysis"]["tasks"]
+    trials = _movie_folds(selection)
     expected_ids = {
         (subject, task, trial)
-        for subject, trial in NEUROPROBE_LITE_SUBJECT_TRIALS
-        for task in TASKS
+        for subject, pair in trials.items()
+        for trial in pair
+        for task in tasks
     }
     output = Path(output_dir)
     fold_dir = output / "folds"
@@ -458,8 +531,8 @@ def aggregate(output_dir):
         identities.add(identity)
         all_results.append(report)
     participants = []
-    for subject in SUBJECTS:
-        for task in TASKS:
+    for subject in sorted(trials):
+        for task in tasks:
             folds = [
                 r for r in all_results if r["subject"] == subject and r["task"] == task
             ]
@@ -499,7 +572,7 @@ def aggregate(output_dir):
         "aggregation": "Mean official session-fold metric within participant; equal mean across participants with both folds complete. No pooled-trial CI.",
     }
     summary["equal_participant_means"] = {}
-    for task in TASKS:
+    for task in tasks:
         complete = [
             p for p in participants if p["task"] == task and p["folds_complete"] == 2
         ]
@@ -524,7 +597,7 @@ def aggregate(output_dir):
     return participants
 
 
-def summarize(output_dir):
+def summarize(output_dir, recordings=None):
     """Render participant-level normalization and context comparisons.
 
     Parameters
@@ -532,11 +605,17 @@ def summarize(output_dir):
     output_dir : str or Path
         Directory with per-fold reports. Saves participant/cohort summaries
         and paired PDF/PNG figures using people with both sessions completed.
+    recordings : str or Path, optional
+        Study settings with fold membership, task names and figure labels.
     """
-    participants = aggregate(output_dir)
+    tasks = read_settings(recordings)["analysis"]["tasks"]
+    participants = aggregate(output_dir, recordings)
     complete = [p for p in participants if p["folds_complete"] == 2]
     pos = [p for p in complete if p["task"] == "word_part_speech"]
-    if len(pos) < 2:
+    all_tasks_ready = bool(tasks) and all(
+        sum(p["task"] == task for p in complete) >= 2 for task in tasks
+    )
+    if len(pos) < 2 and not all_tasks_ready:
         return
     from matplotlib import pyplot as plt
 
@@ -550,38 +629,48 @@ def summarize(output_dir):
         ax.axhline(0.5, color="gray", linestyle=":")
         ax.set_ylabel("Participant-mean held-out AUROC")
 
-    fig, axes = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
-    paired(
-        axes[0], pos, ["A_native_auroc", "B_window_auroc"], ["Train-fit", "Within-window"]
-    )
-    paired(
-        axes[1],
-        pos,
-        ["oracle_past_context_auroc", "context_plus_A_auroc"],
-        ["Past transcript", "Transcript + neural"],
-    )
-    axes[0].set_title("Normalization")
-    axes[1].set_title("Adding neural features")
-    for row in pos:
-        pair = row["normalization_auroc_B_minus_A"], row["context_neural_auroc_gain"]
-        axes[2].scatter(*pair)
-        axes[2].annotate(
-            f"S{row['subject']}", pair, xytext=(3, 3), textcoords="offset points"
+    if len(pos) >= 2:
+        fig, axes = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
+        paired(
+            axes[0],
+            pos,
+            ["A_native_auroc", "B_window_auroc"],
+            ["Train-fit", "Within-window"],
         )
-    axes[2].axhline(0, color="gray", linewidth=0.8)
-    axes[2].axvline(0, color="gray", linewidth=0.8)
-    axes[2].set(
-        xlabel="Within-window minus train-fit AUROC",
-        ylabel="Transcript + neural minus transcript AUROC",
-    )
-    for ext in ("png", "pdf"):
-        fig.savefig(directory / f"pos_paired.{ext}")
-    plt.close(fig)
+        paired(
+            axes[1],
+            pos,
+            ["oracle_past_context_auroc", "context_plus_A_auroc"],
+            ["Past transcript", "Transcript + neural"],
+        )
+        axes[0].set_title("Normalization")
+        axes[1].set_title("Adding neural features")
+        for row in pos:
+            pair = row["normalization_auroc_B_minus_A"], row["context_neural_auroc_gain"]
+            axes[2].scatter(*pair)
+            axes[2].annotate(
+                f"S{row['subject']}", pair, xytext=(3, 3), textcoords="offset points"
+            )
+        axes[2].axhline(0, color="gray", linewidth=0.8)
+        axes[2].axvline(0, color="gray", linewidth=0.8)
+        axes[2].set(
+            xlabel="Within-window minus train-fit AUROC",
+            ylabel="Transcript + neural minus transcript AUROC",
+        )
+        for ext in ("png", "pdf"):
+            fig.savefig(directory / f"pos_paired.{ext}")
+        plt.close(fig)
 
-    if all(sum(p["task"] == task for p in complete) >= 2 for task in TASKS):
-        titles = ("VERB versus NOUN", "Surprisal quartiles", "Speech versus nonspeech")
-        fig, axes = plt.subplots(1, 3, figsize=(13, 4), sharey=True, layout="constrained")
-        for ax, task, title in zip(axes, TASKS, titles):
+    if all_tasks_ready:
+        fig, axes = plt.subplots(
+            1,
+            len(tasks),
+            squeeze=False,
+            figsize=(13, 4),
+            sharey=True,
+            layout="constrained",
+        )
+        for ax, (task, title) in zip(axes[0], tasks.items()):
             paired(
                 ax,
                 [p for p in complete if p["task"] == task],

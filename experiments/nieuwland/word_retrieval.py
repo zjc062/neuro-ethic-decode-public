@@ -5,8 +5,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2] / "settings/configs/nieuwland/word_retrieval.json"
+)
 
-def build_word_experiment(dataset, cache, output, *, threads=4):
+
+def build_word_experiment(dataset, cache, output, *, threads=4, config=DEFAULT_CONFIG):
     """Construct the study, EEGNet and isolated-word spaCy target recipe.
 
     Parameters
@@ -19,11 +23,13 @@ def build_word_experiment(dataset, cache, output, *, threads=4):
         Run directory, specific to the split used for fitting.
     threads : int
         CPU threads for the native model fit.
+    config : path-like
+        Model recipe, training seed and Birmingham log archive settings.
 
     Returns
     -------
     neuralbench.main.Experiment
-        The seed-33 word recipe with train, validation and test fixed by
+        The configured word recipe with train, validation and test fixed by
         sequence ID. The family experiment changes the supplied event splits.
     """
     from neuralbench.experiment_config import apply_cluster, build_experiment_configs
@@ -34,51 +40,45 @@ def build_word_experiment(dataset, cache, output, *, threads=4):
         raise FileNotFoundError(dataset)
     cache.mkdir(parents=True, exist_ok=True)
     output.mkdir(parents=True, exist_ok=True)
-    configs = build_experiment_configs("eeg", "word", model="eegnet", quiet=True)
-    config = next(c for c in configs if c["seed"] == 33)
-    config.update(
+    protocol = json.loads(Path(config).read_text())
+    configs = build_experiment_configs("eeg", "word", model=protocol["model"], quiet=True)
+    try:
+        recipe = next(c for c in configs if c["seed"] == protocol["seed"])
+    except StopIteration as exc:
+        raise ValueError(f"No native word recipe for seed {protocol['seed']}") from exc
+    recipe.update(protocol["neuralbench_settings"])
+    recipe.update(
         {
             "data.study.source.path": str(dataset.resolve()),
             "data.study.source.infra.folder": str(cache.resolve()),
-            "data.study.source.timelines.infra.backend": "ProcessPool",
-            "data.study.source.timelines.infra.max_jobs": 1,
             "data.neuro.infra.folder": str(cache.resolve()),
-            "data.neuro.infra.keep_in_ram": True,
-            "data.neuro.infra.max_jobs": 1,
-            "data.neuro.mne_cpus": 1,
             "data.target.infra.folder": str(cache.resolve()),
-            "data.target.infra.max_jobs": 1,
-            "data.num_workers": 0,
             "infra.folder": str(output.resolve() / "fit"),
-            "infra.gpus_per_node": 0,
             "infra.cpus_per_task": threads,
-            "delete_checkpoints_on_exit": False,
-            "wandb_config": None,
         }
     )
-    apply_cluster(config, None)
-    return Experiment(**config)
+    apply_cluster(recipe, None)
+    return Experiment(**recipe)
 
 
-def _prepare_birm_logs(dataset):
+def _prepare_birm_logs(dataset, config=DEFAULT_CONFIG):
     # The source archive embeds the E-Prime logs one directory deeper than the
     # stock site loader expects. Read only the BIRM .edat2 log members.
-    destination = Path(dataset) / "prepare/BIRM/EPrime Output"
-    archive = (
-        Path(dataset) / "download/Raw and Processed data/Raw data/BIRM/EPrime Output.zip"
-    )
+    logs = json.loads(Path(config).read_text())["birmingham_logs"]
+    destination = Path(dataset) / logs["destination"]
+    archive = Path(dataset) / logs["archive"]
     destination.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(archive) as source:
         members = [member for member in source.infolist() if not member.is_dir()]
         names = [Path(member.filename) for member in members]
         if (
-            len(set(names)) != 40
-            or len(members) != 40
+            len(set(names)) != logs["expected_files"]
+            or len(members) != logs["expected_files"]
             or any(
-                name.parent != Path("EPrime Output") or name.suffix != ".edat2"
+                name.parent != Path(logs["member_directory"]) or name.suffix != ".edat2"
                 for name in names
             )
-            or sum(member.file_size for member in members) != 5632760
+            or sum(member.file_size for member in members) != logs["expected_bytes"]
         ):
             raise ValueError("Unexpected BIRM E-Prime log archive layout")
         if destination.is_dir():
@@ -89,14 +89,14 @@ def _prepare_birm_logs(dataset):
                     )
             return
         with TemporaryDirectory(dir=destination.parent) as temp:
-            logs = Path(temp) / "logs"
-            logs.mkdir()
+            prepared = Path(temp) / "logs"
+            prepared.mkdir()
             for member, name in zip(members, names, strict=True):
-                (logs / name.name).write_bytes(source.read(member))
-            logs.rename(destination)
+                (prepared / name.name).write_bytes(source.read(member))
+            prepared.rename(destination)
 
 
-def prepare(dataset, cache, output):
+def prepare(dataset, cache, output, config=DEFAULT_CONFIG):
     """Prepare reference events and per-split window identities.
 
     Parameters
@@ -108,8 +108,8 @@ def prepare(dataset, cache, output):
     """
     from ..language.prediction_export import window_table
 
-    experiment = build_word_experiment(dataset, cache, output)
-    _prepare_birm_logs(dataset)
+    experiment = build_word_experiment(dataset, cache, output, config=config)
+    _prepare_birm_logs(dataset, config)
     events = experiment.data.study.run()
     words = events[events.type.eq("Word")]
     if words.empty or words[["sequence_id", "split"]].isna().any().any():
@@ -122,7 +122,7 @@ def prepare(dataset, cache, output):
         window_table(loader.dataset).to_csv(root / f"{split}_windows.csv", index=True)
 
 
-def fit(dataset, cache, output, threads=4):
+def fit(dataset, cache, output, threads=4, config=DEFAULT_CONFIG):
     """Fit EEGNet and export best-checkpoint word predictions for a prepared split.
 
     Parameters
@@ -139,7 +139,9 @@ def fit(dataset, cache, output, threads=4):
 
     from ..language.prediction_export import fit_retrieval
 
-    experiment = build_word_experiment(dataset, cache, output, threads=threads)
+    experiment = build_word_experiment(
+        dataset, cache, output, threads=threads, config=config
+    )
     torch.set_num_threads(threads)
     pl.seed_everything(experiment.seed, workers=True)
     events = pd.read_pickle(Path(output) / "events.pkl")

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -11,17 +10,11 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 
+from ..language.fusion_context import opaque_query_id
 from ..language.fusion_metrics import equal_person, fuse, metrics
 from ..language.fusion_scoring import FrozenScorer
 from ..language.window_tables import history_table_path
 from .word_history_policy import ARMS, eligible, rollout, schedule
-
-_CONTRASTS = (
-    ("self_CN", "oracle_CN"),
-    ("shared_CN", "shared_C"),
-    ("self_CN", "self_C"),
-    ("nohistory_CN", "P"),
-)
 
 
 def _read(path):
@@ -73,6 +66,12 @@ class WordHistorySplit:
     """
 
     def __init__(self, config, split):
+        if "contrasts" in config:
+            self.contrasts = config["contrasts"]
+        else:
+            # Older settings predate configurable comparisons.
+            settings = Path(__file__).resolve().parents[2] / "settings/configs/nieuwland"
+            self.contrasts = _read(settings / "word_history.json")["contrasts"]
         paths = config["splits"][split]
         with history_table_path(paths, split).open(newline="") as stream:
             self.rows = list(csv.DictReader(stream))
@@ -133,10 +132,7 @@ class WordHistorySplit:
             raise ValueError("Invalid target columns in neural scores")
         if [self.candidates[i] for i in self.truth] != [r["text"] for r in self.rows]:
             raise ValueError("Words in the EEG window table disagree with target columns")
-        # Original oracle exports use these 24-character opaque event identifiers.
-        if self.oracle["query_id"].tolist() != [
-            hashlib.sha256(i.encode()).hexdigest()[:24] for i in ids
-        ]:
+        if self.oracle["query_id"].tolist() != [opaque_query_id(i) for i in ids]:
             raise ValueError(
                 "Oracle scores and EEG windows must have the same query IDs in the same order"
             )
@@ -247,7 +243,7 @@ class _Readout:
                 k: equal_person(v - self.values[b][k], subjects)
                 for k, v in self.values[a].items()
             }
-            for a, b in _CONTRASTS
+            for a, b in self.split.contrasts
         }
         nonempty, ongoing = history_counts
         return dict(

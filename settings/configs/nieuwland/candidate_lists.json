@@ -1,6 +1,8 @@
 {
   "output": "results/eeg/word/candidate_access",
   "candidate_count": 128,
+  "candidate_tie_order": "settings/configs/nieuwland/candidate_tie_order.txt",
+  "calibration_quantile": 0.95,
   "expected": {
     "train_rows": 406078,
     "val_rows": 57592,

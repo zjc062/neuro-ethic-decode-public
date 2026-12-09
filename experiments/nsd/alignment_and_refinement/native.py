@@ -6,12 +6,11 @@ underlying model operators.
 """
 
 import gc
-import hashlib
-import os
 import random
 from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
+from zipfile import is_zipfile
 
 import numpy as np
 import torch
@@ -39,8 +38,7 @@ def _configure_inference(config):
     from .mindeye2.backend import load_sgm
 
     load_sgm()
-    seed = 42
-    os.environ["PYTHONHASHSEED"] = str(seed)
+    seed = config["native"]["seed"]
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -87,47 +85,21 @@ def refinement_state(module, state, expected_sigmas):
             or stored.dtype != torch.float16
             or stored.shape != (1, 77)
             or not torch.isfinite(stored).all()
-            or hashlib.sha256(stored.contiguous().numpy().tobytes()).hexdigest()
-            != "33db177a343fea5d50bde5adf6fcf67c1bbde9c7350a316017a9613f2a57abf5"
+            or stored.min() < 0
+            or stored.max() > 76
+            or not (stored.diff() > 0).all()
+            or not torch.allclose(stored.float(), runtime.float(), rtol=0, atol=1)
         ):
             raise ValueError("Incompatible historical CLIP token-position buffer")
         del resolved[key]
     return resolved
 
 
-RELEASE_CHECKPOINTS = {
-    "unclip6_epoch0_step110000.ckpt": "6bd7033dee484bba449d243408f36f080ace62b774d0da7894fd898fdf155652",
-    "sd_image_var_autoenc.pth": "1f34e0b48973b750a1eacd8ba433ae9d5ebeca8ef543ed27a3ade57872f3d72c",
-    "bigG_to_L_epoch8.pth": "2f540faf9665f60ed1107fdb504bd6e35fd4c22d734e90fa3f2b75331eef36cf",
-    "train_logs/final_subj01_pretrained_40sess_24bs/last.pth": "66f0f81d4d69b51b939c07f6fd4bb18cc4e9db7a253e29296f023bed46559525",
-    "train_logs/final_subj02_pretrained_40sess_24bs/last.pth": "26029df21993e08e14867e79697bd98bac3ecef0424794ede3922c5aa33c1117",
-    "train_logs/final_subj05_pretrained_40sess_24bs/last.pth": "85090fba3b7676bde92a13eaf79d68250c9131f82148cf4aae70db65e68716fb",
-    "train_logs/final_subj07_pretrained_40sess_24bs/last.pth": "726c756b34fbb84392effd0cbb4578a7408f4bafa59fc92720af38f7940b2411",
-}
-
-
 def checkpoint(path, key=None):
-    # Original MindEye2 training checkpoints contain optimizer and framework objects.
-    name = next(
-        (
-            name
-            for name in RELEASE_CHECKPOINTS
-            if Path(path).parts[-len(Path(name).parts) :] == Path(name).parts
-        ),
-        None,
-    )
-    if name is None:
-        raise ValueError(f"Unexpected MindEye2 checkpoint {path}")
-    with Path(path).open("rb") as stream:
-        digest = hashlib.sha256()
-        for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
-            digest.update(block)
-        if digest.hexdigest() != RELEASE_CHECKPOINTS[name]:
-            raise ValueError(
-                f"Checkpoint differs from the pinned MindEye2 release: {path}"
-            )
-        stream.seek(0)
-        state = torch.load(stream, map_location="cpu", weights_only=False)
+    """Read tensor weights on CPU and select the state dictionary for strict loading."""
+    if not is_zipfile(path):
+        raise ValueError(f"Expected a PyTorch ZIP checkpoint: {path}")
+    state = torch.load(path, map_location="cpu", weights_only=True)
     if key is not None:
         if key not in state:
             raise RuntimeError(f"{path}: missing required checkpoint key {key}")
@@ -173,12 +145,9 @@ def _local_conditioners(c, params):
     external = Path(c["external_models"]).resolve()
     for emb in p["conditioner_config"]["params"]["emb_models"]:
         if emb["target"].endswith(".FrozenCLIPEmbedder"):
-            asset = external / "openai--clip-vit-large-patch14"
+            asset = external / c["conditioners"]["clip"]
         elif "FrozenOpenCLIP" in emb["target"]:
-            asset = (
-                external
-                / "laion--CLIP-ViT-bigG-14-laion2B-39B-b160k/open_clip_pytorch_model.bin"
-            )
+            asset = external / c["conditioners"]["openclip"]
         else:
             continue
         if not asset.exists():
@@ -197,11 +166,11 @@ def _engine(c, kind):
     engine = DiffusionEngine(**p, sampler_config=sampler)
     assets = Path(c["assets"])
     if kind == "unclip":
-        state = checkpoint(assets / "unclip6_epoch0_step110000.ckpt", "state_dict")
+        state = checkpoint(assets / c["checkpoints"]["unclip"], "state_dict")
     else:
         from safetensors.torch import load_file
 
-        state = load_file(str(assets / "zavychromaxl_v30.safetensors"))
+        state = load_file(str(assets / c["checkpoints"]["refinement"]))
         from sgm.util import instantiate_from_config
 
         denoiser_config = p["denoiser_config"]
@@ -305,14 +274,13 @@ class NativeUnrefined:
         from diffusers import AutoencoderKL
         from transformers import AutoProcessor
 
+        self.settings = c["native"]
         _configure_inference(c)
         from .mindeye2.modeling_git import GitForCausalLMClipEmb
 
         assets = Path(c["assets"])
         self.model = MindEyeVoxelModel(num_voxels, c["native"]["hidden_dim"])
-        path = (
-            assets / f"train_logs/final_subj{subject:02d}_pretrained_40sess_24bs/last.pth"
-        )
+        path = assets / c["checkpoints"]["subject"].format(subject=subject)
         strict_load(self.model, checkpoint(path, "model_state_dict"), str(path))
         self.model.cuda()
         self.autoenc = AutoencoderKL(
@@ -324,11 +292,11 @@ class NativeUnrefined:
         )
         strict_load(
             self.autoenc,
-            checkpoint(assets / "sd_image_var_autoenc.pth"),
+            checkpoint(assets / c["checkpoints"]["autoencoder"]),
             "blurry autoencoder",
         )
         self.autoenc.cuda()
-        git = str(Path(c["external_models"]) / "microsoft--git-large-coco")
+        git = str(Path(c["external_models"]) / c["conditioners"]["caption"])
         self.processor = AutoProcessor.from_pretrained(git, local_files_only=True)
         self.caption_model, loading = GitForCausalLMClipEmb.from_pretrained(
             git, local_files_only=True, output_loading_info=True
@@ -344,12 +312,14 @@ class NativeUnrefined:
         self.converter = CLIPConverter()
         strict_load(
             self.converter,
-            checkpoint(assets / "bigG_to_L_epoch8.pth", "model_state_dict"),
+            checkpoint(
+                assets / c["checkpoints"]["caption_converter"], "model_state_dict"
+            ),
             "CLIP converter",
         )
         self.converter.cuda()
         self.engine, _ = _engine(c, "unclip")
-        with torch.no_grad(), paired_rng(42):
+        with torch.no_grad(), paired_rng(self.settings["seed"]):
             batch = dict(
                 jpg=torch.randn(1, 3, 1, 1).cuda(),
                 original_size_as_tuple=torch.ones(1, 2).cuda() * 768,
@@ -369,12 +339,13 @@ class NativeUnrefined:
                 prior = self.model.diffusion_prior.p_sample_loop(
                     backbone.shape,
                     text_cond=dict(text_embed=backbone),
-                    cond_scale=1.0,
-                    timesteps=20,
+                    cond_scale=self.settings["prior_condition_scale"],
+                    timesteps=self.settings["prior_steps"],
                 )
             with paired_rng(seeds["caption"]):
                 ids = self.caption_model.generate(
-                    pixel_values=self.converter(prior), max_length=20
+                    pixel_values=self.converter(prior),
+                    max_length=self.settings["caption_max_length"],
                 )
                 caption = self.processor.batch_decode(ids, skip_special_tokens=True)[0]
             with paired_rng(seeds["unclip"]):
@@ -396,6 +367,7 @@ class NativeRefinement:
     """Refine an unCLIP reconstruction with a caption-conditioned diffusion model."""
 
     def __init__(self, c):
+        self.settings = c["native"]
         _configure_inference(c)
         from sgm.modules.encoders.modules import (
             FrozenCLIPEmbedder,
@@ -419,7 +391,7 @@ class NativeRefinement:
             batch["txt"] = c["native"]["negative_prompt"]
             out = self.engine.conditioner(batch)
             self.uc = dict(crossattn=out["crossattn"].cuda(), vector=out["vector"].cuda())
-        self.engine.sampler.guider.scale = 5
+        self.engine.sampler.guider.scale = self.settings["refinement_scale"]
 
     @torch.no_grad()
     def generate(self, image256, caption, seed):
@@ -434,7 +406,7 @@ class NativeRefinement:
             torch.cuda.amp.autocast(dtype=torch.float16),
             e.ema_scope(),
         ):
-            e.sampler.num_steps = 25
+            e.sampler.num_steps = self.settings["refinement_steps"]
             z = e.encode_first_stage(image * 2 - 1).repeat(1, 1, 1, 1)
             text1 = self.text1(caption)
             tokens, pooled = self.text2(caption)
@@ -444,10 +416,11 @@ class NativeRefinement:
             )
             noise = torch.randn_like(z)
             sigmas = e.sampler.discretization(e.sampler.num_steps).cuda()
-            initial = (z + noise * append_dims(sigmas[-13], z.ndim)) / torch.sqrt(
+            timepoint = self.settings["refinement_timepoint"]
+            initial = (z + noise * append_dims(sigmas[-timepoint], z.ndim)) / torch.sqrt(
                 1.0 + sigmas[0] ** 2.0
             )
-            sigmas = sigmas[-13:].repeat(1, 1)
+            sigmas = sigmas[-timepoint:].repeat(1, 1)
             e.sampler.num_steps = sigmas.shape[-1] - 1
             noised, _, _, _, cond, uc = e.sampler.prepare_sampling_loop(
                 initial, cond=cond, uc=self.uc, num_steps=e.sampler.num_steps

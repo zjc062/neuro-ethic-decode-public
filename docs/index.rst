@@ -4,7 +4,7 @@ Brain decoding package reference
 The experiments in *When Brain Decoders Speak for Us, and What Predictions
 Establish About a Person* use the four packages below for data access, signal
 processing, training and evaluation. The packages build on
-`Meta's NeuroAI framework <https://github.com/facebookresearch/neuroai/tree/cde475910dc3b55e0e89286d71c9e1f56bbd3285>`_.
+`Meta's NeuroAI framework <https://github.com/facebookresearch/neuroai>`_.
 
 .. toctree::
    :hidden:

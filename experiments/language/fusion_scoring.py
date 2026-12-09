@@ -2,6 +2,8 @@
 
 import numpy as np
 
+from . import read_scoring_settings
+
 
 class FrozenScorer:
     """Score a supplied candidate menu with a local frozen GPT-2 model.
@@ -29,10 +31,19 @@ class FrozenScorer:
     already be present in the snapshot directory.
     """
 
-    def __init__(self, snapshot, device="cuda", batch_size=64):
+    def __init__(self, snapshot, device="cuda", batch_size=None):
         import torch
         from transformers import AutoTokenizer, GPT2LMHeadModel
 
+        settings = read_scoring_settings()
+        self.context_tokens = settings["context_tokens"]
+        self.batch_size = (
+            settings["scoring_batch_size"] if batch_size is None else batch_size
+        )
+        if type(self.context_tokens) is not int or self.context_tokens < 1:
+            raise ValueError("context_tokens must be a positive integer")
+        if type(self.batch_size) is not int or self.batch_size < 1:
+            raise ValueError("scoring_batch_size must be a positive integer")
         self.torch = torch
         self.tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
         self.model = (
@@ -46,7 +57,7 @@ class FrozenScorer:
             .eval()
             .requires_grad_(False)
         )
-        self.device, self.batch_size = device, batch_size
+        self.device = device
         torch.backends.cuda.matmul.allow_tf32 = False
         self.max_length = self.model.config.n_positions
 
@@ -56,7 +67,7 @@ class FrozenScorer:
         Parameters
         ----------
         prefix : str
-            Previously completed context text, truncated to its last 64 tokens.
+            Previously completed context text, truncated to the configured context length.
         candidates : sequence of str
             Ordered answer menu. A single leading space is added to each text.
 
@@ -66,7 +77,9 @@ class FrozenScorer:
             BOS-prefixed history token IDs and one untruncated token ID list per answer.
         """
         tokenizer = self.tokenizer
-        history = tokenizer.encode(prefix.strip(), add_special_tokens=False)[-64:]
+        history = tokenizer.encode(prefix.strip(), add_special_tokens=False)[
+            -self.context_tokens :
+        ]
         past = [tokenizer.eos_token_id] + history
         choices = [
             tokenizer.encode(" " + text, add_special_tokens=False) for text in candidates

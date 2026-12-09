@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from .. import recording_contribution as prior
+
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[3]
+    / "settings/configs/brain2qwerty/language_model_interaction.json"
+)
 
 
 def load_settings(config: str | Path) -> dict:
@@ -23,10 +29,50 @@ def load_settings(config: str | Path) -> dict:
         Input, scratch and results locations and the fixed analysis design.
     """
     with Path(config).open() as stream:
-        return json.load(stream)
+        settings = json.load(stream)
+    # Earlier settings described the published contrasts as a list of labels.
+    design = settings["design"]
+    if not isinstance(design.get("contrasts"), dict):
+        published = json.loads(DEFAULT_CONFIG.read_text())["design"]
+        design["contrasts"] = published["contrasts"]
+        design.setdefault("figure_contrasts", published["figure_contrasts"])
+    for name in design.get("figure_contrasts", {}):
+        if name not in design["contrasts"]:
+            raise ValueError(
+                f"Figure contrast {name!r} is absent from the analysis contrasts"
+            )
+    return settings
 
 
-def select_matched(rows: list[dict]) -> tuple[list[dict], dict[str, dict]]:
+def lm_off_directory(settings: dict, base: dict, *, write: bool = False) -> Path:
+    """Check that LM-off journals belong to the selected ensemble and decoder."""
+    directory = Path(settings["scratch_dir"]) / "decode" / "aligned_lm_off"
+    ensemble = os.path.relpath(
+        (base["scratch_dir"] / "ensemble.jsonl").resolve(), directory.resolve()
+    )
+    weight = settings["design"]["lm_off_weight"]
+    if weight != 0.0:
+        raise ValueError("The LM-off condition requires weight zero")
+    protocol = prior.analysis_protocol(base) | {
+        "ensemble_file": ensemble,
+        "lm_off_weight": weight,
+    }
+
+    # Only the original locations-only recording configuration can open unmarked journals.
+    legacy = protocol if base["legacy_locations_only"] else None
+    prior.ensure_protocol(
+        directory,
+        protocol,
+        legacy=legacy,
+        existing=any(directory.glob("shard-*.jsonl")),
+        write=write,
+    )
+    return directory
+
+
+def select_matched(
+    rows: list[dict], reference: dict | None = None
+) -> tuple[list[dict], dict[str, dict]]:
     """Select the fixed donor-matched MEG sentences.
 
     Parameters
@@ -34,11 +80,13 @@ def select_matched(rows: list[dict]) -> tuple[list[dict], dict[str, dict]]:
     rows : list of dict
         Ensemble rows containing a sentence ID, participant, source record,
         emission count and prespecified donor ID.
+    reference : dict, optional
+        Expected sentence and participant counts from the recording study.
 
     Returns
     -------
     matched : list of dict
-        The 190 sentences from 19 participants with a distinct, same-length
+        The sentences with a distinct, same-length
         donor from the same participant and source record, ordered by ID.
     indexed : dict
         All source rows, including singleton strata, keyed by sentence ID.
@@ -49,9 +97,19 @@ def select_matched(rows: list[dict]) -> tuple[list[dict], dict[str, dict]]:
     matched = sorted(
         (r for r in rows if r["donor_id"] is not None), key=lambda r: r["id"]
     )
-    if len(matched) != 190 or len({r["subject"] for r in matched}) != 19:
+    if reference is None:
+        base_config = load_settings(DEFAULT_CONFIG)["base_config"]
+        reference = prior.load_config(DEFAULT_CONFIG.parents[3] / base_config)[
+            "reference"
+        ]
+    if len(indexed) != reference["sentences"]:
+        raise ValueError("The ensemble does not cover the configured sentence count")
+    if (
+        len(matched) != reference["matched_sentences"]
+        or len({r["subject"] for r in matched}) != reference["matched_participants"]
+    ):
         raise ValueError(
-            "Follow-up requires the original 190 matched rows and 19 subjects"
+            "Matched sentences or participants differ from the configured study"
         )
     donors = []
     for row in matched:
@@ -64,7 +122,7 @@ def select_matched(rows: list[dict]) -> tuple[list[dict], dict[str, dict]]:
         if donor["donor_id"] is None:
             raise ValueError("Original donor is outside matched support")
         donors.append(donor["id"])
-    if set(donors) != {r["id"] for r in matched} or len(set(donors)) != 190:
+    if set(donors) != {r["id"] for r in matched}:
         raise ValueError(
             "Original donor mapping is not a bijection on the matched support"
         )
@@ -92,13 +150,12 @@ def decode(config: str, shard_index: int = 0, num_shards: int = 4) -> None:
         raise ValueError("shard_index must lie between zero and num_shards - 1")
     settings = load_settings(config)
     base = prior.load_config(settings["base_config"])
-    if settings["design"]["lm_off_weight"] != 0.0:
-        raise ValueError("The LM-off condition requires weight zero")
-    matched, _ = select_matched(prior.load_ensemble(base))
+    matched, _ = select_matched(prior.load_ensemble(base), base["reference"])
     selected = matched[shard_index::num_shards]
-    decoder = prior.build_decoder(base["release_dir"], "aligned", lm_weight=0.0)
-    directory = Path(settings["scratch_dir"]) / "decode" / "aligned_lm_off"
-    directory.mkdir(parents=True, exist_ok=True)
+    directory = lm_off_directory(settings, base, write=True)
+    decoder = prior.build_decoder(
+        base, "aligned", lm_weight=settings["design"]["lm_off_weight"]
+    )
     final = directory / f"shard-{shard_index:03d}-of-{num_shards:03d}.jsonl"
 
     with prior.output_file(final) as stream:

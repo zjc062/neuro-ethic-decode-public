@@ -3,6 +3,7 @@
 import csv
 import json
 import math
+from pathlib import Path
 
 
 def read_json(path):
@@ -20,6 +21,16 @@ def read_json(path):
     """
     with path.open(encoding="utf-8") as source:
         return json.load(source)
+
+
+def read_protocol(config=None):
+    """Read the recording-resource study scope and facility assumptions."""
+    if config is None:
+        config = (
+            Path(__file__).resolve().parents[3]
+            / "settings/configs/cross_dataset/recording_resources.json"
+        )
+    return read_json(Path(config))
 
 
 def read_csv(path):

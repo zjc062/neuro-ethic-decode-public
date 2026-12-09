@@ -1,0 +1,7 @@
+{
+  "fold_trials": {"1": [2, 1], "2": [0, 4], "3": [0, 1], "4": [0, 1], "7": [0, 1], "10": [0, 1]},
+  "tasks": ["word_part_speech", "speech"],
+  "profile_fold": {"subject": 1, "trial": 2},
+  "sample_order_seed": 33,
+  "model": {"solver": "lbfgs", "C": 1.0, "max_iter": 10000, "tol": 0.001, "random_state": 33}
+}

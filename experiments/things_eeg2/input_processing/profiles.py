@@ -1,7 +1,6 @@
 """Time the native preprocessing checks on participant 1's training recordings."""
 
 import json
-from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -11,41 +10,33 @@ import pandas as pd
 
 from .. import trials_path
 from ..retrieval import support_overlap
+from . import DEFAULT_CONFIG, load_config
 from .experiment import _extract, _fit_arms, _read_queries
 
 
-def _probe_rows(records, throughput):
-    allowed = records.loc[
-        (records.split == "train") & (records.fit_eligible | records.used_development)
-    ]
-    chosen = set()
-    for _, group in allowed.groupby("source", sort=True):
-        if throughput:
-            pools = [(group[group.fit_eligible], 1024)]
-            label = "throughput-only"
-        else:
-            pools = [(group[group.fit_eligible], 8), (group[group.used_development], 8)]
-            label = "raw-parity"
-            ordered = group.sort_values("onset_sample")
-            chosen.update(ordered.epoch_row.iloc[[0, -1]])
-        for pool, count in pools:
-            if len(pool) < count:
-                raise ValueError(
-                    "There are too few eligible trials for the preprocessing probe"
-                )
-            ranked = sorted(
-                pool.itertuples(),
-                key=lambda row: sha256(f"33|{label}|{row.query_id}".encode()).hexdigest(),
-            )
-            chosen.update(row.epoch_row for row in ranked[:count])
-    if throughput and len(chosen) != 4096:
+def _probe_rows(records, throughput, trial_table):
+    """Locate the published probe trials in the participant's prepared trial table."""
+    trials = pd.read_csv(trial_table)
+    keys = ["subject", "session", "onset_sample"]
+    membership = trials["throughput" if throughput else "parity"]
+    if not membership.isin((0, 1)).all() or trials.duplicated(keys).any():
+        raise ValueError("Invalid membership or duplicate event in the probe trial table")
+    chosen = trials.loc[membership == 1, keys]
+    eligible = records.fit_eligible
+    if not throughput:
+        eligible = eligible | records.used_development
+    available = records.loc[(records.split == "train") & eligible, [*keys, "epoch_row"]]
+    matched = chosen.merge(available, on=keys, how="left", validate="one_to_one")
+    if matched.empty or matched.epoch_row.isna().any():
         raise ValueError(
-            "The throughput probe requires 1024 distinct fitting trials per source"
+            "Profiling requires every selected trial to be present and eligible"
         )
-    return np.asarray(sorted(chosen), dtype=int)
+    return np.sort(matched.epoch_row.to_numpy(dtype=int))
 
 
-def profile(dataset, reference, clip_features, output, throughput=False):
+def profile(
+    dataset, reference, clip_features, output, throughput=False, config=DEFAULT_CONFIG
+):
     """Measure the participant-1 waveform probe or the larger FIT throughput probe.
 
     Parameters
@@ -60,21 +51,25 @@ def profile(dataset, reference, clip_features, output, throughput=False):
         Destination for chunk timings, trial identities and reconstruction checks.
     throughput : bool
         Use 4096 selected FIT trials. The smaller first probe includes development
-        trials and reproduces all five native ridge fits against the saved reference.
+        trials and reproduces the native ridge fits against the saved reference.
+    config : str or pathlib.Path
+        Settings for the probe participant, trial selections, filter and ridge grid.
 
     Returns
     -------
     dict
         Selected rows and measured loading and waveform-transform times in seconds.
     """
-    folder = Path(reference) / "sub-01"
+    settings = load_config(config)
+    subject = settings["profile_subject"]
+    folder = Path(reference) / f"sub-{subject:02d}"
     records = pd.read_csv(trials_path(folder))
     prepared = json.loads((folder / "prepared.json").read_text())
-    if set(records.subject) != {1} or not np.array_equal(
+    if set(records.subject) != {subject} or not np.array_equal(
         records.epoch_row, np.arange(len(records))
     ):
         raise ValueError(
-            "The preprocessing probe requires the trials for participant 1 in epoch order"
+            f"The preprocessing probe requires the trials for participant {subject} in epoch order"
         )
     fit = records[records.fit_eligible]
     dev = records[records.used_development]
@@ -84,7 +79,7 @@ def profile(dataset, reference, clip_features, output, throughput=False):
         or support_overlap(dev, cal).any()
     ):
         raise ValueError("FIT, DEV and calibration windows overlap")
-    selected = _probe_rows(records, throughput)
+    selected = _probe_rows(records, throughput, settings["profile_trials"])
     name = "throughput" if throughput else "profile"
     out = Path(output)
     out.mkdir(exist_ok=True, parents=True)
@@ -98,12 +93,13 @@ def profile(dataset, reference, clip_features, output, throughput=False):
             selected,
             Path(dataset),
             prepared["channels"],
-            1,
+            subject,
             folder,
+            filter_settings=settings["antialias_filter"],
             timings=chunks,
         )
         report = {
-            "subject": 1,
+            "subject": subject,
             "query_ids": records.iloc[rows].query_id.tolist(),
             "query_count": len(rows),
             "chunks": chunks,
@@ -130,7 +126,7 @@ def profile(dataset, reference, clip_features, output, throughput=False):
                 points,
                 images,
                 records,
-                (1, 10, 100, 1000, 10000),
+                settings["ridge_alphas"],
                 temp,
                 frozen,
                 folder,

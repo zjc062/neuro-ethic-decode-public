@@ -161,7 +161,10 @@ def _split_readout(
     start = time.monotonic()
     meg = meg_events(segments[0])
     windows = torch.stack(
-        [xp.data.neuro(meg, start=t - 0.2, duration=0.5) for t in times]
+        [
+            xp.data.neuro(meg, start=t + xp.data.start, duration=xp.data.duration)
+            for t in times
+        ]
     )
     windows = windows.to(device)
     ids = batch.data["subject_id"]
@@ -218,11 +221,11 @@ def profile_readout(
     """
     import torch
 
-    from .grid import native_data
+    from .grid import load_grid_settings, native_data
 
     started = time.monotonic()
     cfg = json.loads(Path(config).read_text())
-    grid_cfg = json.loads(Path(cfg["grid_config"]).read_text())
+    grid_cfg = load_grid_settings(cfg["grid_config"])
     support_path = existing_path(
         Path(grid_cfg["output"]) / "grid_times_and_events.json", "support_manifest.json"
     )

@@ -28,3 +28,21 @@ def test_held_out_scores_use_strict_calibration_cutoff(tmp_path):
     report = evaluate(calibration, test)
     assert report["threshold"] == 0.5
     assert report["test"]["absent_accepted_n"] == 1
+
+
+def test_scoring_uses_configured_gallery_and_calibration_rate(tmp_path):
+    config = tmp_path / "scoring.json"
+    config.write_text('{"gallery_size": 4, "calibration_absent_far": 0.5}')
+    scores = np.zeros((4, 4))
+    scores[:, 1] = [0, 1, 2, 3]
+    for split in ("calibration", "test"):
+        np.savez(
+            tmp_path / f"{split}.npz",
+            full_scores=scores,
+            target=[0] * 4,
+            omitted_foil=[1] * 4,
+        )
+
+    report = evaluate(tmp_path / "calibration.npz", tmp_path / "test.npz", config=config)
+    assert report["threshold"] == 2
+    assert report["test"]["absent_accepted_n"] == 1

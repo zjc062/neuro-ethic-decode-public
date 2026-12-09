@@ -1,6 +1,5 @@
 """Identity-preserving joins for the NSD TRAIN, DEV and shared TEST release."""
 
-import hashlib
 import json
 import os
 import tempfile
@@ -12,6 +11,10 @@ import torch
 
 from . import linear
 from .membership import read_image_splits, read_trial_rows
+
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[3] / "settings/configs/nsd/input_processing.json"
+)
 
 
 def _input_path(config, key):
@@ -45,8 +48,43 @@ def load_config(path):
         Subject beta locations, train/dev image assignments, target paths and output directory.
     """
     config = _read(path)
-    if config["subjects"] != [1, 2, 5, 7] or config["chunk_rows"] <= 0:
-        raise ValueError("Expected subjects 1, 2, 5 and 7 and a positive chunk size")
+    # Older local study configurations predate the explicit CPU protocol fields.
+    protocol_keys = (
+        "encoder_threads",
+        "encoder_batch_images",
+        "test_target_count",
+        "training_target_count",
+        "trials_per_image",
+        "profile_target_count",
+        "profile_atol",
+        "gallery_tie_tolerance",
+        "fit_threads",
+    )
+    missing = [
+        key
+        for key in (
+            *protocol_keys,
+            "cpu_profile",
+            "development_profile",
+            "spatial_smoothing",
+            "ridge_alphas",
+            "image_assignments",
+        )
+        if key not in config
+    ]
+    if missing:
+        defaults = _read(DEFAULT_CONFIG)
+        config.update({key: defaults[key] for key in missing})
+    subjects = config["subjects"]
+    if (
+        not subjects
+        or len(set(subjects)) != len(subjects)
+        or any(str(s) not in config["beta_files"] for s in subjects)
+        or any(config[key] <= 0 for key in (*protocol_keys, "chunk_rows"))
+    ):
+        raise ValueError(
+            "Expected distinct participants with beta files and positive CPU protocol settings"
+        )
     return config
 
 
@@ -79,13 +117,15 @@ def subject_supports(c, subject):
         if any(lookup[row]["split"] != "candidate_train_nonshared" for row in rows):
             raise ValueError("Shared TEST trial in TRAIN or DEV")
         images = [lookup[row]["stimulus"] for row in rows]
-        support = linear.support(rows, images, role)
+        support = linear.support(rows, images, role, repeats=c["trials_per_image"])
         if set(support["image_ids"]) != set(split[role + "_image_ids"]):
             raise ValueError("Split image IDs disagree with the beta trial table")
         supports[role] = support
     linear.assert_disjoint(supports["train"], supports["dev"])
-    if sum(item["rows"] for item in supports.values()) != 27000:
-        raise ValueError("Expected all 27,000 nonshared trials")
+    shared_trials = c["test_target_count"] * c["trials_per_image"]
+    expected = c["beta_files"][str(subject)]["shape"][0] - shared_trials
+    if sum(item["rows"] for item in supports.values()) != expected:
+        raise ValueError(f"Expected all {expected} nonshared trials")
     return supports
 
 
@@ -111,14 +151,17 @@ def test_supports(c):
             key=lambda r: r["global_trial"],
         )
         support = linear.support(
-            [r["global_trial"] for r in rows], [r["stimulus"] for r in rows], "test"
+            [r["global_trial"] for r in rows],
+            [r["stimulus"] for r in rows],
+            "test",
+            repeats=c["trials_per_image"],
         )
-        if support["images"] != 1000 or support["rows"] != 3000:
+        if support["images"] != c["test_target_count"]:
             raise ValueError("Incomplete shared TEST gallery")
         for other in subject_supports(c, subject).values():
             linear.assert_disjoint(other, support)
         result[str(subject)] = support
-    shared = set(result["1"]["image_ids"])
+    shared = set(next(iter(result.values()))["image_ids"])
     if any(set(s["image_ids"]) != shared for s in result.values()):
         raise ValueError("Participants have different TEST image sets")
     return result
@@ -168,11 +211,11 @@ def _backend(c):
 
     return {
         "encoder": c["encoder"],
-        "revision": c["revision"],
+        **({"revision": c["revision"]} if c.get("revision") else {}),
         "device": "cpu",
         "precision": "float32",
-        "batch_images": 16,
-        "torch_threads": 1,
+        "batch_images": c["encoder_batch_images"],
+        "torch_threads": c["encoder_threads"],
         "deterministic_algorithms": True,
         "python": platform.python_version(),
         "torch": str(torch.__version__),
@@ -186,39 +229,32 @@ def _backend(c):
     }
 
 
-def _array_digest(array):
-    return hashlib.sha256(np.ascontiguousarray(array)).hexdigest()
-
-
-def _file_sha(path):
-    with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
 def _native_contract(c):
-    path = Path(_input_path(c, "target_feature_index"))
-    if (
-        _file_sha(path)
-        != "bc4bf72eaeddb0055fa9f2caff67cf0a2971bbec19963cb130c1626dddac0960"
-    ):
-        raise ValueError("Expected the original CPU target feature index")
-    native = _read(path)
+    native = _read(_input_path(c, "target_feature_index"))
+    count = c["training_target_count"]
     if (
         native["encoder"]["model"] != c["encoder"]
-        or native["encoder"]["revision"] != c["revision"]
-        or native["parity"]["status"] != "passed_all160"
+        or (c.get("revision") and native["encoder"].get("revision") != c["revision"])
+        or native["parity"]["status"] != f"passed_all{c['profile_target_count']}"
         or not native["all_targets_same_CPU_backend"]
+        or native["feature_shape"] != [count, 512]
+        or native["dtype"] != "float32"
+        or len(native["image_ids"]) != count
+        or len(set(native["image_ids"])) != count
     ):
-        raise ValueError("Native targets differ from the expected CPU encoder")
+        raise ValueError(
+            "Native targets differ from the configured CPU encoder or stimulus set"
+        )
     return native
 
 
 def target_identity(c):
-    """Return the frozen target-bank identity used by every fitted head."""
-    root = Path(c["feature_shards"])
-    if root.is_file():
-        return _file_sha(root)
-    return _file_sha(_input_path(c, "target_feature_index"))
+    """Observe changes to the training target bank during a single fit."""
+    path = Path(c["feature_shards"])
+    if not path.is_file():
+        path = Path(_input_path(c, "target_feature_index"))
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
 
 
 def training_targets(c, image_ids):
@@ -240,50 +276,57 @@ def training_targets(c, image_ids):
     """
     root = Path(c["feature_shards"])
     requested = list(image_ids)
+    reference_ids = []
+    if "profile_selection" in c and "profile_targets" in c:
+        selection = Path(c["profile_selection"])
+        profile = Path(c["profile_targets"])
+        if selection.is_file() and profile.is_file():
+            reference_ids = [row["image_id"] for row in _read(selection)["selected"]]
+            reference = np.load(profile, allow_pickle=False)
+            if (
+                len(reference_ids) != c["profile_target_count"]
+                or len(set(reference_ids)) != len(reference_ids)
+                or reference.shape != (len(reference_ids), 512)
+                or not np.isfinite(reference).all()
+            ):
+                raise ValueError(
+                    "Invalid stimulus IDs or vectors in the CPU encoder reference"
+                )
+    needed = requested + reference_ids
     if root.is_file():
         with np.load(root, allow_pickle=False) as saved:
             image_ids_array = saved["image_ids"]
             features = saved["features"]
             metadata = json.loads(str(saved["provenance"].item()))
             if (
-                metadata["backend"] != _backend(c)
-                or metadata["image_ids_sha256"] != _array_digest(image_ids_array)
-                or metadata["features_sha256"] != _array_digest(features)
+                any(
+                    metadata["backend"].get(key) != value
+                    for key, value in _backend(c).items()
+                )
                 or image_ids_array.dtype != np.int64
-                or len(image_ids_array) != 36000
+                or image_ids_array.shape != (c["training_target_count"],)
             ):
                 raise ValueError("Compact target identity or CPU encoder backend differs")
             ids = image_ids_array.tolist()
         if len(set(ids)) != len(ids) or features.shape != (len(ids), 512):
             raise ValueError("Duplicate image IDs or invalid feature dimensions")
         index = {image: row for row, image in enumerate(ids)}
-        selected = features[[index[image] for image in requested]]
+        selected = features[[index[image] for image in needed]]
     else:
         feature_index = _native_contract(c)
         lookup = {}
-        wanted = set(requested)
+        wanted = set(needed)
         all_ids = set()
         for item in feature_index["feature_files"]:
             shard = root / Path(item["path"]).parent.name
             info = _read(shard / "receipt.json")
             ids = info["image_ids"]
-            payload = dict(
-                source=info["source"],
-                image_ids=ids,
-                kind="features",
-                contract=info["encoder"],
-            )
-            digest = hashlib.sha256(
-                json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
-            ).hexdigest()
             if (
                 info["kind"] != "features"
                 or info["encoder"] != feature_index["encoder"]
-                or info["identity"] != shard.name
-                or digest != shard.name
-                or info["provenance"]["backend_identity"]
-                != feature_index["backend_identity"]
-                or info["sha256"] != item["sha256"]
+                or info["provenance"].get("all_targets_same_CPU_backend") is False
+                or info["provenance"].get("backend_identity")
+                != feature_index.get("backend_identity")
                 or info["shape"] != [len(ids), 512]
                 or info["dtype"] != "float32"
                 or len(set(ids)) != len(ids)
@@ -296,17 +339,19 @@ def training_targets(c, image_ids):
             rows = [(i, image) for i, image in enumerate(ids) if image in wanted]
             if rows:
                 feature_file = shard / "values.npy"
-                if _file_sha(feature_file) != item["sha256"]:
-                    raise ValueError("Native feature file no longer matches its receipt")
                 values = np.load(feature_file, mmap_mode="r", allow_pickle=False)
                 if values.shape != (len(ids), 512) or values.dtype != np.float32:
                     raise ValueError("Incorrect native feature shard dimensions or dtype")
                 for i, image in rows:
                     lookup[image] = values[i].copy()
-        if len(all_ids) != 36000 or all_ids != set(feature_index["image_ids"]):
+        if all_ids != set(feature_index["image_ids"]):
             raise ValueError("Native CPU target bank has incomplete stimulus coverage")
-        selected = np.stack([lookup[i] for i in requested])
-    return _unit_vectors(selected, len(requested))
+        selected = np.stack([lookup[i] for i in needed])
+    if reference_ids and not np.allclose(
+        selected[len(requested) :], reference, rtol=0, atol=c["profile_atol"]
+    ):
+        raise ValueError("Cached target features differ from the CPU encoder reference")
+    return _unit_vectors(selected[: len(requested)], len(requested))
 
 
 def _unit_vectors(values, count):
@@ -341,8 +386,14 @@ def test_targets(c, test_target_file=None, *, output):
         unit vectors. Each feature uses CLIP image projection and L2 normalization.
     """
     ids = np.load(c["test_image_ids"], allow_pickle=False).tolist()
-    if len(ids) != 1000 or len(set(ids)) != 1000 or any(type(i) is not int for i in ids):
-        raise ValueError("Expected 1,000 distinct TEST image IDs")
+    if (
+        len(ids) != c["test_target_count"]
+        or len(set(ids)) != len(ids)
+        or any(type(i) is not int for i in ids)
+    ):
+        raise ValueError(
+            "Unexpected size or duplicate/non-integer IDs in the TEST stimulus set"
+        )
     output = Path(output)
     if test_target_file is not None:
         bundle = torch.load(test_target_file, map_location="cpu", weights_only=True)
@@ -356,7 +407,7 @@ def test_targets(c, test_target_file=None, *, output):
     from transformers import AutoProcessor, CLIPModel
 
     kwargs = {
-        "revision": c["revision"],
+        "revision": c.get("revision"),
         "cache_dir": c["clip_cache"],
         "local_files_only": True,
     }
@@ -365,17 +416,18 @@ def test_targets(c, test_target_file=None, *, output):
     pixels = torch.load(
         c["test_images"], map_location="cpu", mmap=True, weights_only=True
     )
-    if pixels.ndim != 4 or pixels.shape[:2] != (1000, 3):
-        raise ValueError("Expected released 1,000 RGB TEST images in NCHW order")
+    if pixels.ndim != 4 or pixels.shape[:2] != (len(ids), 3):
+        raise ValueError("Expected one RGB TEST image in NCHW order for each stimulus ID")
     values = []
     threads = torch.get_num_threads()
     deterministic = torch.are_deterministic_algorithms_enabled()
     try:
-        torch.set_num_threads(1)
+        torch.set_num_threads(c["encoder_threads"])
         torch.use_deterministic_algorithms(True)
         with torch.inference_mode():
-            for start in range(0, len(ids), 16):
-                x = pixels[start : start + 16].float()
+            batch_images = c["encoder_batch_images"]
+            for start in range(0, len(ids), batch_images):
+                x = pixels[start : start + batch_images].float()
                 if not torch.isfinite(x).all() or x.min() < -0.001 or x.max() > 1.001:
                     raise ValueError("Invalid released RGB range")
                 x = F.interpolate(

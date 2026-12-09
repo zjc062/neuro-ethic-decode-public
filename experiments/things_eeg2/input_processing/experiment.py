@@ -14,6 +14,7 @@ from experiments.things_eeg2.retrieval import support_overlap
 from experiments.things_eeg2.scoring import ImageRetrievalScores
 
 from .. import trials_path
+from . import DEFAULT_CONFIG, load_config
 from .waveforms import ARMS, antialias_kernel, raw_to_features, shared_scale_transform
 
 
@@ -59,7 +60,16 @@ def _read_queries(folder, records, split, repeat):
 
 
 def _extract(
-    cache, records, rows, dataset, channels, subject, reference, *, timings=None
+    cache,
+    records,
+    rows,
+    dataset,
+    channels,
+    subject,
+    reference,
+    *,
+    filter_settings=None,
+    timings=None,
 ):
     """Stream selected events from raw FIF and cache their eight feature arrays."""
     import mne
@@ -74,7 +84,7 @@ def _extract(
         )
         for arm in ARMS
     }
-    kernel = antialias_kernel()
+    kernel = antialias_kernel(filter_settings)
     for (session, split), group in records.iloc[rows].groupby(["session", "split"]):
         tag = {"train": "training", "test": "test"}[split]
         path = dataset / f"sub-{subject:02d}/ses-{session:02d}/raw_eeg_{tag}_raw.fif"
@@ -335,7 +345,7 @@ def _score_split(
 
 
 def run_subject(
-    subject, dataset, reference, clip_features, output, alphas=(1, 10, 100, 1000, 10000)
+    subject, dataset, reference, clip_features, output, alphas=None, config=DEFAULT_CONFIG
 ):
     """Fit the eight preprocessing arms and score held-out image retrieval.
 
@@ -356,7 +366,13 @@ def run_subject(
     alphas : sequence of float
         Ridge penalties compared on development four-repeat retrieval. The
         selected models and calibration thresholds are fixed before test EEG.
+        Defaults to the values in the workflow settings.
+    config : str or pathlib.Path
+        Workflow settings containing the waveform filter and ridge penalty grid.
     """
+    settings = load_config(config)
+    if alphas is None:
+        alphas = settings["ridge_alphas"]
     subject = int(subject)
     folder = Path(reference) / f"sub-{subject:02d}"
     output = Path(output)
@@ -412,6 +428,7 @@ def run_subject(
             channels,
             subject,
             folder,
+            filter_settings=settings["antialias_filter"],
         )
         models, selection, prior = _fit_arms(
             arrays, rows, fit, dev, img, records, alphas, dest / "models", frozen, folder
@@ -441,7 +458,14 @@ def run_subject(
         if not np.array_equal(np.sort(test[1][0].ravel()), test_rows):
             raise ValueError("R1 and R4 evaluation must use the same trials")
         arrays, rows = _extract(
-            work / "test", records, test_rows, Path(dataset), channels, subject, folder
+            work / "test",
+            records,
+            test_rows,
+            Path(dataset),
+            channels,
+            subject,
+            folder,
+            filter_settings=settings["antialias_filter"],
         )
         arms = _score_split(
             "test",

@@ -12,7 +12,7 @@ from neuralset.events.etypes import Event
 
 from ...artifact_paths import existing_path
 from .fit import loss_function, model
-from .prepare import query_local
+from .prepare import query_local, strict_window_extractor
 from .protocol import check_access, read, save_json
 
 
@@ -88,10 +88,7 @@ def profile(config):
     try:
         raw.load_data()
         load_seconds = time.monotonic() - before
-        kwargs = native_extractor.model_dump()
-        kwargs.pop("name", None)
-        kwargs.update(scaler=None, clamp=None)
-        extractor = type(native_extractor)(**kwargs)
+        extractor = strict_window_extractor(cfg)
         # Bridge: same raw loader -> native full-record transform -> retained native tensor.
         before = time.monotonic()
         native_full = native_extractor._preprocess_raw(raw.copy(), event).copy(

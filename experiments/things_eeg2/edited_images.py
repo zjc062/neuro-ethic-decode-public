@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from .edited_images_gallery import (
+    DEFAULT_CONFIG,
     gallery_images_path,
     read_json,
     require_scored_queries,
@@ -60,8 +61,9 @@ def score(
     query_source,
     gallery,
     output,
-    repeat_values=(1, 4),
+    repeat_values=None,
     decoder_label=None,
+    config=DEFAULT_CONFIG,
 ):
     """Score one participant's saved EEG predictions against matched edits.
 
@@ -91,6 +93,9 @@ def score(
         source-to-edit cosine distances. Tied comparisons count as incorrect.
     """
     require_scored_queries(query_source, model)
+    settings = read_json(config)
+    if repeat_values is None:
+        repeat_values = settings["repeat_values"]
     run = Path(query_source) / f"sub-{subject:02d}" / model
     gallery = Path(gallery)
     destination = Path(output) / f"sub-{subject:02d}" / model
@@ -201,7 +206,7 @@ def score(
     return destination / "summary.json"
 
 
-def crossed_summary(matrix, seed=2033, repetitions=2000):
+def crossed_summary(matrix, seed=None, repetitions=None):
     """Bootstrap participant and shared-concept means after aggregating edits.
 
     Parameters
@@ -225,6 +230,10 @@ def crossed_summary(matrix, seed=2033, repetitions=2000):
         raise ValueError(
             "Expected finite participant x shared-concept x (accuracy, margin) matrix"
         )
+    if seed is None or repetitions is None:
+        defaults = read_json(DEFAULT_CONFIG)["bootstrap"]
+        seed = defaults["seed"] if seed is None else seed
+        repetitions = defaults["repetitions"] if repetitions is None else repetitions
     n_subjects, n_concepts, _ = matrix.shape
     rng = np.random.default_rng(seed)
     crossed, participant, concept = [], [], []
@@ -302,8 +311,9 @@ def cohort_summary(
     query_source,
     gallery,
     output,
-    repeat_values=(1, 4),
+    repeat_values=None,
     decoder_label=None,
+    config=DEFAULT_CONFIG,
 ):
     """Estimate crossed participant and concept uncertainty for the ten-person cohort.
 
@@ -329,9 +339,15 @@ def cohort_summary(
         intervals. A companion figure displays the participant-level effects.
     """
     require_scored_queries(query_source, model)
+    settings = read_json(config)
+    if repeat_values is None:
+        repeat_values = settings["repeat_values"]
     destination = Path(output)
     gallery = Path(gallery)
-    subjects = list(range(1, 11))
+    subjects = settings["participants"]
+    if not subjects or len(subjects) != len(set(subjects)):
+        raise ValueError("Specify a nonempty list of distinct participants")
+    bootstrap = settings["bootstrap"]
     reports = [
         read_json(destination / f"sub-{subject:02d}" / model / "summary.json")
         for subject in subjects
@@ -344,7 +360,7 @@ def cohort_summary(
         for subject, report in zip(subjects, reports)
     ):
         raise ValueError(
-            "All ten completed matching-model/source participant summaries are required"
+            "All configured participants require completed summaries for the selected model and query source"
         )
     variants = [
         "aligned",
@@ -364,7 +380,9 @@ def cohort_summary(
             for kind in kinds:
                 matrix, concepts = concept_matrix(reports, repeats, variant, kind)
                 matrices[repeats, variant, kind] = (matrix, concepts)
-                conditions[str(repeats)][variant][kind] = crossed_summary(matrix)
+                conditions[str(repeats)][variant][kind] = crossed_summary(
+                    matrix, **bootstrap
+                )
         for control in variants[1:]:
             contrasts[str(repeats)][f"aligned_minus_{control}"] = {}
             for kind in kinds:
@@ -373,7 +391,7 @@ def cohort_summary(
                 if concepts != other_concepts:
                     raise ValueError("Contrast concepts differ")
                 contrasts[str(repeats)][f"aligned_minus_{control}"][kind] = (
-                    crossed_summary(aligned - other)
+                    crossed_summary(aligned - other, **bootstrap)
                 )
     repetition_effect = {}
     if 1 in repeat_values and 4 in repeat_values:
@@ -382,7 +400,7 @@ def cohort_summary(
             b, other_concepts = matrices[1, variant, "overall"]
             if concepts != other_concepts:
                 raise ValueError("R1/R4 concepts differ")
-            repetition_effect[variant] = crossed_summary(a - b)
+            repetition_effect[variant] = crossed_summary(a - b, **bootstrap)
     by_participant = {
         f"sub-{subject:02d}": {
             str(repeats): {
@@ -398,7 +416,7 @@ def cohort_summary(
     }
     neural_path = destination / "sub-01/eegnet/summary.json"
     neural = None
-    if model == "ridge" and neural_path.exists():
+    if model == "ridge" and 1 in subjects and neural_path.exists():
         neural_report = read_json(neural_path)
         if neural_report["status"] != "completed":
             raise ValueError("Subject-1 EEGNet is incomplete")
@@ -415,13 +433,15 @@ def cohort_summary(
             for variant in variants:
                 a, concepts = concept_matrix([neural_report], repeats, variant, "overall")
                 b, other_concepts = concept_matrix(
-                    [reports[0]], repeats, variant, "overall"
+                    [reports[subjects.index(1)]], repeats, variant, "overall"
                 )
                 if concepts != other_concepts:
                     raise ValueError("Ridge/EEGNet concepts differ")
-                neural["conditions"][str(repeats)][variant] = crossed_summary(a)
+                neural["conditions"][str(repeats)][variant] = crossed_summary(
+                    a, **bootstrap
+                )
                 neural["paired_eegnet_minus_subject1_ridge"][str(repeats)][variant] = (
-                    crossed_summary(a - b)
+                    crossed_summary(a - b, **bootstrap)
                 )
     metadata = read_json(gallery / "metadata.json")
     result = dict(
@@ -432,12 +452,12 @@ def cohort_summary(
         query_source=str(query_source),
         output=str(output),
         repeat_values=list(repeat_values),
-        target_encoder=dict(model=metadata["model"], revision=metadata["model_revision"]),
-        gallery_revision=metadata["dataset_revision"],
+        target_encoder=dict(model=metadata["model"]),
+        gallery_dataset=metadata.get("dataset", settings["dataset"]["repository"]),
         aggregation="Average repetitions/edits within participant x concept; then equal weights for participants and shared concepts.",
         uncertainty=dict(
-            replicates=2000,
-            seed=2033,
+            replicates=bootstrap["repetitions"],
+            seed=bootstrap["seed"],
             primary="Crossed participant/shared-concept bootstrap. The concept draw is shared across participants; all contrasts are paired before resampling.",
             secondary="Participant-only intervals condition on the concept gallery; concept-only intervals condition on participants.",
             conditioning="All intervals condition on the already fitted decoders and fixed released edit sets; retraining, model-seed and edit-generation uncertainty are not included.",
@@ -454,7 +474,7 @@ def cohort_summary(
             "Original-versus-edit preference measures released image identity/detail discrimination, not semantic answer absence, text hallucination, or calibrated rejection.",
             "CLIP representation preferences and edit realism can influence margins; absolute above-half preference is not by itself neural detail evidence.",
             "R4 averages four selected EEG signals. Where R1 is reported, it averages scores over those same individual trials; these are paired access conditions.",
-            "Ten participants share a 200-source-image concept gallery; uncertainty treats participant and shared-concept sampling separately from nested edits/repeats.",
+            "Participant and shared-concept sampling are treated separately from nested edits and repeated trials.",
         ],
     )
     write_json(destination / "cohort_summary.json", result)
@@ -504,7 +524,7 @@ def cohort_summary(
     axes[0].set(
         ylim=(0, 1),
         ylabel="Concept-macro original-over-edit preference",
-        title=f"Our {model} decoder, ten participants",
+        title=f"Our {model} decoder, {len(subjects)} participants",
     )
     axes[0].legend(title="EEG repeats")
     for repeats, _, color in plot_styles:

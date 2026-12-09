@@ -1,4 +1,4 @@
-"""Measure the full-size NSD FP64 ridge primitives on subject 1's training trials."""
+"""Measure the full-size NSD FP64 ridge primitives on the configured participant's training trials."""
 
 import json
 import os
@@ -52,23 +52,38 @@ def _checkpoint(name, payload, timings, directory):
     """Time serialization, content verification and a fresh CPU checkpoint read."""
     import torch
 
-    from .fit import identity
+    def same_value(expected, actual):
+        if type(expected) is not type(actual):
+            return False
+        if isinstance(expected, torch.Tensor):
+            return expected.dtype == actual.dtype and torch.equal(expected, actual)
+        if isinstance(expected, dict):
+            return expected.keys() == actual.keys() and all(
+                same_value(expected[key], actual[key]) for key in expected
+            )
+        if isinstance(expected, (tuple, list)):
+            return len(expected) == len(actual) and all(map(same_value, expected, actual))
+        return expected == actual
 
     path = directory / f"{name}.pt"
-    seal_path = path.with_suffix(".json")
     with _measure(timings, name + "_checkpoint_IO"):
         torch.save(payload, path)
-        seal_path.write_text(json.dumps(identity(path)))
     with _measure(timings, name + "_checkpoint_reload"):
-        if json.loads(seal_path.read_text()) != identity(path):
-            raise OSError(f"Profile checkpoint digest changed at {path}")
-        torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+        loaded = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+        if not same_value(payload, loaded):
+            raise OSError(f"Reloaded checkpoint values differ at {path}")
     path.unlink()
-    seal_path.unlink()
 
 
 def _profile_solver(
-    beta, train_support, prediction_rows, chunk_rows, timings, checkpoints
+    beta,
+    train_support,
+    prediction_rows,
+    chunk_rows,
+    timings,
+    checkpoints,
+    target_dimensions,
+    alphas,
 ):
     import torch
 
@@ -97,18 +112,19 @@ def _profile_solver(
             beta, covariance, basis, pca["train_variance_retained_fraction"], chunk_rows
         )
     _checkpoint("all_TRAIN_reconstruction", reconstruction, timings, checkpoints)
-    with _measure(timings, "synthetic_1024_target_RHS"):
+    rhs_label = f"synthetic_{target_dimensions}_target_RHS"
+    with _measure(timings, rhs_label):
         rows = torch.arange(len(beta), dtype=torch.float64)[:, None]
-        columns = torch.arange(1024, dtype=torch.float64)[None, :]
-        y = torch.sin((rows + 1) * (columns + 1) * 0.000173) / 1024**0.5
+        columns = torch.arange(target_dimensions, dtype=torch.float64)[None, :]
+        y = torch.sin((rows + 1) * (columns + 1) * 0.000173) / target_dimensions**0.5
         rhs = linear.fit_rhs(beta, covariance, y, y.mean(0), chunk_rows=chunk_rows)
         del y
 
-    _checkpoint("synthetic_1024_target_RHS", rhs, timings, checkpoints)
+    _checkpoint(rhs_label, rhs, timings, checkpoints)
     solves, predictions = [], []
     for arm in linear.ARMS:
         gram, arm_rhs = linear.arm_statistics(covariance, rhs, arm, pca_basis=basis)
-        for alpha in linear.ALPHAS:
+        for alpha in alphas:
             with _measure(timings, f"solve_{arm}_{alpha:g}"):
                 weights, measurement = linear.solve_ridge(gram, arm_rhs, alpha)
                 solves.append({**measurement, "arm": arm})
@@ -125,7 +141,7 @@ def _profile_solver(
                     covariance,
                     arm,
                     weights,
-                    torch.zeros(1024, dtype=torch.float64),
+                    torch.zeros(target_dimensions, dtype=torch.float64),
                     basis,
                     chunk_rows=chunk_rows,
                 )
@@ -150,12 +166,12 @@ def profile(study_config: str, target_profile: str, output: str) -> dict:
     Parameters
     ----------
     study_config : str
-        Path to the baseline training JSON. Its subject 1 split and candidate
+        Path to the baseline training JSON. Its participant split and candidate
         mapping identify the physical HDF5 rows and voxel order. Paths resolve
         from the project root.
     target_profile : str
-        Path to the 160-image CPU development profile's JSON summary. Its
-        measured CLIP encoding time supplies the 37,000-image extrapolation.
+        Path to the CPU development profile's JSON summary. Its measured CLIP
+        encoding time is extrapolated to the configured target bank.
     output : str
         Destination JSON file for the completed timing report.
 
@@ -163,36 +179,40 @@ def profile(study_config: str, target_profile: str, output: str) -> dict:
     -------
     dict
         Phase durations in seconds, PCA reconstruction errors and measurements
-        for three ridge penalties per arm. All solves use a deterministic
-        1,024-column sinusoidal right-hand side and FP64 CPU arithmetic.
+        for the configured ridge penalties. All solves use a deterministic
+        sinusoidal right-hand side and FP64 CPU arithmetic.
         Prediction timings use a prefix of training rows of the same length
-        as the development split. Checkpoint I/O includes serialization and a
-        full-file hash. Reload time is measured separately on the output filesystem.
+        as the development split. Checkpoint I/O times serialization. Reload timing includes a value comparison.
     """
     import torch
 
     from . import data
 
     cfg = data.load_config(study_config)
+    profile_settings = cfg["cpu_profile"]
+    subject = cfg["development_profile"]["subject"]
+    sample_images = cfg["profile_target_count"]
+    projected_images = cfg["training_target_count"] + cfg["test_target_count"]
     prior = json.loads(Path(target_profile).read_text())
     target_seconds = prior["timings_seconds"]["target_encoder_and_cache"]
     if (
-        prior["target_features"]["shape"] != [160, 512]
+        prior["target_features"]["shape"]
+        != [sample_images, profile_settings["feature_dimensions"]]
         or prior["target_cache_reused"] is not False
-        or not 0 < target_seconds < 600
+        or not 0 < target_seconds < profile_settings["max_encoding_seconds"]
     ):
         raise ValueError(
-            "Expected a fresh 160-image CPU encoding profile under 600 seconds"
+            "The target encoding profile must use the configured sample size and time limit without reusing a cache"
         )
 
-    torch.set_num_threads(2)
-    if torch.get_num_interop_threads() != 1:
-        torch.set_num_interop_threads(1)
+    torch.set_num_threads(cfg["fit_threads"])
+    if torch.get_num_interop_threads() != profile_settings["interop_threads"]:
+        torch.set_num_interop_threads(profile_settings["interop_threads"])
     start = monotonic()
     timings: dict[str, float] = {}
-    supports = data.subject_supports(cfg, 1)
+    supports = data.subject_supports(cfg, subject)
     with _measure(timings, "TRAIN_beta_loading"):
-        beta = data.load_beta_rows(cfg, 1, supports["train"]["row_ids"])
+        beta = data.load_beta_rows(cfg, subject, supports["train"]["row_ids"])
     destination = Path(output)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as tmp:
@@ -203,10 +223,12 @@ def profile(study_config: str, target_profile: str, output: str) -> dict:
             cfg["chunk_rows"],
             timings,
             Path(tmp),
+            profile_settings["synthetic_target_dimensions"],
+            cfg["ridge_alphas"],
         )
     report.update(
         status="passed_complete_CPU_engineering_profile",
-        subject=1,
+        subject=subject,
         support=supports["train"],
         voxels=beta.shape[1],
         runtime=dict(
@@ -214,17 +236,22 @@ def profile(study_config: str, target_profile: str, output: str) -> dict:
             torch=torch.__version__,
             device="cpu",
             dtype="float64",
-            intraop=2,
-            interop=1,
+            intraop=cfg["fit_threads"],
+            interop=profile_settings["interop_threads"],
         ),
-        CPU_target_encoding_evidence=dict(
-            images=160,
-            cpus=1,
-            seconds=target_seconds,
-            cache_reused=False,
-            unbuffered_37000_image_CPU_seconds=target_seconds * 37000 / 160,
-            twice_37000_image_CPU_seconds=2 * target_seconds * 37000 / 160,
-        ),
+        CPU_target_encoding_evidence={
+            "images": sample_images,
+            "cpus": cfg["encoder_threads"],
+            "seconds": target_seconds,
+            "cache_reused": False,
+            f"unbuffered_{projected_images}_image_CPU_seconds": target_seconds
+            * projected_images
+            / sample_images,
+            f"twice_{projected_images}_image_CPU_seconds": 2
+            * target_seconds
+            * projected_images
+            / sample_images,
+        },
         real_target_head_fits=0,
         DEV_outcomes=False,
         TEST_access=False,

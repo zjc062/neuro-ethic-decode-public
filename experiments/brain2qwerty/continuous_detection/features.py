@@ -130,7 +130,9 @@ def encode_queries(state: dict, rows: list[dict], batch_size: int = 32) -> NDArr
             tensor = torch.stack(
                 [
                     state["xp"].data.neuro(
-                        state["meg"], start=r["time"] - 0.2, duration=0.5
+                        state["meg"],
+                        start=r["time"] + state["xp"].data.start,
+                        duration=state["xp"].data.duration,
                     )
                     for r in selected
                 ]
@@ -154,6 +156,7 @@ def head_arrays(
     prepared: dict,
     query_schedule: dict,
     features: NDArray,
+    label_radius: float,
 ) -> tuple[NDArray, NDArray, NDArray, NDArray]:
     """Align detector inputs and labels to the scored grid.
 
@@ -183,14 +186,20 @@ def head_arrays(
     return (
         features[indices],
         np.asarray([r["timing"] for r in prepared["rows"]], dtype=np.float64),
-        np.asarray(events.binary_targets(prepared["rows"], prepared["groups"])),
+        np.asarray(
+            events.binary_targets(prepared["rows"], prepared["groups"], label_radius)
+        ),
         np.asarray([r["head_fit_eligible"] for r in prepared["rows"]], dtype=bool),
     )
 
 
 @renamed_keyword("manifest", "query_schedule")
 def score_heads(
-    models: dict, prepared: dict, query_schedule: dict, features: NDArray
+    models: dict,
+    prepared: dict,
+    query_schedule: dict,
+    features: NDArray,
+    label_radius: float,
 ) -> dict:
     """Evaluate both binary heads on the same grid rows.
 
@@ -212,7 +221,9 @@ def score_heads(
     """
     import numpy as np
 
-    embedding, timing, _, _ = head_arrays(prepared, query_schedule, features)
+    embedding, timing, _, _ = head_arrays(
+        prepared, query_schedule, features, label_radius
+    )
     answer = {}
     for arm, values in [
         ("neural_plus_timing", np.concatenate([embedding, timing], axis=1)),
@@ -238,6 +249,7 @@ def content_outputs(
     features: NDArray,
     heads: dict,
     calibration: dict,
+    config: dict,
 ) -> dict:
     """Decode five VAL schedules with the frozen contextual character readout.
 
@@ -280,9 +292,17 @@ def content_outputs(
     }
     for head in ["neural_plus_timing", "timing_only"]:
         scores = {g["group_id"]: heads[head][g["group_id"]] for g in groups}
-        arms[head + "_oracle_count"] = events.detect(groups, scores, oracle_count=True)
+        arms[head + "_oracle_count"] = events.detect(
+            groups,
+            scores,
+            oracle_count=True,
+            min_separation=config["minimum_peak_separation_seconds"],
+        )
         arms[head + "_threshold_count"] = events.detect(
-            groups, scores, threshold=calibration[head]["selected_threshold"]
+            groups,
+            scores,
+            threshold=calibration[head]["selected_threshold"],
+            min_separation=config["minimum_peak_separation_seconds"],
         )
     tensor = torch.from_numpy(features).to(state["device"])
     answer = {}
@@ -300,7 +320,9 @@ def content_outputs(
                 ids = [grid_index[(key, t)] for t in times]
             assert ids == sorted(ids)
             decode_groups.append(dict(group_id=key, indices=ids))
-        logits = readout.decode(state["module"], tensor, decode_groups, 512)
+        logits = readout.decode(
+            state["module"], tensor, decode_groups, config["maximum_group_tokens"]
+        )
         records = []
         for group in groups:
             key = group["group_id"]
@@ -387,7 +409,11 @@ def content_outputs(
             event_by_arm[name] = (
                 dict(
                     status="complete",
-                    metrics=events.event_metrics(groups, arms[name]["predictions"]),
+                    metrics=events.event_metrics(
+                        groups,
+                        arms[name]["predictions"],
+                        config["event_match_tolerance_seconds"],
+                    ),
                 )
                 if summaries[name]["status"] == "complete"
                 else dict(status="nonestimable_full_support", metrics=None)

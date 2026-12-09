@@ -4,80 +4,26 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import urllib.request
-from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image
 
-RELEASE = "https://huggingface.co/datasets/pscotti/mindeyev2/resolve/26421f100e4c6012a35ecadb272a0ec1d999202d"
-NSD_TERMS = "https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions"
+if __package__:
+    from .figure_sources import TensorFile, dataset_url, load_settings, read_tensor_row
+else:
+    from figure_sources import TensorFile, dataset_url, load_settings, read_tensor_row
 
 
-@dataclass(frozen=True)
-class TensorFile:
-    path: str
-    side: int
-    data_offset: int
-    file_size: int
-
-
-def _refined(sessions: int, size: int) -> TensorFile:
-    model = f"final_subj01_pretrained_{sessions}sess_24bs"
-    return TensorFile(f"evals/{model}/{model}_all_enhancedrecons.pt", 512, 576, size)
-
-
-# The pinned PyTorch ZIPs store a contiguous little-endian float32 NCHW
-# tensor. Offsets point to the first byte of their uncompressed data/0 member.
-TENSORS = {
-    "target": TensorFile("evals/all_images.pt", 224, 448, 602113195),
-    "one_session_refined": _refined(1, 3145729538),
-    "forty_sessions_refined": _refined(40, 3145729607),
-}
-
-
-def _read_row(tensor: TensorFile, row: int, package_dir: Path | None) -> bytes:
-    length = 3 * tensor.side**2 * 4
-    start = tensor.data_offset + row * length
-    end = start + length - 1
-    if package_dir is None:
-        if os.environ.get("MINDEYE2_NSD_TERMS_ACCEPTED") != "1":
-            raise ValueError(
-                "MindEye2 requires prior agreement to the NSD terms. After accepting "
-                f"{NSD_TERMS}, set MINDEYE2_NSD_TERMS_ACCEPTED=1."
-            )
-        # Give each range its own cache key so intermediaries cannot reuse a
-        # signed Hugging Face redirect that was issued for a different range.
-        request = urllib.request.Request(
-            f"{RELEASE}/{tensor.path}?rowstart={start}",
-            headers={"Range": f"bytes={start}-{end}", "Accept-Encoding": "identity"},
-        )
-        with urllib.request.urlopen(request, timeout=60) as response:
-            expected = f"bytes {start}-{end}/{tensor.file_size}"
-            if (
-                response.status != 206
-                or response.headers.get("Content-Range") != expected
-                or response.headers.get("Content-Encoding", "identity") != "identity"
-            ):
-                raise ValueError(
-                    f"The release server did not return {expected} for {tensor.path}"
-                )
-            data = response.read(length + 1)
-    else:
-        path = package_dir / tensor.path
-        with path.open("rb") as stream:
-            if os.fstat(stream.fileno()).st_size != tensor.file_size:
-                raise ValueError(
-                    f"Size of {path} differs from the pinned MindEye2 release"
-                )
-            stream.seek(start)
-            data = stream.read(length)
-    if len(data) != length:
-        raise ValueError(f"Incomplete tensor row {row} in {tensor.path}")
-    return data
+def tensor_files(subject, experiment, geometry):
+    dataset = experiment["dataset"]
+    files = {"target": TensorFile(dataset["reference_images"], **geometry["target"])}
+    for name in geometry.keys() - files.keys():
+        condition = experiment["conditions"][name]
+        path = dataset["reconstruction_path"].format(subject=subject, **condition)
+        files[name] = TensorFile(path, **geometry[name])
+    return files
 
 
 def _has_image(path: Path, side: int) -> bool:
@@ -92,28 +38,34 @@ def _has_image(path: Path, side: int) -> bool:
 
 
 def prepare(data_dir: Path, assets_dir: Path, package_dir: Path | None = None) -> None:
-    """Prepare the S5 triplets from the pinned release, reusing cached PNGs."""
+    """Prepare the S5 triplets from the published release, reusing cached PNGs."""
     values = json.loads((Path(data_dir) / "resources/panel_values.json").read_text())
     assets_dir = Path(assets_dir)
     assets_dir.mkdir(parents=True, exist_ok=True)
     target_dir = assets_dir / "resources"
     package_dir = Path(package_dir) if package_dir is not None else None
+    experiment = load_settings("nsd/session_budget")
+    dataset = experiment["dataset"]
+    release = dataset_url(dataset["repository"], dataset["ref"])
+    source = load_settings("figure_assets")["nsd"]
     with TemporaryDirectory(dir=assets_dir) as staging:
         for letter in "ABCD":
             panel = values[letter]
             row = panel["saved_values"]["row"]
             image_id = panel["saved_values"]["nsd_image_id"]
+            subject = panel["saved_values"]["subject"]
+            tensors = tensor_files(subject, experiment, source["tensors"])
             assets = panel["assets"]
             if (
-                not 0 <= row < 1000
+                not 0 <= row < dataset["gallery_size"]
                 or len(assets) != 3
-                or {entry["condition"] for entry in assets} != TENSORS.keys()
+                or {entry["condition"] for entry in assets} != tensors.keys()
             ):
                 raise ValueError(f"Invalid MindEye2 gallery in S5 panel {letter}")
             for asset in assets:
                 condition = asset["condition"]
-                tensor = TENSORS[condition]
-                filename = f"p1_nsd{image_id}_{condition}.png"
+                tensor = tensors[condition]
+                filename = f"p{subject}_nsd{image_id}_{condition}.png"
                 if (
                     asset["row"] != row
                     or asset["nsd_image_id"] != image_id
@@ -125,7 +77,9 @@ def prepare(data_dir: Path, assets_dir: Path, package_dir: Path | None = None) -
                     raise IsADirectoryError(target)
                 if _has_image(target, tensor.side):
                     continue
-                data = _read_row(tensor, row, package_dir)
+                data = read_tensor_row(
+                    tensor, row, package_dir, release, source["terms_url"]
+                )
                 values_chw = np.frombuffer(data, dtype="<f4").reshape(
                     3, tensor.side, tensor.side
                 )

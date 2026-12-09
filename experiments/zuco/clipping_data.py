@@ -12,21 +12,9 @@ import numpy as np
 from . import sentence_windows_path
 
 ARMS = ("retained", "full", "residual")
-PARTICIPANTS = (
-    "ZAB",
-    "ZDM",
-    "ZDN",
-    "ZGW",
-    "ZJM",
-    "ZJN",
-    "ZJS",
-    "ZKB",
-    "ZKH",
-    "ZKW",
-    "ZMG",
-    "ZPH",
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2] / "settings/configs/zuco/clipping.json"
 )
-ALIASES = {"ZGW", "ZJM", "ZKH", "ZKW"}
 
 
 @contextmanager
@@ -54,7 +42,15 @@ def read_report(path):
     return json.loads(Path(path).read_text())
 
 
-def decompose(full):
+def check_settings(saved, settings):
+    """Read historical outputs using the published clipping settings."""
+    if saved is None:
+        saved = read_report(DEFAULT_CONFIG.with_name("archived_clipping_settings.json"))
+    if saved != settings:
+        raise ValueError("Saved clipping outputs use different experiment settings")
+
+
+def decompose(full, limit=None):
     """Split a source-normalized waveform into its bounded and residual parts.
 
     Parameters
@@ -62,17 +58,24 @@ def decompose(full):
     full : numpy.ndarray
         FP32 array shaped (rows, EEG channels, time samples) after subtracting
         the source-TRAIN channel median and dividing by its interquartile range.
+    limit : float, optional
+        Positive bound in source scaling units, taken from the published
+        clipping settings when omitted.
 
     Returns
     -------
     retained, residual : tuple of numpy.ndarray
-        FP32 arrays of the same shape. Retained values are limited to ±20
-        source scaling units. Subtraction uses float64 before conversion.
+        FP32 arrays of the same shape. Retained values are limited to the configured bound
+        in source scaling units. Subtraction uses float64 before conversion.
     """
     if full.dtype != np.float32 or not np.isfinite(full).all():
         raise ValueError("Normalized EEG must be finite FP32")
     wide = full.astype(np.float64)
-    retained = np.clip(wide, -20, 20)
+    if limit is None:
+        limit = read_report(DEFAULT_CONFIG)["clip_limit"]
+    if not np.isfinite(limit) or limit <= 0:
+        raise ValueError("clip_limit must be finite and positive")
+    retained = np.clip(wide, -limit, limit)
     residual = wide - retained
     if not np.array_equal((retained + residual).astype(np.float32), full):
         raise ValueError("Clipping components do not reconstruct the input")
@@ -165,41 +168,46 @@ class Waveforms:
         return (self.x[rows] - self.center[None, :, None]) / self.scale[None, :, None]
 
 
-def audit(folds_dir, output_dir):
+def audit(folds_dir, output_dir, config=DEFAULT_CONFIG):
     """Count clipped EEG values separately on source TRAIN, VAL and fixed TEST.
 
     Parameters
     ----------
     folds_dir : str or pathlib.Path
-        Root containing the twelve target-access fold directories.
+        Root containing the target-access fold directories.
     output_dir : str or pathlib.Path
         Destination for operator_summary.json, containing row and element counts
         and the folds whose retained and full inputs agree exactly.
+    config : path-like
+        Cohort, clipping limit, and expected held-out trial counts.
 
     Returns
     -------
     None
         Writes the input-only comparison. The audit never opens sentence embeddings.
     """
+    settings = read_report(config)
     people = {}
-    for label in PARTICIPANTS:
+    limit = settings["clip_limit"]
+    count_key = f"abs_gt{limit:g}"
+    for label in settings["participants"]:
         data = Waveforms(folds_dir, label)
         splits = {}
         for split, rows in data.rows.items():
             cell = dict(
                 rows=len(rows),
                 values=0,
-                abs_gt20=0,
                 rows_with_nonzero_residual=0,
                 max_abs_normalized=0.0,
                 max_abs_residual=0.0,
             )
+            cell[count_key] = 0
             for i in range(0, len(rows), 32):
                 full = data.normalized(rows[i : i + 32])
-                kept, residual = decompose(full)
+                kept, residual = decompose(full, limit)
                 changed = full != kept
                 cell["values"] += full.size
-                cell["abs_gt20"] += int(changed.sum())
+                cell[count_key] += int(changed.sum())
                 cell["rows_with_nonzero_residual"] += int(changed.any(axis=(1, 2)).sum())
                 cell["max_abs_normalized"] = max(
                     cell["max_abs_normalized"], float(np.abs(full).max())
@@ -207,8 +215,8 @@ def audit(folds_dir, output_dir):
                 cell["max_abs_residual"] = max(
                     cell["max_abs_residual"], float(np.abs(residual).max())
                 )
-            cell["residual_nonzero_values"] = cell["abs_gt20"]
-            cell["full_equals_K"] = cell["abs_gt20"] == 0
+            cell["residual_nonzero_values"] = cell[count_key]
+            cell["full_equals_K"] = cell[count_key] == 0
             splits[split] = cell
         people[label] = splits
     aliases = {
@@ -217,11 +225,12 @@ def audit(folds_dir, output_dir):
         if all(s["full_equals_K"] for s in splits.values())
     }
     if (
-        aliases != ALIASES
-        or sum(p["fixed_test_queries"]["rows"] for p in people.values()) != 246
+        aliases != set(settings["expected_full_equals_retained"])
+        or sum(p["fixed_test_queries"]["rows"] for p in people.values())
+        != settings["expected_test_queries"]
     ):
         raise ValueError("Inputs differ from the fixed ZuCo clipping experiment")
     save_report(
         Path(output_dir) / "operator_summary.json",
-        {"participants": people, "aliases": sorted(aliases)},
+        {"participants": people, "aliases": sorted(aliases), "settings": settings},
     )

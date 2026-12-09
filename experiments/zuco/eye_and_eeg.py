@@ -19,7 +19,7 @@ from sklearn.decomposition import PCA
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 
-from .eye_and_eeg_alignment import recording_rows
+from .eye_and_eeg_alignment import protocol_settings, recording_rows
 
 
 def log(message):
@@ -260,7 +260,10 @@ def extract(config, output):
         order.
     """
     records = recording_rows(
-        config["dataset"], config["recording_table"], config["expected_recordings"]
+        config["dataset"],
+        config["recording_table"],
+        config["expected_recordings"],
+        config.get("screening"),
     )
     cache = output / "features"
     cache.mkdir(parents=True, exist_ok=True)
@@ -353,8 +356,8 @@ def extract(config, output):
     return all_metadata, np.concatenate(all_eeg), np.concatenate(all_eye)
 
 
-def embed_targets(texts, output, checkpoint):
-    """Embed sentences with frozen GPT-2 hidden layer eight.
+def embed_targets(texts, output, checkpoint, target_embeddings=None):
+    """Embed sentences using the configured frozen language-model layer.
 
     Parameters
     ----------
@@ -364,6 +367,8 @@ def embed_targets(texts, output, checkpoint):
         Directory for cached target vectors and the corresponding text order.
     checkpoint : str
         Local model directory or model ID already available in the Hugging Face cache.
+    target_embeddings : dict
+        Hidden layer index and token limit used for each sentence.
 
     Returns
     -------
@@ -371,14 +376,29 @@ def embed_targets(texts, output, checkpoint):
         Attention-mask-weighted means of contextual token states; 768 features for GPT-2
         base.
     """
+    if target_embeddings is None:
+        target_embeddings = protocol_settings()["target_embeddings"]
+    layer, limit = target_embeddings["hidden_layer"], target_embeddings["max_tokens"]
     path = output / "gpt2_targets.npz"
     if path.is_file():
         with np.load(path, allow_pickle=False) as cached:
+            if ("hidden_layer" in cached) != ("max_tokens" in cached):
+                raise ValueError(f"Incomplete target embedding settings in {path}")
+            if "hidden_layer" in cached:
+                saved_protocol = {
+                    "hidden_layer": int(cached["hidden_layer"]),
+                    "max_tokens": int(cached["max_tokens"]),
+                }
+            else:
+                saved_protocol = protocol_settings("archived_eye_and_eeg.json")[
+                    "target_embeddings"
+                ]
             if (
                 "texts" in cached
                 and "checkpoint" in cached
                 and np.array_equal(cached["texts"], texts)
                 and str(cached["checkpoint"]) == checkpoint
+                and saved_protocol == target_embeddings
             ):
                 return cached["embeddings"]
     import torch
@@ -394,17 +414,22 @@ def embed_targets(texts, output, checkpoint):
                 texts[begin : begin + 8],
                 padding=True,
                 truncation=True,
-                max_length=256,
+                max_length=limit,
                 return_tensors="pt",
             )
-            states = model(**inputs, output_hidden_states=True).hidden_states[8]
+            states = model(**inputs, output_hidden_states=True).hidden_states[layer]
             mask = inputs["attention_mask"].unsqueeze(-1)
             encoded.append(((states * mask).sum(1) / mask.sum(1)).numpy())
             if begin % 64 == 0:
                 log(f"Frozen GPT-2 targets {begin}/{len(texts)}")
     embeddings = np.concatenate(encoded)
     _cache_arrays(
-        path, embeddings=embeddings, texts=np.asarray(texts), checkpoint=checkpoint
+        path,
+        embeddings=embeddings,
+        texts=np.asarray(texts),
+        checkpoint=checkpoint,
+        hidden_layer=layer,
+        max_tokens=limit,
     )
     return embeddings
 
@@ -591,6 +616,9 @@ def fit(config, condition):
         configured results directory.
     """
     settings = json.loads(Path(config).read_text())
+    defaults = protocol_settings()
+    for name in ("screening", "sentence_split", "target_embeddings"):
+        settings.setdefault(name, defaults[name])
     conditions = settings.pop("conditions")
     config = {**settings, **conditions[condition], "experiment": condition}
     output, results = Path(config["output"]), Path(config["results"])
@@ -602,13 +630,20 @@ def fit(config, condition):
     keys = sorted({row["sentence_key"] for row in metadata})
     texts = {row["sentence_key"]: row["text"] for row in metadata}
     targets = embed_targets(
-        [texts[key] for key in keys], feature_cache, config["checkpoint"]
+        [texts[key] for key in keys],
+        feature_cache,
+        config["checkpoint"],
+        config["target_embeddings"],
     )
     lookup = {key: i for i, key in enumerate(keys)}
     ids = np.asarray([lookup[row["sentence_key"]] for row in metadata])
     rng = np.random.default_rng(config["seed"])
     order = rng.permutation(len(keys))
-    ntest, nvalid = round(len(keys) * 0.2), round(len(keys) * 0.1)
+    proportions = config["sentence_split"]
+    ntest = round(len(keys) * proportions["test_fraction"])
+    nvalid = round(len(keys) * proportions["validation_fraction"])
+    if min(ntest, nvalid, len(keys) - ntest - nvalid) < 1:
+        raise ValueError("The sentence split needs at least one target in each partition")
     parts = np.full(len(keys), "train", dtype="<U5")
     parts[order[:ntest]], parts[order[ntest : ntest + nvalid]] = "test", "valid"
     split = parts[ids]
@@ -738,7 +773,7 @@ def fit(config, condition):
                 float(shuffled_percentiles.mean(1).min()),
                 float(shuffled_percentiles.mean(1).max()),
             ],
-            uncertainty_scope="Descriptive paired sentence resampling conditional on these same ten participants; not participant-population inference",
+            uncertainty_scope="Descriptive paired sentence resampling conditional on these same participants; not participant-population inference",
             matching="Derangement within participant/run/train-valid-test partition and adjacent-duration groups; no fixed points or same-target swaps",
         ),
         scoring=dict(

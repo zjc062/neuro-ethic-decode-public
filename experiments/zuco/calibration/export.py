@@ -45,20 +45,9 @@ def _overlap_mask(starts, stops, forbidden):
     return out
 
 
-def digest(value):
-    """Order a scientific sampling key with the original seeded tie breaker.
-
-    Parameters
-    ----------
-    value : str
-        UTF-8 key identifying a seed, sampling operation, participant or text.
-
-    Returns
-    -------
-    str
-        Hexadecimal sorting key used to reproduce the original row assignments.
-    """
-    return hashlib.sha256(value.encode()).hexdigest()
+def sampling_rank(key: str) -> int:
+    """Rank seed, sentence and trial keys for the published calibration schedule."""
+    return int.from_bytes(hashlib.sha256(key.encode("utf-8")).digest(), "big")
 
 
 @renamed_keyword("manifest", "sentence_windows")
@@ -107,7 +96,7 @@ def group_schedule(groups, k, seed, steps=None):
         Batches required for the initial pass over all eligible windows.
     """
     rng = np.random.default_rng(seed)
-    names = sorted(groups, key=lambda name: digest(f"{seed}|queue|{name}"))
+    names = sorted(groups, key=lambda name: sampling_rank(f"{seed}|queue|{name}"))
     if not 1 <= k <= len(names):
         raise ValueError("A batch needs at least k distinct training texts")
     queues = {
@@ -259,7 +248,8 @@ def freeze_contract(
         person, target, source, val, test = candidate[0]
     groups = grouped_rows(sentence_windows, target)
     names = sorted(
-        groups, key=lambda text: digest(f"{config['seed']}|calibration|{person}|{text}")
+        groups,
+        key=lambda text: sampling_rank(f"{config['seed']}|calibration|{person}|{text}"),
     )
     subsets = {
         p: (
@@ -314,7 +304,7 @@ def freeze_contract(
             assert len(texts) == 64 - len(selected_target)
             sampled = [
                 sourcegroups[text][
-                    int(digest(f"{config['seed']}|source-row|{step}|{text}"), 16)
+                    sampling_rank(f"{config['seed']}|source-row|{step}|{text}")
                     % len(sourcegroups[text])
                 ]
                 for text in texts

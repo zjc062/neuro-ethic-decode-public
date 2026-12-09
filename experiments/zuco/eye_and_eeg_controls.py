@@ -15,6 +15,7 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from .eye_and_eeg import cosine_rank, summarize
+from .fixed_window_settings import PUBLISHED_SETTINGS, read_window_settings
 
 GAZE = [1 + 6 * block + offset for block in range(9) for offset in range(4)]
 OTHER = (
@@ -67,25 +68,35 @@ class FixedWindowInputs:
 
     def __init__(self, config):
         self.config = json.loads(Path(config).read_text())
+        self.window = read_window_settings(
+            self.config.get("fixed_window_settings", PUBLISHED_SETTINGS)
+        )
+        cohort = self.window["expected_cohort"]
         self.features = Path(self.config["features"])
         self.results = Path(self.config["results"])
         self.reference = Path(self.config["fixed_window_results"])
         self.keys = json.loads(Path(self.config["sentence_split"]).read_text())
         self.stems = sorted(path.stem for path in self.features.glob("*.npz"))
-        if len(self.stems) != 55:
+        if len(self.stems) != self.window["expected_recordings"]:
             raise ValueError(
-                f"Expected 55 ZuCo NR recordings in {self.features}; found {len(self.stems)}"
+                f"Expected {self.window['expected_recordings']} ZuCo NR recordings in {self.features}; found {len(self.stems)}"
             )
         sentence_keys = [r["sentence_key"] for r in self.keys]
-        if len(self.keys) != 300 or sorted(set(sentence_keys)) != sentence_keys:
+        if (
+            Counter(r["split"] for r in self.keys) != cohort["sentences_by_split"]
+            or sorted(set(sentence_keys)) != sentence_keys
+        ):
             raise ValueError(
-                "The 300 sentence keys must be unique and ordered as in the embedding file"
+                "Sentence keys must match the configured split counts and embedding order"
             )
         self.sources = {}
         lookup = {key: i for i, key in enumerate(sentence_keys)}
         for stem in self.stems:
             info = json.loads((self.features / f"{stem}.json").read_text())
-            if len(info["eeg_channel_labels"]) != 128 or info["sampling_hz"] != 500:
+            if (
+                len(info["eeg_channel_labels"]) != cohort["eeg_channels"]
+                or info["sampling_hz"] != cohort["sampling_hz"]
+            ):
                 raise ValueError(
                     f"{stem} has a different EEG montage or sampling frequency"
                 )
@@ -95,9 +106,13 @@ class FixedWindowInputs:
                     row["window_seconds"],
                     row["window_samples"],
                     row["full_duration_used_as_predictor"],
-                ) != (3, 1500, False):
+                ) != (
+                    self.window["window_seconds"],
+                    round(self.window["window_seconds"] * info["sampling_hz"]),
+                    False,
+                ):
                     raise ValueError(
-                        f"{stem} does not contain fixed three-second windows"
+                        f"{stem} does not contain the configured fixed windows"
                     )
                 target = lookup[row["sentence_key"]]
                 rows.append(
@@ -114,8 +129,8 @@ class FixedWindowInputs:
         self.subjects = sorted({r["subject"] for r in self.rows})
         counts = Counter(r["split"] for r in self.rows)
         if (
-            counts != {"train": 1700, "valid": 249, "test": 471}
-            or len(self.subjects) != 10
+            counts != cohort["trials_by_split"]
+            or len(self.subjects) != cohort["participants"]
         ):
             raise ValueError(
                 f"Unexpected fixed-window support: {counts}, {len(self.subjects)} people"
@@ -147,7 +162,13 @@ class FixedWindowInputs:
                 eyes.append(archive["eyes"][idx])
             rows.extend(selected)
         eeg, eyes = np.concatenate(eeg), np.concatenate(eyes)
-        if eeg.shape != (len(rows), 2304) or eyes.shape != (len(rows), 64):
+        eeg_features = self.window["expected_cohort"]["eeg_channels"] * (
+            6 + self.window["temporal_bins"]
+        )
+        if eeg.shape != (len(rows), eeg_features) or eyes.shape != (
+            len(rows),
+            len(GAZE) + len(OTHER),
+        ):
             raise ValueError("Unexpected number of fixed-window EEG or eye features")
         if not np.isfinite(eeg).all() or not np.isfinite(eyes).all():
             raise ValueError("Nonfinite features")

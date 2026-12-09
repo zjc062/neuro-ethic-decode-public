@@ -8,10 +8,10 @@ import numpy as np
 
 from ..artifact_paths import existing_path
 
-DATASET = "xiaozgg/EEG-EditBench"
-REVISION = "737a6709e58d243cd8d404770bf82983e3a5ae6e"
-RELEASED_EDIT_PAIRS = "manifests/eeg_editbench.jsonl"
-MANIFEST = RELEASED_EDIT_PAIRS  # Former public name for the upstream dataset path.
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2]
+    / "settings/configs/things_eeg2/edited_images.json"
+)
 
 
 def gallery_images_path(directory: Path) -> Path:
@@ -105,13 +105,13 @@ def require_scored_queries(query_source, model):
         return
 
 
-def fetch_gallery(dataset, query_source=None, model="contrastive"):
+def fetch_gallery(dataset, query_source=None, model="contrastive", config=DEFAULT_CONFIG):
     """Acquire the published edit pairs and their source and edited images.
 
     Parameters
     ----------
     dataset : path-like
-        Local root for the pinned EEG-EditBench release. Existing files are reused.
+        Local root for the configured EEG-EditBench release. Existing files are reused.
     query_source : path-like, optional
         EEG prediction root for this experiment. A failed contrastive pilot
         stops acquisition before the first download.
@@ -120,6 +120,7 @@ def fetch_gallery(dataset, query_source=None, model="contrastive"):
     """
     require_scored_queries(query_source, model)
     dataset = Path(dataset)
+    source = read_json(config)["dataset"]
 
     def download(relative):
         if (dataset / relative).is_file():
@@ -127,28 +128,33 @@ def fetch_gallery(dataset, query_source=None, model="contrastive"):
         from huggingface_hub import hf_hub_download
 
         hf_hub_download(
-            repo_id=DATASET,
+            repo_id=source["repository"],
             repo_type="dataset",
-            revision=REVISION,
+            revision=source["revision"],
             filename=relative,
             local_dir=dataset,
             token=False,
         )
 
-    download(RELEASED_EDIT_PAIRS)
-    edits = _read_edits(dataset)
+    download(source["edit_pairs"])
+    edits = _read_edits(dataset, source["edit_pairs"])
     for row in _gallery_rows(edits):
         download(row["image_key"])
 
 
-def _read_edits(dataset):
+def _read_edits(dataset, filename):
     """Read one released edit record per nonempty JSONL line."""
-    with (dataset / RELEASED_EDIT_PAIRS).open() as stream:
+    with (dataset / filename).open() as stream:
         return [json.loads(line) for line in stream if line.strip()]
 
 
 def prepare_gallery(
-    dataset, gallery, device="cpu", query_source=None, model="contrastive"
+    dataset,
+    gallery,
+    device="cpu",
+    query_source=None,
+    model="contrastive",
+    config=DEFAULT_CONFIG,
 ):
     """Encode native-size RGB images and true-category prompts with frozen CLIP.
 
@@ -183,18 +189,25 @@ def prepare_gallery(
     from neuralbench.extractors import ThingsPaperCLIP
 
     dataset, gallery = Path(dataset), Path(gallery)
-    edits = _read_edits(dataset)
+    settings = read_json(config)
+    source = settings["dataset"]
+    edits = _read_edits(dataset, source["edit_pairs"])
     rows = _gallery_rows(edits)
-    extractor = ThingsPaperCLIP(device=device)
+    image_settings = read_json(Path(config).parent / settings["image_features_config"])
+    extractor = ThingsPaperCLIP(device=device, **image_settings["encoder"])
     modelspec = {"model": extractor.model_name, "model_revision": extractor.revision}
     metadata = {
-        "dataset_revision": REVISION,
+        "dataset": source["repository"],
+        "dataset_revision": source["revision"],
         **modelspec,
         "normalization": "L2",
         "preprocessing": "Native RGB PIL images with the checkpoint image processor",
     }
     labels = sorted({(row["concept_id"], row["raw_concept"]) for row in rows})
-    prompts = ["a photo of " + name.replace("_", " ") + "." for _, name in labels]
+    prompts = [
+        settings["category_prompt"].format(category=name.replace("_", " "))
+        for _, name in labels
+    ]
     names = (
         "edits.json",
         "features.npy",
@@ -204,10 +217,27 @@ def prepare_gallery(
     )
     images_file = gallery_images_path(gallery)
     if images_file.is_file() and all((gallery / name).is_file() for name in names):
+        from .image_features import cached_revision_matches
+
+        saved = read_json(gallery / "metadata.json")
         if (
-            read_json(gallery / "metadata.json") == metadata
+            saved["model"] == metadata["model"]
+            and saved.get("dataset", source["repository"]) == metadata["dataset"]
+            and saved["preprocessing"] == metadata["preprocessing"]
+            and saved["normalization"] == metadata["normalization"]
+            and cached_revision_matches(
+                extractor.model_name, extractor.revision, saved["model_revision"]
+            )
+            and cached_revision_matches(
+                source["repository"],
+                source["revision"],
+                saved["dataset_revision"],
+                "dataset",
+            )
             and read_json(images_file) == rows
             and read_json(gallery / "edits.json") == edits
+            and read_json(gallery / "privileged_category_oracle.json").get("prompts")
+            == prompts
         ):
             features = np.load(
                 gallery / "features.npy", mmap_mode="r", allow_pickle=False

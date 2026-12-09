@@ -31,11 +31,9 @@ def _features(dataset, rows, spectrum, folder):
     """Write row-aligned feature blocks as fold-local memory maps."""
     contacts = spectrum.contacts
     folder.mkdir()
-    shape = (len(rows), len(contacts), 17, 38)
-    features = {
-        key: np.lib.format.open_memmap(folder / f"{key}.npy", "w+", np.float32, shape)
-        for key in ("kept", "released", "removed", "real", "imag")
-    }
+    if not rows:
+        raise ValueError("The selected fold has no events")
+    features = {}
     for index, row in enumerate(rows):
         raw, label = dataset[index]
         if int(label) != row["label"] or tuple(raw.shape) != (len(contacts), 2048):
@@ -45,6 +43,13 @@ def _features(dataset, rows, spectrum, folder):
         raw = raw.unsqueeze(0)
         kept = spectrum.rereference(raw)
         z = spectrum.complex(kept)[0]
+        if index == 0:
+            features = {
+                key: np.lib.format.open_memmap(
+                    folder / f"{key}.npy", "w+", np.float32, (len(rows), *z.shape)
+                )
+                for key in ("kept", "released", "removed", "real", "imag")
+            }
         features["kept"][index] = z.abs().numpy()
         features["real"][index] = z.real.numpy()
         features["imag"][index] = z.imag.numpy()
@@ -210,29 +215,51 @@ def fit_subject(
     """
     from .neuroprobe_lite import CrossSessionFold
     from .neuroprobe_lite.features import MovieSpectrum
+    from .recordings import read_settings
 
     cfg = json.loads(Path(config).read_text())
-    subject = int(subject)
-    if subject not in cfg["subjects"] or split not in ("val", "test"):
-        raise ValueError("Choose a configured subject and val or test split")
-    if split == "val" and subject != 1:
-        raise ValueError(
-            "The validation fold uses participant 1, trial 2, part of speech"
-        )
-    folds = (
-        [(2, "word_part_speech")]
-        if split == "val"
-        else [
+    if split == "val":
+        profile = cfg.get("validation_fold")
+        if profile is None:  # Older settings used the bundled validation fold.
+            bundled = (
+                Path(__file__).resolve().parents[2]
+                / "settings/configs/brain_treebank/input_features.json"
+            )
+            profile = json.loads(bundled.read_text())["validation_fold"]
+        if subject is not None and int(subject) != profile["subject"]:
+            raise ValueError(f"The validation fold uses subject {profile['subject']}")
+        subject = profile["subject"]
+        folds = [(profile["trial"], profile["task"])]
+        if (
+            subject not in cfg["subjects"]
+            or profile["trial"] not in cfg["fold_trials"].get(str(subject), [])
+            or profile["task"] not in cfg["tasks"]
+        ):
+            raise ValueError("Validation fold must use a configured trial and task")
+    elif split == "test":
+        subject = int(subject)
+        if subject not in cfg["subjects"]:
+            raise ValueError("Choose a configured subject")
+        folds = [
             (t, task) for t in cfg["fold_trials"][str(subject)] for task in cfg["tasks"]
         ]
-    )
+    else:
+        raise ValueError("Choose the val or test split")
     output, cache = Path(output_dir), Path(cache_dir)
     cache.mkdir(parents=True, exist_ok=True)
+    spectrum_settings = read_settings(cfg.get("movie_settings"))["analysis"]["spectrum"]
     for trial, task in folds:
         stem = f"s{subject}_test{trial}_{task}"
-        fold = CrossSessionFold(subject, trial, task, data_dir, cache=True)
+        fold = CrossSessionFold(
+            subject,
+            trial,
+            task,
+            data_dir,
+            cache=True,
+            selection=cfg.get("neuroprobe_selection"),
+        )
         train, evaluation = fold.train, getattr(fold, split)
-        spectrum = MovieSpectrum(fold.subject.electrode_labels, native.PARAMS)
+        spectrum = MovieSpectrum(fold.subject.electrode_labels, spectrum_settings)
         rows = (native.metadata(train), native.metadata(evaluation))
         train_movies, eval_movies = (
             {(r["subject"], r["trial"]) for r in records} for records in rows

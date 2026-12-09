@@ -1,4 +1,4 @@
-"""Parity against native MindEye2 notebook operations (MedARC-AI/MindEyeV2 c184718)."""
+"""Parity against native MindEye2 notebook operations (MedARC-AI/MindEyeV2)."""
 
 import torch
 from torchvision import transforms
@@ -30,13 +30,14 @@ def reference_unrefined(native, voxel, seeds):
             prior_out = model.diffusion_prior.p_sample_loop(
                 backbone.shape,
                 text_cond=dict(text_embed=backbone),
-                cond_scale=1.0,
-                timesteps=20,
+                cond_scale=native.settings["prior_condition_scale"],
+                timesteps=native.settings["prior_steps"],
             )
         with paired_rng(seeds["caption"]):
             pred_caption_emb = clip_convert(prior_out)
             generated_ids = clip_text_model.generate(
-                pixel_values=pred_caption_emb, max_length=20
+                pixel_values=pred_caption_emb,
+                max_length=native.settings["caption_max_length"],
             )
             generated_caption = processor.batch_decode(
                 generated_ids, skip_special_tokens=True
@@ -64,7 +65,7 @@ def reference_refined(native, image256, caption, seed):
     image = transforms.Resize((768, 768))(image256).float().cuda()
     prompt, vector_suffix = caption, native.vector_suffix
     crossattn_uc, vector_uc = native.uc["crossattn"], native.uc["vector"]
-    num_samples, img2img_timepoint = 1, 13
+    num_samples, img2img_timepoint = 1, native.settings["refinement_timepoint"]
     device = torch.device("cuda")
     from sgm.util import append_dims
 
@@ -76,7 +77,7 @@ def reference_refined(native, image256, caption, seed):
         torch.cuda.amp.autocast(dtype=torch.float16),
         base_engine.ema_scope(),
     ):
-        base_engine.sampler.num_steps = 25
+        base_engine.sampler.num_steps = native.settings["refinement_steps"]
         assert image.shape[-1] == 768
         z = base_engine.encode_first_stage(image * 2 - 1).repeat(num_samples, 1, 1, 1)
 

@@ -1,7 +1,6 @@
 """Compare training-derived and supplied word menus for saved Nieuwland EEG predictions."""
 
 import csv
-import hashlib
 import json
 from collections import Counter
 from functools import cache
@@ -11,6 +10,9 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 
 from ..language.window_tables import window_table_path
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_CONFIG = ROOT / "settings/configs/nieuwland/candidate_lists.json"
 
 
 def read(path):
@@ -47,23 +49,18 @@ def save(path, value):
     Path(stream.name).replace(path)
 
 
-def stable(text):
-    """Compute the seed-independent tie key for an exact word form.
-
-    Parameters
-    ----------
-    text
-        Original candidate word, preserving case and whitespace.
-
-    Returns
-    -------
-    str
-        Hexadecimal SHA-256 digest used to order frequency ties.
-    """
-    return hashlib.sha256(("candidate_access_v1:" + text).encode()).hexdigest()
+def candidate_tie_order(c):
+    """Read each word's published position for resolving ties and ordering columns."""
+    path = c.get("candidate_tie_order")
+    if path is None:
+        path = ROOT / read(DEFAULT_CONFIG)["candidate_tie_order"]
+    words = Path(path).read_text(encoding="utf-8").splitlines()
+    if not words or len(set(words)) != len(words):
+        raise ValueError("The candidate tie order must contain each word once")
+    return {word: position for position, word in enumerate(words)}
 
 
-def menu(candidates, train_counts, count):
+def menu(candidates, train_counts, count, tie_order=None):
     """Select words by training occurrence count and the published tie order.
 
     Parameters
@@ -74,6 +71,8 @@ def menu(candidates, train_counts, count):
         Counts of training windows per word.
     count : int
         Number of distinct candidate words to retain.
+    tie_order : dict, optional
+        Position of each word in the configured order.
 
     Returns
     -------
@@ -83,24 +82,31 @@ def menu(candidates, train_counts, count):
     candidates = list(candidates)
     if len(set(candidates)) != len(candidates) or len(candidates) < count or count < 1:
         raise ValueError("Invalid unique menu support/size")
+    if tie_order is None:
+        tie_order = candidate_tie_order({})
+    missing = set(candidates).difference(tie_order)
+    if missing:
+        raise ValueError(f"Missing words in candidate_tie_order: {sorted(missing)}")
     selected = sorted(
-        candidates, key=lambda text: (-train_counts.get(text, 0), stable(text))
+        candidates, key=lambda text: (-train_counts.get(text, 0), tie_order[text])
     )[:count]
-    return sorted(selected, key=stable)
+    return sorted(selected, key=tie_order.__getitem__)
 
 
-def threshold(maximum, present, people):
+def threshold(maximum, present, people, quantile=None):
     """Calibrate the strict cutoff on target-absent validation events.
 
     Parameters
     ----------
     maximum, present, people : array-like, shape (n_events,)
         Maximum candidate score, target-in-menu flag and participant ID.
+    quantile : float, optional
+        Cumulative probability of target-absent validation scores at the cutoff.
 
     Returns
     -------
     dict
-        Weighted upper 95th-percentile score, sample support and false acceptance
+        Weighted upper-quantile score, sample support and false acceptance
         rate, assigning equal total probability to each represented participant.
     """
     maximum = np.asarray(maximum)
@@ -123,18 +129,23 @@ def threshold(maximum, present, people):
     order = np.argsort(maximum[absent], kind="stable")
     values = maximum[absent][order]
     mass = np.cumsum(weights[absent][order])
-    index = min(int(np.searchsorted(mass, 0.95, side="left")), len(values) - 1)
+    if quantile is None:
+        quantile = read(DEFAULT_CONFIG)["calibration_quantile"]
+    if not 0 < quantile < 1:
+        raise ValueError("calibration_quantile must be between zero and one")
+    index = min(int(np.searchsorted(mass, quantile, side="left")), len(values) - 1)
     result = float(values[index])
     return dict(
         value=result,
         absent_rows=int(absent.sum()),
         absent_people=len(represented),
         weighted_validation_far=float(weights[maximum > result].sum()),
-        rule="Strict > equal-person weighted absent VAL 95th-percentile score",
+        quantile=quantile,
+        rule="Strictly above the equal-person weighted target-absent validation quantile",
     )
 
 
-def decisions(scores, candidates, truth, cutoff):
+def decisions(scores, candidates, truth, cutoff, tie_order=None):
     """Score forced and thresholded retrieval with target-absent queries.
 
     Parameters
@@ -147,6 +158,8 @@ def decisions(scores, candidates, truth, cutoff):
         One exact target word per query.
     cutoff
         Strict lower acceptance threshold.
+    tie_order : dict, optional
+        Configured word positions used to resolve equal scores.
 
     Returns
     -------
@@ -157,7 +170,11 @@ def decisions(scores, candidates, truth, cutoff):
     truth = np.asarray(truth, dtype=str)
     if scores.shape != (len(truth), len(candidates)) or not np.isfinite(scores).all():
         raise ValueError("Invalid score shape/values")
-    if candidates != sorted(candidates, key=stable):
+    if tie_order is None:
+        tie_order = candidate_tie_order({})
+    if not set(candidates).issubset(tie_order) or candidates != sorted(
+        candidates, key=tie_order.__getitem__
+    ):
         raise ValueError("Use the original candidate order to resolve tied scores")
     lookup = {s: i for i, s in enumerate(candidates)}
     column = np.asarray([lookup.get(t, -1) for t in truth])
@@ -314,7 +331,8 @@ def build_menus(c, validation_rows):
     train = read_word_windows(c, "train")
     counts = dict(Counter(r["text"] for r in train))
     del train
-    selected = menu(list(counts), counts, c["candidate_count"])
+    tie_order = candidate_tie_order(c)
+    selected = menu(list(counts), counts, c["candidate_count"], tie_order)
     result = dict(train_counts=counts, train_only=selected, splits={})
     for split in ("val", "test"):
         rows = validation_rows if split == "val" else read_word_windows(c, split)
@@ -323,7 +341,7 @@ def build_menus(c, validation_rows):
             raise RuntimeError(
                 "Declared supplied menu differs from native metadata repertoire"
             )
-        supplied = menu(labels, counts, c["candidate_count"])
+        supplied = menu(labels, counts, c["candidate_count"], tie_order)
         support = {
             name: set(v)
             for name, v in [("train_only", selected), ("evaluation_supplied", supplied)]
@@ -639,14 +657,19 @@ def score_menus(c, split, rows, m, calibrations):
     arrays = dict(
         event_id=data["event_id"], subject=data["subject"], common_present=common
     )
+    tie_order = candidate_tie_order(c)
     for (name, arm), matrix in values.items():
         key = name + "__" + arm
         texts = menu_record[name]
         candidates = set(texts)
         present = np.asarray([t in candidates for t in data["text"]])
         if split == "val":
-            calibrations[key] = threshold(matrix.max(1), present, data["subject"])
-        result = decisions(matrix, texts, data["text"], calibrations[key]["value"])
+            calibrations[key] = threshold(
+                matrix.max(1), present, data["subject"], c.get("calibration_quantile")
+            )
+        result = decisions(
+            matrix, texts, data["text"], calibrations[key]["value"], tie_order
+        )
         person, mean = person_metrics(result, data["subject"], common)
         summaries[key] = dict(
             per_person=person,

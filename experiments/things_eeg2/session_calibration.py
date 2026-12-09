@@ -40,8 +40,8 @@ def _moments(mean, scale):
     )
 
 
-def _covered_seconds(records, frequency):
-    intervals = sorted(zip(records.onset_sample - 200, records.onset_sample + 800))
+def _covered_seconds(records, frequency, start, stop):
+    intervals = sorted(zip(records.onset_sample + start, records.onset_sample + stop))
     total = 0
     last_stop = -1
     for begin, stop in intervals:
@@ -79,7 +79,19 @@ class SessionRefresh:
         self.subject = subject
         self.base = _read(self.config["base_config"])
         transfer = _read(self.config["transfer_config"])
-        self.source = Path(transfer["scratch"]) / "early_to_late" / f"sub-{subject:02d}"
+        target_sessions = {self.config["prefix_session"], self.config["test_session"]}
+        directions = [
+            direction["name"]
+            for direction in transfer["directions"]
+            if set(direction["source_sessions"]) == set(self.config["source_sessions"])
+            and target_sessions.issubset(direction["target_sessions"])
+        ]
+        if len(directions) != 1:
+            raise ValueError(
+                "Expected one transfer direction matching the refresh sessions"
+            )
+        self.source = Path(transfer["scratch"]) / directions[0] / f"sub-{subject:02d}"
+        self.inference_batch_size = transfer["batch_size"]
         self.output = Path(self.config["results"]) / f"sub-{subject:02d}"
         epochs_dir = Path(self.base["scratch"]) / f"sub-{subject:02d}"
         self.records = pd.read_csv(trials_path(epochs_dir))
@@ -136,22 +148,24 @@ class SessionRefresh:
             or min(len(target_fit), len(source_fit)) < c["batch_size"]
             or not target_fit.partition.eq("fit").all()
             or not source_fit.partition.eq("fit").all()
-            or support_overlap(target_fit, calibration).any()
         ):
-            raise ValueError(
-                "Invalid or overlapping refresh training and calibration support"
-            )
+            raise ValueError("Invalid refresh training or calibration trial selection")
         origins = prefix.source.unique()
         if len(origins) != 1:
             raise ValueError("Prefix trials must come from the same recording")
         with read_raw_fif(origins[0], preload=False, verbose="ERROR") as raw:
             frequency, length = float(raw.info["sfreq"]), int(raw.n_times)
+        start = round(frequency * self.base["epoch_start_s"])
+        stop = round(frequency * self.base["epoch_stop_s_exclusive"])
         if (
-            frequency != 1000
-            or (prefix.onset_sample < 200).any()
-            or (prefix.onset_sample + 800 > length).any()
+            stop <= start
+            or not prefix.raw_sfreq.eq(frequency).all()
+            or (prefix.onset_sample + start < 0).any()
+            or (prefix.onset_sample + stop > length).any()
         ):
-            raise ValueError("Prefix trial windows must lie inside the 1 kHz recording")
+            raise ValueError("Prepared epoch windows do not match the prefix recording")
+        if support_overlap(target_fit, calibration, stop - start).any():
+            raise ValueError("Refresh training and calibration windows overlap")
         exposure = dict(
             raw_record=str(origins[0]),
             raw_samples=length,
@@ -160,9 +174,13 @@ class SessionRefresh:
             decoder_labeled_windows=len(target_fit),
             threshold_labeled_windows=len(calibration),
             source_fit_windows=len(source_fit),
-            prefix_window_union_seconds=_covered_seconds(prefix, frequency),
-            decoder_window_union_seconds=_covered_seconds(target_fit, frequency),
-            threshold_window_union_seconds=_covered_seconds(calibration, frequency),
+            prefix_window_union_seconds=_covered_seconds(prefix, frequency, start, stop),
+            decoder_window_union_seconds=_covered_seconds(
+                target_fit, frequency, start, stop
+            ),
+            threshold_window_union_seconds=_covered_seconds(
+                calibration, frequency, start, stop
+            ),
             session_sequence=[
                 *c["source_sessions"],
                 c["prefix_session"],
@@ -254,7 +272,7 @@ class SessionRefresh:
         numpy.ndarray
             Scores of shape (queries, 200).
         """
-        return unit(predict(model, inputs, *norm, 256)) @ gallery.T
+        return unit(predict(model, inputs, *norm, self.inference_batch_size)) @ gallery.T
 
     def _check_native_scores(self, actual, expected, columns):
         c = self.config
@@ -268,9 +286,7 @@ class SessionRefresh:
             )
             or not np.array_equal(rank, old_rank)
         ):
-            raise ValueError(
-                "Native scores or ranks differ from the early-to-late reference"
-            )
+            raise ValueError("Native scores or ranks differ from the source transfer fit")
 
     def _source_cutoff(self, gallery):
         old = self.source / "contrastive"
@@ -293,7 +309,7 @@ class SessionRefresh:
         ]
         if cutoff != frozen:
             raise ValueError(
-                "Source calibration cutoff differs from the early-to-late reference"
+                "Source calibration cutoff differs from the source transfer fit"
             )
         return cutoff
 
@@ -399,7 +415,7 @@ def _evaluate_session(data, state):
     if len(queries) != c["expected_queries"][str(subject)] or len(set(query_ids)) != len(
         queries
     ):
-        raise ValueError("Unexpected number of distinct session-four R1 queries")
+        raise ValueError("Unexpected number of distinct R1 queries for the test session")
     for query in queries:
         if len(query["epoch_rows"]) != 1:
             raise ValueError("Expected singleton trial queries")
@@ -411,7 +427,7 @@ def _evaluate_session(data, state):
             or row.stimulus_id != query["stimulus_id"]
         ):
             raise ValueError(
-                "Session-four test query differs from the prepared EEG trial table"
+                "Test-session query differs from the prepared EEG trial table"
             )
     inputs = query_inputs(data.epochs, queries)
     gallery_table = pd.read_csv(prior_run / "test_gallery.csv")
@@ -432,7 +448,7 @@ def _evaluate_session(data, state):
                 source_menus[key] > threshold, expected_menus[key] > threshold
             ):
                 raise ValueError(
-                    "Native operating decisions differ from the early-to-late reference"
+                    "Native operating decisions differ from the source transfer fit"
                 )
         prefix_scores = data.scores(source_model, inputs, norm, gallery)
         for arm in c["arms"]:

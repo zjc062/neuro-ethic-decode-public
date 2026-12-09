@@ -129,7 +129,7 @@ def fit(config: str | Path | dict, subject: int) -> dict:
         if (
             not decision["pilot_gate_passed"]
             or not same_retrieval_config(decision["settings"], settings)
-            or decision["base_config"] != base
+            or not same_retrieval_config(decision["base_config"], base)
             or subject not in decision["subjects"]
         ):
             raise ValueError(
@@ -141,10 +141,9 @@ def fit(config: str | Path | dict, subject: int) -> dict:
     frozen_path = scratch / "frozen_before_training.json"
     if frozen_path.exists():
         previous = json.loads(frozen_path.read_text())
-        if (
-            not same_retrieval_config(previous["settings"], settings)
-            or previous["base_config"] != base
-        ):
+        if not same_retrieval_config(
+            previous["settings"], settings
+        ) or not same_retrieval_config(previous["base_config"], base):
             raise ValueError("Use a new output directory for changed training settings.")
     else:
         save_json(frozen_path, dict(settings=settings, base_config=base, subject=subject))
@@ -202,10 +201,9 @@ def fit(config: str | Path | dict, subject: int) -> dict:
     history, best_rank, start_epoch, best_epoch = [], (-1, -1), 0, None
     if checkpoint.exists():
         saved = torch.load(checkpoint, map_location=device, weights_only=False)
-        if (
-            not same_retrieval_config(saved["settings"], settings)
-            or saved["base_config"] != base
-        ):
+        if not same_retrieval_config(
+            saved["settings"], settings
+        ) or not same_retrieval_config(saved["base_config"], base):
             raise ValueError("Checkpoint settings differ from the current fit.")
         model.load_state_dict(saved["model"])
         optimizer.load_state_dict(saved["optimizer"])
@@ -349,7 +347,7 @@ def fit(config: str | Path | dict, subject: int) -> dict:
             previous = json.loads(cohort_path.read_text())
             if (
                 not same_retrieval_config(previous["settings"], settings)
-                or previous["base_config"] != base
+                or not same_retrieval_config(previous["base_config"], base)
                 or not previous["pilot_gate_passed"]
             ):
                 raise ValueError("The saved cohort decision uses different settings.")
@@ -406,7 +404,7 @@ def _read_pilot_failure(path: Path, settings: dict, base: dict) -> dict:
     failure = json.loads(path.read_text())
     if (
         not same_retrieval_config(failure["settings"], settings)
-        or failure["base_config"] != base
+        or not same_retrieval_config(failure["base_config"], base)
         or failure["subject"] != settings["competence_gate"]["pilot_subject"]
         or failure["status"] != "STOP_NO_ESCALATION_NO_TEST_SCORING"
         or failure["pilot_gate_applied"] is not True

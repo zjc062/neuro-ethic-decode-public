@@ -10,10 +10,25 @@ from pathlib import Path
 from urllib.parse import urljoin
 from zipfile import ZipFile
 
-METADATA = (
-    "electrode_labels.zip",
-    "transcripts.zip",
+DEFAULT_SETTINGS = (
+    Path(__file__).resolve().parents[2]
+    / "settings/configs/brain_treebank/movie_language.json"
 )
+
+
+def read_settings(recordings=None):
+    """Read the movie protocol and sources, including older recording-only selections."""
+    default = json.loads(DEFAULT_SETTINGS.read_text())
+    if recordings is None:
+        return default
+    path = Path(recordings)
+    if not path.is_absolute() and not path.is_file():
+        path = DEFAULT_SETTINGS.parents[3] / path
+    return (
+        default
+        if path.resolve() == DEFAULT_SETTINGS
+        else {**default, **json.loads(path.read_text())}
+    )
 
 
 def _download(url, destination, size=None):
@@ -91,12 +106,7 @@ def download_dataset(data_dir, recordings):
         JSON listing Brain Treebank archives and the release containing aligned word
         and nonverbal event times for each participant and movie.
     """
-    selection = json.loads(Path(recordings).read_text())
-    alignment_source = selection.get(
-        "alignment_source",
-        "https://raw.githubusercontent.com/insight-neuro/neuroprobe/v0.1.8/"
-        "neuroprobe/braintreebank_features_time_alignment/",
-    )
+    selection = read_settings(recordings)
     root = Path(data_dir).expanduser().resolve()
     archives = root / "archives"
     archives.mkdir(parents=True, exist_ok=True)
@@ -104,9 +114,9 @@ def download_dataset(data_dir, recordings):
     lock = os.open(archives, os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        for name in METADATA:
-            target = archives / name
-            _download(urljoin(selection["source"], "data/" + name), target)
+        for source_path in selection["metadata_archives"]:
+            target = archives / Path(source_path).name
+            _download(urljoin(selection["source"], source_path), target)
             _extract(target, root)
         alignments = root / "braintreebank_features_time_alignment"
         alignments.mkdir(exist_ok=True)
@@ -115,7 +125,10 @@ def download_dataset(data_dir, recordings):
                 filename = (
                     f"subject{item['subject']}_trial{item['trial']}_{event_type}_df.csv"
                 )
-                _download(urljoin(alignment_source, filename), alignments / filename)
+                _download(
+                    urljoin(selection["alignment_source"], filename),
+                    alignments / filename,
+                )
             archive = archives / item["name"]
             recording = root / archive.stem
             if recording.is_file() and recording.stat().st_size == item.get(

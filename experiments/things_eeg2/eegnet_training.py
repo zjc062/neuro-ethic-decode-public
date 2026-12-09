@@ -2,7 +2,7 @@
 
 import copy
 import random
-from hashlib import sha256
+import warnings
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import perf_counter
@@ -12,7 +12,7 @@ import torch
 
 from .contrastive_retrieval import multi_positive_infonce
 from .eegnet import EEGNetEmbedding, channel_moments, predict
-from .retrieval import closed_metrics, unit
+from .retrieval import closed_metrics, read_json, unit
 
 
 class FullBatchStream:
@@ -124,6 +124,9 @@ def train_fixed_updates(
     interval=163,
     profile_checkpoint=None,
     profile_only=False,
+    fit_trials=None,
+    input_files=None,
+    training_settings=None,
 ):
     """Select the earliest checkpoint maximizing development R4 top-1 and then top-5.
 
@@ -152,6 +155,13 @@ def train_fixed_updates(
         A full fit resumes the saved weights, optimizer, permutation and random state.
     profile_only : bool
         Time the first official TRAIN/DEV interval and save its checkpoint.
+    fit_trials : sequence of str, optional
+        Ordered EEG trial identifiers used to verify the profiled sample.
+    input_files : sequence of paths, optional
+        Prepared EEG and image feature files used by the profiled fit. Reusing a
+        checkpoint requires the source versions and the ordered trial identifiers.
+    training_settings : dict, optional
+        AdamW learning rate and weight decay, temperature and gradient clipping.
 
     Returns
     -------
@@ -189,8 +199,20 @@ def train_fixed_updates(
     np.random.seed(seed)
     torch.manual_seed(seed)
     model = EEGNetEmbedding().float()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
-    settings = {"temperature": 0.07, "gradient_clip": 5.0}
+    if training_settings is None:
+        training_settings = read_json(
+            Path(__file__).resolve().parents[2]
+            / "settings/configs/things_eeg2/contrastive_retrieval.json"
+        )
+    settings = {
+        key: training_settings[key]
+        for key in ("learning_rate", "weight_decay", "temperature", "gradient_clip")
+    }
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=settings["learning_rate"],
+        weight_decay=settings["weight_decay"],
+    )
     history = []
     best_rank = (-1.0, -1.0)
     best_state = None
@@ -198,12 +220,43 @@ def train_fixed_updates(
     start_step = 0
     if profile_checkpoint is not None:
         path = Path(profile_checkpoint)
-        digest = sha256()
-        for array in (x, y, ids):
-            digest.update(memoryview(np.ascontiguousarray(array)).cast("B"))
-        design = (seed, batch_size, interval, updates, digest.hexdigest())
+        design = None
+        if fit_trials is not None and input_files:
+            if len(fit_trials) != len(ids):
+                raise ValueError("Each fit row requires its original EEG trial ID")
+            sources = []
+            for source in input_files:
+                stat = Path(source).stat()
+                sources.append(
+                    {
+                        "path": str(source),
+                        "bytes": stat.st_size,
+                        "modified_ns": stat.st_mtime_ns,
+                    }
+                )
+            design = {
+                "seed": seed,
+                "batch_size": batch_size,
+                "development_interval": interval,
+                "updates": updates,
+                "optimizer": settings,
+                "trial_ids": list(fit_trials),
+                "image_rows": ids.tolist(),
+                "source_files": sources,
+                "channel_mean": norm[0].flatten().tolist(),
+                "channel_scale": norm[1].flatten().tolist(),
+            }
+        saved = None
         if not profile_only and path.exists():
             saved = torch.load(path, map_location="cpu", weights_only=True)
+            if design is None or not isinstance(saved.get("design"), dict):
+                warnings.warn(
+                    "The profile lacks comparable trial and source records. Repeating its "
+                    "first interval from the configured seed.",
+                    stacklevel=2,
+                )
+                saved = None
+        if saved is not None:
             if saved["design"] != design:
                 raise ValueError("Profiled FIT trials or optimizer schedule changed")
             model.load_state_dict(saved["model"])

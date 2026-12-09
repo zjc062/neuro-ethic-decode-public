@@ -7,7 +7,28 @@ import numpy as np
 import pandas as pd
 
 from ...artifact_paths import existing_path
-from .protocol import freeze, read, save_json, support
+from .protocol import freeze, original_settings, read, same_config, save_json, support
+
+
+def strict_window_extractor(config):
+    """Apply the calibration filters to a single window before fitting any scaler."""
+    from neuralset.extractors.neuro import EegExtractor
+
+    settings = (
+        config["preprocessing"]
+        if "preprocessing" in config
+        else original_settings()["preprocessing"]
+    )
+    return EegExtractor(
+        picks=["eeg"],
+        frequency=120.0,
+        filter=tuple(settings["bandpass_hz"]),
+        notch_filter=tuple(settings["notch_hz"]),
+        baseline=None,
+        scaler=None,
+        clamp=None,
+        mne_cpus=1,
+    )
 
 
 def query_local(raw, row, extractor, event):
@@ -89,8 +110,10 @@ def select_windows(config):
         contract["test_exposure"] = support(test)
     result["physical_support_invalid_rows"] = sorted(invalid)
     path = Path(cfg["results"]) / "access_contract.json"
-    if path.exists() and read(path) != result:
-        raise ValueError("Use a new output directory for changed trial selection")
+    if path.exists():
+        saved = read(path)
+        if not same_config(saved["config"], cfg) or {**saved, "config": cfg} != result:
+            raise ValueError("Use a new output directory for changed trial selection")
     save_json(path, result)
 
 
@@ -104,7 +127,6 @@ def prepare(config):
         Writes a memory-mapped (windows, 128, 360) array and paired source/prefix folds.
     """
     from neuralset.events.etypes import Event
-    from neuralset.extractors.neuro import EegExtractor
 
     from .data import create_fold
 
@@ -112,7 +134,7 @@ def prepare(config):
     output = Path(cfg["scratch"]) / "prepared"
     output.mkdir(parents=True, exist_ok=True)
     frozen = read(Path(cfg["results"]) / "access_contract.json")
-    if frozen["config"] != cfg:
+    if not same_config(frozen["config"], cfg):
         raise ValueError("Access selection differs from the requested configuration")
     contracts = [c for c in frozen["contracts"] if c["eligible"]]
     sentence_windows = pd.read_csv(
@@ -154,21 +176,12 @@ def prepare(config):
         ):
             del saved["manifest"]
             saved["sentence_windows"] = prepared["sentence_windows"]
-        if saved != prepared:
+        if not same_config(saved["config"], cfg) or {**saved, "config": cfg} != prepared:
             raise ValueError(
                 "Use a new output directory for changed strict-window inputs"
             )
     else:
-        extractor = EegExtractor(
-            picks=["eeg"],
-            frequency=120.0,
-            filter=(0.1, 75.0),
-            notch_filter=(50.0, 60.0),
-            baseline=None,
-            scaler=None,
-            clamp=None,
-            mne_cpus=1,
-        )
+        extractor = strict_window_extractor(cfg)
         temp = output / "X_pre_scaling.partial.npy"
         array = np.lib.format.open_memmap(
             temp, mode="w+", dtype=np.float32, shape=(len(sentence_windows), 128, 360)

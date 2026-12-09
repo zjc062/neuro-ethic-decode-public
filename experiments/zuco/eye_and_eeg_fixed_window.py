@@ -23,6 +23,7 @@ from .eye_and_eeg import (
     write_json,
 )
 from .eye_and_eeg_alignment import recording_rows
+from .fixed_window_settings import read_window_settings
 
 
 def extract(config):
@@ -52,9 +53,18 @@ def extract(config):
     destination = Path(config["output"]) / "features"
     destination.mkdir(parents=True, exist_ok=True)
     old = Path(config["original_cache"]) / "features"
+    screening = None
+    if config.get("recording_settings"):
+        screening = json.loads(Path(config["recording_settings"]).read_text()).get(
+            "screening"
+        )
     rows = recording_rows(
-        config["dataset"], config["recording_table"], config["expected_recordings"]
+        config["dataset"],
+        config["recording_table"],
+        config["expected_recordings"],
+        screening=screening,
     )
+    cohort = config["expected_cohort"]
     metadata, eeg_arrays, eye_arrays, rejected, source_rows = [], [], [], [], []
     for row in rows:
         stem = f"{row['subject']}_{row['run']}"
@@ -64,18 +74,39 @@ def extract(config):
         source_rows.extend(originals)
         if config.get("use_saved_features", False):
             info = json.loads(info_path.read_text())
+            if info["sampling_hz"] != cohort["sampling_hz"]:
+                raise ValueError(
+                    f"Cached sampling frequency for {stem} differs from the configured cohort"
+                )
             with np.load(cached, allow_pickle=False) as data:
                 ex, ey = data["eeg"], data["eyes"]
-            if not len(info["metadata"]) == len(ex) == len(ey):
-                raise ValueError(f"Cached trial and modality counts disagree for {stem}")
+            if any(
+                row["window_seconds"] != config["window_seconds"]
+                or row["window_samples"]
+                != round(config["window_seconds"] * info["sampling_hz"])
+                for row in info["metadata"]
+            ):
+                raise ValueError(
+                    f"Cached features for {stem} used a different window duration"
+                )
+            expected_features = cohort["eeg_channels"] * (6 + config["temporal_bins"])
+            n = len(info["metadata"])
+            if ex.shape != (n, expected_features) or ey.shape != (n, 64):
+                raise ValueError(
+                    f"Cached feature dimensions differ from the configured window for {stem}"
+                )
         else:
             eeg = loadmat(row["eeg_file"], variable_names=["EEG"], simplify_cells=True)[
                 "EEG"
             ]
             raw = eeg["data"]
             sfreq = float(eeg["srate"])
+            if sfreq != cohort["sampling_hz"]:
+                raise ValueError(
+                    f"Recording sampling frequency for {stem} differs from the configured cohort"
+                )
             labels = [str(ch["labels"]) for ch in np.atleast_1d(eeg["chanlocs"])]
-            assert raw.shape[0] == 128 and len(labels) == 128
+            assert raw.shape[0] == len(labels) == cohort["eeg_channels"]
             assert all(
                 re.fullmatch(r"E\d+", label) or label in ("Cz", "VREF")
                 for label in labels
@@ -96,7 +127,10 @@ def extract(config):
                 end = begin + length
                 if end / sfreq > slope * stops[trial] + intercept:
                     drop.append(
-                        {**source, "reason": "display_does_not_fully_cover_3s_window"}
+                        {
+                            **source,
+                            "reason": f"display_does_not_fully_cover_{config['window_seconds']:g}s_window",
+                        }
                     )
                     continue
                 if begin < 0 or end > raw.shape[1]:
@@ -362,7 +396,6 @@ def evaluate(config, metadata, eeg, eyes, parts, ids, targets, keys, mode):
     )
     val_gallery = np.flatnonzero(np.array([key["split"] for key in keys]) == "valid")
     test_gallery = np.flatnonzero(np.array([key["split"] for key in keys]) == "test")
-    assert len(val_gallery) == 30 and len(test_gallery) == 60
     permutations, shuffle_metadata = {}, {}
     for seed in config["shuffle_seeds"]:
         permutations[seed], shuffle_metadata[str(seed)] = derangements(
@@ -480,8 +513,8 @@ def evaluate(config, metadata, eeg, eyes, parts, ids, targets, keys, mode):
             "trials": len(metadata),
             "test_trials": len(test),
             "participants": subjects,
-            "test_gallery": 60,
-            "valid_gallery": 30,
+            "test_gallery": len(test_gallery),
+            "valid_gallery": len(val_gallery),
             "eeg_features": eeg.shape[1],
             "eye_features": eyes.shape[1],
             "training_test_content_disjoint": True,
@@ -507,7 +540,7 @@ def evaluate(config, metadata, eeg, eyes, parts, ids, targets, keys, mode):
             config["interpretation"],
             "Fixed window removes explicit/full-window duration predictors, not all eye/muscle/physiological information in EEG.",
             "Only exact normalized content is held out: entities/topics and frozen-language-model pretraining overlap are not controlled.",
-            "No-repeat-averaging, 60-known-sentence gallery and known sentence onset; not free-form sentence generation.",
+            f"No-repeat-averaging, {len(test_gallery)}-known-sentence gallery and known sentence onset; not free-form sentence generation.",
             "Within-cohort and leave-person-out evaluations share trials/targets; their comparison is paired descriptive evidence, not independent replication.",
             "All hyperparameter and preprocessing fitting excludes held-person data in leave-person-out; unknown participant indicator has no fitted participant-specific coefficient.",
         ],
@@ -557,7 +590,7 @@ def evaluate(config, metadata, eeg, eyes, parts, ids, targets, keys, mode):
     ax.set(
         ylim=(0, 1),
         ylabel="Mean retrieval percentile rank",
-        title=f"ZuCo fixed 3-second windows: {mode.replace('_', ' ')}",
+        title=f"ZuCo fixed {config['window_seconds']:g}-second windows: {mode.replace('_', ' ')}",
     )
     ax.legend(fontsize=8)
     fig.tight_layout()
@@ -585,8 +618,7 @@ def run_fixed_window(config, modes=("within_cohort", "leave_person_out")):
         Saves coverage, excluded trials, reusable per-recording features, and
         each requested mode's metrics and ranked test predictions.
     """
-    if not isinstance(config, dict):
-        config = json.loads(Path(config).read_text())
+    config = read_window_settings(config)
     if isinstance(modes, str):
         modes = (modes,)
     if not modes or any(
@@ -607,7 +639,14 @@ def run_fixed_window(config, modes=("within_cohort", "leave_person_out")):
             cached["texts"], [row["text"] for row in keys]
         ):
             raise ValueError("Sentence split and GPT-2 embedding order disagree")
-    assert len(targets) == len(keys) == 300
+    if (
+        len(targets) != len(keys)
+        or Counter(row["split"] for row in keys)
+        != config["expected_cohort"]["sentences_by_split"]
+    ):
+        raise ValueError(
+            "Sentence targets and split counts do not match the configured cohort"
+        )
     coverage = {
         "original_full_window_cases": len(source),
         "retained_fixed_window_cases": len(metadata),

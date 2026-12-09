@@ -12,7 +12,16 @@ import numpy as np
 from numpy.typing import NDArray
 from sklearn.preprocessing import StandardScaler
 
-from .recordings import PARTICIPANTS, KunzParticipant, diagonal_lda, load_recording
+from .recordings import (
+    PARTICIPANTS,
+    SETTINGS_DIR,
+    KunzParticipant,
+    diagonal_lda,
+    load_recording,
+    load_settings,
+)
+
+DEFAULT_CONFIG = SETTINGS_DIR / "instruction_transfer.json"
 
 
 def balanced_accuracy(y, prediction, classes) -> float:
@@ -91,7 +100,7 @@ def source_condition_labels(record):
     return labels
 
 
-def grouped_plan(record: dict, seed: int, max_folds: int = 10) -> dict:
+def grouped_plan(record: dict, seed: int, max_folds: int | None = None) -> dict:
     """Select matched training trials and assign held-out blocks before fitting.
 
     Parameters
@@ -110,6 +119,10 @@ def grouped_plan(record: dict, seed: int, max_folds: int = 10) -> dict:
         Whole-block folds for seven-word decoding and leave-one-word-out folds
         for binary instruction decoding. All row positions index this record.
     """
+    if max_folds is None:
+        max_folds = load_settings(DEFAULT_CONFIG)["max_folds"]
+    if type(max_folds) is not int or max_folds < 2:
+        raise ValueError("max_folds must be an integer of at least two")
     labels = np.asarray(record["label14"])
     blocks = np.asarray(record["block"])
     ids = np.asarray(record["trial_index0"])
@@ -184,7 +197,7 @@ def grouped_plan(record: dict, seed: int, max_folds: int = 10) -> dict:
             )
         )
     return dict(
-        method="sorted whole-block round-robin; largest valid fold count <=10",
+        method=f"sorted whole-block round-robin; largest valid fold count <={max_folds}",
         attempts=attempts,
         folds=folds.tolist(),
         word_folds=rows,
@@ -208,12 +221,15 @@ class PrefixRecording:
     Attributes
     ----------
     prefix_ms : int
-        Duration of the fixed 500 ms interval starting at each released go cue.
+        Duration of the interval starting at each released go cue.
     """
 
-    prefix_ms = 500
-
-    def __init__(self, archive: str | Path, participant: KunzParticipant):
+    def __init__(self, archive: str | Path, participant: KunzParticipant, prefix_ms=None):
+        if prefix_ms is None:
+            prefix_ms = load_settings(DEFAULT_CONFIG)["prefix_ms"]
+        if type(prefix_ms) is not int or prefix_ms <= 0:
+            raise ValueError("prefix_ms must be a positive integer")
+        self.prefix_ms = prefix_ms
         self.participant = participant
         self.recording = load_recording(
             archive,
@@ -365,7 +381,9 @@ def _write_json(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
-def profile(archive: str | Path, output_dir: str | Path, seed: int = 33):
+def profile(
+    archive: str | Path, output_dir: str | Path, seed: int = 33, config=DEFAULT_CONFIG
+):
     """Fit both training-instruction models in the first whole-block fold per person.
 
     Parameters
@@ -376,6 +394,8 @@ def profile(archive: str | Path, output_dir: str | Path, seed: int = 33):
         Destination directory for profile.json.
     seed : int
         Training-subset ordering seed. The reference uses 33.
+    config : path-like
+        JSON settings for the go-aligned prefix and maximum number of folds.
 
     Returns
     -------
@@ -384,10 +404,11 @@ def profile(archive: str | Path, output_dir: str | Path, seed: int = 33):
     """
     rows = []
     planned_word_fits = 0
+    settings = load_settings(config)
     for person in PARTICIPANTS:
-        session = PrefixRecording(archive, person)
+        session = PrefixRecording(archive, person, settings["prefix_ms"])
         record = session.metadata()
-        plan = grouped_plan(record, seed)
+        plan = grouped_plan(record, seed, settings["max_folds"])
         planned_word_fits += plan["word_model_fits"]
         fold = plan["word_folds"][0]
         labels = np.asarray(record["label14"])
@@ -511,7 +532,9 @@ def participant_report(record, plan, predictions, behavior_pred):
     return scores
 
 
-def fit_evaluate(archive: str | Path, output_dir: str | Path, seed: int = 33):
+def fit_evaluate(
+    archive: str | Path, output_dir: str | Path, seed: int = 33, config=DEFAULT_CONFIG
+):
     """Fit and score the whole-block and held-word experiments in all four sessions.
 
     Parameters
@@ -522,6 +545,8 @@ def fit_evaluate(archive: str | Path, output_dir: str | Path, seed: int = 33):
         Destination for participants/*.json, predictions.csv and summary.json.
     seed : int
         Training-subset ordering seed. The reference uses 33.
+    config : path-like
+        JSON settings for the go-aligned prefix and maximum number of folds.
 
     Returns
     -------
@@ -532,10 +557,11 @@ def fit_evaluate(archive: str | Path, output_dir: str | Path, seed: int = 33):
     destination = Path(output_dir)
     people, all_rows = [], []
     n_word_fits = 0
+    settings = load_settings(config)
     for person in PARTICIPANTS:
-        session = PrefixRecording(archive, person)
+        session = PrefixRecording(archive, person, settings["prefix_ms"])
         record = session.metadata()
-        plan = grouped_plan(record, seed)
+        plan = grouped_plan(record, seed, settings["max_folds"])
         y = np.asarray(record["label14"])
         ids = record["trial_index0"]
         x = session.features(record, range(len(y)))

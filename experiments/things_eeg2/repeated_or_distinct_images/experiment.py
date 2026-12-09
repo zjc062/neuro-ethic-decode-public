@@ -7,7 +7,7 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 import numpy as np
 
 from .. import trials_path
-from .matching import ARMS, matched_trials_path
+from .matching import ARMS, fit_settings_match, matched_trials_path, study_settings
 
 
 def _read(path):
@@ -219,7 +219,7 @@ def fit(config, person, profile_only=False):
         unit,
     )
 
-    settings = _read(config)
+    settings = study_settings(config)
     if profile_only and person != 1:
         raise ValueError("The training profile uses participant 1")
     study = Path(settings["output"])
@@ -269,6 +269,9 @@ def fit(config, person, profile_only=False):
                     else None
                 ),
                 profile_only=profile_only,
+                training_settings=settings["optimizer"],
+                fit_trials=[row["query_id"] for row in selected],
+                input_files=[data.epochs.filename, settings["features"]],
             )
             if profile_only:
                 report = {"participant": person, "arm": arm, **history[0]}
@@ -324,15 +327,14 @@ def evaluate(config, person):
 
     from experiments.things_eeg2.eegnet_training import EEGNetEmbedding
 
-    settings = _read(config)
+    settings = study_settings(config)
     if person not in settings["people"]:
         raise ValueError("Participant is outside the study cohort")
     study = Path(settings["output"])
     for member in settings["people"]:
         folder = study / f"sub-{member:02d}" / "fits"
-        if (
-            not (folder / "settings.json").is_file()
-            or _read(folder / "settings.json") != settings
+        if not (folder / "settings.json").is_file() or not fit_settings_match(
+            folder / "settings.json", settings
         ):
             raise ValueError(
                 f"Awaiting the paired fits and calibration for participant {member}"
@@ -426,7 +428,7 @@ def summarize(config):
         Mean metrics by arm and control plus unique-A/B minus repeat-A differences
         for each participant and their mean.
     """
-    settings = _read(config)
+    settings = study_settings(config)
     folder = Path(settings["output"])
     summaries = [
         _read(folder / f"sub-{person:02d}" / "summary.json")

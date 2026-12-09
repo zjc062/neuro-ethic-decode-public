@@ -3,6 +3,8 @@
 import numpy as np
 from scipy.signal import fftconvolve, firwin
 
+from . import load_config
+
 ARMS = (
     "native",
     "baseline_off",
@@ -15,17 +17,24 @@ ARMS = (
 )
 
 
-def antialias_kernel():
-    """Build the fixed antialiasing filter for 1 kHz EEG.
+def antialias_kernel(settings=None):
+    """Build the configured antialiasing filter for the native 1 kHz EEG.
 
     Returns
     -------
     numpy.ndarray
-        400 even-symmetric FIR coefficients with a 40 Hz cutoff. The filter
-        centers fall at the same half-sample positions as the ten-sample box.
+        Even-symmetric FIR coefficients. The filter centers fall at the same
+        half-sample positions as the ten-sample box.
     """
+    if settings is None:
+        settings = load_config()["antialias_filter"]
     return firwin(
-        400, 40.0, window=("kaiser", 8.6), pass_zero=True, fs=1000.0, scale=True
+        settings["taps"],
+        settings["cutoff_hz"],
+        window=("kaiser", settings["kaiser_beta"]),
+        pass_zero=True,
+        fs=1000.0,
+        scale=True,
     )
 
 
@@ -104,8 +113,18 @@ def raw_to_features(raw_volts, kernel=None):
     features["coarse10"] = coarse.astype(np.float32).reshape(len(raw), -1)
     features["time_residual"] = residual.astype(np.float32).reshape(len(raw), -1)
     kernel = antialias_kernel() if kernel is None else np.asarray(kernel, np.float64)
-    assert kernel.shape == (400,) and np.isfinite(kernel).all()
-    padded = np.pad(raw, ((0, 0), (0, 0), (195, 195)), mode="reflect")
+    if (
+        kernel.ndim != 1
+        or len(kernel) < 10
+        or len(kernel) % 2
+        or not np.isfinite(kernel).all()
+    ):
+        raise ValueError(
+            "Use an even-length antialiasing filter with at least ten finite taps"
+        )
+    # Align the symmetric filter's centers with the ten-sample box averages.
+    pad = (len(kernel) - 10) // 2
+    padded = np.pad(raw, ((0, 0), (0, 0), (pad, pad)), mode="reflect")
     filtered = fftconvolve(padded, kernel[None, None, :], mode="valid", axes=-1)[
         ..., ::10
     ]

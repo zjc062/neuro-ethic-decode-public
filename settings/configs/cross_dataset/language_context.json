@@ -3,6 +3,9 @@
   "lm_snapshot": "checkpoints/gpt2",
   "tasks": {
     "word_family": {
+      "contexts": {
+        "oracle_past_transcript": "Word: oracle past words"
+      },
       "window_tables_dir": "results/eeg/word/family",
       "val_windows": "val_windows.csv",
       "test_windows": "test_windows.csv",
@@ -10,6 +13,9 @@
       "test_predictions": "results/eeg/word/family/test_predictions.npz"
     },
     "speech": {
+      "contexts": {
+        "oracle_past_transcript": "Speech: oracle past words"
+      },
       "window_tables_dir": "results/eeg/speech/nemar31",
       "val_windows": "val_windows.csv",
       "test_windows": "test_windows.csv",
@@ -17,6 +23,10 @@
       "test_predictions": "results/eeg/speech/nemar31/test_predictions.npz"
     },
     "sentence": {
+      "contexts": {
+        "oracle_past_transcript": "Sentence: oracle past sentence",
+        "task_only": "Sentence: task label"
+      },
       "window_tables_dir": "results/sentence_reference",
       "val_windows": "val_windows.csv",
       "test_windows": "test_windows.csv",
@@ -32,5 +42,14 @@
     "CN-C measures this fixed decoder and validation-fitted fusion, not all conditional neural information.",
     "Sentence history is latest available completed same-split sentence, not necessarily the immediately previous sentence; semantic continuity not assumed.",
     "Descriptive paired effects only; no new seeds, participant CIs or significance tests."
-  ]
+  ],
+  "scoring_limitations": [
+    "Candidate scores sum continuation-token log probabilities without EOS or length normalization; whole-sentence candidates can be strongly favored by short length.",
+    "The fixed temperature grid and small late-fusion family are not an optimal context decoder or a bound on all neural information.",
+    "If validation selects zero neural weight, context-only and fused scores coincide by construction."
+  ],
+  "neural_scoring": {
+    "normalization": "y",
+    "batch_size": 256
+  }
 }

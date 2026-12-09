@@ -4,6 +4,14 @@
   "contrastive": "artifacts/things_eeg2/contrastive",
   "features": "artifacts/things_eeg2/clip/features.npy",
   "output": "results/things_eeg2/repeat_unique",
+  "trial_order_seed": "repeat_unique_training_v1",
+  "training_trials": "settings/configs/things_eeg2/repeated_or_distinct_images_trials.csv",
+  "optimizer": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "temperature": 0.07
+  },
   "seed": 33,
   "batch_size": 256,
   "updates": 8150,

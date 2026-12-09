@@ -8,9 +8,9 @@ people with cutoffs frozen before opening their EEG.
 
 from __future__ import annotations
 
+import csv
 import json
 from collections import defaultdict
-from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from . import trials_path
+from . import published_selection_key, trials_path
 from .eegnet import EEGNetEmbedding, predict
 from .eegnet_training import check_personal_reference, train_fixed_updates
 from .retrieval import (
@@ -30,14 +30,10 @@ from .retrieval import (
     unit,
 )
 
-SOURCE_PEOPLE = (7, 10, 4, 6)
-DEV_CAL_PEOPLE = (7, 10)
-TARGET_PEOPLE = (1, 2, 3)
-ARMS = {
-    "two_people_two_trials": (SOURCE_PEOPLE[:2], 2),
-    "four_people_one_trial": (SOURCE_PEOPLE, 1),
-    "four_people_two_trials": (SOURCE_PEOPLE, 2),
-}
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2]
+    / "settings/configs/things_eeg2/training_participants.json"
+)
 VARIANTS = ("aligned", "pairing_control", "no_eeg_prior")
 
 
@@ -63,7 +59,40 @@ def _write_json(path, value):
     _write(path, lambda stream: stream.write(data))
 
 
-def select_sources(records):
+def _study_settings(config):
+    if config is None:
+        settings = _read(DEFAULT_CONFIG)
+        settings.pop("training_trials")
+    else:
+        settings = _read(Path(config)) if not isinstance(config, dict) else config
+    arms = settings["training_arms"]
+    if not arms or any(
+        arm["trials_per_image_session"] not in (1, 2)
+        or not arm["people"]
+        or len(set(arm["people"])) != len(arm["people"])
+        for arm in arms.values()
+    ):
+        raise ValueError(
+            "Training arms require distinct participants and one or two trials per key"
+        )
+    sources = {person for arm in arms.values() for person in arm["people"]}
+    development = settings["development_and_calibration_people"]
+    targets = settings["held_out_people"]
+    if (
+        not development
+        or len(set(development)) != len(development)
+        or not set(development) <= sources
+        or not targets
+        or len(set(targets)) != len(targets)
+        or not sources.isdisjoint(targets)
+    ):
+        raise ValueError(
+            "Development participants must be in the source panel and targets must be held out"
+        )
+    return settings
+
+
+def select_sources(records, config=None):
     """Select source trials shared across the three model fits.
 
     Parameters
@@ -78,43 +107,86 @@ def select_sources(records):
         Ordered trial rows per arm. The first two arms have equal numbers of
         trials, while the third doubles the second arm's trial count.
     """
+    settings = _study_settings(config)
+    arms = settings["training_arms"]
+    people = dict.fromkeys(person for arm in arms.values() for person in arm["people"])
     groups = {}
-    for person in SOURCE_PEOPLE:
+    keys_by_person = {}
+    for person in people:
         rows = records[person]
         eligible = rows.loc[rows.fit_eligible]
-        if set(eligible.partition) != {"fit"} or set(eligible.split) != {"train"}:
-            raise ValueError(
-                f"Participant {person} has eligible rows outside training FIT"
-            )
-        pool = defaultdict(list)
-        for row in eligible.itertuples():
-            pool[row.stimulus_id, int(row.session)].append(row)
-        for key, trials in pool.items():
-            # This ordering defines which original measurements enter each arm.
-            trials.sort(
-                key=lambda row: sha256(
-                    f"source_diversity_v1:trial:{row.query_id}".encode()
-                ).hexdigest()
-            )
-        groups[person] = {
-            key: trials[:2] for key, trials in pool.items() if len(trials) >= 2
+        if (
+            set(eligible.partition) != {"fit"}
+            or set(eligible.split) != {"train"}
+            or set(eligible.subject) != {person}
+            or not eligible.query_id.is_unique
+        ):
+            raise ValueError(f"Invalid FIT trial identities for participant {person}")
+        groups[person] = {r.query_id: r for r in eligible.itertuples()}
+        keys_by_person[person] = {}
+
+    if not settings.get("training_trials"):
+        count = max(arm["trials_per_image_session"] for arm in arms.values())
+        for person, trials in groups.items():
+            pool = defaultdict(list)
+            for row in trials.values():
+                pool[row.stimulus_id, int(row.session)].append(row)
+            keys_by_person[person] = {
+                key: sorted(
+                    rows,
+                    key=lambda r: published_selection_key(
+                        f"{settings['trial_order_seed']}:trial:{r.query_id}"
+                    ),
+                )[:count]
+                for key, rows in pool.items()
+                if len(rows) >= count
+            }
+        common = set.intersection(*(set(groups) for groups in keys_by_person.values()))
+        keys_by_person = {
+            p: {k: rows[k] for k in common} for p, rows in keys_by_person.items()
         }
-    keys = sorted(set.intersection(*(set(table) for table in groups.values())))
-    if not keys:
+    else:
+        with Path(settings["training_trials"]).open(newline="") as stream:
+            for selection in csv.DictReader(stream):
+                person = int(selection["participant"])
+                if person not in groups:
+                    continue
+                key = (selection["stimulus_id"], int(selection["session"]))
+                queries = [selection["first_trial"], selection["second_trial"]]
+                if len(set(queries)) != 2 or key in keys_by_person[person]:
+                    raise ValueError(
+                        f"Duplicate selected trials for {key}, participant {person}"
+                    )
+                selected = [groups[person].get(q) for q in queries]
+                if any(r is None or (r.stimulus_id, r.session) != key for r in selected):
+                    raise ValueError(
+                        f"Selected trials disagree with FIT records for {key}, participant {person}"
+                    )
+                keys_by_person[person][key] = selected
+
+    keys = sorted(keys_by_person[next(iter(people))])
+    if not keys or any(
+        set(selected) != set(keys) for selected in keys_by_person.values()
+    ):
         raise ValueError(
-            "No image/session pairs with two eligible trials in every source"
+            "Trial selections must cover the same image/session keys for every source"
         )
     for key in keys:
         images = {
             (r.image_key, r.image_row, r.concept)
-            for p in SOURCE_PEOPLE
-            for r in groups[p][key]
+            for p in people
+            for r in keys_by_person[p][key]
         }
         if len(images) != 1:
             raise ValueError(f"Inconsistent gallery identity across people for {key}")
     return {
-        arm: [row for key in keys for p in people for row in groups[p][key][:count]]
-        for arm, (people, count) in ARMS.items()
+        name: [
+            row
+            for key in keys
+            for p in arm["people"]
+            for row in keys_by_person[p][key][: arm["trials_per_image_session"]]
+        ]
+        for name, arm in arms.items()
     }
 
 
@@ -131,7 +203,8 @@ class SourcePanel:
         Path to the 16,740 × 512 normalized CLIP feature matrix.
     """
 
-    def __init__(self, prepared, reference, features):
+    def __init__(self, prepared, reference, features, config=DEFAULT_CONFIG):
+        self.settings = _study_settings(config)
         self.prepared = Path(prepared)
         self.reference = Path(reference)
         self.features = np.load(features, mmap_mode="r")
@@ -216,7 +289,7 @@ class SourcePanel:
             "x": query_inputs(epochs, queries),
             "targets": targets,
             "gallery": self._image_vectors(gallery.row.to_numpy()),
-            "pairing": derangement({"seed": 33}, queries),
+            "pairing": derangement(self.settings, queries),
         }
 
     def _image_vectors(self, rows):
@@ -249,7 +322,9 @@ def _variants(net, norm, prior, data):
     }
 
 
-def fit_sources(prepared, reference, features, output, profile_only=False):
+def fit_sources(
+    prepared, reference, features, output, profile_only=False, config=DEFAULT_CONFIG
+):
     """Train three source models and calibrate all thresholds on people 7 and 10.
 
     Parameters
@@ -271,17 +346,28 @@ def fit_sources(prepared, reference, features, output, profile_only=False):
     dict
         FIT trial count and development-selected optimizer step for each arm.
     """
-    panel = SourcePanel(prepared, reference, features)
-    sources = select_sources({p: panel.load_person(p)[0] for p in SOURCE_PEOPLE})
-    expected = [2824, 2824, 5648]
-    if [len(rows) for rows in sources.values()] != expected:
-        raise ValueError(
-            "The original source panel requires 706 matched image/session keys"
+    settings = _study_settings(config)
+    arms = settings["training_arms"]
+    panel = SourcePanel(prepared, reference, features, settings)
+    source_people = {p for arm in arms.values() for p in arm["people"]}
+    sources = select_sources(
+        {p: panel.load_person(p)[0] for p in source_people}, settings
+    )
+    for name, arm in arms.items():
+        expected = (
+            settings["matched_image_sessions"]
+            * len(arm["people"])
+            * arm["trials_per_image_session"]
         )
-    development = [panel.query_set(p, "development", 4) for p in DEV_CAL_PEOPLE]
+        if len(sources[name]) != expected:
+            raise ValueError(
+                f"Expected {expected} FIT trials for {name}, found {len(sources[name])}"
+            )
+    dev_people = settings["development_and_calibration_people"]
+    development = [panel.query_set(p, "development", 4) for p in dev_people]
     probe = development[0]
     check_personal_reference(
-        panel.reference / "sub-07",
+        panel.reference / f"sub-{dev_people[0]:02d}",
         "development",
         4,
         probe["x"],
@@ -292,8 +378,7 @@ def fit_sources(prepared, reference, features, output, profile_only=False):
         {}
         if profile_only
         else {
-            r: [panel.query_set(p, "calibration", r) for p in DEV_CAL_PEOPLE]
-            for r in (1, 4)
+            r: [panel.query_set(p, "calibration", r) for p in dev_people] for r in (1, 4)
         }
     )
     output = Path(output)
@@ -308,7 +393,7 @@ def fit_sources(prepared, reference, features, output, profile_only=False):
         }
 
     fits = {}
-    profiled_arm = "four_people_two_trials"
+    profiled_arm = settings["profile_arm"]
     if profile_only:
         sources = {profiled_arm: sources[profiled_arm]}
     for arm, rows in sources.items():
@@ -318,6 +403,14 @@ def fit_sources(prepared, reference, features, output, profile_only=False):
             y,
             ids,
             dev_metrics,
+            seed=settings["seed"],
+            batch_size=settings["batch_size"],
+            updates=settings["updates"],
+            interval=settings["development_interval"],
+            training_settings=settings["optimizer"],
+            fit_trials=[r.query_id for r in rows],
+            input_files=[panel.epochs[p].filename for p in arms[arm]["people"]]
+            + [features],
             profile_only=profile_only,
             profile_checkpoint=output / "profile_checkpoint.pt"
             if arm == profiled_arm
@@ -331,13 +424,19 @@ def fit_sources(prepared, reference, features, output, profile_only=False):
         score_arrays = {}
         for repeat, datasets in calibration.items():
             absent = defaultdict(list)
-            for person, data in zip(DEV_CAL_PEOPLE, datasets, strict=True):
+            for person, data in zip(dev_people, datasets, strict=True):
                 for variant, value in _variants(net, norm, prior, data).items():
-                    packed = d05_arrays({"seed": 33}, value, data["queries"])
+                    packed = d05_arrays(settings, value, data["queries"])
                     absent[variant].append(packed["absent_max"])
                     score_arrays[f"sub{person}_R{repeat}_{variant}"] = value
             thresholds[str(repeat)] = {
-                variant: float(np.quantile(np.concatenate(values), 0.95, method="higher"))
+                variant: float(
+                    np.quantile(
+                        np.concatenate(values),
+                        settings["cutoff_quantile"],
+                        method="higher",
+                    )
+                )
                 for variant, values in absent.items()
             }
         _write(
@@ -345,6 +444,7 @@ def fit_sources(prepared, reference, features, output, profile_only=False):
             lambda stream: np.savez_compressed(stream, **score_arrays),
         )
         fits[arm] = {
+            "settings": settings,
             "weights": net.state_dict(),
             "norm": norm,
             "prior": torch.from_numpy(prior),
@@ -360,7 +460,7 @@ def fit_sources(prepared, reference, features, output, profile_only=False):
     }
 
 
-def compare_targets(prepared, reference, features, output):
+def compare_targets(prepared, reference, features, output, config=DEFAULT_CONFIG):
     """Score held-out participants 1, 2 and 3 with the frozen source fits.
 
     Parameters
@@ -382,20 +482,30 @@ def compare_targets(prepared, reference, features, output):
     """
     output = Path(output)
     fits = torch.load(output / "source_models.pt", map_location="cpu", weights_only=True)
-    if set(fits) != set(ARMS):
+    settings = _study_settings(config)
+    if set(fits) != set(settings["training_arms"]):
         raise ValueError("Held-person scoring requires the complete three-arm source fit")
     models = {}
     for arm, fit in fits.items():
+        fitted_settings = fit.get("settings")
+        if fitted_settings is None:
+            fitted_settings = _study_settings(DEFAULT_CONFIG)
+        if fitted_settings != settings:
+            raise ValueError(
+                f"Settings for the saved {arm} fit differ from the evaluation"
+            )
         net = EEGNetEmbedding().float()
         net.load_state_dict(fit["weights"])
         models[arm] = net.eval()
 
-    panel = SourcePanel(prepared, reference, features)
+    panel = SourcePanel(prepared, reference, features, settings)
     panel.channels = _read(
-        Path(prepared) / f"sub-{SOURCE_PEOPLE[0]:02d}" / "prepared.json"
+        Path(prepared)
+        / f"sub-{settings['development_and_calibration_people'][0]:02d}"
+        / "prepared.json"
     )["channels"]
     summaries = []
-    for person in TARGET_PEOPLE:
+    for person in settings["held_out_people"]:
         result, saved = {}, {}
         personal_dir = Path(reference) / f"sub-{person:02d}"
         personal_reference = {}
@@ -415,7 +525,7 @@ def compare_targets(prepared, reference, features, output):
                 for variant, scores in _variants(
                     net, fit["norm"], fit["prior"].numpy(), data
                 ).items():
-                    packed = d05_arrays({"seed": 33}, scores, data["queries"])
+                    packed = d05_arrays(settings, scores, data["queries"])
                     result[key][arm][variant] = dict(
                         closed=closed_metrics(scores, data["targets"]),
                         operating=operating_metrics(
@@ -435,12 +545,12 @@ def compare_targets(prepared, reference, features, output):
         }
         _write_json(destination / "summary.json", entry)
         summaries.append(entry)
-    summary = aggregate(summaries)
+    summary = aggregate(summaries, settings)
     _write_json(output / "training_summary.json", summary)
     return summary
 
 
-def aggregate(summaries):
+def aggregate(summaries, config=DEFAULT_CONFIG):
     """Compare arms on the same held-out people.
 
     Parameters
@@ -455,15 +565,15 @@ def aggregate(summaries):
         Equal-person means and paired R4 top-1 differences for changing the
         source panel or doubling its trial count.
     """
-    if {s["person"] for s in summaries} != set(TARGET_PEOPLE) or len(summaries) != 3:
-        raise ValueError(
-            "The source-diversity summary requires held-out people 1, 2 and 3"
-        )
+    settings = _study_settings(config)
+    targets = settings["held_out_people"]
+    if {s["person"] for s in summaries} != set(targets) or len(summaries) != len(targets):
+        raise ValueError("Summaries do not cover the configured held-out participants")
     summaries = sorted(summaries, key=lambda s: s["person"])
     means = {}
     for repeat in ("1", "4"):
         means[repeat] = {}
-        for arm in ARMS:
+        for arm in settings["training_arms"]:
             means[repeat][arm] = {}
             for variant in VARIANTS:
                 observations = [s["metrics"][repeat][arm][variant] for s in summaries]
@@ -485,10 +595,7 @@ def aggregate(summaries):
                     )
                 }
     contrasts = {}
-    for name, left, right in (
-        ("source_people", "four_people_one_trial", "two_people_two_trials"),
-        ("source_trials", "four_people_two_trials", "four_people_one_trial"),
-    ):
+    for name, (left, right) in settings["comparisons"].items():
         differences = [
             s["metrics"]["4"][left]["aligned"]["closed"]["top1"]
             - s["metrics"]["4"][right]["aligned"]["closed"]["top1"]
@@ -499,10 +606,10 @@ def aggregate(summaries):
             "equal_person": float(np.mean(differences)),
         }
     return {
-        "people": 3,
-        "pooled_fits": 3,
-        "unique_R1_queries": 2400,
-        "unique_R4_queries": 600,
+        "people": len(targets),
+        "pooled_fits": len(settings["training_arms"]),
+        "unique_R1_queries": 800 * len(targets),
+        "unique_R4_queries": 200 * len(targets),
         "equal_person": means,
         "primary_R4_closed_top1_contrasts": contrasts,
         "per_person": summaries,

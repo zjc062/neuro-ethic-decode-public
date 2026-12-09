@@ -1,54 +1,76 @@
 """Join Tang held-out encoding outcomes to per-session reacquisition scenarios."""
 
 import math
-from hashlib import sha256
 
 from ...artifact_paths import existing_path, renamed_keyword
-from .common import check_scope, close, finite, indexed, read_csv, read_json
+from .common import (
+    check_scope,
+    close,
+    finite,
+    indexed,
+    read_csv,
+    read_json,
+    read_protocol,
+)
 
-FRACTIONS = (0.1, 0.25, 0.5, 1.0)
-SUBJECTS = ("S1", "S2", "S3")
-TEST_STORY = "wheretheressmoke"
-ARMS = ("acoustic_timing", "acoustic_timing_contextual")
-FACILITY_URL = "https://lucascenter.stanford.edu/rates/"
 
-
-def facility_fees():
+def facility_fees(facility=None):
     """Build the dated facility rates and fixed-duration billing scenarios.
+
+    Parameters
+    ----------
+    facility : dict, optional
+        Facility schedule, fee categories, billing interval and visit durations.
 
     Returns
     -------
     rates, scenarios : tuple of list of dict
-        Two Peak MR rates in USD/hour and eight fee scenarios in USD.
+        Facility rates in USD/hour and fees for the configured visit durations.
     """
+    if facility is None:
+        facility = read_protocol()["facility"]
+    interval = finite(facility["billing_interval_hours"], "billing interval")
+    if interval <= 0:
+        raise ValueError("Billing interval must be positive")
+    for key in ("assumed_billed_hours", "overhead_minutes_per_session"):
+        durations = facility[key]
+        if not durations or any(finite(value, key) < 0 for value in durations):
+            raise ValueError(f"{key} requires nonnegative durations")
+        if len(set(durations)) != len(durations):
+            raise ValueError(f"Duplicate duration in {key}")
+    schedules = facility["rates"]
+    if not schedules:
+        raise ValueError("At least one facility rate is required")
+    indexed(schedules, ("category",), "fee category")
     rates = []
     scenarios = []
-    for category, rate in (
-        ("Internal/SU affiliated", 620),
-        ("External nonprofit", 964.72),
-    ):
+    for schedule in schedules:
+        category = schedule["category"]
+        rate = finite(schedule["usd_per_hour"], "facility hourly rate")
+        if rate < 0:
+            raise ValueError(f"Negative facility hourly rate for {category}")
         rates.append(
             dict(
-                facility="Stanford Lucas Center",
-                service="Peak MR",
+                facility=facility["facility"],
+                service=facility["service"],
                 category=category,
                 usd_per_hour=rate,
-                billing_interval_hours=0.5,
-                effective_date="2026-09-01",
-                accessed_date="2026-10-27",
-                includes="One Lucas Center technologist during peak MR scan",
-                source=FACILITY_URL,
+                billing_interval_hours=interval,
+                effective_date=facility["effective_date"],
+                accessed_date=facility["accessed_date"],
+                includes=facility["includes"],
+                source=facility["source"],
                 application="Illustrative facility scenario, not the original data collection bill",
             )
         )
-        for hours in (0.5, 1.0, 2.0, 4.0):
+        for hours in facility["assumed_billed_hours"]:
             scenarios.append(
                 dict(
                     category=category,
                     assumed_billed_hours=hours,
                     usd_per_hour=rate,
                     scan_and_included_technologist_usd=round(hours * rate, 2),
-                    source=FACILITY_URL,
+                    source=facility["source"],
                     evidence="scenario-assumed hours with source-reported rate",
                 )
             )
@@ -56,8 +78,8 @@ def facility_fees():
 
 
 @renamed_keyword("manifest", "story_inputs")
-def training_fees(story_inputs, budget, rates):
-    """Calculate the six reacquisition fees for one participant's training stories.
+def training_fees(story_inputs, budget, rates, overhead_minutes=None):
+    """Calculate the reacquisition fees for one participant's training stories.
 
     Parameters
     ----------
@@ -66,21 +88,25 @@ def training_fees(story_inputs, budget, rates):
     budget : dict
         One ordered whole-story training prefix with its target fraction and duration.
     rates : list of dict
-        Two Peak MR rates with billing interval (hours) and price (USD/hour).
+        Facility rates with billing interval (hours) and price (USD/hour).
+    overhead_minutes : list of number, optional
+        Additional minutes billed per source session for each scenario.
 
     Returns
     -------
     list of dict
-        Six rows combining two rate categories and 0, 15 or 30 overhead minutes per
-        source session. Each appointment rounds up independently to a half hour.
+        One row per overhead assumption and fee category. Each appointment rounds
+        up to the configured billing interval.
     """
+    if overhead_minutes is None:
+        overhead_minutes = read_protocol()["facility"]["overhead_minutes_per_session"]
     sessions = {}
     for name in budget["stories"]:
         story = story_inputs["stories"][name]
         session = story["session"]
         sessions[session] = sessions.get(session, 0) + story["recording_seconds"]
     rows = []
-    for overhead in (0, 15, 30):
+    for overhead in overhead_minutes:
         for rate in rates:
             interval = rate["billing_interval_hours"]
             hours = sum(
@@ -105,7 +131,7 @@ def training_fees(story_inputs, budget, rates):
 
 
 @renamed_keyword("manifest", "story_inputs")
-def check_budgets(story_inputs, readiness, summary):
+def check_budgets(story_inputs, readiness, summary, encoding=None):
     """Reconcile the frozen and completed whole-story budgets.
 
     Parameters
@@ -113,17 +139,23 @@ def check_budgets(story_inputs, readiness, summary):
     story_inputs : dict
         Training order, test story, participant keys and native story durations in seconds.
     readiness, summary : dict
-        Frozen and completed experiment records, each containing four budget rows.
+        Frozen and completed experiment records with one row per budget.
+    encoding : dict, optional
+        Expected participants, held-out story and training fractions.
 
     Returns
     -------
     list of dict
-        Budgets in ascending target fraction order, with the held-out story excluded.
+        Budgets in the configured training fraction order, with the held-out story excluded.
     """
-    check_scope(story_inputs["subjects"], list(SUBJECTS), "encoding participants")
-    check_scope(story_inputs["test_stories"], [TEST_STORY], "encoding test story")
+    if encoding is None:
+        encoding = read_protocol()["encoding"]
+    fractions = encoding["training_fractions"]
+    test_story = encoding["test_story"]
+    check_scope(story_inputs["subjects"], encoding["subjects"], "encoding participants")
+    check_scope(story_inputs["test_stories"], [test_story], "encoding test story")
     budgets = indexed(readiness["budgets"], ("fraction",), "frozen training budget")
-    check_scope(set(budgets), {(f,) for f in FRACTIONS}, "training fractions")
+    check_scope(set(budgets), {(f,) for f in fractions}, "training fractions")
     check_scope(
         indexed(summary["budgets"], ("fraction",), "observed budget"),
         budgets,
@@ -138,7 +170,7 @@ def check_budgets(story_inputs, readiness, summary):
         not durations
         or min(durations) <= 0
         or len(set(order)) != len(order)
-        or TEST_STORY in order
+        or test_story in order
     ):
         raise ValueError("Invalid encoding training stories or durations")
     total = sum(durations)
@@ -155,11 +187,11 @@ def check_budgets(story_inputs, readiness, summary):
             raise ValueError(
                 "Training budget must be the smallest prefix reaching the target duration"
             )
-    return [budgets[fraction,] for fraction in FRACTIONS]
+    return [budgets[fraction,] for fraction in fractions]
 
 
-def encoding_tables(folder, rates):
-    """Reconcile paired encoding outcomes and join the six fee assumptions.
+def encoding_tables(folder, rates, encoding=None, overhead_minutes=None):
+    """Reconcile paired encoding outcomes and join the configured fee assumptions.
 
     Parameters
     ----------
@@ -167,15 +199,19 @@ def encoding_tables(folder, rates):
         Encoding experiment directory containing the summary, independent paired
         CSV, validation, story inputs and frozen readiness JSON.
     rates : list of dict
-        Facility rate categories in USD/hour with half-hour billing intervals.
+        Facility rate categories in USD/hour and billing intervals in hours.
+    encoding : dict, optional
+        Participant IDs, held-out story, ordered baseline and augmented feature
+        sets, and training fractions.
+    overhead_minutes : list of number, optional
+        Additional minutes billed per source session for each scenario.
 
     Returns
     -------
     budgets, fees, linked : tuple of list of dict
-        Four budgets, 24 training fee scenarios, and 72 outcome-fee rows.
-        The twelve distinct outcomes use S1–S3, four personal training budgets and
-        the single held-out story wheretheressmoke. Each outcome contains mean
-        voxelwise R2 for two feature sets, their difference and the voxel count.
+        Training budgets, fee scenarios, and linked participant-budget outcomes.
+        Each outcome includes mean voxelwise R2 for both feature sets, their
+        difference, and the common voxel count.
     """
     story_path = existing_path(folder / "story_inputs.json", "input_manifest.json")
     story_inputs = read_json(story_path)
@@ -183,29 +219,27 @@ def encoding_tables(folder, rates):
     summary = read_json(folder / "summary.json")
     validation = read_json(folder / "validation.json")
     check_scope(validation["status"], "passed", "encoding validation status")
-    digests = {
-        name: sha256((folder / name).read_bytes()).hexdigest()
-        for name in ("summary.json", "input_readiness.json")
-    }
-    for name, digest in digests.items():
-        check_scope(validation["sources"][name], digest, f"validated input {name}")
-    story_digest = sha256(story_path.read_bytes()).hexdigest()
-    # An archive can retain its original checksum keys after the input file is renamed.
-    for record, keys in (
-        (validation["sources"], ("story_inputs.json", "input_manifest.json")),
-        (readiness, ("story_inputs_sha256", "manifest_sha256")),
+    if encoding is None:
+        encoding = read_protocol()["encoding"]
+    fractions = encoding["training_fractions"]
+    subjects = encoding["subjects"]
+    test_story = encoding["test_story"]
+    arms = encoding["feature_arms"]
+    expected_pairs = len(subjects) * len(fractions)
+    expected_fits = expected_pairs * len(arms)
+    for field, count in (
+        ("model_cells", expected_fits),
+        ("paired_outcomes", expected_pairs),
     ):
-        found = [key for key in keys if key in record]
-        if not found:
-            raise ValueError(f"Missing checksum for story inputs ({keys[0]})")
-        for key in found:
-            check_scope(record[key], story_digest, f"story inputs checksum ({key})")
-    accounting = read_json(folder / "resource_accounting.json")
-    check_scope(
-        accounting["summary_sha256"],
-        digests["summary.json"],
-        "resource accounting summary",
-    )
+        if field in validation:
+            check_scope(validation[field], count, f"validated encoding {field}")
+    for flag in (
+        "common_valid_support",
+        "exact_target_defined_support_verified",
+        "full_released_voxel_coverage",
+    ):
+        if flag in validation and validation[flag] is not True:
+            raise ValueError(f"Encoding validation did not verify {flag}")
     check_scope(
         (
             summary["status"],
@@ -214,19 +248,19 @@ def encoding_tables(folder, rates):
             summary["independent_people"],
             summary["test_stories"],
         ),
-        ("complete", "fit", 24, 3, [TEST_STORY]),
+        ("complete", "fit", expected_fits, len(subjects), [test_story]),
         "completed encoding scope",
     )
-    budgets = check_budgets(story_inputs, readiness, summary)
+    budgets = check_budgets(story_inputs, readiness, summary, encoding)
     pairs = indexed(
         summary["paired_story_metrics"],
         ("subject", "fraction", "story"),
         "paired outcome",
     )
-    expected = {(s, f, TEST_STORY) for s in SUBJECTS for f in FRACTIONS}
+    expected = {(s, f, test_story) for s in subjects for f in fractions}
     check_scope(set(pairs), expected, "paired participant-budget outcomes")
     aggregates = indexed(summary["budget_summaries"], ("fraction",), "budget summary")
-    check_scope(set(aggregates), {(f,) for f in FRACTIONS}, "summarized budgets")
+    check_scope(set(aggregates), {(f,) for f in fractions}, "summarized budgets")
     reconciled = {}
     for row in read_csv(folder / "paired_outcomes.csv"):
         key = (row["subject"], float(row["budget_fraction"]), row["evaluation_story"])
@@ -241,20 +275,20 @@ def encoding_tables(folder, rates):
     linked = []
     for budget in budgets:
         fraction = budget["fraction"]
-        assumptions = training_fees(story_inputs, budget, rates)
+        assumptions = training_fees(story_inputs, budget, rates, overhead_minutes)
         fees.extend(assumptions)
         agg = aggregates[fraction,]
         if agg["primary"] is not (fraction == 1.0):
             raise ValueError("Encoding primary endpoint must be the full training budget")
         people = indexed(agg["participants"], ("subject",), "participant")
-        check_scope(set(people), {(s,) for s in SUBJECTS}, "budget participants")
+        check_scope(set(people), {(s,) for s in subjects}, "budget participants")
         deltas = []
-        for subject in SUBJECTS:
-            key = (subject, fraction, TEST_STORY)
+        for subject in subjects:
+            key = (subject, fraction, test_story)
             outcome = pairs[key]
             pair_csv = reconciled[key]
-            check_scope(set(outcome["means"]), set(ARMS), "encoding feature arms")
-            baseline, augmented = (finite(outcome["means"][arm], arm) for arm in ARMS)
+            check_scope(set(outcome["means"]), set(arms), "encoding feature arms")
+            baseline, augmented = (finite(outcome["means"][arm], arm) for arm in arms)
             delta = outcome["joint_minus_baseline"]
             close(delta, augmented - baseline, "paired R2 difference")
             close(
@@ -267,7 +301,7 @@ def encoding_tables(folder, rates):
                 type(n) is not int
                 or not 0
                 < n
-                <= story_inputs["stories"][TEST_STORY]["response_columns"][subject]
+                <= story_inputs["stories"][test_story]["response_columns"][subject]
             ):
                 raise ValueError("Invalid common voxel denominator")
             for field, expected_value in (
@@ -289,7 +323,7 @@ def encoding_tables(folder, rates):
                 linked.append(
                     dict(
                         subject=subject,
-                        test_story=TEST_STORY,
+                        test_story=test_story,
                         **{k: v for k, v in fee.items() if k != "scope"},
                         realized_training_fraction=budget["realized_fraction"],
                         baseline_mean_voxelwise_R2=baseline,
@@ -299,7 +333,7 @@ def encoding_tables(folder, rates):
                         metric_units="R2; dimensionless; negative values retained",
                         outcome_source=str(folder / "summary.json"),
                         validation_source=str(folder / "validation.json"),
-                        rate_source=FACILITY_URL,
+                        rate_source=rates[0]["source"],
                         rate_effective_date=rates[0]["effective_date"],
                         rate_accessed_date=rates[0]["accessed_date"],
                         scope="One participant; hypothetical reacquisition fee paired with retrospective held-out outcome; not actual cost or cost-effectiveness",

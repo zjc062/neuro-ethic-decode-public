@@ -1,0 +1,11 @@
+{
+  "encoder": {
+    "model_name": "openai/clip-vit-base-patch32",
+    "revision": "main"
+  },
+  "metadata_file": "image_metadata.npy",
+  "splits": [
+    {"name": "train", "folder": "training_images", "count": 16540},
+    {"name": "test", "folder": "test_images", "count": 200}
+  ]
+}

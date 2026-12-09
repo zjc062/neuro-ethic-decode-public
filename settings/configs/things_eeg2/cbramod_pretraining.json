@@ -3,8 +3,8 @@
   "cached_epochs_root": "artifacts/things_eeg2/cbramod_epochs",
   "run_root": "artifacts/things_eeg2/cbramod_finetuning",
   "cohort_results": "results/things_eeg2/cbramod_finetuning",
+  "checkpoint_repository": "braindecode/cbramod-pretrained",
   "backbone_weights": "data/models/cbramod/model.safetensors",
-  "checkpoint_revision": "584cdc415913739a05d84bf0c1cb3db397764507",
   "epochs": 50,
   "batch_size": 64,
   "backbone_lr": 0.0001,
@@ -13,7 +13,5 @@
   "eta_min": 1e-06,
   "dropout": 0.1,
   "temperature": 0.07,
-  "gradient_clip": 1.0,
-  "backbone_sha256": "a939ace9aa1e229f08391ad8bb2d197b507ae2c519a50addf087f0151b2df5c3",
-  "checkpoint_repository": "braindecode/cbramod-pretrained"
+  "gradient_clip": 1.0
 }

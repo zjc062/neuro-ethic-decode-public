@@ -1,0 +1,5 @@
+{
+  "eegnet_weight_decay": 0.0001,
+  "eegnet_gradient_clip": 5.0,
+  "summary_bootstrap_draws": 2000
+}

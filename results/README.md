@@ -23,7 +23,7 @@ Across 19 people typing sentences, the mean character error rate was 28.9% with 
 
 [Figure 1 (PDF)](figures/figure_1.pdf) · Export this PDF with `python paper/plot_figures.py --figure 1`.
 
-To rerun the MEG typing comparison in panel A after setup, use `python main.py --experiment brain2qwerty/recording_contribution --execute`. [Original stimulus and edits on EEG-EditBench](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/737a6709e58d243cd8d404770bf82983e3a5ae6e/data/images/00001_aircraft_carrier)
+To rerun the MEG typing comparison in panel A after setup, use `python main.py --experiment brain2qwerty/recording_contribution --execute`. [Original stimulus and edits on EEG-EditBench](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/main/data/images/00001_aircraft_carrier)
 
 ### Figure 2. Word history and instruction
 

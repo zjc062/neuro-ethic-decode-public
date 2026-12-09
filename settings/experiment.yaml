@@ -2,6 +2,7 @@
 select: all
 datasets: all
 tracking:
+  experiment_name: paper-experiments
   mlflow: true
   directory: runs/mlflow
 stages:
@@ -18,6 +19,8 @@ experiments:
   things_eeg2/retrieval:
     dataset: things_eeg2
     parameters:
+      image_config: settings/configs/things_eeg2/image_features.json
+      training_config: settings/configs/things_eeg2/retrieval_training.json
       dataset_dir: data/things_eeg2
       feature_dir: artifacts/things_eeg2/clip
       device: cpu
@@ -25,7 +28,7 @@ experiments:
       config: settings/configs/things_eeg2/retrieval.json
     setup:
       - call: experiments.things_eeg2.image_features:prepare
-        args: {dataset: '{dataset_dir}', output: '{feature_dir}', device: '{device}', batch_size: '{batch_size}'}
+        args: {config: '{image_config}', dataset: '{dataset_dir}', output: '{feature_dir}', device: '{device}', batch_size: '{batch_size}'}
       - call: experiments.things_eeg2.retrieval:prepare
         args: {config: '{config}', subject: '{subject}'}
         foreach: {subject: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
@@ -34,10 +37,10 @@ experiments:
         args: {config: '{config}', subject: '{subject}'}
         foreach: {subject: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
       - call: experiments.things_eeg2.eegnet:fit_eegnet
-        args: {config: '{config}', subject: 1, device: cpu}
+        args: {training_config: '{training_config}', config: '{config}', subject: 1, device: cpu}
     analysis:
       call: experiments.things_eeg2.retrieval_summary:summarize
-      args: {config: '{config}', model: ridge, expected_subjects: 10}
+      args: {training_config: '{training_config}', config: '{config}', model: ridge, expected_subjects: 10}
 
   things_eeg2/contrastive_retrieval:
     dataset: things_eeg2
@@ -54,6 +57,7 @@ experiments:
   things_eeg2/edited_images:
     dataset: [things_eeg2, eeg_editbench]
     parameters:
+      config: settings/configs/things_eeg2/edited_images.json
       dataset_root: data/eeg_editbench
       gallery: artifacts/things_eeg2/editbench_gallery
       query_source: artifacts/things_eeg2/contrastive
@@ -62,16 +66,16 @@ experiments:
       device: cpu
     setup:
       - call: experiments.things_eeg2.edited_images_gallery:fetch_gallery
-        args: {dataset: '{dataset_root}', query_source: '{query_source}', model: '{model}'}
+        args: {config: '{config}', dataset: '{dataset_root}', query_source: '{query_source}', model: '{model}'}
       - call: experiments.things_eeg2.edited_images_gallery:prepare_gallery
-        args: {dataset: '{dataset_root}', gallery: '{gallery}', device: '{device}', query_source: '{query_source}', model: '{model}'}
+        args: {config: '{config}', dataset: '{dataset_root}', gallery: '{gallery}', device: '{device}', query_source: '{query_source}', model: '{model}'}
     test:
       call: experiments.things_eeg2.edited_images:score
-      args: {subject: '{subject}', model: '{model}', query_source: '{query_source}', gallery: '{gallery}', output: '{output}'}
+      args: {config: '{config}', subject: '{subject}', model: '{model}', query_source: '{query_source}', gallery: '{gallery}', output: '{output}'}
       foreach: {subject: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
     analysis:
       call: experiments.things_eeg2.edited_images:cohort_summary
-      args: {model: '{model}', query_source: '{query_source}', gallery: '{gallery}', output: '{output}'}
+      args: {config: '{config}', model: '{model}', query_source: '{query_source}', gallery: '{gallery}', output: '{output}'}
 
   things_eeg2/session_transfer:
     dataset: things_eeg2
@@ -101,6 +105,7 @@ experiments:
   things_eeg2/input_processing:
     dataset: things_eeg2
     parameters:
+      config: settings/configs/things_eeg2/input_processing.json
       dataset_dir: data/things_eeg2
       reference: artifacts/things_eeg2/retrieval
       clip_features: artifacts/things_eeg2/clip/features.npy
@@ -108,12 +113,14 @@ experiments:
     setup:
       - call: experiments.things_eeg2.input_processing.profiles:profile
         args:
+          config: '{config}'
           dataset: '{dataset_dir}'
           reference: '{reference}'
           clip_features: '{clip_features}'
           output: '{output}'
       - call: experiments.things_eeg2.input_processing.profiles:profile
         args:
+          config: '{config}'
           dataset: '{dataset_dir}'
           reference: '{reference}'
           clip_features: '{clip_features}'
@@ -122,6 +129,7 @@ experiments:
     train+val+test:
       call: experiments.things_eeg2.input_processing.experiment:run_subject
       args:
+        config: '{config}'
         subject: '{subject}'
         dataset: '{dataset_dir}'
         reference: '{reference}'
@@ -130,7 +138,7 @@ experiments:
       foreach: {subject: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
     analysis:
       call: experiments.things_eeg2.input_processing.summary:summarize_cohort
-      args: {output: '{output}'}
+      args: {config: '{config}', output: '{output}'}
 
   things_eeg2/repeated_or_distinct_images:
     dataset: things_eeg2
@@ -155,18 +163,19 @@ experiments:
   things_eeg2/training_participants:
     dataset: things_eeg2
     parameters:
+      config: settings/configs/things_eeg2/training_participants.json
       prepared: artifacts/things_eeg2/retrieval
       reference: artifacts/things_eeg2/contrastive
       features: artifacts/things_eeg2/clip/features.npy
       output: results/things_eeg2/source_diversity
     train+val:
       - call: experiments.things_eeg2.training_participants:fit_sources
-        args: {prepared: '{prepared}', reference: '{reference}', features: '{features}', output: '{output}', profile_only: true}
+        args: {config: '{config}', prepared: '{prepared}', reference: '{reference}', features: '{features}', output: '{output}', profile_only: true}
       - call: experiments.things_eeg2.training_participants:fit_sources
-        args: {prepared: '{prepared}', reference: '{reference}', features: '{features}', output: '{output}'}
+        args: {config: '{config}', prepared: '{prepared}', reference: '{reference}', features: '{features}', output: '{output}'}
     test+analysis:
       call: experiments.things_eeg2.training_participants:compare_targets
-      args: {prepared: '{prepared}', reference: '{reference}', features: '{features}', output: '{output}'}
+      args: {config: '{config}', prepared: '{prepared}', reference: '{reference}', features: '{features}', output: '{output}'}
 
   things_eeg2/cbramod_pretraining:
     dataset: things_eeg2
@@ -200,6 +209,7 @@ experiments:
   things_eeg2/inference_time:
     dataset: things_eeg2
     parameters:
+      config: settings/configs/things_eeg2/inference_time.json
       trials_file: artifacts/things_eeg2/retrieval/sub-01/trials.csv
       epochs: artifacts/things_eeg2/cbramod_epochs/sub-01/epochs_200hz.npy
       checkpoint: artifacts/things_eeg2/cbramod_finetuning/seed-33/sub-01/pretrained/best.pt
@@ -207,11 +217,12 @@ experiments:
       output: results/things_eeg2/frozen_embedding_cpu_profile/inference_profile.json
     analysis:
       call: experiments.things_eeg2.inference_time:run
-      args: {trials_file: '{trials_file}', epochs: '{epochs}', checkpoint: '{checkpoint}', completion: '{completion}', output: '{output}'}
+      args: {config: '{config}', trials_file: '{trials_file}', epochs: '{epochs}', checkpoint: '{checkpoint}', completion: '{completion}', output: '{output}'}
 
   things_eeg2/trial_averaging:
     dataset: things_eeg2
     parameters:
+      config: settings/configs/things_eeg2/trial_averaging.json
       model_root: artifacts/things_eeg2/cbramod_finetuning
       epochs_root: artifacts/things_eeg2/cbramod_epochs
       trial_root: artifacts/things_eeg2/retrieval
@@ -220,6 +231,7 @@ experiments:
     val+test:
       call: experiments.things_eeg2.trial_averaging:run
       args:
+        config: '{config}'
         model_root: '{model_root}'
         epochs_root: '{epochs_root}'
         trial_root: '{trial_root}'
@@ -230,20 +242,23 @@ experiments:
   nieuwland/word_retrieval:
     dataset: nieuwland
     parameters:
+      config: settings/configs/nieuwland/word_retrieval.json
       dataset: data/Nieuwland2018Large
       cache: cache/eeg/word
       output: results/eeg/word/reference
       threads: 4
     setup:
       call: experiments.nieuwland.word_retrieval:prepare
-      args: {dataset: '{dataset}', cache: '{cache}', output: '{output}'}
+      args: {config: '{config}', dataset: '{dataset}', cache: '{cache}', output: '{output}'}
     train+val+test:
       call: experiments.nieuwland.word_retrieval:fit
-      args: {dataset: '{dataset}', cache: '{cache}', output: '{output}', threads: '{threads}'}
+      args: {config: '{config}', dataset: '{dataset}', cache: '{cache}', output: '{output}', threads: '{threads}'}
 
   nieuwland/held_out_sentences:
     dataset: nieuwland
     parameters:
+      split_config: settings/configs/nieuwland/held_out_sentences.json
+      fit_config: settings/configs/nieuwland/word_retrieval.json
       dataset: data/Nieuwland2018Large
       cache: cache/eeg/word
       output: results/eeg/word/family
@@ -252,10 +267,10 @@ experiments:
       threads: 4
     setup:
       call: experiments.nieuwland.held_out_sentences:prepare
-      args: {workbook: '{workbook}', reference: '{reference}', output: '{output}'}
+      args: {config: '{split_config}', workbook: '{workbook}', reference: '{reference}', output: '{output}'}
     train+val+test:
       call: experiments.nieuwland.word_retrieval:fit
-      args: {dataset: '{dataset}', cache: '{cache}', output: '{output}', threads: '{threads}'}
+      args: {config: '{fit_config}', dataset: '{dataset}', cache: '{cache}', output: '{output}', threads: '{threads}'}
     analysis:
       call: experiments.nieuwland.held_out_sentences:evaluate
       args: {output: '{output}'}
@@ -263,29 +278,31 @@ experiments:
   brennan/speech_retrieval:
     dataset: brennan
     parameters:
+      config: settings/configs/brennan/speech_retrieval.json
       data_root: data/brennan2019/nemar31
       output_dir: results/eeg/speech/nemar31
       threads: 4
     setup:
       call: experiments.brennan.speech_retrieval:prepare
-      args: {data_root: '{data_root}', output_dir: '{output_dir}', threads: '{threads}'}
+      args: {config: '{config}', data_root: '{data_root}', output_dir: '{output_dir}', threads: '{threads}'}
     train+val+test:
       call: experiments.brennan.speech_retrieval:fit
-      args: {data_root: '{data_root}', output_dir: '{output_dir}', threads: '{threads}'}
+      args: {config: '{config}', data_root: '{data_root}', output_dir: '{output_dir}', threads: '{threads}'}
 
   zuco/sentence_retrieval:
     dataset: zuco
     parameters:
+      config: settings/configs/zuco/sentence_retrieval.json
       dataset_dir: data/Hollenstein2018Zuco
       output_dir: results/sentence_reference
       prepare_threads: 1
       train_threads: 4
     setup:
       call: experiments.zuco.sentence_retrieval:prepare
-      args: {dataset_dir: '{dataset_dir}', output_dir: '{output_dir}', threads: '{prepare_threads}'}
+      args: {config: '{config}', dataset_dir: '{dataset_dir}', output_dir: '{output_dir}', threads: '{prepare_threads}'}
     train+val+test:
       call: experiments.zuco.sentence_retrieval:fit
-      args: {dataset_dir: '{dataset_dir}', output_dir: '{output_dir}', threads: '{train_threads}'}
+      args: {config: '{config}', dataset_dir: '{dataset_dir}', output_dir: '{output_dir}', threads: '{train_threads}'}
 
   cross_dataset/language_context:
     dataset: [nieuwland, brennan, zuco]
@@ -294,13 +311,13 @@ experiments:
       device: cpu
     setup:
       call: experiments.cross_dataset.language_context:prepare_validation
-      args: {config: '{config}', tasks: [word_family, speech, sentence]}
+      args: {config: '{config}'}
     val:
       call: experiments.cross_dataset.language_context:calibrate_on_validation
-      args: {config: '{config}', tasks: [word_family, speech, sentence], device: '{device}'}
+      args: {config: '{config}', device: '{device}'}
     test:
       call: experiments.cross_dataset.language_context:evaluate_on_test
-      args: {config: '{config}', tasks: [word_family, speech, sentence], device: '{device}'}
+      args: {config: '{config}', device: '{device}'}
     analysis:
       call: experiments.cross_dataset.language_context:build_report
       args: {config: '{config}'}
@@ -428,20 +445,21 @@ experiments:
   zuco/clipping:
     dataset: zuco
     parameters:
+      config: settings/configs/zuco/clipping.json
       folds_dir: storage/runs/zuco/target_access/folds
       output_dir: results/zuco/clipping
     setup:
       - call: experiments.zuco.clipping_data:audit
-        args: {folds_dir: '{folds_dir}', output_dir: '{output_dir}'}
+        args: {config: '{config}', folds_dir: '{folds_dir}', output_dir: '{output_dir}'}
       - call: experiments.zuco.clipping_profile:profile
-        args: {folds_dir: '{folds_dir}', output_dir: '{output_dir}'}
+        args: {config: '{config}', folds_dir: '{folds_dir}', output_dir: '{output_dir}'}
     train+val:
       call: experiments.zuco.clipping:train
-      args: {folds_dir: '{folds_dir}', output_dir: '{output_dir}', person: '{person}'}
+      args: {config: '{config}', folds_dir: '{folds_dir}', output_dir: '{output_dir}', person: '{person}'}
       foreach: {person: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
     val+test+analysis:
       call: experiments.zuco.clipping:evaluate
-      args: {folds_dir: '{folds_dir}', output_dir: '{output_dir}'}
+      args: {config: '{config}', folds_dir: '{folds_dir}', output_dir: '{output_dir}'}
 
   zuco/eye_and_eeg_controls:
     dataset: zuco
@@ -460,30 +478,44 @@ experiments:
   levy/class_balanced:
     dataset: levy
     parameters:
+      seed: 264
+      split_fractions: [0.6, 0.2, 0.2]
+      jitter_s: [0.0, 0.1, 0.25, 0.5]
+      epochs: 15
+      batch_size: 256
+      learning_rate: 0.001
+      threads: 4
       dataset_root: data/levy2026
       epochs_dir: artifacts/eeg/typing/epochs
       output_dir: results/eeg/typing/class_balanced
       device: cpu
     setup:
       call: experiments.levy.typing_data:prepare_epochs
-      args: {dataset_root: '{dataset_root}', output_dir: '{epochs_dir}'}
+      args: {seed: '{seed}', split_fractions: '{split_fractions}', jitter_s: '{jitter_s}', dataset_root: '{dataset_root}', output_dir: '{epochs_dir}'}
     train+val+test:
       call: experiments.levy.typing_fit:fit_epochs
-      args: {epoch_index: '{epochs_dir}/epoch_index.json', output_dir: '{output_dir}', variant: class_balanced, device: '{device}'}
+      args: {seed: '{seed}', epochs: '{epochs}', batch_size: '{batch_size}', learning_rate: '{learning_rate}', threads: '{threads}', epoch_index: '{epochs_dir}/epoch_index.json', output_dir: '{output_dir}', variant: class_balanced, device: '{device}'}
 
   levy/unweighted:
     dataset: levy
     parameters:
+      seed: 264
+      split_fractions: [0.6, 0.2, 0.2]
+      jitter_s: [0.0, 0.1, 0.25, 0.5]
+      epochs: 15
+      batch_size: 256
+      learning_rate: 0.001
+      threads: 4
       dataset_root: data/levy2026
       epochs_dir: artifacts/eeg/typing/epochs
       output_dir: results/eeg/typing/unweighted
       device: cpu
     setup:
       call: experiments.levy.typing_data:prepare_epochs
-      args: {dataset_root: '{dataset_root}', output_dir: '{epochs_dir}'}
+      args: {seed: '{seed}', split_fractions: '{split_fractions}', jitter_s: '{jitter_s}', dataset_root: '{dataset_root}', output_dir: '{epochs_dir}'}
     train+val+test:
       call: experiments.levy.typing_fit:fit_epochs
-      args: {epoch_index: '{epochs_dir}/epoch_index.json', output_dir: '{output_dir}', variant: unweighted, device: '{device}'}
+      args: {seed: '{seed}', epochs: '{epochs}', batch_size: '{batch_size}', learning_rate: '{learning_rate}', threads: '{threads}', epoch_index: '{epochs_dir}/epoch_index.json', output_dir: '{output_dir}', variant: unweighted, device: '{device}'}
     analysis:
       call: experiments.levy.typing_compare:summarize_unweighted
       args:
@@ -505,6 +537,7 @@ experiments:
   stieger/motor_imagery:
     dataset: stieger
     parameters:
+      config: settings/configs/stieger/motor_imagery.json
       study_path: data/moabb/Stieger2021Continuous
       cache_dir: artifacts/eeg/motor_imagery/cache
       output_dir: results/eeg/motor_imagery/training
@@ -513,29 +546,30 @@ experiments:
       analysis_dir: results/eeg/motor_imagery/saved_analysis
     setup:
       call: experiments.stieger.motor_imagery.data:prepare
-      args: {study_path: '{study_path}', cache_dir: '{cache_dir}', output_dir: '{output_dir}/trial_tables', threads: '{threads}'}
+      args: {config: '{config}', study_path: '{study_path}', cache_dir: '{cache_dir}', output_dir: '{output_dir}/trial_tables', threads: '{threads}'}
     train+val:
       call: experiments.stieger.motor_imagery.fit:fit
-      args: {study_path: '{study_path}', cache_dir: '{cache_dir}', output_dir: '{output_dir}', threads: '{threads}'}
+      args: {config: '{config}', study_path: '{study_path}', cache_dir: '{cache_dir}', output_dir: '{output_dir}', threads: '{threads}'}
     test:
       call: experiments.stieger.motor_imagery.fit:evaluate
-      args: {study_path: '{study_path}', cache_dir: '{cache_dir}', output_dir: '{output_dir}', threads: '{threads}'}
+      args: {config: '{config}', study_path: '{study_path}', cache_dir: '{cache_dir}', output_dir: '{output_dir}', threads: '{threads}'}
     analysis:
       - call: experiments.stieger.motor_imagery.analysis:analyze
         args: {source_dir: '{source_dir}', output_dir: '{analysis_dir}'}
       - call: experiments.stieger.motor_imagery.report:validate_report
-        args: {source_dir: '{source_dir}', output_dir: '{analysis_dir}'}
+        args: {config: '{config}', source_dir: '{source_dir}', output_dir: '{analysis_dir}'}
 
   # Public benchmark scores
   cross_dataset/benchmark_comparisons:
     dataset: neuralbench_public_scores
     parameters:
+      config: settings/configs/cross_dataset/benchmark_comparisons.json
       score_snapshot: docs/_static/neuralbench-results-data.json
       task_configs: neuralbench-repo/neuralbench/tasks/eeg
       output_dir: results/controls/public_benchmark
     analysis:
       call: experiments.cross_dataset.benchmark_comparisons:analyze
-      args: {score_snapshot: '{score_snapshot}', task_configs: '{task_configs}', output_dir: '{output_dir}'}
+      args: {config: '{config}', score_snapshot: '{score_snapshot}', task_configs: '{task_configs}', output_dir: '{output_dir}'}
 
   # Brain2Qwerty typing
   brain2qwerty/recording_contribution:
@@ -634,11 +668,11 @@ experiments:
       args: {data_dir: '{data_dir}', recordings: '{recordings}'}
     train+test:
       call: experiments.brain_treebank.movie_language:fit
-      args: {subject: '{subject}', data_dir: '{data_dir}', cache_dir: '{cache_dir}', output_dir: '{output_dir}', max_seconds: '{max_seconds}'}
+      args: {recordings: '{recordings}', subject: '{subject}', data_dir: '{data_dir}', cache_dir: '{cache_dir}', output_dir: '{output_dir}', max_seconds: '{max_seconds}'}
       foreach: {subject: [1, 2, 3, 4, 7, 10]}
     analysis:
       call: experiments.brain_treebank.movie_language:summarize
-      args: {output_dir: '{output_dir}'}
+      args: {recordings: '{recordings}', output_dir: '{output_dir}'}
 
   brain_treebank/language_context:
     dataset: brain_treebank
@@ -658,6 +692,7 @@ experiments:
   kunz/instruction_transfer:
     dataset: kunz
     parameters:
+      config: settings/configs/kunz/instruction_transfer.json
       archive: data/kunz2025/interleavedVerbalBehaviors.zip
       source: ''
       output_dir: results/ieeg/word_behavior_transfer
@@ -668,14 +703,15 @@ experiments:
       metrics: [bytes]
     setup:
       call: experiments.kunz.instruction_transfer:profile
-      args: {archive: '{archive}', output_dir: '{output_dir}', seed: '{seed}'}
+      args: {config: '{config}', archive: '{archive}', output_dir: '{output_dir}', seed: '{seed}'}
     train+test:
       call: experiments.kunz.instruction_transfer:fit_evaluate
-      args: {archive: '{archive}', output_dir: '{output_dir}', seed: '{seed}'}
+      args: {config: '{config}', archive: '{archive}', output_dir: '{output_dir}', seed: '{seed}'}
 
   kunz/recording_window:
     dataset: kunz
     parameters:
+      config: settings/configs/kunz/recording_window.json
       archive: data/kunz2025/interleavedVerbalBehaviors.zip
       source: ''
       output: results/ieeg/inner_speech_access
@@ -688,11 +724,11 @@ experiments:
       metrics: [bytes]
     setup:
       call: experiments.kunz.recording_window:prepare
-      args: {archive: '{archive}', output: '{output}', fold_count: '{fold_count}', seed: '{seed}', participants: '{participants}'}
+      args: {config: '{config}', archive: '{archive}', output: '{output}', fold_count: '{fold_count}', seed: '{seed}', participants: '{participants}'}
       metrics: [participants, trials, prefixes]
     train+test+analysis:
       call: experiments.kunz.recording_window:fit_and_summarize
-      args: {archive: '{archive}', output: '{output}', fold_count: '{fold_count}', seed: '{seed}', participants: '{participants}'}
+      args: {config: '{config}', archive: '{archive}', output: '{output}', fold_count: '{fold_count}', seed: '{seed}', participants: '{participants}'}
       metrics:
         - participants
         - trials
@@ -710,6 +746,7 @@ experiments:
   willett/alignment_and_rescoring:
     dataset: willett
     parameters:
+      config: settings/configs/willett/alignment_and_rescoring.json
       cpu_python: .venvs/speechbci-cpu/bin/python
       opt_python: .venvs/speechbci-opt/bin/python
       data_dir: data/willett2023
@@ -721,48 +758,49 @@ experiments:
     setup:
       - call: experiments.willett.alignment_and_rescoring.released_decoder:ReleasedSpeechDecoder.setup
         python: '{cpu_python}'
-        args: {data_dir: '{data_dir}'}
+        args: {config: '{config}', data_dir: '{data_dir}'}
       - call: experiments.willett.alignment_and_rescoring.analysis:prepare_opt
-        args: {opt_dir: '{opt_dir}'}
+        args: {config: '{config}', opt_dir: '{opt_dir}'}
     test:
       - call: experiments.willett.alignment_and_rescoring.released_decoder:ReleasedSpeechDecoder.rnn
         python: '{cpu_python}'
-        args: {data_dir: '{data_dir}', output_dir: '{output_dir}'}
+        args: {config: '{config}', data_dir: '{data_dir}', output_dir: '{output_dir}'}
       - call: experiments.willett.alignment_and_rescoring.released_decoder:ReleasedSpeechDecoder.nbest
         python: '{cpu_python}'
-        args: {data_dir: '{data_dir}', output_dir: '{output_dir}'}
+        args: {config: '{config}', data_dir: '{data_dir}', output_dir: '{output_dir}'}
       - call: experiments.willett.alignment_and_rescoring.released_decoder:ReleasedSpeechDecoder.rescore
         python: '{opt_python}'
-        args: {output_dir: '{output_dir}', opt_dir: '{opt_dir}'}
+        args: {config: '{config}', output_dir: '{output_dir}', opt_dir: '{opt_dir}'}
       - call: experiments.willett.alignment_and_rescoring.released_decoder:ReleasedSpeechDecoder.threegram
         python: '{cpu_python}'
-        args: {data_dir: '{data_dir}', output_dir: '{output_dir}'}
+        args: {config: '{config}', data_dir: '{data_dir}', output_dir: '{output_dir}'}
       - call: experiments.willett.alignment_and_rescoring.released_decoder:ReleasedSpeechDecoder.prior
         python: '{cpu_python}'
-        args: {data_dir: '{data_dir}', output_dir: '{output_dir}'}
+        args: {config: '{config}', data_dir: '{data_dir}', output_dir: '{output_dir}'}
       - call: experiments.willett.alignment_and_rescoring.released_decoder:ReleasedSpeechDecoder.analysis
         python: '{cpu_python}'
-        args: {output_dir: '{output_dir}'}
+        args: {config: '{config}', output_dir: '{output_dir}'}
     analysis:
       call: experiments.willett.alignment_and_rescoring.analysis:analyze_factorial
-      args: {output_dir: '{output_dir}', paired_rows: '{paired_rows}', output: '{summary}'}
+      args: {config: '{config}', output_dir: '{output_dir}', paired_rows: '{paired_rows}', output: '{summary}'}
 
   brain_treebank/training_movie:
     dataset: brain_treebank
     parameters:
+      config: settings/configs/brain_treebank/training_movie.json
       feature_dir: cache/brain_treebank/movie_language
       prediction_dir: results/ieeg/movie_language/predictions
       output_dir: results/ieeg/movie_training_source
     setup+train:
       call: experiments.brain_treebank.training_movie:profile
-      args: {feature_dir: '{feature_dir}', prediction_dir: '{prediction_dir}', output_dir: '{output_dir}'}
+      args: {config: '{config}', feature_dir: '{feature_dir}', prediction_dir: '{prediction_dir}', output_dir: '{output_dir}'}
     train+test:
       call: experiments.brain_treebank.training_movie:compare_sources
-      args: {person: '{person}', feature_dir: '{feature_dir}', prediction_dir: '{prediction_dir}', output_dir: '{output_dir}'}
+      args: {config: '{config}', person: '{person}', feature_dir: '{feature_dir}', prediction_dir: '{prediction_dir}', output_dir: '{output_dir}'}
       foreach: {person: [1, 2, 3, 4, 7, 10]}
     analysis:
       call: experiments.brain_treebank.training_movie:summarize
-      args: {feature_dir: '{feature_dir}', prediction_dir: '{prediction_dir}', output_dir: '{output_dir}'}
+      args: {config: '{config}', feature_dir: '{feature_dir}', prediction_dir: '{prediction_dir}', output_dir: '{output_dir}'}
 
   brain_treebank/input_features:
     dataset: brain_treebank
@@ -774,7 +812,7 @@ experiments:
       matched_dir: results/ieeg/movie_language
     setup:
       call: experiments.brain_treebank.input_features:fit_subject
-      args: {subject: 1, split: val, config: '{config}', data_dir: '{data_dir}', output_dir: '{output_dir}', cache_dir: '{cache_dir}', matched_dir: '{matched_dir}'}
+      args: {subject: null, split: val, config: '{config}', data_dir: '{data_dir}', output_dir: '{output_dir}', cache_dir: '{cache_dir}', matched_dir: '{matched_dir}'}
     train+val+test:
       call: experiments.brain_treebank.input_features:fit_subject
       args: {subject: '{subject}', split: test, config: '{config}', data_dir: '{data_dir}', output_dir: '{output_dir}', cache_dir: '{cache_dir}', matched_dir: '{matched_dir}'}
@@ -788,7 +826,7 @@ experiments:
     dataset: tang
     parameters:
       config: settings/configs/tang/story_decoding.json
-      asset_root: data/tang_native_v1
+      asset_root: ''
     setup:
       - call: experiments.tang.story_decoding.assets:acquire
         args: {config: "{config}", asset_root: "{asset_root}"}
@@ -810,6 +848,7 @@ experiments:
   tang/response_encoding:
     dataset: tang
     parameters:
+      config: settings/configs/tang/response_encoding.json
       data_root: data/tang_native_v1
       # Optional story_inputs.json specifies each story's files, split and alignment.
       story_inputs: ''
@@ -818,15 +857,16 @@ experiments:
       output_root: outputs/fmri/response_encoding
     train+val+test:
       call: experiments.tang.response_encoding.fit:fit
-      args: {data_root: '{data_root}', story_inputs: '{story_inputs}', device: '{device}', max_seconds: '{max_seconds}', output_root: '{output_root}'}
+      args: {config: '{config}', data_root: '{data_root}', story_inputs: '{story_inputs}', device: '{device}', max_seconds: '{max_seconds}', output_root: '{output_root}'}
     analysis:
       call: experiments.tang.response_encoding.analysis:analyze
-      args: {result_path: '{output_root}/result.json', data_root: '{data_root}', story_inputs: '{story_inputs}', output: '{output_root}/tables'}
+      args: {config: '{config}', result_path: '{output_root}/result.json', data_root: '{data_root}', story_inputs: '{story_inputs}', output: '{output_root}/tables'}
 
   # Natural Scenes Dataset
   nsd/session_budget:
     dataset: nsd
     parameters:
+      config: settings/configs/nsd/session_budget.json
       data_dir: data/nsd
       scores_dir: runs/nsd/session_budget/scores
       clip_cache: data/models/huggingface/hub
@@ -835,22 +875,23 @@ experiments:
       chunk_size: 100
     setup:
       call: experiments.nsd.session_budget:fetch
-      args: {subject: '{subject}', data_dir: '{data_dir}'}
+      args: {config: '{config}', subject: '{subject}', data_dir: '{data_dir}'}
       foreach: {subject: [1, 2, 5, 7]}
     test:
       call: experiments.nsd.session_budget:score
-      args: {subject: '{subject}', data_dir: '{data_dir}', scores_dir: '{scores_dir}', device: '{device}', chunk_size: '{chunk_size}', clip_cache: '{clip_cache}'}
+      args: {config: '{config}', subject: '{subject}', data_dir: '{data_dir}', scores_dir: '{scores_dir}', device: '{device}', chunk_size: '{chunk_size}', clip_cache: '{clip_cache}'}
       foreach: {subject: [1, 2, 5, 7]}
     analysis:
       - call: experiments.nsd.session_budget_summary:summarize
-        args: {subject: '{subject}', data_dir: '{data_dir}', scores_dir: '{scores_dir}', output_dir: '{output_dir}'}
+        args: {config: '{config}', subject: '{subject}', data_dir: '{data_dir}', scores_dir: '{scores_dir}', output_dir: '{output_dir}'}
         foreach: {subject: [1, 2, 5, 7]}
       - call: experiments.nsd.session_budget_summary:summarize_cohort
-        args: {output_dir: '{output_dir}'}
+        args: {config: '{config}', output_dir: '{output_dir}'}
 
   nsd/alignment_and_refinement:
     dataset: nsd
     parameters:
+      config: settings/configs/nsd/alignment_and_refinement.json
       assets: data/nsd
       gallery_ids: data/nsd/test_73k_images.npy
       reference_images: data/nsd/evals/all_images.pt
@@ -863,22 +904,23 @@ experiments:
       results: runs/nsd/pairing/scores
     setup:
       - call: experiments.nsd.alignment_and_refinement.inputs:prepare
-        args: {assets: '{assets}', gallery_ids: '{gallery_ids}', output_dir: '{inputs}'}
+        args: {config: '{config}', assets: '{assets}', gallery_ids: '{gallery_ids}', output_dir: '{inputs}'}
       - call: experiments.nsd.alignment_and_refinement.generation:generate
         python: '{native_python}'
-        args: {subject: 1, assets: '{assets}', external_models: '{external_models}', inputs: '{inputs}', outputs: '{outputs}', profile: true}
+        args: {config: '{config}', subject: 1, assets: '{assets}', external_models: '{external_models}', inputs: '{inputs}', outputs: '{outputs}', profile: true}
     test:
       call: experiments.nsd.alignment_and_refinement.generation:generate
       python: '{native_python}'
-      args: {subject: '{subject}', assets: '{assets}', external_models: '{external_models}', inputs: '{inputs}', outputs: '{outputs}'}
+      args: {config: '{config}', subject: '{subject}', assets: '{assets}', external_models: '{external_models}', inputs: '{inputs}', outputs: '{outputs}'}
       foreach: {subject: [1, 2, 5, 7]}
     analysis:
       call: experiments.nsd.alignment_and_refinement.evaluation:score
-      args: {gallery_ids: '{gallery_ids}', reference_images: '{reference_images}', outputs: '{outputs}', results: '{results}', clip_cache: '{clip_cache}', reference_gallery: '{reference_gallery}'}
+      args: {config: '{config}', gallery_ids: '{gallery_ids}', reference_images: '{reference_images}', outputs: '{outputs}', results: '{results}', clip_cache: '{clip_cache}', reference_gallery: '{reference_gallery}'}
 
   nsd/input_processing:
     dataset: nsd
     parameters:
+      membership_config: settings/configs/nsd/input_processing.json
       release: data/nsd
       index_file: data/nsd/COCO_73k_subj_indices.hdf5
       shared_file: data/nsd/shared1000.npy
@@ -890,13 +932,13 @@ experiments:
       config: settings/configs/nsd/input_processing.json
     setup:
       - call: experiments.nsd.input_processing.membership:prepare_initial
-        args: {release: '{release}', index_file: '{index_file}', shared_file: '{shared_file}', output: '{membership_dir}'}
+        args: {config_path: '{membership_config}', release: '{release}', index_file: '{index_file}', shared_file: '{shared_file}', output: '{membership_dir}'}
       - call: experiments.nsd.input_processing.membership:complete_membership
-        args: {release: '{release}', output: '{membership_dir}'}
+        args: {config_path: '{membership_config}', release: '{release}', output: '{membership_dir}'}
       - call: experiments.nsd.input_processing.membership:prepare_profile
-        args: {release: '{release}', output: '{membership_dir}'}
+        args: {config_path: '{membership_config}', release: '{release}', output: '{membership_dir}'}
       - call: experiments.nsd.input_processing.membership_readout:fit_profile
-        args: {release: '{release}', output: '{membership_dir}', clip_cache: '{clip_cache}'}
+        args: {config_path: '{membership_config}', release: '{release}', output: '{membership_dir}', clip_cache: '{clip_cache}'}
       - call: experiments.nsd.input_processing.profile:profile
         args: {study_config: '{profile_config}', target_profile: '{target_profile}', output: '{profile_output}'}
       - call: experiments.nsd.input_processing.targets:encode
@@ -960,15 +1002,17 @@ experiments:
   things_eeg2/target_presence:
     dataset: things_eeg2
     parameters:
+      config: settings/configs/things_eeg2/target_presence.json
       counts: results/paper_evidence/reliability/counts.csv
       output_dir: results/eeg/candidate_presence
     analysis:
       call: experiments.things_eeg2.target_presence:analyze_candidate_presence
-      args: {counts: '{counts}', output_dir: '{output_dir}'}
+      args: {config: '{config}', counts: '{counts}', output_dir: '{output_dir}'}
 
   cross_dataset/recording_resources:
     dataset: [tang, things_eeg2, kunz]
     parameters:
+      config: settings/configs/cross_dataset/recording_resources.json
       encoding_dir: artifacts/encoding_budget
       eeg_dir: artifacts/eeg_repetitions
       transfer_dir: artifacts/word_behavior_transfer
@@ -977,6 +1021,7 @@ experiments:
     analysis:
       call: experiments.cross_dataset.recording_resources:finalize
       args:
+        config: '{config}'
         encoding_dir: '{encoding_dir}'
         eeg_dir: '{eeg_dir}'
         transfer_dir: '{transfer_dir}'

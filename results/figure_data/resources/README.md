@@ -12,10 +12,12 @@
 
 ## Replot from released model tensors
 
-The manuscript shows the four viewed NSD images alongside the one- and forty-session reconstructions released by Scotti et al. (2024). After accepting the provider’s NSD data terms, run the following from the repository root to regenerate the twelve images from the model tensors. The command reads about 28 MB from the pinned release and writes the data plot to `results/data_plots/figure_S05.pdf`. [MindEye2 paper](https://proceedings.mlr.press/v235/scotti24a.html) · [Source release](https://huggingface.co/datasets/pscotti/mindeyev2/tree/26421f100e4c6012a35ecadb272a0ec1d999202d) · [NSD terms](https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions)
+The manuscript shows the four viewed NSD images alongside the one- and forty-session reconstructions released by Scotti et al. (2024). After accepting the provider’s NSD data terms, run the following from the repository root to regenerate the twelve images from the model tensors. The command reads about 28 MB from the published release and writes the data plot to `results/data_plots/figure_S05.pdf`. [MindEye2 paper](https://proceedings.mlr.press/v235/scotti24a.html) · [Source release](https://huggingface.co/datasets/pscotti/mindeyev2/tree/main) · [NSD terms](https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions)
 
 ```bash
 MINDEYE2_NSD_TERMS_ACCEPTED=1 python paper/plot_figures.py --from-data --figure S5 --fetch-assets
 ```
 
 If the MindEye2 release is already on disk, run `python paper/plots/prepare_resource_images.py --package-dir /path/to/mindeyev2 --assets-dir data/figure_assets`, then `python paper/plot_figures.py --from-data --figure S5`.
+
+The [session-budget settings](../../../settings/configs/nsd/session_budget.json) locate each result tensor. The [figure asset settings](../../../settings/configs/figure_assets.json) specify its dimensions and byte range layout.

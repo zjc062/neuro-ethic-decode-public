@@ -6,6 +6,11 @@ from pathlib import Path
 from ..artifact_paths import renamed_keyword
 from ..language.window_tables import window_table_path
 
+DEFAULT_CONFIG = (
+    Path(__file__).resolve().parents[2]
+    / "settings/configs/nieuwland/held_out_sentences.json"
+)
+
 
 def _canonical_sentence(value):
     if not isinstance(value, str):
@@ -13,63 +18,43 @@ def _canonical_sentence(value):
     return " ".join(value.split())
 
 
-def family_catalog(workbook):
-    """Build the seed-33 train, validation and test assignments before model fitting.
+def family_catalog(workbook, config=DEFAULT_CONFIG):
+    """Assign whole sentence families to train, validation and test before fitting.
 
     Parameters
     ----------
     workbook : path-like
         Author workbook REPLICATION_ITEMS.xlsx from the Nieuwland stimuli archive.
+    config : path-like
+        Worksheet columns, family split sizes and random seed.
 
     Returns
     -------
     dict
-        Exact source sentences and experiment/item IDs for 320 variants of
-        160 families. The 128/16/16 split is at the family level.
+        Source sentences, experiment/item identities and the split of each family.
     """
     import pandas as pd
     from sklearn.model_selection import train_test_split
 
+    protocol = json.loads(Path(config).read_text())
+    experiments = protocol["experiments"]
     sheets = pd.read_excel(
         workbook,
-        sheet_name=["Delong_Replication", "Control_experiment"],
+        sheet_name=[entry["worksheet"] for entry in experiments],
         engine="calamine",
     )
     variants = []
-    for sheet, experiment in [
-        ("Control_experiment", "control"),
-        ("Delong_Replication", "delong"),
-    ]:
+    for entry in experiments:
+        sheet = entry["worksheet"]
+        experiment = entry["name"]
         table = sheets[sheet]
-        if len(table) != 80 or sorted(table["Item Number"].astype(int)) != list(
-            range(1, 81)
-        ):
+        items = entry["expected_items"]
+        if sorted(table["Item Number"].astype(int)) != list(range(1, items + 1)):
             raise RuntimeError(f"Unexpected author item identities in {sheet}")
         for _, row in table.iterrows():
             item = int(row["Item Number"])
-            if experiment == "control":
-                sentences = [
-                    (variant, row[variant]) for variant in ("correct", "incorrect")
-                ]
-            else:
-                sentences = [
-                    (
-                        variant,
-                        " ".join(
-                            [
-                                row["Sentence context"],
-                                row[article],
-                                row[noun],
-                                row["Sentence Ending"],
-                            ]
-                        ),
-                    )
-                    for variant, article, noun in [
-                        ("expected", "Expected", "Expected.1"),
-                        ("unexpected", "Unexpected", "Unexpected.1"),
-                    ]
-                ]
-            for variant, sentence in sentences:
+            for variant, columns in entry["sentence_columns"].items():
+                sentence = " ".join(row[column] for column in columns)
                 variants.append(
                     {
                         "source_experiment": experiment,
@@ -79,14 +64,22 @@ def family_catalog(workbook):
                         "original_sentence": _canonical_sentence(sentence),
                     }
                 )
-    if len(variants) != 320 or len({v["original_sentence"] for v in variants}) != 320:
+    if len({v["original_sentence"] for v in variants}) != len(variants):
         raise RuntimeError("Source sentence lookup is ambiguous or incomplete")
     families = sorted({v["family_id"] for v in variants})
+    if len(families) != sum(entry["expected_items"] for entry in experiments):
+        raise RuntimeError("Workbook contains duplicate family identities")
     train_val, test = train_test_split(
-        families, test_size=0.1, random_state=33, shuffle=True
+        families,
+        test_size=protocol["test_families"],
+        random_state=protocol["seed"],
+        shuffle=True,
     )
     train, val = train_test_split(
-        train_val, test_size=0.1 / 0.9, random_state=33, shuffle=True
+        train_val,
+        test_size=protocol["validation_families"],
+        random_state=protocol["seed"],
+        shuffle=True,
     )
     mapping = {
         family: split
@@ -99,8 +92,6 @@ def family_catalog(workbook):
         split: sum(value == split for value in mapping.values())
         for split in ("train", "val", "test")
     }
-    if counts != {"train": 128, "val": 16, "test": 16}:
-        raise RuntimeError("Unexpected catalog split counts")
     return {
         "family_split_counts": counts,
         "family_split_mapping": mapping,
@@ -258,7 +249,7 @@ def _raw_window_overlap(frame, split_field):
     }
 
 
-def prepare(workbook, reference, output):
+def prepare(workbook, reference, output, config=DEFAULT_CONFIG):
     """Regroup the reference events and windows by source sentence family.
 
     Parameters
@@ -275,7 +266,7 @@ def prepare(workbook, reference, output):
 
     reference, output = Path(reference), Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    catalog = family_catalog(workbook)
+    catalog = family_catalog(workbook, config)
     events = attach_family_identity(pd.read_pickle(reference / "events.pkl"), catalog)
     windows = pd.concat(
         [

@@ -100,8 +100,8 @@ plugins = ["pydantic.mypy"]
 [tool.codespell]
 # Use `codespell[toml]` for local runs — plain `codespell` ignores this config.
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
-# Historical run files include decoded words and verbatim evaluation logs.
-skip = '.git,.git-meta,.gitignore,.gitattributes,*.css,*.pdf,*/.venv/*,*/.tox/*,*_explore_data.html,*/mlflow/artifacts/*'
+# Historical run files and the two published word lists contain verbatim text.
+skip = '.git,.git-meta,.gitignore,.gitattributes,*.css,*.pdf,*/.venv/*,*/.tox/*,*_explore_data.html,*/mlflow/artifacts/*,*/nieuwland/candidate_tie_order.txt,*/tang/decoder_stopwords.txt'
 check-hidden = true
 # Ignore URLs: URL paths may contain sequences that look like typos
 ignore-regex = 'https?://\S+'

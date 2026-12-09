@@ -1,6 +1,6 @@
 """Neural modules for the released MindEye2 40-session reconstruction checkpoints.
 
-Adapted from MedARC-AI/MindEyeV2, commit c1847188200e075b960ad6b87333e51ea17be1b1.
+Adapted from MedARC-AI/MindEyeV2.
 Copyright (c) 2023 MedARC. See LICENSE-MindEye2.txt.
 """
 

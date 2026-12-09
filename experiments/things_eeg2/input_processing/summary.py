@@ -6,6 +6,9 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 
+from . import DEFAULT_CONFIG, load_config
+from .waveforms import ARMS
+
 VARIANTS = ("aligned", "pairing_control", "no_eeg_prior")
 REPEATS = {"1": 800, "4": 200}
 METRICS = (
@@ -15,15 +18,6 @@ METRICS = (
     "wrong_accepted",
     "absent_false_acceptance",
 )
-CONTRASTS = {
-    "baseline_retained_minus_full": ("native", "baseline_off"),
-    "baseline_removed_minus_full": ("baseline_offset", "baseline_off"),
-    "reference_retained_minus_full": ("car", "native"),
-    "reference_removed_minus_full": ("reference_common", "native"),
-    "time_retained_minus_full": ("coarse10", "native"),
-    "time_removed_minus_full": ("time_residual", "native"),
-    "antialias_minus_native_box": ("antialias", "native"),
-}
 
 
 def _values(row):
@@ -36,7 +30,7 @@ def _values(row):
     }
 
 
-def summarize(reports):
+def summarize(reports, config=DEFAULT_CONFIG):
     """Compute paired within-person effects and average equally across people.
 
     Parameters
@@ -51,10 +45,16 @@ def summarize(reports):
         Per-participant and cohort retrieval metrics, aligned contrasts and
         changes in aligned-minus-paired performance for each waveform factor.
     """
+    contrasts = load_config(config)["contrasts"]
+    if not contrasts or any(
+        len(pair) != 2 or not set(pair).issubset(ARMS) for pair in contrasts.values()
+    ):
+        raise ValueError(
+            "Each cohort contrast must name two fitted waveform representations"
+        )
     if [r["subject"] for r in reports] != list(range(1, 11)):
         raise ValueError("Expected one report for each participant 1 through 10")
     arms = list(reports[0]["arms"])
-    expected_arms = {arm for pair in CONTRASTS.values() for arm in pair}
     limits = reports[0]["limits"]
     participants = []
     effects = []
@@ -64,7 +64,7 @@ def summarize(reports):
         if (
             report["status"] != "complete"
             or report["paired_exclusions"] != 0
-            or set(scores) != expected_arms
+            or set(scores) != set(ARMS)
             or report["queries_per_repeat"] != REPEATS
             or report["limits"] != limits
         ):
@@ -90,7 +90,7 @@ def summarize(reports):
                         metrics=metrics,
                     )
                 )
-        for name, (first_arm, second_arm) in CONTRASTS.items():
+        for name, (first_arm, second_arm) in contrasts.items():
             for repeat in REPEATS:
                 first = by_condition[first_arm, repeat]
                 second = by_condition[second_arm, repeat]
@@ -129,7 +129,7 @@ def summarize(reports):
                 }
             )
     effect_means = []
-    for name in CONTRASTS:
+    for name in contrasts:
         for repeat in REPEATS:
             group = [
                 x for x in effects if x["contrast"] == name and x["repeat"] == repeat
@@ -166,7 +166,7 @@ def summarize(reports):
     }
 
 
-def summarize_cohort(output):
+def summarize_cohort(output, config=DEFAULT_CONFIG):
     """Write the ten-person paired contrasts to ``cohort.json``.
 
     Parameters
@@ -179,7 +179,7 @@ def summarize_cohort(output):
         json.loads((folder / f"sub-{subject:02d}" / "complete.json").read_text())
         for subject in range(1, 11)
     ]
-    summary = summarize(reports)
+    summary = summarize(reports, config)
     with NamedTemporaryFile("w", dir=folder, delete=False) as stream:
         json.dump(summary, stream, indent=2, allow_nan=False)
         temporary = Path(stream.name)

@@ -1,0 +1,25 @@
+{
+  "seed": 33,
+  "validation_families": 16,
+  "test_families": 16,
+  "experiments": [
+    {
+      "name": "control",
+      "worksheet": "Control_experiment",
+      "expected_items": 80,
+      "sentence_columns": {
+        "correct": ["correct"],
+        "incorrect": ["incorrect"]
+      }
+    },
+    {
+      "name": "delong",
+      "worksheet": "Delong_Replication",
+      "expected_items": 80,
+      "sentence_columns": {
+        "expected": ["Sentence context", "Expected", "Expected.1", "Sentence Ending"],
+        "unexpected": ["Sentence context", "Unexpected", "Unexpected.1", "Sentence Ending"]
+      }
+    }
+  ]
+}

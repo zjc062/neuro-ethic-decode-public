@@ -1,6 +1,7 @@
 {
   "experiment": "zuco_fixed_window",
   "dataset": "data/Hollenstein2018Zuco/download",
+  "recording_settings": "settings/configs/zuco/eye_and_eeg.json",
   "recording_table": "work/zuco/eye_retrieval/recordings.json",
   "original_cache": "work/zuco/eye_retrieval/with_duration",
   "sentence_split": "results/zuco/eye_retrieval/with_duration/sentence_split.json",
@@ -25,5 +26,20 @@
     1233
   ],
   "bootstrap_replicates": 2000,
-  "interpretation": "Exploratory: original N01 test summaries were already inspected. New-content within-cohort baseline, not EEGNet or proof of neural origin. Inclusion conditions on display duration being at least 3 seconds; known onset and endpoint checking remain access assumptions."
+  "interpretation": "Exploratory: original N01 test summaries were already inspected. New-content within-cohort baseline, not EEGNet or proof of neural origin. Inclusion conditions on display duration being at least 3 seconds; known onset and endpoint checking remain access assumptions.",
+  "expected_cohort": {
+    "eeg_channels": 128,
+    "sampling_hz": 500,
+    "participants": 10,
+    "sentences_by_split": {
+      "train": 210,
+      "valid": 30,
+      "test": 60
+    },
+    "trials_by_split": {
+      "train": 1700,
+      "valid": 249,
+      "test": 471
+    }
+  }
 }

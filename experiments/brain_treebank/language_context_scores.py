@@ -15,7 +15,7 @@ def _stable_order(value):
     """Reproduce the paper's deterministic sample ordering within a donor stratum."""
     return hashlib.sha256(
         json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
-    ).hexdigest()
+    ).digest()
 
 
 def interval(row, window_samples=2048):

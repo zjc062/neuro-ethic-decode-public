@@ -1,0 +1,72 @@
+{
+  "openneuro_datasets": {
+    "train": "ds003020",
+    "test": "ds004510"
+  },
+  "participants": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "held_out_stories": [
+    "wheretheressmoke"
+  ],
+  "release_files": {
+    "training_sessions": "data_train/sess_to_story.json",
+    "training_response_counts": "data_train/respdict.json",
+    "vocabulary": "data_lm/perceived/vocab.json",
+    "language_model_directory": "data_lm/perceived/model"
+  },
+  "acquisition": {
+    "tr_seconds": 2.0,
+    "training_trim_trs": 20,
+    "response_start_seconds": 11.0
+  },
+  "features": {
+    "audio_hz": 16000,
+    "mel_bands": 32,
+    "mel_min_hz": 80,
+    "mel_max_hz": 7600,
+    "frame_samples": 400,
+    "hop_samples": 160,
+    "n_fft": 512,
+    "log_floor": 1e-10,
+    "contextual_layer": 9,
+    "contextual_dimensions": 768,
+    "preceding_context_words": 5,
+    "interpolation_window": 3,
+    "excluded_transcript_markers": [
+      "sentence_start",
+      "sentence_end",
+      "br",
+      "lg",
+      "ls",
+      "ns",
+      "sp"
+    ]
+  },
+  "ridge": {
+    "training_duration_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "penalties": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "response_delays_tr": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "max_validation_folds": 5
+  }
+}

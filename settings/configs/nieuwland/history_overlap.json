@@ -14,5 +14,42 @@
   },
   "output": "results/paper_evidence/word_history",
   "profile": "data/nieuwland2018/history/profile.json",
-  "profile_groups": "data/nieuwland2018/history/validation_profile"
+  "profile_groups": "data/nieuwland2018/history/validation_profile",
+  "protocol": {
+    "expected_counts": {
+      "windows": 529730,
+      "test_queries": 66060,
+      "direct_overlap": 5518,
+      "validation_queries": 57592,
+      "validation_profile_queries": 128,
+      "prediction_groups": 3494
+    },
+    "oracle_calibration": {
+      "temperature": 2.0,
+      "lambda": 0.5,
+      "neural_scale": 0.6547863427934211
+    },
+    "contrasts": [
+      [
+        "oracle_CN",
+        "oracle_C"
+      ],
+      [
+        "self_CN",
+        "oracle_CN"
+      ],
+      [
+        "shared_CN",
+        "shared_C"
+      ],
+      [
+        "self_CN",
+        "self_C"
+      ],
+      [
+        "nohistory_CN",
+        "P"
+      ]
+    ]
+  }
 }

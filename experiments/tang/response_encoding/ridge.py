@@ -3,9 +3,13 @@
 Adapted from the response-encoding experiment in NeuralBench.
 """
 
+from . import load_settings
 
-def nested_story_budgets(order, durations, fractions=(0.1, 0.25, 0.5, 1.0)):
+
+def nested_story_budgets(order, durations, fractions=None):
     """Smallest fixed-order whole-story prefix reaching each duration target."""
+    if fractions is None:
+        fractions = load_settings()["ridge"]["training_duration_fractions"]
     if len(set(order)) != len(order) or any(durations[s] <= 0 for s in order):
         raise ValueError(
             "Unique stories with positive acquisition durations are required."
@@ -32,9 +36,7 @@ def nested_story_budgets(order, durations, fractions=(0.1, 0.25, 0.5, 1.0)):
             )
         )
     if len({tuple(p["stories"]) for p in plans}) != len(plans):
-        raise ValueError(
-            "Four budgets do not produce four distinct whole-story prefixes."
-        )
+        raise ValueError("Budgets must produce distinct whole-story prefixes.")
     return plans
 
 
@@ -53,11 +55,13 @@ def story_folds(stories, max_folds=5):
     ]
 
 
-def delayed_story(features, delays=(1, 2, 3, 4)):
+def delayed_story(features, delays=None):
     """Delay one story only; drop its first max-delay rows rather than wrap."""
     import numpy as np
 
     features = np.asarray(features, dtype=np.float64)
+    if delays is None:
+        delays = load_settings()["ridge"]["response_delays_tr"]
     start = max(delays)
     if features.ndim != 2 or len(features) <= start or not np.isfinite(features).all():
         raise ValueError("Invalid finite, two-dimensional story features.")

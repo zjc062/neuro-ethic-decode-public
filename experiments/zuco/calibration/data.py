@@ -8,8 +8,8 @@ import torch
 from sklearn.preprocessing import RobustScaler
 
 from .. import sentence_windows_path
-from .export import digest, fit_target_scaler, group_schedule, grouped_rows
-from .protocol import check_access, read, save_json
+from .export import fit_target_scaler, group_schedule, grouped_rows, sampling_rank
+from .protocol import check_access, read, same_config, save_json
 
 
 def matched_schedule(source, target_schedule, text, seed):
@@ -43,7 +43,7 @@ def matched_schedule(source, target_schedule, text, seed):
         priority = np.asarray(names)[rng.permutation(len(names))]
         chosen = [t for t in priority if t not in forbidden][: 64 - len(target)]
         rows = [
-            source[t][int(digest(f"{seed}|source-row|{step}|{t}"), 16) % len(source[t])]
+            source[t][sampling_rank(f"{seed}|source-row|{step}|{t}") % len(source[t])]
             for t in chosen
         ]
         batch = np.asarray(list(target) + rows, dtype=np.int64)
@@ -75,7 +75,7 @@ def create_fold(config, person_index):
     root = Path(config["scratch"]) / "prepared"
     prepared = read((root / "prepared.json"))
     frozen = read((Path(config["results"]) / "access_contract.json"))
-    if not prepared["complete"] or prepared["config"] != config:
+    if not prepared["complete"] or not same_config(prepared["config"], config):
         raise ValueError("Prepare the strict-window tensors for this configuration first")
     c = [c for c in frozen["contracts"] if c["eligible"]][person_index]
     folder = Path(config["scratch"]) / "folds" / c["subject"].split("/")[-1]
@@ -84,7 +84,7 @@ def create_fold(config, person_index):
     result.mkdir(parents=True, exist_ok=True)
     if (folder / "fold.json").exists():
         prior = read((folder / "fold.json"))
-        if prior["access"] != c or prior["config"] != config:
+        if prior["access"] != c or not same_config(prior["config"], config):
             raise ValueError("Stale fold")
         return prior
     sentence_windows = pd.read_csv(sentence_windows_path(prepared))

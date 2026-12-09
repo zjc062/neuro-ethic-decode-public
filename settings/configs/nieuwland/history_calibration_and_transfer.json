@@ -22,5 +22,37 @@
       "neural": "results/eeg/word/history_transfer/london/neural_scores.npz",
       "targets": "results/eeg/word/history_transfer/london/targets.csv"
     }
+  },
+  "london_transfer": {
+    "expected_source_channels": 74,
+    "expected_recorded_channels": 34,
+    "expected_test_families": 16,
+    "expected_gallery_words": 197,
+    "expected_cohort": {
+      "records": 40,
+      "participants": 38,
+      "queries": 11366,
+      "groups": 599
+    },
+    "main_recording_suffixes": {
+      "3": "(answered questions randomly)",
+      "4": "(possibly non native English speaker)"
+    },
+    "event_window": {
+      "start_seconds": -0.5,
+      "duration_seconds": 3.0,
+      "samples": 360
+    },
+    "source_parity": {
+      "sites": [
+        "BIRM",
+        "BRIS",
+        "EDIN",
+        "KENT",
+        "OXFO",
+        "YORK"
+      ],
+      "queries_per_site": 64
+    }
   }
 }

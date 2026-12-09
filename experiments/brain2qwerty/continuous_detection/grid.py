@@ -20,6 +20,21 @@ from tempfile import TemporaryDirectory
 
 from ...artifact_paths import renamed_path
 
+_DEFAULT_CONFIG = "settings/configs/brain2qwerty/continuous_detection_grid.json"
+
+
+def load_grid_settings(path: str | Path) -> dict:
+    """Read grid inputs, including settings formerly fixed in code."""
+    config = json.loads(Path(path).read_text())
+    keys = ("expected_sentences", "press_guard_seconds")
+    if any(key not in config for key in keys):
+        defaults = json.loads(
+            (Path(__file__).resolve().parents[3] / _DEFAULT_CONFIG).read_text()
+        )
+        for key in keys:
+            config.setdefault(key, defaults[key])
+    return config
+
 
 def merge(spans: Iterable[Sequence[float]]) -> list[list[float]]:
     """Merge overlapping or touching half-open time intervals.
@@ -324,7 +339,7 @@ def native_data(cfg: dict) -> tuple:
     frozen = expected.set_index("button_UID").sort_index()
     if (
         not frozen.index.is_unique
-        or expected.sentence_UID.nunique() != 5147
+        or expected.sentence_UID.nunique() != cfg["expected_sentences"]
         or set(loaders) != set(cfg["native_counts"])
         or not current.equals(frozen)
     ):
@@ -462,7 +477,7 @@ def observed_source(cfg: dict, source: Pinet2024Meg, split_by_trial: dict) -> tu
 
 
 def prepare_grid_windows(
-    config: str | Path = "settings/configs/brain2qwerty/continuous_detection_grid.json",
+    config: str | Path = _DEFAULT_CONFIG,
 ) -> dict:
     """Export native MEG windows on a fixed perception-anchored clock.
 
@@ -486,7 +501,7 @@ def prepare_grid_windows(
     import numpy as np
     import torch
 
-    cfg = json.loads(Path(config).read_text())
+    cfg = load_grid_settings(config)
     output = Path(cfg["output"])
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
@@ -509,9 +524,9 @@ def prepare_grid_windows(
             observed,
             unknown,
             stride=cfg["stride_seconds"],
-            before=0.2,
-            after=0.3,
-            tolerance=0.1,
+            before=-xp.data.start,
+            after=xp.data.start + xp.data.duration,
+            tolerance=cfg["press_guard_seconds"],
         )
         assert all(t["key_identity_accessed"] for t in cell["truths"])
         cells.append(dict(block=block, **cell))
@@ -553,7 +568,9 @@ def prepare_grid_windows(
         if len(chosen) < cfg["grid_windows_per_split"]:
             raise ValueError(f"Too few eligible fixed-grid {split} queries")
         for uid, t in chosen:
-            direct = xp.data.neuro(meg, start=t - 0.2, duration=0.5)
+            direct = xp.data.neuro(
+                meg, start=t + xp.data.start, duration=xp.data.duration
+            )
             if direct.shape != native.shape or not torch.isfinite(direct).all():
                 raise ValueError("Invalid fixed-grid MEG window")
             values.append(direct.numpy())
@@ -562,8 +579,8 @@ def prepare_grid_windows(
                     split=split,
                     sentence_uid=uid,
                     time=t,
-                    query_start=t - 0.2,
-                    query_duration=0.5,
+                    query_start=t + xp.data.start,
+                    query_duration=xp.data.duration,
                 )
             )
     support = dict(
@@ -577,7 +594,7 @@ def prepare_grid_windows(
         native_extractor_recipe=json.loads(Path(cfg["native_config"]).read_text())[
             "data"
         ]["neuro"],
-        source_split_join="immutable original 5147 sentence_UID table; full native key/split identity parity",
+        source_split_join=f"immutable original {cfg['expected_sentences']} sentence_UID table; full native key/split identity parity",
         access={"splits": ["train", "val"], "TEST_query_tensors_or_scoring": False},
     )
     summary = dict(

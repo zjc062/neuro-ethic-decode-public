@@ -1,6 +1,5 @@
 """Select the original shared image identities and read each donor's native test betas."""
 
-import hashlib
 import io
 import os
 import tarfile
@@ -10,28 +9,10 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-SUBJECTS = (1, 2, 5, 7)
+from . import DEFAULT_CONFIG, load_settings
 
 
-def select_ids(ids, n):
-    """Choose a fixed subset using the original stimulus-ID ordering.
-
-    Parameters
-    ----------
-    ids : sequence of int
-        Ordered gallery of 1,000 distinct, shared NSD image identities.
-    n : int
-        Number of images selected before viewing reconstructions.
-    """
-    if len(ids) != 1000 or len(set(ids)) != 1000:
-        raise ValueError("Expected exactly 1000 unique shared native image IDs")
-    return sorted(
-        ids,
-        key=lambda x: hashlib.sha256(f"fmri_native_controls_v1:{x}".encode()).hexdigest(),
-    )[:n]
-
-
-def trial_rows(tar, subject):
+def trial_rows(tar, subject, expected_trials):
     """Read the held-out behavior records in native archive order.
 
     Parameters
@@ -76,12 +57,15 @@ def trial_rows(tar, subject):
                         native_behavior=arr[0].tolist(),
                     )
                 )
-    if len(rows) != 3000 or len({r["global_trial"] for r in rows}) != 3000:
-        raise RuntimeError("Expected 3000 unique native new_test trials")
+    if (
+        len(rows) != expected_trials
+        or len({r["global_trial"] for r in rows}) != expected_trials
+    ):
+        raise RuntimeError(f"Expected {expected_trials} unique native test trials")
     return rows
 
 
-def read_plan(gallery_ids):
+def read_plan(gallery_ids, config=DEFAULT_CONFIG):
     """Read the ordered 1,000-image gallery and select its 64 test recipients.
 
     Parameters
@@ -98,11 +82,22 @@ def read_plan(gallery_ids):
     if ids.ndim != 1 or ids.dtype.kind not in "iu":
         raise ValueError("Expected an ordered integer vector of shared NSD IDs")
     gallery = ids.tolist()
-    selected = select_ids(gallery, 64)
+    settings = load_settings(config)
+    selected = settings["selected_image_ids"]
+    if len(gallery) != settings["gallery_size"] or len(set(gallery)) != len(gallery):
+        raise ValueError("Unexpected gallery size or duplicate image IDs")
+    if (
+        len(selected) < 2
+        or len(set(selected)) != len(selected)
+        or not set(selected) <= set(gallery)
+    ):
+        raise ValueError(
+            "Selected recipients must be distinct images from the supplied gallery"
+        )
     return gallery, selected
 
 
-def prepare(assets, gallery_ids, output_dir):
+def prepare(assets, gallery_ids, output_dir, config=DEFAULT_CONFIG):
     """Save three test betas per selected image in released repeat order.
 
     Parameters
@@ -117,9 +112,14 @@ def prepare(assets, gallery_ids, output_dir):
         selected IDs and full gallery order.
     """
     assets, out = Path(assets), Path(output_dir)
-    gallery, selected = read_plan(gallery_ids)
-    for subject in SUBJECTS:
-        records = trial_rows(assets / f"wds/subj{subject:02d}/new_test/0.tar", subject)
+    settings = load_settings(config)
+    gallery, selected = read_plan(gallery_ids, config)
+    for subject in settings["subjects"]:
+        records = trial_rows(
+            assets / settings["behavior_archive"].format(subject=subject),
+            subject,
+            len(gallery) * 3,
+        )
         by_image = {image: [] for image in gallery}
         for row in records:
             by_image[row["stimulus"]].append(row["global_trial"])
@@ -128,7 +128,7 @@ def prepare(assets, gallery_ids, output_dir):
                 "Each of the 1,000 images must have three native test trials"
             )
         with h5py.File(
-            assets / f"betas_all_subj{subject:02d}_fp32_renorm.hdf5", "r"
+            assets / settings["beta_file"].format(subject=subject), "r"
         ) as file:
             betas = file["betas"]
             if betas.ndim != 2 or any(

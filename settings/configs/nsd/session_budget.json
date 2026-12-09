@@ -1,0 +1,25 @@
+{
+  "subjects": [1, 2, 5, 7],
+  "dataset": {
+    "repository": "pscotti/mindeyev2",
+    "ref": "main",
+    "image_ids": "test_73k_images.npy",
+    "reference_images": "evals/all_images.pt",
+    "gallery_size": 1000,
+    "reconstruction_path": "evals/final_subj{subject:02d}_pretrained_{sessions}sess_24bs/final_subj{subject:02d}_pretrained_{sessions}sess_24bs_all_{tensor}.pt"
+  },
+  "clip": {
+    "repository": "openai/clip-vit-base-patch32",
+    "ref": "main",
+    "batch_size": 16
+  },
+  "conditions": {
+    "one_session_refined": {"sessions": 1, "tensor": "enhancedrecons", "label": "1 session\nrefined"},
+    "forty_sessions_unrefined": {"sessions": 40, "tensor": "recons", "label": "40 sessions\nunrefined"},
+    "forty_sessions_refined": {"sessions": 40, "tensor": "enhancedrecons", "label": "40 sessions\nrefined"}
+  },
+  "contrasts": {
+    "refinement_40_sessions": {"left": "forty_sessions_refined", "right": "forty_sessions_unrefined", "label": "40 sessions: refined − unrefined"},
+    "calibration_refined": {"left": "forty_sessions_refined", "right": "one_session_refined", "label": "Refined: 40 − 1 sessions"}
+  }
+}

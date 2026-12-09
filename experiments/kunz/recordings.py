@@ -1,5 +1,6 @@
 """Read Kunz intracortical recordings and fit the equal-prior diagonal classifier."""
 
+import json
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
@@ -15,6 +16,14 @@ from neuralfetch.studies.kunz2025 import (
     download_archive,
     recording_member,
 )
+
+SETTINGS_DIR = Path(__file__).resolve().parents[2] / "settings" / "configs" / "kunz"
+
+
+def load_settings(path):
+    """Read the settings for one Kunz analysis."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
 
 __all__ = [
     "ARCHIVE_BYTES",

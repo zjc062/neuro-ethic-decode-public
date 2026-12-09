@@ -96,7 +96,10 @@ def test_native_image_targets_match_paper_recipe(tmp_path, monkeypatch, wrapped)
             pixels.append(image.convert("RGB"))
 
     extractor = ThingsPaperCLIP(
-        device="cpu", aggregation="trigger", infra={"folder": tmp_path / "cache"}
+        device="cpu",
+        aggregation="trigger",
+        revision="fixture-release",
+        infra={"folder": tmp_path / "cache"},
     )
     extractor.prepare(events)
     vectors = np.stack(list(extractor._get_data(events)))
@@ -119,7 +122,7 @@ def test_native_image_targets_match_paper_recipe(tmp_path, monkeypatch, wrapped)
         )
         torch.testing.assert_close(torch.as_tensor(vector), expected[index])
 
-    pin = dict(revision="3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268", local_files_only=True)
+    pin = dict(revision="fixture-release", local_files_only=True)
     load_processor.assert_called_once_with(
         "openai/clip-vit-base-patch32", use_fast=False, **pin
     )

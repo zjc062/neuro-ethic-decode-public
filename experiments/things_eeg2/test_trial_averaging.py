@@ -74,7 +74,7 @@ def test_failed_cohort_preserves_previous_then_retry_publishes(tmp_path, monkeyp
 
     monkeypatch.setattr(repetition.Participant, "score", score)
     monkeypatch.setattr(
-        repetition, "summarize", lambda rows: {"version": attempt["version"]}
+        repetition, "summarize", lambda rows, config: {"version": attempt["version"]}
     )
     args = (tmp_path, tmp_path, tmp_path, output)
     with pytest.raises(ValueError, match="invalid test data"):

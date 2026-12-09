@@ -15,8 +15,7 @@
       "shape": [
         30000,
         15724
-      ],
-      "sha256": "71992eb860c5d531c98185db499da75fcaec46dceab9894442d670862991ecdd"
+      ]
     },
     "2": {
       "path": "data/nsd/betas_all_subj02_fp32_renorm.hdf5",
@@ -24,8 +23,7 @@
       "shape": [
         30000,
         14278
-      ],
-      "sha256": "1715f92a88cd730f7de0442ccdee7243e013a0a845e729737367b65185752594"
+      ]
     },
     "5": {
       "path": "data/nsd/betas_all_subj05_fp32_renorm.hdf5",
@@ -33,8 +31,7 @@
       "shape": [
         30000,
         13039
-      ],
-      "sha256": "c4947217424a4de254100026c9d710b40f83e95d03f2eafd9f9abf1e3fbf29d5"
+      ]
     },
     "7": {
       "path": "data/nsd/betas_all_subj07_fp32_renorm.hdf5",
@@ -42,14 +39,47 @@
       "shape": [
         30000,
         12682
-      ],
-      "sha256": "1ec5025d3c5c3d6d943b5af9f49b0246cf032df6c5a684b5d51bf15b3915909c"
+      ]
     }
   },
   "test_images": "data/nsd/evals/all_images.pt",
   "test_image_ids": "data/nsd/test_73k_images.npy",
   "encoder": "openai/clip-vit-base-patch32",
-  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "encoder_threads": 1,
+  "encoder_batch_images": 16,
+  "fit_threads": 2,
+  "training_target_count": 36000,
+  "test_target_count": 1000,
+  "profile_target_count": 160,
+  "profile_atol": 1e-05,
+  "gallery_tie_tolerance": 1e-07,
+  "trials_per_image": 3,
+  "image_assignments": "settings/configs/nsd/image_assignments.csv",
+  "ridge_alphas": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "spatial_smoothing": {
+    "fwhm_voxels": 2.0,
+    "truncate_sigma": 3.0
+  },
+  "development_profile": {
+    "subject": 1,
+    "train_images": 128,
+    "development_images": 32,
+    "ridge_penalties": [
+      0.1,
+      1.0,
+      10.0
+    ]
+  },
+  "cpu_profile": {
+    "interop_threads": 1,
+    "feature_dimensions": 512,
+    "max_encoding_seconds": 600,
+    "synthetic_target_dimensions": 1024
+  },
   "chunk_rows": 512,
   "output": "results/nsd/training",
   "spatial_output": "results/nsd/spatial",
@@ -58,7 +88,6 @@
   "ordered_voxels": {
     "1": {
       "path": "data/nsd/coordinates/subj01_candidate_C_order_ijk.npy",
-      "sha256": "88ead286bf095efd125453a1d9852db4c502fdf162308404a67ae1220d6436aa",
       "volume_shape": [
         81,
         104,
@@ -94,7 +123,6 @@
     },
     "2": {
       "path": "data/nsd/coordinates/subj02_candidate_C_order_ijk.npy",
-      "sha256": "b39fc54b8876fd31b467d43f8fb5605ac65dd8510d7c2532063a6a03d517aab0",
       "volume_shape": [
         82,
         106,
@@ -130,7 +158,6 @@
     },
     "5": {
       "path": "data/nsd/coordinates/subj05_candidate_C_order_ijk.npy",
-      "sha256": "9126e60a42a7f17cc00150ca003413a6c49f7a39b2ba918dd5acf613d4f838e1",
       "volume_shape": [
         79,
         97,
@@ -166,7 +193,6 @@
     },
     "7": {
       "path": "data/nsd/coordinates/subj07_candidate_C_order_ijk.npy",
-      "sha256": "da46885fad340cd46a1610bb6c39829ac4fab527d09a9a560fede914dc85223c",
       "volume_shape": [
         78,
         95,

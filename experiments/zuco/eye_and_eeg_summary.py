@@ -80,7 +80,7 @@ def compare(config):
             "sentence_cluster_bootstrap_95ci": np.quantile(
                 bootstrap, [0.025, 0.975]
             ).tolist(),
-            "uncertainty_scope": "Paired sentence resampling conditional on the same ten participants, not population inference",
+            "uncertainty_scope": "Paired sentence resampling conditional on the same participants, not population inference",
         },
         "eeg_increment_beyond_eyes": [report["primary"] for report in reports],
         "aligned_vs_shuffled_eeg": [report["alignment_control"] for report in reports],
@@ -88,7 +88,7 @@ def compare(config):
             "Duration ablation was requested after seeing the initial comparison; it is explicitly exploratory.",
             "Removing explicit duration from context does not remove known onset/offset access, variable EEG windows, or duration information in eye summaries.",
             "This is frozen GPT-2-target retrieval with ridge on fixed features, not text generation, EEGNet, or neural-origin identification.",
-            "Candidate gallery has 60 known sentences; same participants contribute training and testing but exact normalized test sentences never occur in training.",
+            f"Candidate gallery has {gallery} known sentences; same participants contribute training and testing but exact normalized test sentences never occur in training.",
         ],
     }
     write_json(root / "duration_ablation.json", result)
@@ -138,7 +138,7 @@ def compare(config):
     axes[1].axvline(0, color="black", ls="--", lw=1)
     axes[1].set(
         xlabel="Aligned EEG minus mean matched EEG shuffle",
-        title="Paired sentence-bootstrap 95% intervals\nConditional on these ten participants",
+        title="Paired sentence-bootstrap 95% intervals\nConditional on these participants",
     )
     fig.tight_layout()
     fig.savefig(root / "duration_ablation.png", dpi=180)

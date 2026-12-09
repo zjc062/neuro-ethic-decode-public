@@ -25,6 +25,7 @@ from .language_context_scores import (
     purge_against,
     select_lambda,
 )
+from .recordings import read_settings
 
 _CONTEXTS = ("task_only", "oracle_past5")
 _CONTRASTS = (
@@ -112,7 +113,11 @@ class MovieContextFold:
         from .neuroprobe_lite.features import MovieSpectrum
 
         fold = CrossSessionFold(
-            self.subject, self.trial, "word_part_speech", self.config["data_dir"]
+            self.subject,
+            self.trial,
+            "word_part_speech",
+            self.config["data_dir"],
+            selection=self.config.get("neuroprobe_selection"),
         )
         rows = {
             name: native.metadata(getattr(fold, name))
@@ -129,20 +134,33 @@ class MovieContextFold:
         cal, select, partition = development_partition(rows["val"], rows["test"])
         yt = np.array([r["label"] for r in rows["train"]])
         yv = np.array([r["label"] for r in rows["val"]])
+        minimum = self.config.get("minimum_validation_rows")
+        if minimum is None:  # Older settings predate the configurable support threshold.
+            bundled = (
+                Path(__file__).resolve().parents[2]
+                / "settings/configs/brain_treebank/language_context.json"
+            )
+            minimum = _read(bundled)["minimum_validation_rows"]
         for idx in (cal, select):
-            if len(idx) < 20 or set(yv[idx]) != {0, 1}:
+            if len(idx) < minimum or set(yv[idx]) != {0, 1}:
                 raise ValueError(
-                    "Each purged VAL partition needs at least 20 rows and both classes"
+                    f"Each purged VAL partition needs at least {minimum} rows and both classes"
                 )
 
-        spectrum = MovieSpectrum(fold.subject.electrode_labels, native.PARAMS)
+        native_settings = read_settings(self.config.get("movie_settings"))["analysis"]
+        spectrum_settings = native_settings["spectrum"]
+        spectrum = MovieSpectrum(fold.subject.electrode_labels, spectrum_settings)
         lexical = {}
         arrays = {}
         for split in ("train", "val"):
             dataset = getattr(fold, split)
-            lexical[split] = native.past_context(dataset, rows[split])[0]
+            lexical[split] = native.past_context(
+                dataset, rows[split], past_words=native_settings["past_words"]
+            )[0]
             cache = self.cache / f"{self.stem}_{split}.npy"
-            values, _ = native.features(dataset, spectrum, cache, rows[split])
+            values, _ = native.features(
+                dataset, spectrum, cache, rows[split], spectrum_settings=spectrum_settings
+            )
             arrays[split] = np.array(values, copy=True).reshape(len(values), -1)
         fold.subject.clear_neural_data_cache()
 
@@ -227,10 +245,17 @@ class MovieContextFold:
         from .neuroprobe_lite import CrossSessionFold
 
         fold = CrossSessionFold(
-            self.subject, self.trial, "word_part_speech", self.config["data_dir"]
+            self.subject,
+            self.trial,
+            "word_part_speech",
+            self.config["data_dir"],
+            selection=self.config.get("neuroprobe_selection"),
         )
         rows = native.metadata(fold.test)
-        lexical, _ = native.past_context(fold.test, rows)
+        native_settings = read_settings(self.config.get("movie_settings"))["analysis"]
+        lexical, _ = native.past_context(
+            fold.test, rows, past_words=native_settings["past_words"]
+        )
         fold.subject.clear_neural_data_cache()
         y = np.array([r["label"] for r in rows])
         ids = np.array([r["sample_id"] for r in rows])

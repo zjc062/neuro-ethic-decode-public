@@ -1,0 +1,28 @@
+{
+  "training_arms": {
+    "two_people_two_trials": {"people": [7, 10], "trials_per_image_session": 2},
+    "four_people_one_trial": {"people": [7, 10, 4, 6], "trials_per_image_session": 1},
+    "four_people_two_trials": {"people": [7, 10, 4, 6], "trials_per_image_session": 2}
+  },
+  "development_and_calibration_people": [7, 10],
+  "held_out_people": [1, 2, 3],
+  "matched_image_sessions": 706,
+  "trial_order_seed": "source_diversity_v1",
+  "training_trials": "settings/configs/things_eeg2/training_participants_trials.csv",
+  "profile_arm": "four_people_two_trials",
+  "comparisons": {
+    "source_people": ["four_people_one_trial", "two_people_two_trials"],
+    "source_trials": ["four_people_two_trials", "four_people_one_trial"]
+  },
+  "seed": 33,
+  "cutoff_quantile": 0.95,
+  "batch_size": 256,
+  "updates": 8150,
+  "development_interval": 163,
+  "optimizer": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "temperature": 0.07
+  }
+}

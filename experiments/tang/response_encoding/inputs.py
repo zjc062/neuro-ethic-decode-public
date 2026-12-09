@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ...artifact_paths import renamed_keyword, renamed_path
+from . import load_settings
 
 
 @dataclass(frozen=True)
@@ -76,7 +77,7 @@ def _read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _local_path(root, value):
+def _local_path(root, value, openneuro):
     """Relocate an original release tree while preserving the artifact's suffix."""
     path = Path(value)
     if path.is_absolute():
@@ -86,8 +87,7 @@ def _local_path(root, value):
                 "data_test",
                 "data_lm",
                 "stimuli",
-                "ds003020",
-                "ds004510",
+                *openneuro.values(),
             }:
                 path = Path(*path.parts[i:])
                 break
@@ -98,11 +98,11 @@ def _local_path(root, value):
     return root / path
 
 
-def _artifact(root, record, *candidates):
+def _artifact(root, record, *candidates, openneuro):
     paths = []
     if record is not None:
-        paths.append(_local_path(root, record["path"]))
-    paths.extend(root / relative for relative in candidates)
+        paths.append(_local_path(root, record["path"], openneuro))
+    paths.extend(_local_path(root, relative, openneuro) for relative in candidates)
     for path in paths:
         if path.is_file():
             if record and "bytes" in record and path.stat().st_size != record["bytes"]:
@@ -111,21 +111,24 @@ def _artifact(root, record, *candidates):
     raise FileNotFoundError(f"Missing release file. Expected one of {paths}")
 
 
-def _story(root, name, subjects, is_train, session, acquired_trs, record):
+def _story(root, name, subjects, is_train, session, acquired_trs, record, settings):
     import h5py
 
+    openneuro = settings["openneuro_datasets"]
+    acquisition = settings["acquisition"]
     split = "train" if is_train else "test"
+    dataset = openneuro[split]
     if record and (record["story"] != name or record["split"] != split):
         raise ValueError(
             f"Story identity or split differs in the story inputs for {name!r}"
         )
     if is_train:
-        dataset, derivatives = "ds003020", Path("derivatives")
+        derivatives = Path("derivatives")
         responses = Path("data_train/train_response")
         transcripts = Path("data_train/train_stimulus")
         condition = Path()
     else:
-        dataset, derivatives = "ds004510", Path("derivative")
+        derivatives = Path("derivative")
         responses = Path("data_test/test_response")
         transcripts = Path("data_test/test_stimulus")
         condition = Path("perceived_speech")
@@ -134,12 +137,14 @@ def _story(root, name, subjects, is_train, session, acquired_trs, record):
         record.get("transcript"),
         transcripts / condition / f"{name}.TextGrid",
         Path(dataset) / derivatives / "TextGrids" / condition / f"{name}.TextGrid",
+        openneuro=openneuro,
     )
     audio = _artifact(
         root,
         record.get("audio"),
         f"stimuli/{name}.wav",
-        f"ds003020/stimuli/{name}.wav",
+        Path(openneuro["train"]) / "stimuli" / f"{name}.wav",
+        openneuro=openneuro,
     )
     files = {}
     shapes = {}
@@ -156,7 +161,12 @@ def _story(root, name, subjects, is_train, session, acquired_trs, record):
                 / condition
                 / f"{name}.hf5"
             )
-        path = _artifact(root, record.get("responses", {}).get(subject), *candidates)
+        path = _artifact(
+            root,
+            record.get("responses", {}).get(subject),
+            *candidates,
+            openneuro=openneuro,
+        )
         with h5py.File(path, "r") as handle:
             if "data" not in handle or handle["data"].ndim != 2:
                 raise ValueError(
@@ -180,13 +190,13 @@ def _story(root, name, subjects, is_train, session, acquired_trs, record):
             float(record["response_start_seconds"]),
         )
     else:
-        if is_train and rows != acquired_trs - 20:
+        if is_train and rows != acquired_trs - acquisition["training_trim_trs"]:
             raise ValueError(
-                f"Training responses for {name!r} must have respdict[story] - 20 rows"
+                f"Training responses for {name!r} do not match the configured acquisition trim"
             )
-        seconds = 2.0 * (acquired_trs if is_train else rows)
+        seconds = acquisition["tr_seconds"] * (acquired_trs if is_train else rows)
         # The native training trim and perceived-speech test both start at this midpoint.
-        start = 11.0
+        start = acquisition["response_start_seconds"]
     if not (
         math.isfinite(seconds) and seconds > 0 and math.isfinite(start) and start >= 0
     ):
@@ -198,7 +208,7 @@ def _story(root, name, subjects, is_train, session, acquired_trs, record):
 
 @renamed_keyword("manifest_path", "story_inputs_path")
 def load_story_inputs(
-    data_root, *, story_inputs_path=None, subjects=None, test_stories=None
+    data_root, *, story_inputs_path=None, subjects=None, test_stories=None, settings=None
 ):
     """Read story membership and inspect HDF5 headers without loading response values.
 
@@ -224,6 +234,11 @@ def load_story_inputs(
         Disjoint whole-story splits, per-participant response files, unscaled
         stimulus inputs and 2-second TR spacing.
     """
+    settings = load_settings() if settings is None else settings
+    files = settings["release_files"]
+    openneuro = settings["openneuro_datasets"]
+    acquisition = settings["acquisition"]
+    tr_seconds = acquisition["tr_seconds"]
     root = Path(data_root)
     source = {}
     if story_inputs_path is not None:
@@ -242,19 +257,25 @@ def load_story_inputs(
             )
         if set(records) != set(train) | set(source["test_stories"]):
             raise ValueError("Story records and splits disagree")
-        if source.get("tr_seconds", 2.0) != 2.0:
-            raise ValueError("Tang response encoding expects a two-second TR")
+        if source.get("tr_seconds", tr_seconds) != tr_seconds:
+            raise ValueError(
+                "Story input sampling interval differs from the acquisition settings"
+            )
         sessions = {name: row["session"] for name, row in records.items()}
         counts = {}
     else:
-        subjects = tuple(("S1", "S2", "S3") if subjects is None else subjects)
-        tests = tuple(("wheretheressmoke",) if test_stories is None else test_stories)
-        by_session = _read_json(root / "data_train/sess_to_story.json")
+        subjects = tuple(settings["participants"] if subjects is None else subjects)
+        tests = tuple(
+            settings["held_out_stories"] if test_stories is None else test_stories
+        )
+        by_session = _read_json(_local_path(root, files["training_sessions"], openneuro))
         train = tuple(
             name for sess in sorted(by_session, key=int) for name in by_session[sess]
         )
         sessions = {name: sess for sess, names in by_session.items() for name in names}
-        counts = _read_json(root / "data_train/respdict.json")
+        counts = _read_json(
+            _local_path(root, files["training_response_counts"], openneuro)
+        )
         records = {}
     if not subjects or len(subjects) != len(set(subjects)):
         raise ValueError("Specify unique participants")
@@ -279,6 +300,7 @@ def load_story_inputs(
             sessions.get(name, "released_test"),
             counts[name] if not source and name in train else None,
             records.get(name, {}),
+            settings,
         )
         for name in train + tests
     }
@@ -286,12 +308,14 @@ def load_story_inputs(
         if len({row.response_columns[subject] for row in stories.values()}) != 1:
             raise ValueError(f"Voxel dimension changes between stories for {subject}")
     vocabulary = _local_path(
-        root, source.get("vocabulary", {}).get("path", "data_lm/perceived/vocab.json")
+        root, source.get("vocabulary", {}).get("path", files["vocabulary"]), openneuro
     )
     model = _local_path(
-        root, source.get("language_model_directory", "data_lm/perceived/model")
+        root,
+        source.get("language_model_directory", files["language_model_directory"]),
+        openneuro,
     )
-    return StoryInputs(subjects, train, tests, stories, 2.0, vocabulary, model)
+    return StoryInputs(subjects, train, tests, stories, tr_seconds, vocabulary, model)
 
 
 # Keep imports used by earlier experiment scripts and serialized objects working.

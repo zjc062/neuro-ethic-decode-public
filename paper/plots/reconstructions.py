@@ -4,7 +4,6 @@ import csv
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.request import Request, urlopen
 
 import matplotlib as mpl
 import numpy as np
@@ -13,6 +12,7 @@ from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from PIL import Image
 
+from .figure_sources import TensorFile, dataset_url, load_settings, read_tensor_row
 from .manuscript_artwork import embedded_images
 
 _WIDTH, _HEIGHT = 170, 160  # millimetres in the manuscript
@@ -28,13 +28,6 @@ _TARGETS = (7409, 38853)
 _REFERENCE_OBJECTS = ({7409: 13, 38853: 14}, {38853: 35, 10507: 36})
 _SUBJECTS = (1, 2, 5, 7)
 _INK, _MUTED = "#263746", "#536472"
-_GALLERY_URL = (
-    "https://huggingface.co/datasets/pscotti/mindeyev2/resolve/"
-    "26421f100e4c6012a35ecadb272a0ec1d999202d/evals/all_images.pt"
-)
-# Layout of the uncompressed little-endian float32 tensor in the pinned release.
-_GALLERY_OFFSET, _GALLERY_BYTES = 448, 602113195
-_ROW_BYTES = 3 * 224 * 224 * 4
 
 
 def _reference_records(folder):
@@ -46,9 +39,13 @@ def prepare_assets(data_dir, assets_dir):
     """Fetch the three native stimulus crops for a local NSD user."""
     cache = Path(assets_dir) / "reconstructions"
     cache.mkdir(parents=True, exist_ok=True)
+    source = load_settings("figure_assets")["nsd"]
+    dataset = load_settings("nsd/session_budget")["dataset"]
+    release = dataset_url(dataset["repository"], dataset["ref"])
+    tensor = TensorFile(dataset["reference_images"], **source["tensors"]["target"])
     for image_id, ref in _reference_records(Path(data_dir) / "reconstructions").items():
         path = cache / f"{image_id}.f32"
-        if path.is_file() and path.stat().st_size == _ROW_BYTES:
+        if path.is_file() and path.stat().st_size == 3 * tensor.side**2 * 4:
             continue
         if os.environ.get("MINDEYE2_NSD_TERMS_ACCEPTED") != "1":
             raise PermissionError(
@@ -56,25 +53,9 @@ def prepare_assets(data_dir, assets_dir):
                 "MINDEYE2_NSD_TERMS_ACCEPTED=1. The manuscript figure works offline."
             )
         row = int(ref["gallery_index"])
-        start = _GALLERY_OFFSET + row * _ROW_BYTES
-        end = start + _ROW_BYTES - 1
-        request = Request(
-            f"{_GALLERY_URL}?row={row}",
-            headers={"Range": f"bytes={start}-{end}", "Accept-Encoding": "identity"},
-        )
-        with urlopen(request, timeout=60) as response:
-            expected = f"bytes {start}-{end}/{_GALLERY_BYTES}"
-            if (
-                response.status != 206
-                or response.headers.get("Content-Range") != expected
-                or response.headers.get("Content-Encoding", "identity") != "identity"
-            ):
-                raise ValueError(
-                    f"MindEye2 did not return the requested slice for image {image_id}"
-                )
-            data = response.read(_ROW_BYTES + 1)
-        if len(data) != _ROW_BYTES:
-            raise ValueError(f"Incomplete MindEye2 stimulus for image {image_id}")
+        if not 0 <= row < dataset["gallery_size"]:
+            raise ValueError(f"Invalid gallery row for NSD image {image_id}")
+        data = read_tensor_row(tensor, row, None, release, source["terms_url"])
         with NamedTemporaryFile(dir=cache, delete=False) as handle:
             temp = Path(handle.name)
         try:
@@ -108,10 +89,13 @@ def _reference_pixels(ref, manuscript_image, assets_dir):
         path = Path(assets_dir) / "reconstructions" / f"{ref['image_id']}.f32"
         if path.is_file():
             data = path.read_bytes()
-            if len(data) != _ROW_BYTES:
-                raise ValueError(f"Expected a 3 × 224 × 224 float32 tensor in {path}")
+            side = load_settings("figure_assets")["nsd"]["tensors"]["target"]["side"]
+            if len(data) != 3 * side**2 * 4:
+                raise ValueError(
+                    f"Expected a 3 × {side} × {side} float32 tensor in {path}"
+                )
             return (
-                np.frombuffer(data, dtype="<f4").reshape(3, 224, 224).transpose(1, 2, 0)
+                np.frombuffer(data, dtype="<f4").reshape(3, side, side).transpose(1, 2, 0)
             )
     return np.asarray(manuscript_image)
 

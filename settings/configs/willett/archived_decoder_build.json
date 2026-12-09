@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/fwillett/speechBCI.git",
+  "ref": "main",
+  "wheel_version": "0.0.1+neuralbench.1",
+  "torch_version": "1.13.1+cpu",
+  "core_directory": "LanguageModelDecoder/runtime/core",
+  "engine_directory": "LanguageModelDecoder/runtime/server/x86",
+  "openfst_library": "openfst-subbuild/openfst-populate-prefix/lib/libfst.so.8"
+}

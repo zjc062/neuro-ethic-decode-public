@@ -1,14 +1,13 @@
 """Full FP64 ridge sufficient statistics and image-level validation for NSD."""
 
 import collections
-import hashlib
 import math
 import time
 
+from .assignments import membership_settings, subject_assignments
+
 ARMS = ("centered_released_beta", "train_standardized", "train_standardized_pca64")
-ALPHAS = (0.1, 1.0, 10.0)
 PCA_RANK = 64
-MISMATCH_SALT = "fmri-processing-full-v1-group-control-20261014"
 RESIDUAL_MAX = 1e-8
 ORTHOGONALITY_MAX = 1e-7
 
@@ -79,7 +78,7 @@ def assert_disjoint(train_support, other_support):
         raise ValueError("TRAIN/evaluation image groups overlap")
 
 
-def group_derangement(image_ids, subject, salt=MISMATCH_SALT):
+def group_derangement(image_ids, subject, assignments_path=None):
     """Assign a distinct donor image to each TRAIN image.
 
     Parameters
@@ -88,8 +87,8 @@ def group_derangement(image_ids, subject, salt=MISMATCH_SALT):
         Distinct NSD stimulus identifiers.
     subject : int
         NSD participant number.
-    salt : str
-        Fixed hash salt for the whole-image donor mapping.
+    assignments_path : path-like, optional
+        CSV specifying the training images in their fixed cyclic donor order.
 
     Returns
     -------
@@ -99,12 +98,12 @@ def group_derangement(image_ids, subject, salt=MISMATCH_SALT):
     ids = list(image_ids)
     if len(ids) < 2 or len(set(ids)) != len(ids) or any(type(i) is not int for i in ids):
         raise ValueError("At least two distinct integer image groups required")
-    if salt != MISMATCH_SALT:
-        raise ValueError("Frozen misalignment salt changed")
-    ordered = sorted(
-        ids,
-        key=lambda i: (hashlib.sha256(f"{salt}:{subject}:{i}".encode()).hexdigest(), i),
-    )
+    if assignments_path is None:
+        assignments_path = membership_settings()["image_assignments"]
+    assignments = subject_assignments(assignments_path, subject)
+    if any(i not in assignments or assignments[i].donor_order is None for i in ids):
+        raise ValueError("All fitted images must have a training donor position")
+    ordered = sorted(ids, key=lambda i: assignments[i].donor_order)
     return {i: ordered[(k + 1) % len(ordered)] for k, i in enumerate(ordered)}
 
 
@@ -159,7 +158,9 @@ def join_targets(features, target_image_ids, row_support, *, require_unit=True):
     return features.index_select(0, positions)
 
 
-def paired_targets(features, target_image_ids, train_support, subject):
+def paired_targets(
+    features, target_image_ids, train_support, subject, *, assignments_path=None
+):
     """Construct aligned and group-misaligned TRAIN targets.
 
     Parameters
@@ -172,6 +173,8 @@ def paired_targets(features, target_image_ids, train_support, subject):
         Explicit TRAIN row identities and stimulus groups.
     subject : int
         NSD participant number.
+    assignments_path : path-like, optional
+        CSV with the training image order for the mismatched control.
 
     Returns
     -------
@@ -182,7 +185,7 @@ def paired_targets(features, target_image_ids, train_support, subject):
     if train_support["role"] not in ("train", "synthetic"):
         raise ValueError("Only TRAIN may construct fitted targets")
     aligned = join_targets(features, target_image_ids, train_support)
-    donors = group_derangement(train_support["image_ids"], subject)
+    donors = group_derangement(train_support["image_ids"], subject, assignments_path)
     lookup = {i: k for k, i in enumerate(target_image_ids)}
     idx = t.tensor(
         [lookup[donors[i]] for i in train_support["row_image_ids"]],
@@ -427,7 +430,7 @@ def solve_ridge(gram, rhs, alpha, *, guard=None):
     rhs : torch.Tensor
         Cross covariance of transformed TRAIN voxels and centered targets.
     alpha : float
-        Ridge penalty on mean squared error, one of 0.1, 1 and 10.
+        Positive ridge penalty on mean squared error.
     guard : callable, optional
         Callback between numerical operations.
 
@@ -440,7 +443,8 @@ def solve_ridge(gram, rhs, alpha, *, guard=None):
     _matrix(gram, "Gram")
     _matrix(rhs, "RHS")
     if (
-        float(alpha) not in ALPHAS
+        not math.isfinite(float(alpha))
+        or float(alpha) <= 0
         or gram.shape[0] != gram.shape[1]
         or len(rhs) != len(gram)
     ):
@@ -612,7 +616,7 @@ def grouped_metrics(predictions, row_support, targets, target_image_ids):
     ), means
 
 
-def select_alpha(dev_results):
+def select_alpha(dev_results, alphas=None):
     """Minimize DEV image MSE and resolve numerical ties toward larger penalties.
 
     Parameters
@@ -623,9 +627,15 @@ def select_alpha(dev_results):
     Returns
     -------
     float
-        Selected penalty from the fixed three-alpha grid.
+        Selected penalty from the configured candidate grid.
     """
-    if sorted(float(r["alpha"]) for r in dev_results) != list(ALPHAS):
+    if alphas is None:
+        alphas = membership_settings()["ridge_alphas"]
+    if (
+        not alphas
+        or len(set(alphas)) != len(alphas)
+        or sorted(float(r["alpha"]) for r in dev_results) != sorted(alphas)
+    ):
         raise ValueError("DEV alpha grid differs or has duplicate fits")
     if any(not math.isfinite(r["mean_image_mse"]) for r in dev_results):
         raise ValueError("Nonfinite DEV criterion")

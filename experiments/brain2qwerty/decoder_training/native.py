@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from . import decoding
+from . import decoding, read_settings
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -30,7 +30,7 @@ def _write(path, obj):
 
 
 def _open(config):
-    cfg = _read(config)
+    cfg = read_settings(config)
     dataset = Path(cfg["dataset"])
     if not (dataset / "MEG/FIF").is_dir():
         raise FileNotFoundError(f"SpanishBCBL needs MEG/FIF under {dataset}")
@@ -43,7 +43,11 @@ def _open(config):
     out.mkdir(parents=True, exist_ok=True)
     cache = Path(cfg["cache"])
     cache.mkdir(parents=True, exist_ok=True)
-    xp = KeystrokeExperiment(**KeystrokeExperiment.recipe(dataset, cache, out))
+    xp = KeystrokeExperiment(
+        **KeystrokeExperiment.recipe(
+            dataset, cache, out, cfg["training"], cfg["participant_aliases"]
+        )
+    )
     pl.seed_everything(xp.seed, workers=True)
     return cfg, out, xp
 
@@ -53,7 +57,7 @@ def _trigger(segment):
     return {**item, **segment.trigger.extra}
 
 
-def _rows(segments, split):
+def _rows(segments, split, participant_aliases):
     rows = {}
     keys = set()
     for seg in segments:
@@ -64,7 +68,7 @@ def _rows(segments, split):
         keys.add(key)
         timeline = str(item["timeline"])
         if uid not in rows:
-            person, session = decoding.identities(uid, timeline)
+            person, session = decoding.identities(uid, timeline, participant_aliases)
             rows[uid] = dict(
                 sentence_uid=uid,
                 participant=person,
@@ -128,17 +132,25 @@ def prepare(config: str | Path) -> None:
     if (
         table.button_UID.duplicated().any()
         or table.subject.nunique() != cfg["participants"]
-        or table.timeline.nunique() != 81
+        or table.timeline.nunique() != cfg["recordings"]
     ):
-        raise ValueError("Expected 19 participants, 81 timelines, and unique key IDs")
+        raise ValueError(
+            "Keystroke IDs, participant count or recording count differ from the configured cohort"
+        )
     table.to_parquet(out / "keystroke_splits.parquet", index=False)
-    _write(out / "frozen_config.json", xp.recipe(cfg["dataset"], cfg["cache"], out))
-    rows = _rows(loaders["train"].dataset.segments, "train")
+    _write(
+        out / "frozen_config.json",
+        xp.recipe(
+            cfg["dataset"], cfg["cache"], out, cfg["training"], cfg["participant_aliases"]
+        ),
+    )
+    rows = _rows(loaders["train"].dataset.segments, "train", cfg["participant_aliases"])
     identity_columns = ["split", "subject", "timeline", "sentence_UID", "button_UID"]
     inventory = decoding.train_identity_inventory(
         table.loc[table.split == "train", identity_columns].to_dict("records"),
         expected_keys=cfg["expected_loader_counts"]["train"],
         expected_people=cfg["participants"],
+        participant_aliases=cfg["participant_aliases"],
     )
     if rows.keys() != inventory["sentences"].keys():
         raise ValueError(
@@ -156,6 +168,7 @@ def prepare(config: str | Path) -> None:
     observed = {i for row in rows.values() for i in row["typed_ids"]}
     # Build privately in a temporary directory so a failed lmplz command cannot
     # replace an existing complete language model.
+    language = cfg["language_model"]
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         folder = Path(tmp)
         corpus, arpa = folder / "training.txt", folder / "training.arpa"
@@ -169,34 +182,35 @@ def prepare(config: str | Path) -> None:
             [
                 cfg["lmplz"],
                 "-o",
-                "5",
+                str(language["order"]),
                 "--text",
                 str(corpus),
                 "--arpa",
                 str(arpa),
                 "-S",
-                "2G",
+                language["memory"],
                 "-T",
                 str(folder),
                 "--prune",
-                "0",
+                *map(str, language["prune"]),
                 "--interpolate_unigrams",
-                "1",
+                str(int(language["interpolate_unigrams"])),
                 "--vocab_pad",
-                "0",
+                str(language["vocabulary_padding"]),
                 "--discount_fallback",
-                "0.5",
-                "1",
-                "1.5",
+                *map(str, language["discount_fallback"]),
                 "--verbose_header",
             ],
             check=True,
         )
         lm = kenlm.Model(str(arpa))
         absent = [i for i, token in enumerate(decoding.ALPHABET) if token not in lm]
-        if lm.order != 5 or set(absent) != set(range(29)) - observed:
+        if (
+            lm.order != language["order"]
+            or set(absent) != set(range(len(decoding.ALPHABET))) - observed
+        ):
             raise ValueError("Language model order or training vocabulary mismatch")
-        arpa.replace(out / "train_typed_mkn5.arpa")
+        arpa.replace(out / language["filename"])
     _write(
         out / "training_vocabulary.json",
         {
@@ -327,7 +341,7 @@ def _predict(config, split):
             {"keys": len(captured), "sentences": len(native)},
         )
         return
-    rows = _rows(loaders["test"].dataset.segments, "test")
+    rows = _rows(loaders["test"].dataset.segments, "test", cfg["participant_aliases"])
     by_key = dict(captured)
     if (
         len(by_key) != len(captured)
@@ -335,7 +349,7 @@ def _predict(config, split):
         or len(by_key) != cfg["expected_loader_counts"]["test"]
     ):
         raise ValueError("Incomplete or duplicated held-out predictions")
-    donors, _ = decoding.donor_map(list(rows.values()))
+    donors, _ = decoding.donor_map(list(rows.values()), cfg["mismatched_donors"])
     for uid, row in rows.items():
         pred = native[uid]
         if (
@@ -364,12 +378,16 @@ def profile(config: str | Path) -> None:
     from .ngram import CharacterBeamSearch
 
     _predict(config, "val")
-    out = Path(_read(config)["output"])
+    cfg = read_settings(config)
+    out = Path(cfg["output"])
+    language = cfg["language_model"]
     ids = _read(out / "training_vocabulary.json")["profile_train_ids"]
     emissions = torch.full((len(ids), 29), -4.0, dtype=torch.float32)
     emissions[torch.arange(len(ids)), torch.tensor(ids)] = 4.0
-    lm = kenlm.Model(str(out / "train_typed_mkn5.arpa"))
-    decoder = CharacterBeamSearch(lm)
+    lm = kenlm.Model(str(out / language["filename"]))
+    decoder = CharacterBeamSearch(
+        lm, beam_size=language["beam_size"], lm_weight=language["lm_weight"]
+    )
     timings = {}
     for name, decode in (
         ("native_seconds", lambda: decoder.decode(emissions, native_top5=True)),

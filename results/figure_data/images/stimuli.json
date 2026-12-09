@@ -1,6 +1,4 @@
 {
-  "repository": "xiaozgg/EEG-EditBench",
-  "revision": "737a6709e58d243cd8d404770bf82983e3a5ae6e",
   "schematic": {
     "type": "Task schematic; no score or outcome is asserted",
     "example_record": "00005:attribute:banana_09s__color_greenish_yellow.png",

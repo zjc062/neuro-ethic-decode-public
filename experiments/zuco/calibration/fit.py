@@ -12,7 +12,7 @@ from neuraltrain.losses.losses import ClipLoss
 from neuraltrain.metrics.metrics import Rank, TopkAcc
 
 from .data import Data
-from .protocol import read, save_json
+from .protocol import read, same_config, save_json, training_settings
 
 
 def seed_all(seed):
@@ -71,7 +71,7 @@ def loss_function():
     return ClipLoss(norm_kind="y", temperature=False, symmetric=False)
 
 
-def optimizer(net, total):
+def optimizer(net, total, training=None):
     """Create the original AdamW optimizer and cosine one-cycle schedule.
 
     Parameters
@@ -80,15 +80,26 @@ def optimizer(net, total):
         EEGNet parameters to train.
     total : int
         Number of optimizer steps.
+    training : dict, optional
+        AdamW and one-cycle settings. Earlier callers use the published settings.
 
     Returns
     -------
     tuple
         AdamW and OneCycleLR.
     """
-    opt = torch.optim.AdamW(net.parameters(), lr=1e-4, weight_decay=0.05)
+    if training is None:
+        training = training_settings({})
+    rate = training["learning_rate"]
+    opt = torch.optim.AdamW(
+        net.parameters(), lr=rate, weight_decay=training["weight_decay"]
+    )
     sch = torch.optim.lr_scheduler.OneCycleLR(
-        opt, max_lr=1e-4, total_steps=total, pct_start=0.1, anneal_strategy="cos"
+        opt,
+        max_lr=rate,
+        total_steps=total,
+        pct_start=training["warmup_fraction"],
+        anneal_strategy=training["anneal_strategy"],
     )
     return opt, sch
 
@@ -148,9 +159,11 @@ def fit_source(data):
     seed = data.fold["config"]["seed"]
     net = model(seed)
     rows = np.asarray(data.c["source_train_rows"])
-    opt, sched = optimizer(net, math.ceil(len(rows) / 64) * 40)
+    training = training_settings(data.fold["config"])
+    epochs = training["source_epochs"]
+    opt, sched = optimizer(net, math.ceil(len(rows) / 64) * epochs, training)
     highest, wait, history = -1.0, 0, []
-    for epoch in range(40):
+    for epoch in range(epochs):
         order = rows[
             torch.randperm(
                 len(rows), generator=torch.Generator().manual_seed(seed + epoch)
@@ -159,7 +172,7 @@ def fit_source(data):
         net.train()
         for start in range(0, len(order), 64):
             x, y = data.batch(order[start : start + 64], fit_arm="source_replay")
-            update(net, x, y, opt, sched)
+            update(net, x, y, opt, sched, training["gradient_clip_norm"])
         metrics = validate(net, data)
         history.append(metrics)
         if metrics["top5"] > highest:
@@ -167,7 +180,7 @@ def fit_source(data):
             save_weights(net, best_path)
         else:
             wait += 1
-            if wait == 5:
+            if wait == training["early_stopping_patience"]:
                 break
     save_json(out / "source_history.json", history)
     save_json(
@@ -182,7 +195,7 @@ def fit_source(data):
     )
 
 
-def update(net, x, y, opt, sched):
+def update(net, x, y, opt, sched, gradient_clip_norm=None):
     """Apply one gradient-clipped contrastive update.
 
     Parameters
@@ -193,13 +206,17 @@ def update(net, x, y, opt, sched):
         Normalized EEG and embeddings for this minibatch.
     opt, sched : object
         AdamW optimizer and one-cycle scheduler.
+    gradient_clip_norm : float
+        Maximum norm of the parameter gradients.
     """
     opt.zero_grad(set_to_none=True)
     loss = loss_function()(net(x), y)
     if not torch.isfinite(loss):
         raise ValueError("Nonfinite training loss")
     loss.backward()
-    torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+    if gradient_clip_norm is None:
+        gradient_clip_norm = training_settings({})["gradient_clip_norm"]
+    torch.nn.utils.clip_grad_norm_(net.parameters(), gradient_clip_norm)
     opt.step()
     sched.step()
 
@@ -225,11 +242,12 @@ def adapt(data, arm):
     net.load_state_dict(torch.load(start, map_location="cpu", weights_only=True))
     seed_all(fold["config"]["seed"])
     schedule = np.load(fold["schedules"][arm], allow_pickle=False)
-    opt, sched = optimizer(net, len(schedule))
+    training = training_settings(fold["config"])
+    opt, sched = optimizer(net, len(schedule), training)
     net.train()
     for rows in schedule:
         x, y = data.batch(rows, target_norm="prefix", fit_arm=arm)
-        update(net, x, y, opt, sched)
+        update(net, x, y, opt, sched, training["gradient_clip_norm"])
     save_weights(net, checkpoint)
     target = sum(int(i) in data.prefix for i in schedule.ravel())
     save_json(
@@ -376,7 +394,7 @@ def fit_person(config, person_index):
     fold = read(
         Path(cfg["scratch"]) / "folds" / person["subject"].split("/")[-1] / "fold.json"
     )
-    if fold["access"] != person or fold["config"] != cfg:
+    if fold["access"] != person or not same_config(fold["config"], cfg):
         raise ValueError("The prepared fold differs from the selected access design")
     torch.set_num_threads(cfg["threads"])
     data = Data(fold)

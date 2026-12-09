@@ -1,6 +1,6 @@
 """Reconcile recorded allocation seconds and the EEG and intracortical outcome summaries."""
 
-from .common import check_scope, close, finite, indexed, read_json
+from .common import check_scope, close, finite, indexed, read_json, read_protocol
 
 TERMINAL = {
     "completed",
@@ -14,12 +14,6 @@ TERMINAL = {
     "boot_fail",
     "deadline",
     "revoked",
-}
-CONDITIONS = {
-    "T12": {"0": "imagined", "1": "attempted"},
-    "T15": {"0": "imaginedlistening", "1": "attempted"},
-    "T16": {"0": "imagined", "1": "mimed"},
-    "T17": {"0": "imaginedlistening", "1": "attempted"},
 }
 
 
@@ -92,38 +86,47 @@ def check_allocations(task, receipt, summary):
     return cpu_seconds, gpu_seconds
 
 
-def eeg_outcomes(summary):
+def eeg_outcomes(summary, protocol=None):
     """Extract aligned repetition yields after checking the EEG controls.
 
     Parameters
     ----------
     summary : dict
-        Nine repetition/control conditions for ten participants and 200 shared
-        images. The all-target-present denominator is specific to each repetition.
+        Repetition and control conditions for the shared image set.
+    protocol : dict, optional
+        Recording-resource configuration. Defaults to the bundled protocol.
 
     Returns
     -------
     list of dict
-        Six yield and query-count rows for one, two and four repetitions.
+        Yield and query-count rows for each repetition count.
     """
+    study = (read_protocol() if protocol is None else protocol)["eeg_repetitions"]
+    participants = study["participants"]
+    images = study["shared_images"]
+    repeats = study["repeats"]
+    recordings = study["recordings_per_image"]
     check_scope(
         (summary["participants"], summary["repeats"]),
-        (10, [1, 2, 4]),
+        (participants, repeats),
         "EEG repetitions scope",
     )
     conditions = indexed(
         summary["conditions"], ("repeats", "variant"), "EEG repetition condition"
     )
-    expected = {
-        (r, v) for r in (1, 2, 4) for v in ("aligned", "pairing_control", "no_eeg_prior")
-    }
+    expected = {(r, v) for r in repeats for v in study["variants"]}
     check_scope(set(conditions), expected, "EEG repetitions and controls")
     outcomes = []
     scope = (
-        "Ten participants and 200 shared images. Repetition changes the number of query "
+        f"{participants} participants and {images} shared images. Repetition changes the number of query "
         "opportunities. Yield is the fraction retained and correct under frozen cutoffs."
     )
-    for repeat, n in ((1, 8000), (2, 4000), (4, 2000)):
+    for repeat in repeats:
+        if repeat <= 0 or recordings % repeat:
+            raise ValueError(
+                f"Cannot group {recordings} recordings per image in sets of {repeat}"
+            )
+        n = participants * images * (recordings // repeat)
         condition = conditions[repeat, "aligned"]
         check_scope(condition["n_queries"], n, "EEG query denominator")
         value = finite(condition["means"]["present_correct_yield"], "EEG yield")
@@ -140,37 +143,42 @@ def eeg_outcomes(summary):
                 dict(
                     component=f"target-present query count R{repeat}",
                     value=n,
-                    unit="queries across ten participants",
+                    unit=f"queries across {participants} participants",
                     scope=scope,
                 ),
             ]
         )
+    low, high = study["primary_repeats"]
     close(
-        summary["primary_mean_R4_minus_R1"],
-        conditions[4, "aligned"]["means"]["present_correct_yield"]
-        - conditions[1, "aligned"]["means"]["present_correct_yield"],
+        summary[f"primary_mean_R{high}_minus_R{low}"],
+        conditions[high, "aligned"]["means"]["present_correct_yield"]
+        - conditions[low, "aligned"]["means"]["present_correct_yield"],
         "EEG primary yield difference",
     )
     return outcomes
 
 
-def transfer_outcomes(summary, receipt):
+def transfer_outcomes(summary, receipt, protocol=None):
     """Reconcile the word transfer gap across four participant sessions.
 
     Parameters
     ----------
     summary, receipt : dict
         Completed cross- and within-condition fits and their saved accounting
-        record. Participant keys are T12, T15, T16 and T17.
+        record.
+    protocol : dict, optional
+        Recording-resource configuration. Defaults to the bundled protocol.
 
     Returns
     -------
     list of dict
         Equal-person cross-minus-within balanced-accuracy difference and trial count.
     """
+    study = (read_protocol() if protocol is None else protocol)["word_transfer"]
+    condition_labels = study["condition_encoding_by_participant"]
     check_scope(
         (summary["n_participants"], summary["n_trials"]),
-        (4, 1421),
+        (len(condition_labels), study["evaluated_trials"]),
         "word transfer coverage",
     )
     pairs = (
@@ -184,13 +192,15 @@ def transfer_outcomes(summary, receipt):
         )
     check_scope(
         summary["condition_encoding_by_participant"],
-        CONDITIONS,
+        condition_labels,
         "instructed-condition labels",
     )
     people = indexed(
         summary["participants"], ("participant",), "word transfer participant"
     )
-    check_scope(set(people), {(s,) for s in CONDITIONS}, "word transfer participants")
+    check_scope(
+        set(people), {(s,) for s in condition_labels}, "word transfer participants"
+    )
     gap = finite(summary["primary_equal_person_transfer_gap"], "transfer gap")
     close(
         gap,
@@ -201,10 +211,11 @@ def transfer_outcomes(summary, receipt):
         / len(people),
         "equal-person transfer gap",
     )
-    scope = (
-        "One session per participant. T12 performed imagined/attempted conditions, T15 and T17 "
-        "imaginedlistening/attempted, and T16 imagined/mimed."
+    session_labels = ", ".join(
+        f"{person} ({labels['0']}/{labels['1']})"
+        for person, labels in condition_labels.items()
     )
+    scope = f"One session per participant. Instructed conditions: {session_labels}."
     return [
         dict(
             component="equal-person cross-minus-within word balanced-accuracy gap",
@@ -215,13 +226,13 @@ def transfer_outcomes(summary, receipt):
         dict(
             component="evaluated trial count",
             value=summary["n_trials"],
-            unit="trials across four participant sessions",
+            unit=f"trials across {len(people)} participant sessions",
             scope=scope,
         ),
     ]
 
 
-def task_resources(task, folder):
+def task_resources(task, folder, protocol=None):
     """Read measured outcomes and allocation times for a completed task.
 
     Parameters
@@ -230,6 +241,8 @@ def task_resources(task, folder):
         E1 (encoding), E2 (EEG repetitions) or E3 (word transfer).
     folder : pathlib.Path
         Directory containing the native summary, validation and accounting files.
+    protocol : dict, optional
+        Recording-resource configuration for the expected EEG and transfer outcomes.
 
     Returns
     -------
@@ -256,10 +269,10 @@ def task_resources(task, folder):
     check_scope(receipt[state_key], state_value, f"{task} resource accounting status")
     cpu, gpu = check_allocations(task, receipt, summary)
     if task == "E2":
-        outcomes = eeg_outcomes(summary)
+        outcomes = eeg_outcomes(summary, protocol)
         scope = "Whole-task allocations for profiling and inference, including failed or cancelled attempts."
     elif task == "E3":
-        outcomes = transfer_outcomes(summary, receipt)
+        outcomes = transfer_outcomes(summary, receipt, protocol)
         scope = "Whole-task allocations covering profiling, fitting, failed attempts, and saved-output validation."
     else:
         outcomes = []

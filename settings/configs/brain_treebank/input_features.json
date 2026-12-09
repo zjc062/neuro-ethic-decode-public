@@ -1,4 +1,7 @@
 {
+  "movie_settings": "settings/configs/brain_treebank/movie_language.json",
+  "validation_fold": {"subject": 1, "trial": 2, "task": "word_part_speech"},
+  "neuroprobe_selection": "settings/configs/brain_treebank/neuroprobe_lite.json",
   "subjects": [
     1,
     2,

@@ -4,6 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import load_settings
+
 
 def graph_logits(logits):
     """Put CTC blank and silence before the phonemes on the last axis.
@@ -40,16 +42,21 @@ class WordDecoder:
         Maximum number of hypotheses to retain per trial.
     acoustic_scale : float
         Weight of the acoustic evidence in beam search.
+    options : dict, optional
+        Graph filenames and search settings from the workflow's word_decoder section.
     """
 
-    def __init__(self, graph, nbest, acoustic_scale):
+    def __init__(self, graph, nbest, acoustic_scale, options=None):
         import lm_decoder
 
+        if options is None:
+            options = load_settings()["word_decoder"]
         graph = Path(graph)
-        tlg = graph / "TLG.fst"
-        words = graph / "words.txt"
-        rescoring = graph / "G_no_prune.fst"
-        grammar = graph / "G.fst"
+        filenames = options["graph_files"]
+        tlg = graph / filenames["decoding_graph"]
+        words = graph / filenames["words"]
+        rescoring = graph / filenames["unpruned_grammar"]
+        grammar = graph / filenames["pruned_grammar"]
         required_files = [tlg, words]
         rescoring_graphs = ("", "")
         self._can_rescore = rescoring.is_file()
@@ -62,11 +69,19 @@ class WordDecoder:
         resources = lm_decoder.DecodeResource(str(tlg), *rescoring_graphs, str(words), "")
         # The native constructor takes active-state limits, search and lattice
         # beams, acoustic scale, blank-skip threshold, length penalty, and N.
-        options = lm_decoder.DecodeOptions(
-            7000, 200, 18.0, 8.0, acoustic_scale, 1.0, 0.0, nbest
+        search = options["search"]
+        decoder_options = lm_decoder.DecodeOptions(
+            search["max_active"],
+            search["min_active"],
+            search["beam"],
+            search["lattice_beam"],
+            acoustic_scale,
+            search["blank_skip_threshold"],
+            search["length_penalty"],
+            nbest,
         )
         self._backend = lm_decoder
-        self._decoder = lm_decoder.BrainSpeechDecoder(resources, options)
+        self._decoder = lm_decoder.BrainSpeechDecoder(resources, decoder_options)
 
     def decode(self, logits, blank_penalty, rescore=False):
         """Return ranked (text, acoustic score, language score) tuples for one trial.

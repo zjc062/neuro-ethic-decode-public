@@ -46,12 +46,23 @@ class MovieSpectrum:
                 groups[len(neighbors)].append((center, neighbors))
         self._neighbor_groups = [tuple(zip(*group)) for group in groups.values() if group]
         policy = parameters["stft"]
-        if policy != dict(
-            nperseg=512, poverlap=0.75, window="hann", max_frequency=150, min_frequency=0
-        ):
-            raise ValueError(
-                "Expected the Neuroprobe Lite 512-sample Hann movie STFT settings"
-            )
+        self.n_fft = policy["nperseg"]
+        if not isinstance(self.n_fft, int) or not 1 <= self.n_fft <= 2048:
+            raise ValueError("nperseg must be between 1 and the epoch length of 2048")
+        overlap = policy["poverlap"]
+        if not 0 <= overlap < 1:
+            raise ValueError("STFT overlap must be in [0, 1)")
+        self.hop = self.n_fft - round(self.n_fft * overlap)
+        if self.hop < 1:
+            raise ValueError("STFT overlap must leave at least one sample per hop")
+        windows = {"hann": torch.hann_window, "hamming": torch.hamming_window}
+        if policy["window"] not in windows:
+            raise ValueError(f"Unsupported movie STFT window: {policy['window']!r}")
+        self._make_window = windows[policy["window"]]
+        self.min_frequency = policy["min_frequency"]
+        self.max_frequency = policy["max_frequency"]
+        if not 0 <= self.min_frequency <= self.max_frequency <= 1024:
+            raise ValueError("STFT frequency range must lie between 0 and 1024 Hz")
         self._windows = {}
         self._neighbors = {}
 
@@ -97,7 +108,7 @@ class MovieSpectrum:
         Returns
         -------
         torch.Tensor
-            Complex coefficients for 17 time bins and 38 frequencies (0–148 Hz).
+            Complex coefficients over the selected time and frequency bins.
         """
         if voltage.ndim == 2:
             voltage = voltage.unsqueeze(0)
@@ -108,17 +119,24 @@ class MovieSpectrum:
         values = voltage.to(dtype=torch.float32).reshape(-1, 2048)
         key = (values.device, values.dtype)
         if key not in self._windows:
-            window = torch.hann_window(512, device=values.device, dtype=values.dtype)
-            frequencies = torch.fft.rfftfreq(
-                512, d=1.0 / 2048, device=values.device, dtype=values.dtype
+            window = self._make_window(
+                self.n_fft, device=values.device, dtype=values.dtype
             )
-            self._windows[key] = window, (frequencies >= 0) & (frequencies <= 150)
+            frequencies = torch.fft.rfftfreq(
+                self.n_fft, d=1.0 / 2048, device=values.device, dtype=values.dtype
+            )
+            mask = (frequencies >= self.min_frequency) & (
+                frequencies <= self.max_frequency
+            )
+            if not mask.any():
+                raise ValueError("No STFT bins fall within the selected frequency range")
+            self._windows[key] = window, mask
         window, frequency_mask = self._windows[key]
         coefficients = torch.stft(
             values,
-            n_fft=512,
-            hop_length=128,
-            win_length=512,
+            n_fft=self.n_fft,
+            hop_length=self.hop,
+            win_length=self.n_fft,
             window=window,
             return_complex=True,
             normalized=False,
@@ -126,9 +144,7 @@ class MovieSpectrum:
             pad_mode="reflect",
         )
         selected = coefficients[:, frequency_mask]
-        return selected.reshape(voltage.shape[0], len(self.contacts), 38, 17).transpose(
-            2, 3
-        )
+        return selected.reshape(*voltage.shape[:2], *selected.shape[1:]).transpose(2, 3)
 
     def magnitude(self, raw, laplacian=False):
         """Compute raw or Laplacian magnitudes in the same layout as `complex`."""

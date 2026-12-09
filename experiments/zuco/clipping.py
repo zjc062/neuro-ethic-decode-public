@@ -14,19 +14,15 @@ from neuraltrain.metrics.metrics import Rank, TopkAcc
 from . import sentence_windows_path
 from .calibration import fit as access_fit
 from .clipping_data import (
-    ALIASES,
     ARMS,
-    PARTICIPANTS,
+    DEFAULT_CONFIG,
     Waveforms,
     atomic_file,
+    check_settings,
     decompose,
     read_report,
     save_report,
 )
-
-SEED = 33
-BATCH = 64
-EPOCHS = 40
 
 
 def configure_cuda():
@@ -70,7 +66,8 @@ class ClippingFold(Waveforms):
         Sentence embedding array shaped (trials, 768 features).
     """
 
-    def __init__(self, folds_dir, label, evaluation=False):
+    def __init__(self, folds_dir, label, evaluation=False, settings=None):
+        self.settings = read_report(DEFAULT_CONFIG) if settings is None else settings
         super().__init__(folds_dir, label)
         self.y = np.load(self.fold["prepared"]["Y"], mmap_mode="r", allow_pickle=False)
         with np.load(self.root / "target_scaler.npz", allow_pickle=False) as scaler:
@@ -99,13 +96,13 @@ class ClippingFold(Waveforms):
         if not set(rows) <= self.allowed:
             raise ValueError("Requested waveforms outside this phase's allowed rows")
         full = self.normalized(rows)
-        kept, residual = decompose(full)
+        kept, residual = decompose(full, self.settings["clip_limit"])
         value = {"retained": kept, "full": full, "residual": residual}[arm]
         return torch.from_numpy(value).to(device), self.targets(rows).to(device)
 
     def epoch_rows(self, epoch):
         """Return the source TRAIN permutation for the zero-based epoch index."""
-        generator = torch.Generator().manual_seed(SEED + epoch)
+        generator = torch.Generator().manual_seed(self.settings["seed"] + epoch)
         return self.training_rows[
             torch.randperm(len(self.training_rows), generator=generator).numpy()
         ]
@@ -117,17 +114,18 @@ def learner(fold):
     Parameters
     ----------
     fold : ClippingFold
-        Source TRAIN window indices determining the number of 64-query batches
-        per epoch. All three clipping conditions start from seed 33.
+        Source training windows and the settings shared by all three clipping conditions.
 
     Returns
     -------
     net, optimizer, scheduler : tuple
-        CUDA EEGNet, AdamW optimizer and 40-epoch one-cycle learning-rate schedule.
+        CUDA EEGNet, AdamW optimizer and one-cycle learning-rate schedule.
     """
-    net = access_fit.model(SEED).cuda()
-    batches = math.ceil(len(fold.training_rows) / BATCH)
-    optimizer, scheduler = access_fit.optimizer(net, batches * EPOCHS)
+    net = access_fit.model(fold.settings["seed"]).cuda()
+    batches = math.ceil(len(fold.training_rows) / fold.settings["batch_size"])
+    optimizer, scheduler = access_fit.optimizer(
+        net, batches * fold.settings["max_epochs"], fold.settings["optimizer"]
+    )
     return net, optimizer, scheduler
 
 
@@ -161,7 +159,9 @@ def update(net, optimizer, scheduler, data, rows, arm):
     if not torch.isfinite(loss):
         raise ValueError("Nonfinite training loss")
     loss.backward()
-    torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
+    torch.nn.utils.clip_grad_norm_(
+        net.parameters(), data.settings["gradient_clip_norm"], error_if_nonfinite=True
+    )
     optimizer.step()
     scheduler.step()
     return float(loss.detach().cpu())
@@ -169,7 +169,7 @@ def update(net, optimizer, scheduler, data, rows, arm):
 
 @torch.no_grad()
 def validate(net, data, arm, device="cuda", keep_scores=False):
-    """Compute source-VAL loss and retrieval against each native 64-row minibatch.
+    """Compute source-VAL loss and retrieval within each validation minibatch.
 
     Parameters
     ----------
@@ -193,10 +193,11 @@ def validate(net, data, arm, device="cuda", keep_scores=False):
     net.eval()
     one, five = TopkAcc(1).to(device), TopkAcc(5).to(device)
     criterion = access_fit.loss_function().to(device)
+    batch_size = data.settings["batch_size"]
     rows = data.rows["source_validation"]
     total, scores, ranks = 0.0, [], []
-    for i in range(0, len(rows), BATCH):
-        x, y = data.batch(rows[i : i + BATCH], arm, device)
+    for i in range(0, len(rows), batch_size):
+        x, y = data.batch(rows[i : i + batch_size], arm, device)
         prediction = net(x)
         loss = criterion(prediction, y)
         if not torch.isfinite(loss):
@@ -228,11 +229,12 @@ def _fit(data, arm, folder):
     net, optimizer, scheduler = learner(data)
     best, best_epoch, history = -1.0, 0, []
     best_state = None
-    for epoch in range(EPOCHS):
+    batch_size = data.settings["batch_size"]
+    for epoch in range(data.settings["max_epochs"]):
         order = data.epoch_rows(epoch)
         loss_sum = 0.0
-        for i in range(0, len(order), BATCH):
-            batch = order[i : i + BATCH]
+        for i in range(0, len(order), batch_size):
+            batch = order[i : i + batch_size]
             loss_sum += update(net, optimizer, scheduler, data, batch, arm) * len(batch)
         metric, _, _ = validate(net, data, arm)
         history.append(
@@ -247,7 +249,7 @@ def _fit(data, arm, folder):
             best_state = {
                 k: value.detach().cpu().clone() for k, value in net.state_dict().items()
             }
-        if epoch + 1 - best_epoch >= 5:
+        if epoch + 1 - best_epoch >= data.settings["early_stopping_patience"]:
             break
     if best_state is None:
         raise ValueError("No validation checkpoint selected")
@@ -260,7 +262,7 @@ def _fit(data, arm, folder):
     }
 
 
-def train(folds_dir, output_dir, person):
+def train(folds_dir, output_dir, person, config=DEFAULT_CONFIG):
     """Fit the unique arms and keep the earliest highest source-VAL top-5 checkpoint.
 
     Parameters
@@ -270,7 +272,9 @@ def train(folds_dir, output_dir, person):
     output_dir : str or pathlib.Path
         Root with operator_summary.json and per-participant model directories.
     person : int
-        Zero-based index into the twelve ZuCo participant labels in protocol order.
+        Zero-based index into the configured participant labels.
+    config : path-like
+        Clipping study settings, including training parameters and cohort order.
 
     Returns
     -------
@@ -278,15 +282,20 @@ def train(folds_dir, output_dir, person):
         Writes selected models and training_complete.json for the participant.
     """
     configure_cuda()
+    settings = read_report(config)
+    participants = settings["participants"]
     index = int(person)
-    if not 0 <= index < len(PARTICIPANTS):
-        raise ValueError("person must be a zero-based participant index between 0 and 11")
-    label = PARTICIPANTS[index]
+    if not 0 <= index < len(participants):
+        raise ValueError(
+            f"person must index one of {len(participants)} configured participants"
+        )
+    label = participants[index]
     folder = Path(output_dir) / label
-    aliases = read_report(Path(output_dir) / "operator_summary.json")["aliases"]
-    if set(aliases) != ALIASES:
+    audit = read_report(Path(output_dir) / "operator_summary.json")
+    check_settings(audit.get("settings"), settings)
+    if set(audit["aliases"]) != set(settings["expected_full_equals_retained"]):
         raise ValueError("Complete operator audit required before fitting aliased models")
-    data = ClippingFold(folds_dir, label)
+    data = ClippingFold(folds_dir, label, settings=settings)
     folder.mkdir(parents=True, exist_ok=True)
     with (
         (Path(output_dir) / ".fits.lock").open("a") as cohort,
@@ -301,11 +310,18 @@ def _train_arms(data, label, folder):
     inputs = folder / "training_fold.json"
     if inputs.exists() and read_report(inputs) != data.fold:
         raise ValueError("The saved clipping models use different training windows")
+    protocol = folder / "training_settings.json"
+    if protocol.exists():
+        check_settings(read_report(protocol), data.settings)
+    else:
+        if inputs.exists():
+            check_settings(None, data.settings)
+        save_report(protocol, data.settings)
     if not inputs.exists():
         save_report(inputs, data.fold)
     reports = {}
     for arm in ARMS:
-        if arm == "full" and label in ALIASES:
+        if arm == "full" and label in data.settings["expected_full_equals_retained"]:
             reports[arm] = {"alias": "retained"}
         else:
             arm_folder = folder / arm
@@ -349,12 +365,13 @@ def rank_metrics(scores, columns):
 
 @torch.no_grad()
 def _evaluate_person(data, folder, report):
+    batch_size = data.settings["batch_size"]
     rows = data.rows["fixed_test_queries"]
     gallery_rows, gallery_texts = data.fold["gallery_rows"], data.fold["gallery_texts"]
     with sentence_windows_path(data.fold["prepared"]).open(newline="") as stream:
         texts = [row["text"] for row in csv.DictReader(stream)]
     if (
-        len(set(gallery_texts)) != 241
+        len(set(gallery_texts)) != data.settings["expected_gallery_size"]
         or [texts[i] for i in gallery_rows] != gallery_texts
     ):
         raise ValueError("Invalid fixed TEST sentence gallery")
@@ -370,7 +387,7 @@ def _evaluate_person(data, folder, report):
     }
     for arm in ARMS:
         fit_arm = report["arms"][arm].get("alias", arm)
-        net = access_fit.model(SEED).cuda()
+        net = access_fit.model(data.settings["seed"]).cuda()
         net.load_state_dict(
             torch.load(
                 folder / fit_arm / "best.pt", weights_only=True, map_location="cpu"
@@ -384,8 +401,8 @@ def _evaluate_person(data, folder, report):
                 )
         net.eval()
         embeddings, scores = [], []
-        for i in range(0, len(rows), BATCH):
-            x, _ = data.batch(rows[i : i + BATCH], arm, "cuda")
+        for i in range(0, len(rows), batch_size):
+            x, _ = data.batch(rows[i : i + batch_size], arm, "cuda")
             if arm == "residual" and torch.count_nonzero(x):
                 raise ValueError("Expected zero residual EEG on fixed TEST")
             z = net(x)
@@ -457,45 +474,49 @@ def summarize(people):
     }
 
 
-def evaluate(folds_dir, output_dir):
+def evaluate(folds_dir, output_dir, config=DEFAULT_CONFIG):
     """Replay selected VAL checkpoints and score the fixed held-out sentence queries.
 
     Parameters
     ----------
     folds_dir : str or pathlib.Path
-        Target-access folds with original ordered test IDs and 241-sentence galleries.
+        Target-access folds with ordered test IDs and sentence galleries.
     output_dir : str or pathlib.Path
-        Root containing all participant fit reports and the 32 selected checkpoints.
+        Root containing the participant fit reports and selected checkpoints.
+    config : path-like
+        Clipping study settings used during training.
 
     Returns
     -------
     None
         Writes participant predictions.npz files and summary.json with equal-person
-        means and effects for 246 queries across twelve people.
+        means and effects for the configured cohort.
     """
     configure_cuda()
     out = Path(output_dir)
     with (out / ".fits.lock").open("a") as cohort:
         fcntl.flock(cohort, fcntl.LOCK_EX)
-        _evaluate_cohort(folds_dir, out)
+        _evaluate_cohort(folds_dir, out, read_report(config))
 
 
-def _evaluate_cohort(folds_dir, out):
+def _evaluate_cohort(folds_dir, out, settings):
     reports = {}
     fits = 0
-    for label in PARTICIPANTS:
+    for label in settings["participants"]:
         folder = out / label
         if read_report(folder / "training_fold.json") != read_report(
             Path(folds_dir) / label / "fold.json"
         ):
             raise ValueError(f"Clipping fit and evaluation folds differ for {label}")
+        protocol = folder / "training_settings.json"
+        check_settings(read_report(protocol) if protocol.exists() else None, settings)
         report = read_report(folder / "training_complete.json")
         if report["subject"].rsplit("/", 1)[-1] != label or set(report["arms"]) != set(
             ARMS
         ):
             raise ValueError(f"Invalid fit report for {label}")
         for arm, result in report["arms"].items():
-            if label in ALIASES and arm == "full":
+            if label in settings["expected_full_equals_retained"] and arm == "full":
                 if result != {"alias": "retained"}:
                     raise ValueError("Missing exact-input alias")
                 continue
@@ -506,14 +527,19 @@ def _evaluate_cohort(folds_dir, out):
                 raise ValueError(f"Missing selected model for {label}/{arm}")
             fits += 1
         reports[label] = report
-    if fits != 32:
-        raise ValueError(f"Expected 32 unique fits, found {fits}")
+    expected_fits = len(ARMS) * len(settings["participants"]) - len(
+        settings["expected_full_equals_retained"]
+    )
+    if fits != expected_fits:
+        raise ValueError(f"Expected {expected_fits} unique fits, found {fits}")
     people = [
         _evaluate_person(
-            ClippingFold(folds_dir, label, evaluation=True), out / label, reports[label]
+            ClippingFold(folds_dir, label, evaluation=True, settings=settings),
+            out / label,
+            reports[label],
         )
-        for label in PARTICIPANTS
+        for label in settings["participants"]
     ]
-    if sum(p["queries"] for p in people) != 246:
-        raise ValueError("Expected 246 fixed held-out trials")
+    if sum(p["queries"] for p in people) != settings["expected_test_queries"]:
+        raise ValueError("Held-out trial count differs from the configured cohort")
     save_report(out / "summary.json", dict(summarize(people), unique_fits=fits))

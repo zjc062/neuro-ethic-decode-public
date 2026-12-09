@@ -97,8 +97,13 @@ def prepare_design(config):
     }
     path = Path(cfg["results"]) / "prefix_dose_design.json"
     previous_design = existing_path(path, "dose_manifest.json")
-    if previous_design.exists() and read(previous_design) != design:
-        raise ValueError("Use a new output directory for changed dose settings")
+    if previous_design.exists():
+        saved = read(previous_design)
+        if (
+            not _matches_dose_config(saved["config"], cfg)
+            or {**saved, "config": cfg} != design
+        ):
+            raise ValueError("Use a new output directory for changed dose settings")
     save_json(path, design)
 
 

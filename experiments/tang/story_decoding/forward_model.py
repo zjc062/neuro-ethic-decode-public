@@ -1,23 +1,32 @@
 """Timing and fMRI likelihood for Tang et al.'s perceived-speech decoder."""
 
+from functools import cache
+
 import numpy as np
 
-# Each TR lasts two seconds. Auditory activity follows the stimulus by 1–4 TRs.
-_HEMODYNAMIC_LAGS = (1, 2, 3, 4)
+from . import load_settings
 
 
-def predict_word_rate(resp, wt, vox, mean_rate):
+@cache
+def _default_lags():
+    """Resolve the released timing settings for standalone model calls."""
+    return tuple(load_settings()["response_timing"]["hemodynamic_lags_tr"])
+
+
+def predict_word_rate(resp, wt, vox, mean_rate, *, lags=None):
     """Predict the number of words per TR from subsequent auditory responses.
 
     The released regression weights group the selected voxels at offsets four,
     three, two and one TR ahead of the word. Missing future responses are zero.
     """
+    if lags is None:
+        lags = _default_lags()
     auditory = resp[:, vox]
     scans, channels = auditory.shape
-    design = np.zeros((scans, len(_HEMODYNAMIC_LAGS), channels), dtype=np.float64)
-    for column, ahead in enumerate(reversed(_HEMODYNAMIC_LAGS)):
+    design = np.zeros((scans, len(lags), channels), dtype=np.float64)
+    for column, ahead in enumerate(reversed(lags)):
         design[:-ahead, column] = auditory[ahead:]
-    fitted = design.reshape(scans, channels * len(_HEMODYNAMIC_LAGS)) @ wt
+    fitted = design.reshape(scans, channels * len(lags)) @ wt
     return np.rint(np.maximum((fitted + mean_rate).ravel(), 0)).astype(int)
 
 
@@ -67,10 +76,12 @@ def get_lanczos_mat(oldtime, newtime, window=3, cutoff_mult=1.0):
     return weights
 
 
-def affected_trs(start_index, end_index, lanczos_mat):
+def affected_trs(start_index, end_index, lanczos_mat, *, lags=None):
     """Return the TR indices influenced by any word in the inclusive interval."""
-    first = np.flatnonzero(lanczos_mat[:, start_index])[0] + min(_HEMODYNAMIC_LAGS)
-    last = np.flatnonzero(lanczos_mat[:, end_index])[-1] + max(_HEMODYNAMIC_LAGS)
+    if lags is None:
+        lags = _default_lags()
+    first = np.flatnonzero(lanczos_mat[:, start_index])[0] + min(lags)
+    last = np.flatnonzero(lanczos_mat[:, end_index])[-1] + max(lags)
     return np.arange(first, min(last + 1, len(lanczos_mat)))
 
 
@@ -139,10 +150,11 @@ class StimulusModel:
         Torch device used for interpolation and feature construction.
     """
 
-    def __init__(self, lanczos_mat, tr_stats, word_mean, device="cpu"):
+    def __init__(self, lanczos_mat, tr_stats, word_mean, device="cpu", *, lags=None):
         import torch
 
         self.device = device
+        self.lags = _default_lags() if lags is None else lags
         self.interpolation = torch.as_tensor(
             lanczos_mat, device=device, dtype=torch.float32
         )
@@ -169,9 +181,9 @@ class StimulusModel:
             )
             at_trs = (self.interpolation.unsqueeze(0) @ words - self.mean) @ self.scale
             predictors = words.new_zeros(
-                (n_candidates, n_trs, len(_HEMODYNAMIC_LAGS), n_features)
+                (n_candidates, n_trs, len(self.lags), n_features)
             )
-            for column, lag in enumerate(_HEMODYNAMIC_LAGS):
+            for column, lag in enumerate(self.lags):
                 predictors[:, lag:, column] = at_trs[:, :-lag]
             return predictors.flatten(2)[:, affected_trs].cpu()
 

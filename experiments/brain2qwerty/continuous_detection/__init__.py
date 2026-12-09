@@ -27,6 +27,21 @@ def _read(path):
     return json.loads(Path(path).read_text())
 
 
+def _detector_settings(path):
+    config = _read(path)
+    defaults = _read(Path(__file__).resolve().parents[3] / DEFAULT_CONFIG)
+    if "development_clocks" not in config and (
+        config.get("record") != defaults["record"]
+        or config.get("clock_seconds") != defaults["clock_seconds"]
+        or any(
+            config.get(key) != value
+            for key, value in defaults["previous_split_parameters"].items()
+        )
+    ):
+        raise ValueError("Supply development_clocks for this recording and clock split")
+    return {**defaults, **config}
+
+
 def _write(path, value):
     path.write_text(json.dumps(value, allow_nan=False, indent=2) + "\n")
 
@@ -35,11 +50,11 @@ def _native_state(config, support, device):
     import torch
 
     from ..decoder_training.decoding import BUTTON_MAPPING
-    from .grid import native_data
+    from .grid import load_grid_settings, native_data
     from .profile import first_sentence, load_readout, meg_events
     from .readout import native_sentence_parity
 
-    xp, loaders, _ = native_data(_read(config["grid_config"]))
+    xp, loaders, _ = native_data(load_grid_settings(config["grid_config"]))
     timeline = support["record"]["timeline"]
     if timeline != config["record"]:
         raise ValueError(
@@ -104,25 +119,36 @@ def _runtime(config):
                 config["support"], "grid_times_and_events.json", "support_manifest.json"
             )
             support = _read(support_path)
+            state = _native_state(config, support, device)
+            native = state["xp"].data
             prepared = events.prepare_support(
                 support,
                 clock_seconds=config["clock_seconds"],
-                dev_fraction=config["dev_fraction"],
-                salt=config["split_salt"],
+                development_clocks=config["development_clocks"],
+                before=-native.start,
+                after=native.start + native.duration,
+                timing_periods=config["timing_periods_seconds"],
+                timing_cap=config["timing_cap_seconds"],
             )
-            state = _native_state(config, support, device)
         with _deterministic(device):
             yield prepared, state, build_query_schedule(prepared, state)
     finally:
         torch.set_num_threads(old_threads)
 
 
-def _calibrate(prepared, scores):
+def _calibrate(prepared, scores, config):
     groups = [group for group in prepared["groups"] if group["role"] == "DEV"]
-    thresholds = [i / 100 for i in range(101)]
+    intervals = config["threshold_intervals"]
+    if type(intervals) is not int or intervals < 1:
+        raise ValueError("threshold_intervals must be a positive integer")
+    thresholds = [i / intervals for i in range(intervals + 1)]
     return {
         name: events.select_threshold(
-            groups, {g["group_id"]: by_group[g["group_id"]] for g in groups}, thresholds
+            groups,
+            {g["group_id"]: by_group[g["group_id"]] for g in groups},
+            thresholds,
+            min_separation=config["minimum_peak_separation_seconds"],
+            tolerance=config["event_match_tolerance_seconds"],
         )
         for name, by_group in scores.items()
     }
@@ -147,7 +173,7 @@ def fit(config: str | Path = DEFAULT_CONFIG) -> dict:
 
     import numpy as np
 
-    cfg = _read(config)
+    cfg = _detector_settings(config)
     out = Path(cfg["output"])
     if out.exists():
         raise FileExistsError(f"Choose a new detector output directory: {out}")
@@ -160,13 +186,17 @@ def fit(config: str | Path = DEFAULT_CONFIG) -> dict:
         embeddings = encode_queries(
             state, query_schedule["queries"], batch_size=cfg["batch_size"]
         )
-        x, timing, target, eligible = head_arrays(prepared, query_schedule, embeddings)
+        x, timing, target, eligible = head_arrays(
+            prepared, query_schedule, embeddings, cfg["press_label_radius_seconds"]
+        )
         heads = fit_heads(x, timing, target, eligible, cfg["learning"])
-        scores = score_heads(heads, prepared, query_schedule, embeddings)
-        calibration = _calibrate(prepared, scores)
+        scores = score_heads(
+            heads, prepared, query_schedule, embeddings, cfg["press_label_radius_seconds"]
+        )
+        calibration = _calibrate(prepared, scores, cfg)
         _write(folder / "calibration.json", {"calibration": calibration})
         predictions = content_outputs(
-            state, prepared, query_schedule, embeddings, scores, calibration
+            state, prepared, query_schedule, embeddings, scores, calibration, cfg
         )
         np.save(folder / "embeddings.npy", embeddings, allow_pickle=False)
         arrays = {
@@ -197,7 +227,7 @@ def validate(config: str | Path = DEFAULT_CONFIG) -> dict:
     """
     import numpy as np
 
-    cfg = _read(config)
+    cfg = _detector_settings(config)
     folder = Path(cfg["output"])
     with _runtime(cfg) as (prepared, state, query_schedule):
         saved_queries = existing_path(
@@ -216,7 +246,9 @@ def validate(config: str | Path = DEFAULT_CONFIG) -> dict:
                 }
                 for name in ("neural_plus_timing", "timing_only")
             }
-        x, timing, _, keep = head_arrays(prepared, query_schedule, embeddings)
+        x, timing, _, keep = head_arrays(
+            prepared, query_schedule, embeddings, cfg["press_label_radius_seconds"]
+        )
         for name, features in (
             ("neural_plus_timing", np.column_stack((x, timing))),
             ("timing_only", timing),
@@ -228,12 +260,14 @@ def validate(config: str | Path = DEFAULT_CONFIG) -> dict:
                 heads[name]["mean"], selected.mean(axis=0)
             ) or not np.array_equal(heads[name]["scale"], scale):
                 raise ValueError(f"Saved {name} normalization does not match FIT support")
-        scores = score_heads(heads, prepared, query_schedule, embeddings)
-        calibration = _calibrate(prepared, scores)
+        scores = score_heads(
+            heads, prepared, query_schedule, embeddings, cfg["press_label_radius_seconds"]
+        )
+        calibration = _calibrate(prepared, scores, cfg)
         if calibration != _read(folder / "calibration.json")["calibration"]:
             raise ValueError("Saved calibration differs from replay on DEV")
         predictions = content_outputs(
-            state, prepared, query_schedule, embeddings, scores, calibration
+            state, prepared, query_schedule, embeddings, scores, calibration, cfg
         )
         if predictions != _read(folder / "predictions.json")["predictions"]:
             raise ValueError("Saved event and token metrics differ from VAL replay")

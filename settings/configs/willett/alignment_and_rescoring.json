@@ -1,0 +1,98 @@
+{
+  "release_data": {
+    "archives": {
+      "derived.tar.gz": ["derived/rnns/baselineRelease/args.yaml", "derived/tfRecords"],
+      "languageModel_5gram.tar.gz": ["speech_5gram/lang_test/TLG.fst", "speech_5gram/lang_test/G_no_prune.fst"],
+      "languageModel.tar.gz": ["languageModel/TLG.fst"]
+    },
+    "checkpoint_settings": "derived/rnns/baselineRelease/args.yaml",
+    "tfrecord_directory": "derived/tfRecords"
+  },
+  "evaluation": {
+    "checkpoint_session_ids": [
+      "t12.2022.04.28",
+      "t12.2022.05.05",
+      "t12.2022.05.17",
+      "t12.2022.05.19",
+      "t12.2022.05.24",
+      "t12.2022.05.26",
+      "t12.2022.06.02",
+      "t12.2022.06.07",
+      "t12.2022.06.14",
+      "t12.2022.06.16",
+      "t12.2022.06.21",
+      "t12.2022.06.28",
+      "t12.2022.07.05",
+      "t12.2022.07.14",
+      "t12.2022.07.21",
+      "t12.2022.07.27",
+      "t12.2022.08.02",
+      "t12.2022.08.11",
+      "t12.2022.08.13"
+    ],
+    "session_indices": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+    "trials_per_session": 40,
+    "emission_classes": 41,
+    "matched_trials": 591,
+    "duration_bin_seconds": 2,
+    "logit_frames_per_second": 12.5
+  },
+  "word_decoder": {
+    "graph_files": {
+      "decoding_graph": "TLG.fst",
+      "words": "words.txt",
+      "pruned_grammar": "G.fst",
+      "unpruned_grammar": "G_no_prune.fst"
+    },
+    "search": {
+      "max_active": 7000,
+      "min_active": 200,
+      "beam": 18.0,
+      "lattice_beam": 8.0,
+      "blank_skip_threshold": 1.0,
+      "length_penalty": 0.0
+    },
+    "fivegram": {
+      "directory": "speech_5gram/lang_test",
+      "nbest": 100,
+      "acoustic_scale": 0.5,
+      "blank_penalty_factor": 7
+    },
+    "threegram": {
+      "directory": "languageModel",
+      "nbest": 1,
+      "acoustic_scale": 0.8,
+      "blank_penalty_factor": 2
+    }
+  },
+  "rescoring": {
+    "seed": 33,
+    "score_weights": {"opt": 0.5, "original_lm": 0.5, "acoustic": 0.5}
+  },
+  "ctc_prior": {"candidate_batch_size": 64, "max_sequence_length": 500},
+  "opt": {
+    "repository": "facebook/opt-6.7b",
+    "ref": "main",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "tokenizer_config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "merges.txt",
+      "vocab.json",
+      "pytorch_model*.bin",
+      "pytorch_model.bin.index.json"
+    ]
+  },
+  "decoder_build": {
+    "repository": "https://github.com/fwillett/speechBCI.git",
+    "ref": "main",
+    "wheel_version": "0.0.1+neuralbench.1",
+    "torch_version": "1.13.1+cpu",
+    "core_directory": "LanguageModelDecoder/runtime/core",
+    "engine_directory": "LanguageModelDecoder/runtime/server/x86",
+    "openfst_library": "openfst-subbuild/openfst-populate-prefix/lib/libfst.so.8",
+    "wheel_cache": "share/neuralbench/speechbci"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "things_eeg2": {
+    "test_images_url": "https://osf.io/download/znu7b/"
+  },
+  "nsd": {
+    "terms_url": "https://cvnlab.slite.page/p/IB6BSeW_7o/Terms-and-Conditions",
+    "tensors": {
+      "target": {"side": 224, "data_offset": 448, "file_size": 602113195},
+      "one_session_refined": {"side": 512, "data_offset": 576, "file_size": 3145729538},
+      "forty_sessions_refined": {"side": 512, "data_offset": 576, "file_size": 3145729607}
+    }
+  }
+}
