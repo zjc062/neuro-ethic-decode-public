@@ -23,17 +23,25 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Set up Python
+      id: python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
     - name: Install uv
       uses: astral-sh/setup-uv@v4
 
     - name: Set cache config
       shell: bash
+      env:
+        PYTHON_VERSION: ${{ steps.python.outputs.python-version }}
       run: |
         MONTH=$(date +%Y-%m)
         {
           echo "MONTH=$MONTH"
           echo "DATA_CACHE_KEY=data-v1-$MONTH"
-          echo "VENV_CACHE_KEY=venv-cpu-v1-$MONTH"
+          echo "VENV_CACHE_KEY=venv-cpu-v2-$RUNNER_OS-$RUNNER_ARCH-$PYTHON_VERSION-$MONTH"
           echo "DATA_CACHE_PATH<<EOF"
           echo "~/.cache/huggingface"
           echo "~/.cache/torch/hub"
@@ -55,12 +63,21 @@ runs:
         path: ./.venv
         key: ${{ env.VENV_CACHE_KEY }}
 
-    - name: Create .venv (on cache miss)
-      if: steps.cache-venv.outputs.cache-hit != 'true'
+    - name: Prepare .venv
+      id: venv
       shell: bash
       # --seed installs pip into the venv so `python -m spacy download`
       # works (spacy invokes pip internally to fetch model wheels).
-      run: uv venv --python 3.12 --seed .venv
+      env:
+        CACHE_HIT: ${{ steps.cache-venv.outputs.cache-hit }}
+        PYTHON_EXECUTABLE: ${{ steps.python.outputs.python-path }}
+      run: |
+        if [[ "$CACHE_HIT" == true && .venv/bin/python -ef "$PYTHON_EXECUTABLE" ]]; then
+          echo 'reused=true' >> "$GITHUB_OUTPUT"
+        else
+          uv venv --clear --python "$PYTHON_EXECUTABLE" --seed .venv
+          echo 'reused=false' >> "$GITHUB_OUTPUT"
+        fi
 
     - name: Install / sync packages
       shell: bash
@@ -76,8 +93,8 @@ runs:
           -e 'neuralbench-repo/.[dev,tracking,wandb]' \
           'transformers==4.57.6'
 
-    - name: Download spacy models (on cache miss)
-      if: steps.cache-venv.outputs.cache-hit != 'true'
+    - name: Download spacy models for a new environment
+      if: steps.venv.outputs.reused != 'true'
       shell: bash
       env:
         PIP_NO_CACHE_DIR: '1'
