@@ -43,7 +43,10 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["neuralset", "neuraltrain", "neuralfetch", "neuralbench"]
+known-first-party = ["experiments", "neuralset", "neuraltrain", "neuralfetch", "neuralbench"]
+
+[tool.ruff.per-file-target-version]
+"experiments/**/*.py" = "py312"
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = [
@@ -60,6 +63,39 @@ known-first-party = ["neuralset", "neuraltrain", "neuralfetch", "neuralbench"]
 
 [tool.mypy]
 plugins = ["pydantic.mypy"]
+
+# The experiments use the same untyped scientific dependencies as NeuralBench.
+[[tool.mypy.overrides]]
+  module = [
+    "mne", "transformers", "sklearn.*", "scipy.*", "torchvision",
+    "braindecode", "braindecode.*", "lightning.pytorch.*", "torchmetrics",
+    "torchmetrics.*", "safetensors", "safetensors.*", "huggingface_hub",
+  ]
+  ignore_missing_imports = true
+
+# The paper's data and scoring workflows also use these untyped third-party modules.
+[[tool.mypy.overrides]]
+  module = [
+    "h5py", "joblib", "threadpoolctl", "mne.io", "skimage.metrics",
+    "nltk.corpus", "nltk.stem.snowball", "bert_score",
+  ]
+  ignore_missing_imports = true
+
+# Optional decoding and scoring backends are installed for their respective workflows.
+[[tool.mypy.overrides]]
+  module = [
+    "kenlm", "Levenshtein", "jiwer",
+    "tensorflow", "lm_decoder", "wheel.wheelfile",
+    "omegaconf", "dalle2_pytorch", "dalle2_pytorch.dalle2_pytorch",
+    "diffusers", "diffusers.models.vae", "sgm.models.diffusion",
+    "sgm.util", "sgm.modules.encoders.modules",
+  ]
+  ignore_missing_imports = true
+
+[tool.pydantic-mypy]
+  init_forbid_extra = true
+  init_typed = true
+  warn_required_dynamic_aliases = true
 
 [tool.codespell]
 # Use `codespell[toml]` for local runs — plain `codespell` ignores this config.

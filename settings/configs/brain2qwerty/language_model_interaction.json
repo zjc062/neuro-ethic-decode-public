@@ -1,0 +1,25 @@
+{
+  "base_config": "settings/configs/brain2qwerty/recording_contribution.json",
+  "scratch_dir": "storage/work/meg/language_interaction",
+  "output_dir": "results/meg/language_interaction",
+  "design": {
+    "primary_support": "Original 190 metadata-matched rows, 19 canonical participants, seed33 donor bijection; exclude same 331 singletons in every primary arm.",
+    "primary_target": "Exact released True Sentences string; no new normalization.",
+    "secondary_target": "Exact released Typed Sentences string, representing processed typed-key targets rather than unprocessed keyboard logs; same predictions and IDs. Report empty/length/target-disagreement audit, no target-based filtering.",
+    "lm_off_weight": 0.0,
+    "contrasts": [
+      "aligned_off-minus-aligned_on",
+      "permuted_off-minus-permuted_on",
+      "permuted_on-minus-aligned_on",
+      "permuted_off-minus-aligned_off",
+      "(aligned_off-aligned_on)-(permuted_off-permuted_on)"
+    ],
+    "bootstrap_seed": 33001,
+    "bootstrap_replicates": 10000,
+    "donor_robustness": "Exact average over every admissible nonself donor within each existing participant/source-record/exact-length stratum, weighting each recipient equally within participant. Also 100 prespecified shuffled-cycle maps with seeds33002..33101; range is descriptive map sensitivity, not a confidence interval. No target filtering or best-map selection.",
+    "donor_map_seeds": {
+      "first": 33002,
+      "count": 100
+    }
+  }
+}

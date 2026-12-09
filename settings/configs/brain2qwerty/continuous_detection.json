@@ -1,0 +1,21 @@
+{
+  "record": "Pinet2024Meg:session=1,subject=S1,task=block1",
+  "grid_config": "settings/configs/brain2qwerty/continuous_detection_grid.json",
+  "support": "results/meg/continuous_readout_grid/grid_times_and_events.json",
+  "checkpoint": "runs/meg/brain2qwerty/best.ckpt",
+  "output": "results/meg/continuous_detection",
+  "device": "cuda",
+  "clock_seconds": 10.0,
+  "dev_fraction": 0.2,
+  "split_salt": "continuous_meg_detector_v1|33",
+  "batch_size": 32,
+  "learning": {
+    "cpu_threads": 1,
+    "initialization": "all_zero",
+    "steps": 100,
+    "learning_rate": 0.01,
+    "weight_decay": 0.01,
+    "betas": [0.9, 0.999],
+    "epsilon": 1e-8
+  }
+}

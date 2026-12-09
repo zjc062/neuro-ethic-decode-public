@@ -30,8 +30,9 @@ jobs:
       neuraltrain: ${{ steps.filter.outputs.neuraltrain }}
       ssl_example: ${{ steps.filter.outputs.ssl_example }}
       neuralbench: ${{ steps.filter.outputs.neuralbench }}
+      experiments: ${{ steps.filter.outputs.experiments }}
       docs: ${{ steps.filter.outputs.docs }}
-      any: ${{ steps.filter.outputs.neuralset == 'true' || steps.filter.outputs.neuralfetch == 'true' || steps.filter.outputs.neuraltrain == 'true' || steps.filter.outputs.neuralbench == 'true' }}
+      any: ${{ steps.filter.outputs.neuralset == 'true' || steps.filter.outputs.neuralfetch == 'true' || steps.filter.outputs.neuraltrain == 'true' || steps.filter.outputs.neuralbench == 'true' || steps.filter.outputs.experiments == 'true' }}
     steps:
       - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v3
@@ -55,6 +56,17 @@ jobs:
               - 'neuralset-repo/**'
               - 'neuraltrain-repo/**'
               - 'neuralbench-repo/**'
+            experiments:
+              - 'experiments/**'
+              - 'main.py'
+              - 'settings/**'
+              - 'pyproject.toml'
+              - 'neuralbench-repo/**'
+              - 'neuralfetch-repo/**'
+              - 'neuralset-repo/**'
+              - 'neuraltrain-repo/**'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/setup-python-env/**'
             docs:
               - 'docs/**'
 
@@ -176,6 +188,12 @@ jobs:
           cd neuralbench-repo
           pytest neuralbench --durations=10
 
+      - name: pytest experiments
+        if: needs.changes.outputs.experiments == 'true'
+        run: |
+          source .venv/bin/activate
+          python -m pytest experiments --durations=10
+
       # Saving scoped to downstream which runs for any package change (only after tests pass)
       - name: Save .venv cache (main only)
         if: steps.setup.outputs.venv-cache-hit != 'true' && github.ref == 'refs/heads/main'
@@ -222,6 +240,12 @@ jobs:
           source .venv/bin/activate
           cd neuralbench-repo
           mypy neuralbench
+
+      - name: mypy experiments
+        if: needs.changes.outputs.experiments == 'true'
+        run: |
+          source .venv/bin/activate
+          python -m mypy experiments
 
   # ── Job 4: build documentation ──────────────────────────────
   build-docs:

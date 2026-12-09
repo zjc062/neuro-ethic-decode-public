@@ -3,13 +3,8 @@ name = "neuralbench"
 readme = "README.md"
 version = "0.3.1"
 authors = [{name = "Meta FAIR"}]
-license = "MIT AND Apache-2.0 AND CC-BY-NC-4.0"
-license-files = [
-    "LICENSE",
-    "neuralbench/experiments/ieeg/braintreebank/LICENSE",
-    "neuralbench/experiments/meg/brain2qwerty/LICENSE",
-    "neuralbench/experiments/nsd/pairing/mindeye2/LICENSE-*.txt",
-]
+license = "MIT"
+license-files = ["LICENSE"]
 description = "A unifying framework to benchmark NeuroAI models."
 requires-python = ">=3.12"
 classifiers = [
@@ -88,10 +83,6 @@ extend = "../pyproject.toml"
 # py.typed marker enables cross-package type checking (PEP 561)
 # editable installs need: pip install --config-settings editable_mode=strict -e .
 "neuralbench" = ["py.typed", "**/*.yaml", "**/*.json"]
-"neuralbench.experiments.fmri_language.tang" = ["train_reference.npz"]
-"neuralbench.experiments.ieeg.braintreebank" = ["LICENSE"]
-"neuralbench.experiments.meg.brain2qwerty" = ["LICENSE"]
-"neuralbench.experiments.nsd.pairing.mindeye2" = ["LICENSE-*.txt"]
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -103,25 +94,6 @@ namespaces = false
   show_error_codes = true
 [[tool.mypy.overrides]]
   module = ['pytest', 'setuptools', 'mne', 'cloudpickle', 'torchvision', 'spacy', 'spacy.cli', 'osfclient', 'botocore', 'botocore.*', 'boto3', 'wordfreq', 'transformers', 'sklearn.*', 'scipy.*', 'torchmetrics', 'torchmetrics.*', 'braindecode', 'braindecode.*', 'lightning.pytorch.*', 'x_transformers', 'seaborn', 'seaborn.*', 'wandb', 'wandb.*', 'pyriemann', 'pyriemann.*', 'safetensors', 'safetensors.*', 'huggingface_hub']
-  ignore_missing_imports = true
-
-# The paper's data and scoring workflows also use these untyped third-party modules.
-[[tool.mypy.overrides]]
-  module = [
-    "h5py", "joblib", "threadpoolctl", "mne.io", "skimage.metrics",
-    "nltk.corpus", "nltk.stem.snowball", "bert_score",
-  ]
-  ignore_missing_imports = true
-
-# Optional decoding and scoring backends are installed for their respective workflows.
-[[tool.mypy.overrides]]
-  module = [
-    "kenlm", "Levenshtein", "jiwer",
-    "tensorflow", "lm_decoder", "wheel.wheelfile",
-    "omegaconf", "dalle2_pytorch", "dalle2_pytorch.dalle2_pytorch",
-    "diffusers", "diffusers.models.vae", "sgm.models.diffusion",
-    "sgm.util", "sgm.modules.encoders.modules",
-  ]
   ignore_missing_imports = true
 
 [tool.pydantic-mypy]
