@@ -170,10 +170,6 @@ The training loop is implemented in `neuralbench/pl_module.py` as a PyTorch Ligh
 }
 ```
 
-## Third-Party Content
-
-The MEG experiments adapt Meta's Brain2Qwerty v1 model and SpanishBCBL study code under its [CC BY-NC 4.0 license](neuralbench/experiments/meg/brain2qwerty/LICENSE). Other bundled third-party code retains the notices that accompany its source.
-
 ## License
 
 NeuralBench's own code is available under the [MIT License](LICENSE).

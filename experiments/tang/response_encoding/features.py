@@ -1,0 +1,211 @@
+"""Transform each narrative into aligned acoustic, word-timing and contextual predictors."""
+
+import json
+from math import gcd
+from pathlib import Path
+from typing import cast
+
+from ...artifact_paths import renamed_keyword
+from ..language_model import TangGPT
+from ..story_decoding.forward_model import get_lanczos_mat
+from ..transcripts import read_intervals
+
+RECIPE = dict(
+    version="e1_logmel_wordrate_gpt9_context5",
+    audio_hz=16000,
+    mel_bands=32,
+    mel_min_hz=80,
+    mel_max_hz=7600,
+    frame_samples=400,
+    hop_samples=160,
+    n_fft=512,
+    window="hann_periodic",
+    power="density",
+    log_floor=1e-10,
+    mel_scale="HTK",
+    mel_normalization="none",
+    timing="one impulse at each native word midpoint",
+    contextual_layer=9,
+    preceding_context_words=5,
+    interpolation="native Lanczos window3 to explicit response times",
+    feature_normalization="none here; fitted inside every training fold",
+)
+
+
+def acoustic_features(audio_path: Path):
+    """Compute 32 HTK log-mel energy bands from a waveform.
+
+    Parameters
+    ----------
+    audio_path : pathlib.Path
+        Mono or stereo PCM or floating-point WAV file.
+
+    Returns
+    -------
+    times, features, duration : tuple
+        Frame centers in seconds, frame-by-band log energies and stimulus duration in seconds.
+    """
+    import numpy as np
+    from scipy.io import wavfile
+    from scipy.signal import resample_poly, spectrogram
+
+    sr, waveform = wavfile.read(audio_path)
+    if waveform.dtype.kind in "iu":
+        info = np.iinfo(waveform.dtype)
+        midpoint = (info.max + 1) / 2 if waveform.dtype.kind == "u" else 0
+        waveform = (waveform.astype(np.float64) - midpoint) / (info.max + 1 - midpoint)
+    else:
+        waveform = waveform.astype(np.float64)
+    if waveform.ndim == 2:
+        waveform = waveform.mean(axis=1)
+    if waveform.ndim != 1 or not np.isfinite(waveform).all():
+        raise ValueError("Audio must be finite mono/stereo samples.")
+    duration = len(waveform) / sr
+    audio_hz = cast(int, RECIPE["audio_hz"])
+    factor = gcd(sr, audio_hz)
+    waveform = resample_poly(waveform, audio_hz // factor, sr // factor)
+    freq, times, power = spectrogram(
+        waveform,
+        fs=audio_hz,
+        window="hann",
+        nperseg=400,
+        noverlap=240,
+        nfft=512,
+        detrend=False,
+        scaling="density",
+        mode="psd",
+    )
+    hz_to_mel = lambda x: 2595 * np.log10(1 + x / 700)
+    edges = 700 * (10 ** (np.linspace(hz_to_mel(80), hz_to_mel(7600), 34) / 2595) - 1)
+    filters = np.zeros((32, len(freq)))
+    for band, (left, center, right) in enumerate(zip(edges, edges[1:], edges[2:])):
+        filters[band] = np.maximum(
+            0,
+            np.minimum(
+                (freq - left) / (center - left), (right - freq) / (right - center)
+            ),
+        )
+    return times, np.log(np.maximum(filters @ power, 1e-10)).T, duration
+
+
+def word_features(model, transcript_path, query_times, *, batch_size=64, deadline=None):
+    """Align word-midpoint impulses and layer-nine contextual embeddings to BOLD times."""
+    import numpy as np
+
+    markers = {"sentence_start", "sentence_end", "br", "lg", "ls", "ns", "sp"}
+    intervals = read_intervals(Path(transcript_path), 1)
+    rows = [row for row in intervals if row[2].lower().strip("{}").strip() not in markers]
+    words = [r[2].lower() for r in rows]
+    times = np.array([(float(r[0]) + float(r[1])) / 2 for r in rows])
+    if len(words) < 6:
+        raise ValueError("A story needs at least six native words for context5 features.")
+    ids = model.get_story_array(words, 5)
+    embeddings = []
+    first = None
+    for start in range(0, len(ids), batch_size):
+        if deadline is not None:
+            deadline()
+        hidden = model.get_hidden(ids[start : start + batch_size], layer=9)
+        if first is None:
+            first = hidden[0, :5]
+        embeddings.append(hidden[:, 5])
+    contextual = np.vstack([first, np.vstack(embeddings)[: len(words) - 5]])
+    align = get_lanczos_mat(times, query_times, window=3)
+    return align @ np.ones((len(words), 1)), align @ contextual
+
+
+class StoryFeatureEncoder:
+    """Read the released GPT once and reuse it across all aligned narratives.
+
+    Parameters
+    ----------
+    story_inputs : StoryInputs
+        Sampling interval, vocabulary and model directory of this dataset.
+    device : str
+        Torch device for the frozen contextual feature extractor.
+    deadline : callable, optional
+        Wall-time check called between batches.
+    """
+
+    @renamed_keyword("manifest", "story_inputs")
+    def __init__(self, story_inputs, *, device="cpu", deadline=None):
+        self.story_inputs = story_inputs
+        self.device = device
+        self.deadline = deadline
+        self._gpt = None
+
+    @property
+    def manifest(self):
+        """Compatibility name for story_inputs in existing notebooks."""
+        return self.story_inputs
+
+    @manifest.setter
+    def manifest(self, inputs):
+        self.story_inputs = inputs
+
+    def story_features(self, row):
+        """Calculate unscaled predictors at the response sampling times.
+
+        Parameters
+        ----------
+        row : EncodingStory
+            WAV, TextGrid and response timing for one narrative.
+
+        Returns
+        -------
+        dict
+            Arrays of 32 acoustic, one timing and 768 contextual predictors per TR,
+            with their response times in seconds.
+        """
+        import numpy as np
+
+        inputs = self.story_inputs
+        query_times = (
+            row.response_start_seconds + np.arange(row.response_rows) * inputs.tr_seconds
+        )
+        audio_times, acoustic, duration = acoustic_features(row.audio)
+        if query_times[-1] > duration + inputs.tr_seconds or query_times[0] < 0:
+            raise ValueError("Declared response times extend beyond the stimulus audio.")
+        # Bound the acoustic interpolation matrix to 64 response times. Include the
+        # previous time when the final block contains a single TR to retain its cutoff.
+        blocks = []
+        for start in range(0, len(query_times), 64):
+            times = query_times[start : start + 64]
+            count = len(times)
+            if count == 1:
+                times = times[0] + np.array([-inputs.tr_seconds, 0.0])
+            weights = get_lanczos_mat(audio_times, times, window=3)
+            blocks.append((weights @ acoustic)[-count:])
+        acoustic_tr = np.vstack(blocks)
+        if self._gpt is None:
+            self._gpt = TangGPT(
+                inputs.language_model_directory,
+                json.loads(inputs.vocabulary.read_text()),
+                device=self.device,
+            )
+        timing, contextual = word_features(
+            self._gpt, row.transcript, query_times, deadline=self.deadline
+        )
+        result = dict(
+            acoustic=acoustic_tr,
+            timing=timing,
+            contextual=contextual,
+            times_seconds=query_times,
+        )
+        validate_features(result, row.response_rows)
+        return result
+
+
+def validate_features(result, rows):
+    import numpy as np
+
+    shapes = dict(
+        acoustic=(rows, 32),
+        timing=(rows, 1),
+        contextual=(rows, 768),
+        times_seconds=(rows,),
+    )
+    if any(result[key].shape != shape for key, shape in shapes.items()):
+        raise ValueError("Stimulus feature shape differs from the fixed 32/1/768 recipe.")
+    if any(not np.isfinite(value).all() for value in result.values()):
+        raise ValueError("Nonfinite stimulus features; no silent replacement.")

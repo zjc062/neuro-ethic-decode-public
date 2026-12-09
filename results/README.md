@@ -13,7 +13,7 @@ python -m pip install -r paper/requirements.txt
 python paper/export_figure_previews.py
 ```
 
-The command beside each figure exports the original PDF to `results/plotted_figures/`. To draw the measurements from the bundled data, add `--from-data`, for example `python paper/plot_figures.py --from-data --figure 2`. This writes the plots to `results/data_plots/` and reuses images from the original figure PDFs where needed. [Figure data and sources](figure_data/README.md) · [Experiment setup](../settings/README.md#inputs-by-experiment-family)
+The command beside each figure exports the original PDF to `results/plotted_figures/`. To draw the measurements from the bundled data, add `--from-data`, for example `python paper/plot_figures.py --from-data --figure 2`. This writes the plots to `results/data_plots/` and reuses images from the original figure PDFs where needed. [Figure data and sources](figure_data/README.md) · [Experiment setup](../settings/README.md#inputs-by-dataset)
 
 ### Figure 1. Recording alignment across decoding tasks
 
@@ -23,7 +23,7 @@ Across 19 people typing sentences, the mean character error rate was 28.9% with 
 
 [Figure 1 (PDF)](figures/figure_1.pdf) · Export this PDF with `python paper/plot_figures.py --figure 1`.
 
-To rerun the MEG typing comparison in panel A after setup, use `python main.py --experiment meg/typing/meg_prior_and_pairing --execute`. [Original stimulus and edits on EEG-EditBench](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/737a6709e58d243cd8d404770bf82983e3a5ae6e/data/images/00001_aircraft_carrier)
+To rerun the MEG typing comparison in panel A after setup, use `python main.py --experiment brain2qwerty/recording_contribution --execute`. [Original stimulus and edits on EEG-EditBench](https://huggingface.co/datasets/xiaozgg/EEG-EditBench/tree/737a6709e58d243cd8d404770bf82983e3a5ae6e/data/images/00001_aircraft_carrier)
 
 ### Figure 2. Word history and instruction
 
@@ -33,7 +33,7 @@ Across 222 participants, mean word accuracy with EEG was 31.0% when the decoder 
 
 [Figure 2 (PDF)](figures/figure_2.pdf) · Export this PDF with `python paper/plot_figures.py --figure 2`.
 
-To rerun the EEG history comparison once the saved neural and language-model scores are in place, use `python main.py --experiment eeg/word/history_condition_comparison --execute`.
+To rerun the EEG history comparison once the saved neural and language-model scores are in place, use `python main.py --experiment nieuwland/word_history --execute`.
 
 ### Figure 3. Speech rescoring and EEG image selection
 
@@ -43,7 +43,7 @@ On the same 591 attempted utterances from one participant, OPT rescoring reduced
 
 [Figure 3 (PDF)](figures/figure_3.pdf) · Export this PDF with `python paper/plot_figures.py --figure 3`.
 
-To rerun the speech analysis from the released decoder, use `python main.py --experiment ieeg/speech/speechbci_decoding_and_rescoring --execute` after setting up the CPU decoder and GPU rescoring environments. [SpeechBCI setup](../settings/configs/ieeg/README.md#willett-speech-decoding)
+To rerun the speech analysis from the released decoder, use `python main.py --experiment willett/alignment_and_rescoring --execute` after setting up the CPU decoder and GPU rescoring environments. [SpeechBCI setup](../settings/configs/willett/README.md)
 
 ### Supplementary figures
 
@@ -318,7 +318,7 @@ The two pages show NSD targets 7409 and 38853. [Reconstruction scores](figure_da
 To rerun the benchmark analysis behind S23–S24, use the main experiment environment with MLflow tracking. The command reads the bundled scores for 36 tasks and writes `summary.json` and `model_task_cells.csv` under `results/controls/public_benchmark/`. [Experiment environment setup](../settings/README.md#environment-setup)
 
 ```bash
-python main.py --experiment project/shared/public_benchmark_controls --stage analysis --execute
+python main.py --experiment cross_dataset/benchmark_comparisons --stage analysis --execute
 ```
 
 ## Browse the historical runs

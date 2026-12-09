@@ -6,7 +6,7 @@ The three CSVs are the saved inputs to the two supplementary benchmark plots. Th
 - [S24 native-metric scores](s24_task_scores.csv) contains 139 individual model scores across ten tasks. The deep4net score for psychopathology is missing in the source. Age, psychopathology and reaction time have no published dummy score or normalized difference.
 - [S24 sensitivity summaries](s24_sensitivity.csv) gives the four stored mean normalized differences and their task counts for panel B.
 
-Each group mean and normalized difference was exported at its recorded precision. The normalized difference divides the foundation-minus-classic mean score difference by the gap between the dummy and perfect scores on the same task. All 503 individual model scores match the [bundled EEG benchmark snapshot](../../../docs/_static/neuralbench-results-data.json). The [benchmark analysis](../../../neuralbench-repo/neuralbench/experiments/eeg_shared/benchmark_controls.py) supplies the group and sensitivity summaries.
+Each group mean and normalized difference was exported at its recorded precision. The normalized difference divides the foundation-minus-classic mean score difference by the gap between the dummy and perfect scores on the same task. All 503 individual model scores match the [bundled EEG benchmark snapshot](../../../docs/_static/neuralbench-results-data.json). The [benchmark analysis](../../../experiments/cross_dataset/benchmark_comparisons.py) supplies the group and sensitivity summaries.
 
 The source archive uses the earlier supplement numbering, S18 and S19. The files below identify the records used to select plotted data. The renderer reads the CSVs directly.
 

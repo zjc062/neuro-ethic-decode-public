@@ -16,7 +16,7 @@ The source export in the manuscript archive is `paper/manuscript/figures/fig03_c
 
 [example_scores.csv](example_scores.csv) contains the original 120 held-out comparisons for the 12 displayed edits and ten participants. Each row preserves the participant, query ID, edit ID, cosine-score margin (original minus edit) and recorded binary preference. A positive margin gives a win for the original. For the aircraft carrier, the original wins for 2 of 10 participants against the attribute edit, 8 against the background edit, 5 against removal and 5 against replacement. The two figures use the examples selected for the manuscript before examining their scores.
 
-The source files are `experiments/images/edited_image_contrastive/sub-XX/contrastive/comparisons.csv` in the study archive. The export selects the record IDs in `stimuli.json`, `model=contrastive`, `variant=aligned` and `repeats=4`. To export the same rows from a completed public `eeg/image/image_editbench` run, use its output directory:
+The source files are `experiments/images/edited_image_contrastive/sub-XX/contrastive/comparisons.csv` in the study archive. The export selects the record IDs in `stimuli.json`, `model=contrastive`, `variant=aligned` and `repeats=4`. To export the same rows from a completed public `things_eeg2/edited_images` run, use its output directory:
 
 ```bash
 python paper/plots/images.py --export-example-scores results/things_eeg2/editbench_contrastive > example_scores.csv

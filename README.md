@@ -1,6 +1,6 @@
 # When Brain Decoders Speak for Us, and What Predictions Establish About a Person
 
-We built `neuro-ethic-decode` on Meta’s NeuroAI repository. This public release keeps its four package directories (`neuralfetch-repo/`, `neuralset-repo/`, `neuraltrain-repo/` and `neuralbench-repo/`). Our experiments on 11 EEG, MEG, fMRI and intracranial recording datasets live in `neuralbench-repo/neuralbench/experiments/`. [NeuroAI revision we started from](https://github.com/facebookresearch/neuroai/tree/cde475910dc3b55e0e89286d71c9e1f56bbd3285) · [Manuscript experiment code](neuralbench-repo/neuralbench/experiments/)
+We built `neuro-ethic-decode` on Meta’s NeuroAI repository. This public release keeps its four package directories (`neuralfetch-repo/`, `neuralset-repo/`, `neuraltrain-repo/` and `neuralbench-repo/`). Our experiments on 11 EEG, MEG, fMRI and intracranial recording datasets live in `experiments/`. [NeuroAI revision we started from](https://github.com/facebookresearch/neuroai/tree/cde475910dc3b55e0e89286d71c9e1f56bbd3285) · [Manuscript experiment code](experiments/)
 
 [Browse the manuscript figures and the commands to reproduce them](results/README.md#manuscript-figures)
 
@@ -18,7 +18,7 @@ Follow `settings/README.md` to install the environments and stage each study’s
 python main.py --experiment all --execute
 ```
 
-This runs the 60 manuscript workflows in catalog order. Two additional entries in `settings/experiment.yaml` are for resuming interrupted runs. To preview the inputs and stages, replace `--execute` with `--json`. The word-history and resource analyses also need saved predictions and job records from the separate study archive. [Experiment catalog](settings/experiment.yaml) · [Inputs by study](settings/README.md#inputs-by-experiment-family)
+This runs 51 workflows in catalog order, including three Levy typing workflows retained from earlier work. Two additional entries in `settings/experiment.yaml` are for resuming interrupted runs. To preview the inputs and stages, replace `--execute` with `--json`. The word-history and resource analyses also need saved predictions and job records from the separate study archive. [Experiment catalog](settings/experiment.yaml) · [Inputs by study](settings/README.md#inputs-by-dataset)
 
 ## Examples of running a single workflow
 
@@ -27,13 +27,13 @@ To run one part of the manuscript, replace `all` in the command above with a wor
 **Analyze the bundled EEG scores.** This example uses the scores for 36 tasks already in the repository and writes `summary.json` and `model_task_cells.csv` under `results/controls/public_benchmark/`.
 
 ```bash
-python main.py --experiment project/shared/public_benchmark_controls --stage analysis --execute
+python main.py --experiment cross_dataset/benchmark_comparisons --stage analysis --execute
 ```
 
-**Fit a decoder for one participant on CPU.** This example downloads the 777 MB Kunz archive, fits the seven-word decoder for participant T12 and writes held-out predictions and `summary.json` to `results/ieeg/inner_speech_access/T12/`. The reference fit identified the cued word on 201 of 280 held-out trials using the first 500 ms after the cue. [Kunz data and setup](settings/configs/ieeg/README.md#kunz-inner-speech)
+**Fit a decoder for one participant on CPU.** This example downloads the 777 MB Kunz archive, fits the seven-word decoder for participant T12 and writes held-out predictions and `summary.json` to `results/ieeg/inner_speech_access/T12/`. The reference fit identified the cued word on 201 of 280 held-out trials using the first 500 ms after the cue. [Kunz data and setup](settings/configs/kunz/README.md)
 
 ```bash
-python main.py --experiment ieeg/speech/inner_speech_access \
+python main.py --experiment kunz/recording_window \
     --set 'participants=[T12]' --set output=results/ieeg/inner_speech_access/T12 \
     --execute
 ```
@@ -64,11 +64,11 @@ For a metric, open **Held-out sentence families · EEGNet · seed 33** and selec
 A fresh clone has no runs of your own. The first time you execute a workflow, it creates `runs/mlflow/tracking.db` and records your run there. To try this with the bundled EEG scores, run these commands from the repository root after setup.
 
 ```bash
-python main.py --experiment project/shared/public_benchmark_controls --stage analysis --execute
+python main.py --experiment cross_dataset/benchmark_comparisons --stage analysis --execute
 mlflow ui --backend-store-uri sqlite:///runs/mlflow/tracking.db --host 127.0.0.1 --port 5001
 ```
 
-On port 5001, open **Experiments → paper-experiments → project/shared/public_benchmark_controls**. Expand the run and select **analysis: analyze** to see its duration and console log. The analysis writes its results to `results/controls/public_benchmark/summary.json`. Each subsequent execution adds another run. [Open your runs on port 5001](http://127.0.0.1:5001) · [Run logs and metrics](settings/README.md#run-logs-and-metrics)
+On port 5001, open **Experiments → paper-experiments → cross_dataset/benchmark_comparisons**. Expand the run and select **analysis: analyze** to see its duration and console log. The analysis writes its results to `results/controls/public_benchmark/summary.json`. Each subsequent execution adds another run. [Open your runs on port 5001](http://127.0.0.1:5001) · [Run logs and metrics](settings/README.md#run-logs-and-metrics)
 
 ## Plot all 27 manuscript figures
 
@@ -87,7 +87,9 @@ To draw the plots from saved scores and predictions, run `python paper/plot_figu
 
 ## License
 
-The NeuroAI code uses the MIT license. The Brain2Qwerty adaptations retain Meta’s CC BY-NC 4.0 license. Other third-party code, datasets and models retain their accompanying terms. [MIT license](LICENSE) · [Brain2Qwerty license](neuralbench-repo/neuralbench/experiments/meg/brain2qwerty/LICENSE)
+The NeuroAI code uses the [MIT license](LICENSE). Third-party datasets and models retain their accompanying terms.
+
+The MEG experiments adapt Meta's Brain2Qwerty v1 model and SpanishBCBL study code under its [CC BY-NC 4.0 license](experiments/brain2qwerty/decoder_training/LICENSE). Other bundled third-party code retains the notices that accompany its source.
 
 ## Citation
 

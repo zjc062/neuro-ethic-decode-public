@@ -13,32 +13,24 @@ from collections.abc import Collection
 from dataclasses import asdict, dataclass
 from importlib import import_module
 from itertools import product
+from operator import attrgetter
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import ModuleType
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 STAGES = ("download", "setup", "train", "val", "test", "analysis")
+CHECKOUT_PACKAGES = ("neuralbench", "neuralset", "neuralfetch", "neuraltrain")
+# These analyses run directly on the released MEG predictions.
+STANDALONE_WORKFLOWS = {
+    "brain2qwerty/recording_contribution",
+    "brain2qwerty/language_model_interaction",
+}
 FORMER_PARAMETERS = {
-    ("eeg/image/frozen_embedding_cpu_profile", "manifest"): "trials_file",
-    ("fmri/response_encoding", "manifest"): "story_inputs",
+    ("things_eeg2/inference_time", "manifest"): "trials_file",
+    ("tang/response_encoding", "manifest"): "story_inputs",
 }
 FIELD = re.compile(r"\{([A-Za-z_]\w*)\}")
-
-
-def import_workflow(module: str) -> ModuleType:
-    """Load a checkout workflow without importing the host's NeuralBench runtime."""
-    # The Brain2Qwerty interpreter supplies its own NeuroAI dependencies. Expose
-    # only the lightweight experiments package before importing a stage's code.
-    if "experiments" not in sys.modules:
-        source = str(ROOT / "neuralbench-repo" / "neuralbench")
-        sys.path.insert(0, source)
-        try:
-            import_module("experiments")
-        finally:
-            sys.path.remove(source)
-    return import_module(module)
 
 
 def read_catalog(path: Path) -> dict[str, Any]:
@@ -177,35 +169,27 @@ class Step:
                     return json.loads(report.read_text())
             subprocess.run(command, cwd=ROOT, env=environment, check=True)
             return {}
-        result = invoke(self.call, self.args)
+        result = invoke(
+            self.call, self.args, use_checkout=self.experiment not in STANDALONE_WORKFLOWS
+        )
         if tracked:
-            return import_workflow("experiments.tracking").summarize_result(
-                result, self.metrics
-            )
+            from experiments.tracking import summarize_result
+
+            return summarize_result(result, self.metrics)
         return {}
 
 
-def invoke(target: str, arguments: dict[str, Any]) -> Any:
-    """Import a selected experiment at execution time and pass its named arguments."""
+def invoke(target: str, arguments: dict[str, Any], *, use_checkout: bool = False) -> Any:
+    """Run one function, optionally initializing the checkout's NeuroAI runtime."""
     module, name = target.split(":")
-    if module.partition(".")[0] in {
-        "neuralbench",
-        "neuralfetch",
-        "neuralset",
-        "neuraltrain",
-    }:
-        siblings = [
-            str(ROOT / f"{p}-repo")
-            for p in ("neuralbench", "neuralset", "neuralfetch", "neuraltrain")
-        ]
+    package = module.partition(".")[0]
+    if use_checkout and (package == "experiments" or package in CHECKOUT_PACKAGES):
+        siblings = [str(ROOT / f"{p}-repo") for p in CHECKOUT_PACKAGES]
         sys.path[:0] = [path for path in siblings if path not in sys.path]
-    function = (
-        import_workflow(module)
-        if module.startswith("experiments.")
-        else import_module(module)
-    )
-    for part in name.split("."):
-        function = getattr(function, part)
+        if package == "experiments":
+            # Register NeuralBench's models, metrics and transforms before the workflow.
+            import_module("neuralbench")
+    function = attrgetter(name)(import_module(module))
     return function(**arguments)
 
 
@@ -233,7 +217,7 @@ def apply_overrides(selected: dict[str, dict], overrides: list[str]) -> None:
         if not separator or not key or not raw.strip():
             raise ValueError(f"--set expects KEY=VALUE, got {assignment!r}")
         if key not in parameters:
-            replacement = FORMER_PARAMETERS.get((name, key))
+            replacement = FORMER_PARAMETERS.get((name, key), key)
             if replacement not in parameters:
                 raise ValueError(f"{name}: unknown parameter {key!r}")
             key = replacement
@@ -295,7 +279,7 @@ def plan(selected: dict[str, dict], stages: set[str]) -> tuple[list[Step], list[
                     raise ValueError(f"{name}: foreach shadows a parameter")
                 for values in product(*axes.values()):
                     bindings = {**parameters, **dict(zip(axes, values))}
-                    missing = set()
+                    missing: set[str] = set()
                     args = resolve(entry.get("args", {}), bindings, missing)
                     interpreter = resolve(
                         entry.get("python", experiment.get("python")), bindings, missing
@@ -351,9 +335,9 @@ def main() -> None:
     ):
         result = invoke(sys.argv[2], json.loads(sys.argv[4]))
         if len(sys.argv) == 8:
-            summary = import_workflow("experiments.tracking").summarize_result(
-                result, json.loads(sys.argv[7])
-            )
+            from experiments.tracking import summarize_result
+
+            summary = summarize_result(result, json.loads(sys.argv[7]))
             Path(sys.argv[6]).write_text(json.dumps(summary, allow_nan=False))
         return
     parser = argparse.ArgumentParser(description=__doc__)
@@ -468,9 +452,9 @@ def main() -> None:
             os.chdir(ROOT)
             tracking = catalog.get("tracking", {})
             if tracking.get("mlflow", False):
-                tracker = import_workflow("experiments.tracking").ExperimentTracker(
-                    tracking
-                )
+                from experiments.tracking import ExperimentTracker
+
+                tracker = ExperimentTracker(tracking)
                 tracker.execute(steps, datasets)
             else:
                 for step in steps:

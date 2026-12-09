@@ -30,10 +30,8 @@ evaluate aligned four-repeat predictions.
 
 .. code-block:: bash
 
-   python neuralbench-repo/neuralbench/experiments/image_core/scoring.py \
+   python -m experiments.things_eeg2.scoring \
        --calibration scores/calibration_R4_aligned.npz --test scores/test_R4_aligned.npz
-
-With NeuralBench installed, ``python -m neuralbench.experiments.image_core.scoring`` accepts the same arguments.
 
 When starting from ``neuralbench eeg image`` predictions, build the two score
 archives separately. Supply held-out calibration and test splits, with the
@@ -61,7 +59,7 @@ participant and model. For example, put all 12 score archives for participant
 
 .. code-block:: bash
 
-   python neuralbench-repo/neuralbench/experiments/image_core/scoring.py --scores-dir scores/sub-01/ridge
+   python -m experiments.things_eeg2.scoring --scores-dir scores/sub-01/ridge
 
 The filenames follow ``{calibration,test}_R{1,4}_{aligned,pairing_control,no_eeg_prior}.npz``.
 Each archive supplies the scores for its condition. The pairing control assigns
