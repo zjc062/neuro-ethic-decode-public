@@ -30,7 +30,9 @@ For a full rerun, use a Linux cluster with high-memory CPU nodes, an 80 GB NVIDI
 
 ## Running a workflow
 
-List the experiments for a dataset, inspect the arguments for one workflow, or run a single analysis on the bundled benchmark scores.
+Selecting a workflow runs just its selected stages. If it reads another workflow’s outputs, run that workflow first or supply its saved files. For example, Brain2Qwerty’s language-model comparison reads the sentence-level outputs of its recording-contribution analysis. [Workflow inputs by dataset](../experiments/README.md)
+
+Use the following commands to list workflows for a dataset, preview a workflow, or analyze the bundled benchmark scores.
 
 ```bash
 python main.py --dataset things_eeg2 --list

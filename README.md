@@ -1,8 +1,8 @@
 # When Brain Decoders Speak for Us, and What Predictions Establish About a Person
 
-We built `neuro-ethic-decode` on Meta’s NeuroAI repository. This public release keeps its four package directories (`neuralfetch-repo/`, `neuralset-repo/`, `neuraltrain-repo/` and `neuralbench-repo/`). Our experiments on 11 EEG, MEG, fMRI and intracranial recording datasets live in `experiments/`. [Upstream NeuroAI repository](https://github.com/facebookresearch/neuroai) · [Manuscript experiment code](experiments/)
+We built `neuro-ethic-decode` on Meta’s NeuroAI repository. This public release keeps its four package directories (`neuralfetch-repo/`, `neuralset-repo/`, `neuraltrain-repo/` and `neuralbench-repo/`). Our experiments on 11 EEG, MEG, fMRI and intracranial recording datasets live in `experiments/`. [Upstream NeuroAI repository](https://github.com/facebookresearch/neuroai)
 
-[Browse the manuscript figures and the commands to reproduce them](results/README.md#manuscript-figures)
+The experiments ask what the matching brain recording adds to a prediction, how the supplied context or task instruction affects decoding, and which individual errors remain when an overall score improves. [Experiment index by question and dataset](experiments/README.md) · [Manuscript figures and plotting commands](results/README.md#manuscript-figures)
 
 <a id="paper-experiments"></a>
 
@@ -12,17 +12,17 @@ We ran the manuscript experiments on Stanford’s Marlowe cluster and NCSA’s D
 
 For a full rerun, use a Linux cluster with high-memory CPU nodes, an 80 GB NVIDIA GPU and roughly 2–3 TB of working storage. [Cluster resources](settings/README.md#cluster-resources)
 
-Follow `settings/README.md` to install the environments and stage each study’s recordings, model weights and saved inputs. Then run the following from the repository root in the main Python 3.12 environment. [Setup guide](settings/README.md#environment-setup)
+Install the environments and stage the recordings, model weights and saved inputs for each study. For the word-history overlap analysis, stage the archived trial predictions and word histories. For the recording-resource analysis, stage the corresponding timing measurements and allocation records. Then run the following from the repository root in the main Python 3.12 environment. [Environment setup](settings/README.md#environment-setup) · [Inputs by dataset](settings/README.md#inputs-by-dataset)
 
 ```bash
 python main.py --experiment all --execute
 ```
 
-This runs 51 workflows in catalog order, including three Levy typing workflows retained from earlier work. Two additional entries in `settings/experiment.yaml` are for resuming interrupted runs. To preview the inputs and stages, replace `--execute` with `--json`. The word-history and resource analyses also need saved predictions and job records from the separate study archive. [Experiment catalog](settings/experiment.yaml) · [Inputs by study](settings/README.md#inputs-by-dataset)
+This runs 51 workflows in catalog order, including three Levy typing workflows retained from earlier work. Another two entries are for resuming interrupted runs and require explicit selection. Replace `--execute` with `--json` to preview the calls and their arguments. [Execution catalog](settings/experiment.yaml)
 
 ## Examples of running a single workflow
 
-To run one part of the manuscript, replace `all` in the command above with a workflow ID. Use `python main.py --list` to see the available IDs.
+After setup, you can start with either example. To run another workflow, find its required inputs in the index and pass its ID to `--experiment`. Use `python main.py --list` to see all IDs. [Experiment index](experiments/README.md)
 
 **Analyze the bundled EEG scores.** This example uses the scores for 36 tasks already in the repository and writes `summary.json` and `model_task_cells.csv` under `results/controls/public_benchmark/`.
 

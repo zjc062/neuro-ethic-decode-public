@@ -13,7 +13,7 @@ python -m pip install -r paper/requirements.txt
 python paper/export_figure_previews.py
 ```
 
-The command beside each figure exports the original PDF to `results/plotted_figures/`. To draw the measurements from the bundled data, add `--from-data`, for example `python paper/plot_figures.py --from-data --figure 2`. This writes the plots to `results/data_plots/` and reuses images from the original figure PDFs where needed. [Figure data and sources](figure_data/README.md) · [Experiment setup](../settings/README.md#inputs-by-dataset)
+The command beside each figure exports the original PDF to `results/plotted_figures/`. To draw the measurements from the bundled data, add `--from-data`, for example `python paper/plot_figures.py --from-data --figure 2`. This writes the plots to `results/data_plots/` and reuses images from the original figure PDFs where needed. [Figure data and sources](figure_data/README.md) · [Experiments behind the figures](../experiments/README.md) · [Experiment setup](../settings/README.md#inputs-by-dataset)
 
 ### Figure 1. Recording alignment across decoding tasks
 
